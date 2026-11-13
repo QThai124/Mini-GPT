@@ -1,0 +1,101 @@
+{
+  "version": "v1",
+  "source": {
+    "repository": "wikimedia/wikipedia",
+    "config": "20231101.vi",
+    "split": "train",
+    "revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "revision_url": "https://huggingface.co/datasets/wikimedia/wikipedia/commit/859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "dataset_card": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "dataset_card_license_tags": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "attribution": "Người đóng góp Wikipedia tiếng Việt. Trường url trong từng dòng trỏ tới bài nguồn."
+  },
+  "selection": {
+    "seed": 42,
+    "raw_sha256": "b1da48e88dec65a4942fcff4056b0dbfa177651c7977e4ce0103a41ae4c9c63e",
+    "details": "outputs/ngay-2/wiki-vi-tap-con-nguon.json"
+  },
+  "cleaning": {
+    "script": "data/clean_vi_wikipedia.py",
+    "report": "outputs/ngay-2/bao-cao-lam-sach.md",
+    "cleaned_sha256": "cec672c50bed3705b34ceb98a7ece7f372b45574eb77c0c27bf7d6e1c6c8b29d"
+  },
+  "split": {
+    "seed": 42,
+    "rule": "Xếp toàn bài theo SHA-256 của split:42:<id>, cắt tại 90% và 95% số bài, làm tròn xuống.",
+    "manifest": "outputs/ngay-2/splits/manifest-chia-tap.json",
+    "manifest_sha256": "2775924328ce1f280cc15e516b7f3cae0260c36fe9e112448784934cb05be30b",
+    "exact_overlap_checks": {
+      "train/val": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0
+      },
+      "train/test": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0
+      },
+      "val/test": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0
+      }
+    },
+    "files": {
+      "train": {
+        "file": "outputs/ngay-2/splits/train.jsonl",
+        "sha256": "e1cad1a786e22bedf1ef7ced84886be21710de5744bb04b87e1350dbff7bf765",
+        "ordered_article_ids_sha256": "83242d427ad671f6c8a2741fc55a22f24ea14335e6bd3641e75ddbbeeabf27b1",
+        "articles": 2052,
+        "text_bytes_utf8": 9951276,
+        "content_tokens": 2072373,
+        "expected_targets_with_eos": 2074425
+      },
+      "val": {
+        "file": "outputs/ngay-2/splits/val.jsonl",
+        "sha256": "d926dd8b924a5d4064623f0335985f9bc604b0e4818b6038f195b64c32a06dcc",
+        "ordered_article_ids_sha256": "08535211e682298dfdd4da7460acd234bf381ccf17ad3f0e885def16edd64996",
+        "articles": 114,
+        "text_bytes_utf8": 1017350,
+        "content_tokens": 210981,
+        "expected_targets_with_eos": 211095
+      },
+      "test": {
+        "file": "outputs/ngay-2/splits/test.jsonl",
+        "sha256": "2870674fea7f17dbacec2ef757fcb7da794a3251c6c8b24feb36ac1b386d933c",
+        "ordered_article_ids_sha256": "168ad0e58bfc7ac6f2b61aaea26978d2ac2d3d1192fe4db389309321a82c7c70",
+        "articles": 115,
+        "text_bytes_utf8": 495536,
+        "content_tokens": 104624,
+        "expected_targets_with_eos": 104739
+      }
+    }
+  },
+  "tokenizer": {
+    "file": "outputs/ngay-2/tokenizer-v1/tokenizer.json",
+    "sha256": "cecb0b65f3c13e737ec83526bae135cc877fd81b48bbd0034a352dc06a2a0b3e",
+    "config": "outputs/ngay-2/tokenizer-v1/thong-so-tokenizer-v1.json",
+    "algorithm": "byte-level BPE",
+    "tokenizers_version": "0.23.3",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "train",
+    "training_file_sha256": "e1cad1a786e22bedf1ef7ced84886be21710de5744bb04b87e1350dbff7bf765",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 128,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  },
+  "audit": {
+    "statistics": "outputs/ngay-2/tokenizer-v1/thong-ke-corpus-v1.json",
+    "statistics_sha256": "3327f4eb681b2dc97f3a03a7d74b9ca64467183fcde773cbff85f74b758e856a",
+    "round_trip_passed": 2281
+  }
+}
