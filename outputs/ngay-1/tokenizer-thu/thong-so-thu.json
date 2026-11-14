@@ -1,0 +1,79 @@
+{
+  "version": "trial-day-1",
+  "purpose": "Kiểm tra interface. Dữ liệu và tokenizer v1 sẽ được chốt riêng ở ngày 2.",
+  "algorithm": "byte-level BPE",
+  "normalization": "CRLF and CR to LF, then Unicode NFC",
+  "add_prefix_space": false,
+  "tokenizers_version": "0.23.3",
+  "torch_version": "2.15.0+cpu",
+  "vocab_size": 8192,
+  "special_token_ids": {
+    "<bos>": 0,
+    "<eos>": 1,
+    "<pad>": 2
+  },
+  "batch_shape": [
+    2,
+    128
+  ],
+  "dtype": "torch.int64",
+  "ignore_index": -100,
+  "scored_targets": 150,
+  "windows": [
+    {
+      "article_id": "682",
+      "title": "J",
+      "url": "https://vi.wikipedia.org/wiki/J",
+      "window_start": 0,
+      "scored_targets": 128,
+      "padding_positions": 0,
+      "ends_with_eos_target": false
+    },
+    {
+      "article_id": "677",
+      "title": "E",
+      "url": "https://vi.wikipedia.org/wiki/E",
+      "window_start": 512,
+      "scored_targets": 22,
+      "padding_positions": 106,
+      "ends_with_eos_target": true
+    }
+  ],
+  "split_seed": 42,
+  "trial_train_ids": [
+    "13",
+    "106",
+    "779",
+    "681",
+    "39",
+    "44",
+    "993",
+    "797",
+    "116",
+    "4",
+    "56",
+    "1287",
+    "57",
+    "67",
+    "999",
+    "1293",
+    "33",
+    "990",
+    "68",
+    "26",
+    "742",
+    "1353",
+    "675",
+    "103",
+    "71",
+    "95",
+    "679"
+  ],
+  "trial_holdout_ids": [
+    "677",
+    "682",
+    "680"
+  ],
+  "corpus_sha256": "8e73b94489f5d9072f27a88d445cf519ad99e2a0d58a8109319d22b1372c28e6",
+  "tokenizer_sha256": "f40190c730894158969e59f5d5b478bb545c4ecbea2e7de73e5d038b0456210e"
+}

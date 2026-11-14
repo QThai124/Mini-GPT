@@ -1,0 +1,25 @@
+{
+  "data_version": "v1",
+  "batch_size": 64,
+  "seed": 42,
+  "splits": {
+    "train": {
+      "windows": 17487,
+      "scored_targets": 2074425,
+      "eos_targets": 2052,
+      "ignored_padding": 163911
+    },
+    "val": {
+      "windows": 1720,
+      "scored_targets": 211095,
+      "eos_targets": 114,
+      "ignored_padding": 9065
+    },
+    "test": {
+      "windows": 892,
+      "scored_targets": 104739,
+      "eos_targets": 115,
+      "ignored_padding": 9437
+    }
+  }
+}

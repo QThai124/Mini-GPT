@@ -1,0 +1,100 @@
+{
+  "version": "v1",
+  "tokenizer_sha256": "cecb0b65f3c13e737ec83526bae135cc877fd81b48bbd0034a352dc06a2a0b3e",
+  "split_manifest_sha256": "2775924328ce1f280cc15e516b7f3cae0260c36fe9e112448784934cb05be30b",
+  "encode_special_tokens": true,
+  "probes": {
+    "proper_names_and_punctuation": {
+      "text": "Hà Nội, Đà Nẵng! Ngày 12?",
+      "ids": [
+        3817,
+        1344,
+        14,
+        2451,
+        3700,
+        3,
+        1556,
+        1057,
+        33
+      ],
+      "decoded": "Hà Nội, Đà Nẵng! Ngày 12?"
+    },
+    "combining_marks_and_newlines": {
+      "text": "Hà Nội.\r\n\r\nĐà Nẵng có nắng.",
+      "ids": [
+        3817,
+        1344,
+        16,
+        201,
+        201,
+        754,
+        265,
+        3700,
+        342,
+        5679,
+        16
+      ],
+      "decoded": "Hà Nội.\n\nĐà Nẵng có nắng."
+    },
+    "literal_special_tokens": {
+      "text": "Mẫu <bos> và <eos> với <pad>.",
+      "ids": [
+        47,
+        1570,
+        5111,
+        68,
+        832,
+        32,
+        296,
+        5111,
+        475,
+        85,
+        32,
+        387,
+        5111,
+        82,
+        905,
+        32,
+        16
+      ],
+      "decoded": "Mẫu <bos> và <eos> với <pad>."
+    }
+  },
+  "splits": {
+    "train": {
+      "articles": 2052,
+      "text_bytes_utf8": 9951276,
+      "content_tokens": 2072373,
+      "expected_targets_with_eos": 2074425,
+      "round_trip_passed": 2052,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "e1cad1a786e22bedf1ef7ced84886be21710de5744bb04b87e1350dbff7bf765"
+    },
+    "val": {
+      "articles": 114,
+      "text_bytes_utf8": 1017350,
+      "content_tokens": 210981,
+      "expected_targets_with_eos": 211095,
+      "round_trip_passed": 114,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "d926dd8b924a5d4064623f0335985f9bc604b0e4818b6038f195b64c32a06dcc"
+    },
+    "test": {
+      "articles": 115,
+      "text_bytes_utf8": 495536,
+      "content_tokens": 104624,
+      "expected_targets_with_eos": 104739,
+      "round_trip_passed": 115,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "2870674fea7f17dbacec2ef757fcb7da794a3251c6c8b24feb36ac1b386d933c"
+    }
+  },
+  "total": {
+    "articles": 2281,
+    "text_bytes_utf8": 11464162,
+    "content_tokens": 2387978,
+    "expected_targets_with_eos": 2390259,
+    "round_trip_passed": 2281,
+    "articles_with_reserved_ids_in_text": 0
+  }
+}

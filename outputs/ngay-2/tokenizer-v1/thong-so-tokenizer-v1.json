@@ -1,0 +1,43 @@
+{
+  "version": "v1",
+  "algorithm": "byte-level BPE",
+  "vocab_size_target": 8192,
+  "vocab_size": 8192,
+  "min_frequency": 2,
+  "initial_byte_alphabet_size": 256,
+  "add_prefix_space": false,
+  "normalization": "CRLF and CR to LF, then Unicode NFC",
+  "tokenizers_version": "0.23.3",
+  "special_token_ids": {
+    "<bos>": 0,
+    "<eos>": 1,
+    "<pad>": 2
+  },
+  "training_input": {
+    "split": "train",
+    "file": "train.jsonl",
+    "article_count": 2052,
+    "sha256": "e1cad1a786e22bedf1ef7ced84886be21710de5744bb04b87e1350dbff7bf765",
+    "ordered_article_ids_sha256": "83242d427ad671f6c8a2741fc55a22f24ea14335e6bd3641e75ddbbeeabf27b1",
+    "split_manifest_sha256": "2775924328ce1f280cc15e516b7f3cae0260c36fe9e112448784934cb05be30b"
+  },
+  "tokenizer_sha256": "cecb0b65f3c13e737ec83526bae135cc877fd81b48bbd0034a352dc06a2a0b3e",
+  "reload_probe": {
+    "text": "Tiếng Việt có dấu.\r\nHà Nội, Đà Nẵng!",
+    "ids": [
+      2665,
+      471,
+      342,
+      1746,
+      16,
+      201,
+      3817,
+      1344,
+      14,
+      2451,
+      3700,
+      3
+    ],
+    "decoded": "Tiếng Việt có dấu.\nHà Nội, Đà Nẵng!"
+  }
+}
