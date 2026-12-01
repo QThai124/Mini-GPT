@@ -1,0 +1,24 @@
+{
+  "model_config": "runs/quality-v3/configs/model-256.json",
+  "manifest": "outputs/v3-expanded/manifest-256.json",
+  "train": {
+    "epochs": 2,
+    "batch_size": 16,
+    "grad_accumulation": 2,
+    "learning_rate": 0.00015,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 2026,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 20,
+    "checkpoint_every": 8,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true,
+    "max_steps": 20
+  },
+  "purpose": "quality_improvement_v3"
+}

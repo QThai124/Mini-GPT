@@ -1,0 +1,7 @@
+{
+  "python": "3.13.7",
+  "torch": "2.14.0+cpu",
+  "device": "cpu",
+  "precision": "fp32",
+  "gpu": null
+}

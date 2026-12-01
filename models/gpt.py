@@ -10,6 +10,7 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.nn.attention import SDPBackend, sdpa_kernel
 
 
 @dataclass(frozen=True)
@@ -21,8 +22,14 @@ class GPTConfig:
     n_embd: int = 384
     dropout: float = 0.1
     pad_token_id: int = 2
+    attention_backend: str = 'manual'
+    tie_embeddings: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.tie_embeddings) is not bool:
+            raise ValueError('tie_embeddings must be a boolean')
+        if self.attention_backend not in ('manual', 'sdpa'):
+            raise ValueError('attention_backend must be manual or sdpa')
         if self.vocab_size < 2 or self.context_length < 1 or self.n_layer < 1:
             raise ValueError("vocab_size, context_length and n_layer must be positive")
         if self.n_head < 1 or self.n_embd < 1 or self.n_embd % self.n_head:
@@ -38,6 +45,7 @@ class CausalSelfAttention(nn.Module):
         super().__init__()
         self.n_head = config.n_head
         self.head_dim = config.n_embd // config.n_head
+        self.attention_backend = config.attention_backend
         self.qkv = nn.Linear(config.n_embd, 3 * config.n_embd)
         self.proj = nn.Linear(config.n_embd, config.n_embd)
         self.attn_dropout = nn.Dropout(config.dropout)
@@ -56,10 +64,19 @@ class CausalSelfAttention(nn.Module):
         k = k.view(batch, steps, self.n_head, self.head_dim).transpose(1, 2)
         v = v.view(batch, steps, self.n_head, self.head_dim).transpose(1, 2)
 
-        scores = q @ k.transpose(-2, -1) / math.sqrt(self.head_dim)
-        scores = scores.masked_fill(~self.causal_mask[:, :, :steps, :steps], torch.finfo(scores.dtype).min)
-        weights = self.attn_dropout(F.softmax(scores, dim=-1))
-        attended = weights @ v
+        if self.attention_backend == 'sdpa':
+            # Fixed policy: fused CUDA half precision for training, math for CPU/FP32.
+            # Dropout must be explicitly zero in eval; SDPA does not infer module mode.
+            backend = (SDPBackend.FLASH_ATTENTION if q.is_cuda and q.dtype in (torch.float16, torch.bfloat16)
+                       else SDPBackend.MATH)
+            with sdpa_kernel(backend):
+                attended = F.scaled_dot_product_attention(q, k, v, is_causal=True,
+                    dropout_p=self.attn_dropout.p if self.training else 0.0)
+        else:
+            scores = q @ k.transpose(-2, -1) / math.sqrt(self.head_dim)
+            scores = scores.masked_fill(~self.causal_mask[:, :, :steps, :steps], torch.finfo(scores.dtype).min)
+            weights = self.attn_dropout(F.softmax(scores, dim=-1))
+            attended = weights @ v
         attended = attended.transpose(1, 2).contiguous().view(batch, steps, channels)
         return self.resid_dropout(self.proj(attended))
 
@@ -83,7 +100,7 @@ class DecoderBlock(nn.Module):
 
 
 class GPTLanguageModel(nn.Module):
-    """Decoder-only LM with independent output head (no weight tying)."""
+    """Decoder-only LM; output-weight sharing is an explicit opt-in experiment."""
 
     def __init__(self, config: GPTConfig | None = None) -> None:
         super().__init__()
@@ -96,6 +113,8 @@ class GPTLanguageModel(nn.Module):
         self.blocks = nn.ModuleList(DecoderBlock(self.config) for _ in range(self.config.n_layer))
         self.final_norm = nn.LayerNorm(self.config.n_embd)
         self.lm_head = nn.Linear(self.config.n_embd, self.config.vocab_size, bias=False)
+        if self.config.tie_embeddings:
+            self.lm_head.weight = self.token_embedding.weight
 
     def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
         if input_ids.ndim != 2 or input_ids.dtype != torch.long:

@@ -1,0 +1,28 @@
+{
+  "locked_utc": "2026-11-16T01:55:01.092601+00:00",
+  "initial_checkpoint_sha256": "0d4b1e3efdd52af3e2d0962e0ccc69720d6d7fcc5d49759f30339b668be5434d",
+  "config": {
+    "model_config": "runs/quality-v3/configs/model-256.json",
+    "manifest": "outputs/v3-expanded/manifest-256.json",
+    "train": {
+      "epochs": 2,
+      "batch_size": 16,
+      "grad_accumulation": 2,
+      "learning_rate": 5e-06,
+      "weight_decay": 0.01,
+      "warmup_steps": 100,
+      "min_lr_ratio": 0.1,
+      "clip_norm": 1.0,
+      "seed": 2033,
+      "device": "cuda",
+      "precision": "bf16",
+      "eval_every": 1000,
+      "checkpoint_every": 1000,
+      "deterministic": true,
+      "allow_tf32": false,
+      "cudnn_enabled": true
+    },
+    "purpose": "validation_selected_quality_phase_8"
+  },
+  "test_not_opened": true
+}

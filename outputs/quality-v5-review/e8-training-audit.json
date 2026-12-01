@@ -1,0 +1,65 @@
+{
+  "status": "verified_completed_phases",
+  "studies": [
+    {
+      "root": "runs/quality-v5e8",
+      "source_sha256": "673fe35e4c48e5920fbe40999c2ad93fd4c664c4528e957863048cc63d84139a",
+      "manifest_sha256": "d24979e53da8c883fc646dbaea102766e8948cadca398c0ec6409b84fa77b4c6",
+      "completed_phases": [
+        {
+          "folder": "runs/quality-v5e8/phase-1",
+          "epochs": 2,
+          "steps": 12662,
+          "answer_targets": 14291180,
+          "seconds": 1142.7500693830007,
+          "checkpoints": {
+            "best": {
+              "sha256": "02409d448a384a6bf5c761f96d0c4fa1556c16da0033d55a7f0b273b358adc85",
+              "parent_sha256": "0ee77ffeba85a75b40f0281bc55957473bb12b2fcf33c3b02a97753907fb7c81",
+              "step": 12662,
+              "answer_targets": 14291180
+            },
+            "last": {
+              "sha256": "7fe8c31119575c3485c8fd5b7daacf304b4c7e3a1a74c499919e29f120fee4f8",
+              "parent_sha256": "0ee77ffeba85a75b40f0281bc55957473bb12b2fcf33c3b02a97753907fb7c81",
+              "step": 12662,
+              "answer_targets": 14291180
+            }
+          }
+        },
+        {
+          "folder": "runs/quality-v5e8/phase-2",
+          "epochs": 2,
+          "steps": 12662,
+          "answer_targets": 14291180,
+          "seconds": 878.4892645700002,
+          "checkpoints": {
+            "best": {
+              "sha256": "9bad446411d99539468b9b455a1c1f23918114dc278a23ede8302eaf3f5a7f19",
+              "parent_sha256": "02409d448a384a6bf5c761f96d0c4fa1556c16da0033d55a7f0b273b358adc85",
+              "step": 12662,
+              "answer_targets": 14291180
+            },
+            "last": {
+              "sha256": "c8bf851b2a236ea3158f1863300a085d5a03f58a503d75bf2e7800dad8275aa9",
+              "parent_sha256": "02409d448a384a6bf5c761f96d0c4fa1556c16da0033d55a7f0b273b358adc85",
+              "step": 12662,
+              "answer_targets": 14291180
+            }
+          }
+        }
+      ],
+      "incomplete_phases": [],
+      "planned_phases": 2,
+      "actual_completed_phases": 2,
+      "actual_completed_answer_targets": 28582360,
+      "pilot": {
+        "model_bitwise_equal": true,
+        "optimizer_bitwise_equal": true,
+        "train_metrics_equal": true,
+        "validation_equal": true
+      }
+    }
+  ],
+  "scope": "Checks full completed phases, not unfinished/planned work. Does not open model test results, certify factual quality or audit pre-v5 training."
+}

@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "state": {
+    "epoch": 2,
+    "sample_offset": 0,
+    "step": 9132,
+    "tokens_seen": 69280830,
+    "best_val_loss": 3.8290885760851374,
+    "elapsed_seconds": 464.761990832998
+  },
+  "last_validation": {
+    "sum_nll": 2469739.157043457,
+    "n_scored_tokens": 644994,
+    "mean_nll": 3.8290885760851374,
+    "perplexity": 46.02057486140419
+  },
+  "provenance": {
+    "data_version": "v3-expanded-c256",
+    "manifest_path": "outputs/v3-expanded/manifest-256.json",
+    "manifest_sha256": "35e753aef59762bcefb06c7a1f1674a330c1d5fea09cfdff2ca73c6a6518d8db",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+      "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+      "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b",
+    "purpose": "quality_improvement_v3",
+    "initialization_checkpoint_sha256": "44dc15e8881a9c4a422221adfaf700da0e980f61c45a58e6e5d770f02d5db938",
+    "initialization": "Weights only; fresh optimizer/RNG/schedule; extra positions repeat old positions plus seeded N(0,0.01)"
+  }
+}

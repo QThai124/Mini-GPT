@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "state": {
+    "epoch": 0,
+    "sample_offset": 1280,
+    "step": 20,
+    "tokens_seen": 50440,
+    "best_val_loss": 1.5110143628836834,
+    "elapsed_seconds": 3.840092878002906
+  },
+  "last_validation": {
+    "sum_nll": 70148.841796875,
+    "n_scored_tokens": 46425,
+    "mean_nll": 1.5110143628836834,
+    "perplexity": 4.5313248716532835
+  },
+  "provenance": {
+    "data_version": "v4-diverse-definition-instruction",
+    "manifest_path": "outputs/instruction-v4-diverse/manifest.json",
+    "manifest_sha256": "6d1a435422f94aad3e8229d92c61bf35afbf3042d9b1abd31928f354f06bfee5",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "6c0576bf571b9cc89ecb34e11b65870faa6448931eb4e2e6ee17ff44c42b76af",
+      "val": "e55a698cfe017cd134819c39de3b3ae8d023da83b093401047c9cae463c8ef11",
+      "test": "0e90cd4dc27b17161915c5e3f66b5da8e2d44892ab34e77e779bec3970a47bca"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "d863757ae4824ab4ad8799a135a839aa99dcad8c5603be57ca10565f978e7255",
+    "purpose": "instruction_v4",
+    "loss": "answer tokens and EOS only; prompt targets masked",
+    "initialization_checkpoint_sha256": "4d52594a368f2a7ae337b11eb00c92c4e27fe1da903f9fdde5f46d8dd56af667",
+    "initialization": "project GPT weights; fresh optimizer/RNG/schedule"
+  }
+}

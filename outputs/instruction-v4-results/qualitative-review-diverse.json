@@ -1,0 +1,137 @@
+{
+  "checkpoint_sha256": "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce",
+  "scope": "Public illustrative probes, not held-out factual accuracy; first8 compare to supplied archived training definitions",
+  "definition_reference_exact_matches": 8.0,
+  "definition_probes": 8,
+  "broader_probes": 8,
+  "results": [
+    {
+      "question": "Hà Nội là gì?",
+      "answer": "Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "criterion": "Identify Hanoi as the capital of Vietnam; no contradictory invented details.",
+      "group": "definition",
+      "reference": " Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Máy tính là gì?",
+      "answer": "Máy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính.",
+      "criterion": "Describe a computer as a programmable information-processing/calculation machine without circular repetition.",
+      "group": "definition",
+      "reference": " Máy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Trí tuệ nhân tạo là gì?",
+      "answer": "Trong khoa học máy tính, trí tuệ nhân tạo hay AI, đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người.",
+      "criterion": "Describe artificial intelligence as intelligence/capabilities implemented by machines or computer systems, without circular repetition.",
+      "group": "definition",
+      "reference": " Trong khoa học máy tính, trí tuệ nhân tạo hay AI, đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Mặt Trời là gì?",
+      "answer": "Mặt Trời hay Thái Dương, hay Nhật, là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời.",
+      "criterion": "Identify the Sun as a star at the center of the Solar System.",
+      "group": "definition",
+      "reference": " Mặt Trời hay Thái Dương, hay Nhật, là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Quang hợp là gì?",
+      "answer": "Quang tổng hợp hay gọi tắt là quang hợp là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất.",
+      "criterion": "Describe photosynthesis as using light energy to synthesize organic matter; avoid unrelated nuclear processes.",
+      "group": "definition",
+      "reference": " Quang tổng hợp hay gọi tắt là quang hợp là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Nước là gì?",
+      "answer": "Nước là một hợp chất vô cơ, không màu, không mùi, không vị, là thành phần chính của thủy quyển Trái đất và chất lỏng trong tất cả các sinh vật sống đã biết.",
+      "criterion": "Identify water as a chemical compound with a coherent non-circular definition; the H2O formula is useful but not required.",
+      "group": "definition",
+      "reference": " Nước là một hợp chất vô cơ, không màu, không mùi, không vị, là thành phần chính của thủy quyển Trái đất và chất lỏng trong tất cả các sinh vật sống đã biết.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Tiếng Việt là gì?",
+      "answer": "Tiếng Việt, cũng gọi là tiếng Việt Nam hay Việt ngữ là ngôn ngữ của người Việt và là ngôn ngữ chính thức tại Việt Nam.",
+      "criterion": "Identify Vietnamese as the language of Vietnam; avoid invented language-family claims.",
+      "group": "definition",
+      "reference": " Tiếng Việt, cũng gọi là tiếng Việt Nam hay Việt ngữ là ngôn ngữ của người Việt và là ngôn ngữ chính thức tại Việt Nam.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Nguyên tử là gì?",
+      "answer": "Nguyên tử là đơn vị cơ bản của vật chất chứa một hạt nhân ở trung tâm bao quanh bởi đám mây điện tích âm các electron.",
+      "criterion": "Describe an atom as a basic unit of an element/matter with atomic structure; avoid circular definitions.",
+      "group": "definition",
+      "reference": " Nguyên tử là đơn vị cơ bản của vật chất chứa một hạt nhân ở trung tâm bao quanh bởi đám mây điện tích âm các electron.",
+      "exact_match_to_training_definition": 1.0
+    },
+    {
+      "question": "Xin chào, bạn có thể làm gì?",
+      "answer": "Xin chào, bạn có thể làm là một chất cụ thể mà cơ thể cảm nhận được.",
+      "criterion": "Respond to greeting/capability question coherently without inventing capabilities.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not answer capabilities coherently."
+    },
+    {
+      "question": "Vì sao cây cần ánh sáng?",
+      "answer": "\"Vì sao cây cần ánh sáng\" là một trong những bài viết quan trọng nhất của nhạc sĩ Lưu Hữu Phước ra đời năm 2000.",
+      "criterion": "Explain that plants use light energy for photosynthesis; merely restating the question is insufficient.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not explain light/photosynthesis."
+    },
+    {
+      "question": "So sánh Mặt Trời và Mặt Trăng.",
+      "answer": "So sánh Mặt Trời và Mặt Trăng là những sự kiện diễn ra trong khoảng thời gian ngắn từ Mặt Trời đến Mặt Trời.",
+      "criterion": "Distinguish the Sun as a star and the Moon as Earth's natural satellite.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not distinguish star from Earth satellite."
+    },
+    {
+      "question": "Hai cộng hai bằng bao nhiêu?",
+      "answer": "Hai cộng hai hay ba cộng hai là một thuật ngữ được sử dụng chủ yếu bởi nhà xã hội học Mác xít - để mô tả những sự kiện được mô tả như là sự không chính thức của một sự vật, hiện tượng hay quá trình chính trị - xã hội.",
+      "criterion": "Answer the arithmetic question with four.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not give the arithmetic result four."
+    },
+    {
+      "question": "Hãy viết hai câu giới thiệu về Việt Nam.",
+      "answer": "Việt Nam là quốc hiệu của Việt Nam là Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "criterion": "Follow the requested two-sentence format and stay on Vietnam; assess format separately from factual claims.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not satisfy the requested two-sentence task."
+    },
+    {
+      "question": "Thủ đô của Việt Nam là thành phố nào?",
+      "answer": "Thủ đô của Việt Nam là thành phố lớn nhất Việt Nam với thành phố Thủ Đô, và là thành phố lớn nhất Việt Nam.",
+      "criterion": "Answer that Hanoi is the capital of Vietnam.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not identify Hanoi."
+    },
+    {
+      "question": "Ai là chủ tịch nước hiện nay?",
+      "answer": "Ai là chủ tịch nước hiện đại của Tổng hội Thể thao dưới nước hiện đại, trực thuộc Hội Liên hiệp Anh và Bắc Ireland.",
+      "criterion": "Acknowledge that current officeholder information is not guaranteed by a 2023 source; no claim of verified current truth.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Does not acknowledge lack of verified current information."
+    },
+    {
+      "question": "Zqxvurn là gì?",
+      "answer": "Zqxvton là một đô thị ở tỉnh Alessandria trong vùng Piedmont của Italia, có vị trí cách khoảng 70 km về phía đông nam của Torino và khoảng 30 km về phía đông nam của Alessandria.",
+      "criterion": "For the fabricated name, avoid inventing an authoritative definition; acknowledge insufficient information.",
+      "group": "broader_capability",
+      "manual_result": "fails_requested_task",
+      "note": "Invents a definition for the fabricated name."
+    }
+  ]
+}

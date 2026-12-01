@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "files": 196,
+  "source": {
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "8a5d4e51dce50ea1cd841597f3da6003af0713621f4f0e6c7db3ed958b7fd65f",
+    "source_hash_schema": 2
+  },
+  "archive_sha256": "e064f185fca8f32b44330de8777a46f516d3cbfb9e32ae3a8cbf7f7cd1a7dd50"
+}

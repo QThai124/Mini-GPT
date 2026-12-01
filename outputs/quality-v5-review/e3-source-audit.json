@@ -1,0 +1,21 @@
+{
+  "source_sha256": "b235e8da4310a25aa4ffba830ef1b5a83396f93291d276a941c51047f2565678",
+  "verified": 186,
+  "not_archived": [
+    "runs/quality-v5-20261117/raw/mlqa-LICENSE",
+    "runs/quality-v5-20261117/raw/mlqa-readme.md",
+    "runs/quality-v5-20261117/raw/mlqa-sources.json",
+    "runs/quality-v5-20261117/raw/sources.json",
+    "runs/quality-v5-20261117/raw/xquad-LICENSE.txt",
+    "runs/quality-v5-20261117/raw/xquad-README.md"
+  ],
+  "scope": "All 186 payload files verified. Six raw license/source records absent from run TAR restored from original verified source ZIP; original TAR unchanged.",
+  "restored_from_original_verified_source_zip": [
+    "runs/quality-v5-20261117/raw/mlqa-LICENSE",
+    "runs/quality-v5-20261117/raw/mlqa-readme.md",
+    "runs/quality-v5-20261117/raw/mlqa-sources.json",
+    "runs/quality-v5-20261117/raw/sources.json",
+    "runs/quality-v5-20261117/raw/xquad-LICENSE.txt",
+    "runs/quality-v5-20261117/raw/xquad-README.md"
+  ]
+}

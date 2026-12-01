@@ -1,0 +1,50 @@
+{
+  "source": {
+    "repository": "wikimedia/wikipedia",
+    "revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "config": "20231101.vi",
+    "files": [
+      {
+        "name": "train-00000-of-00004.parquet",
+        "bytes": 291484901,
+        "sha256": "ec53cc9899be9287b10785c794745eeef94b2df52970ba2ebd1808bfa8d1599a"
+      },
+      {
+        "name": "train-00001-of-00004.parquet",
+        "bytes": 70991827,
+        "sha256": "d1e724ebca841a6ca38d7b32a62cb99e81c32368ae05f48c779f5f11d0122b35"
+      },
+      {
+        "name": "train-00002-of-00004.parquet",
+        "bytes": 50874653,
+        "sha256": "f364415cd7ccffc02651843ef2a12a80c5e217a08274b930bc1a1746b544622f"
+      },
+      {
+        "name": "train-00003-of-00004.parquet",
+        "bytes": 316206207,
+        "sha256": "0f5c15b2c8836c02547c796a817dd85b980897916259ed9e8f76580482f0cb77"
+      }
+    ]
+  },
+  "seed": 1729,
+  "candidate_pool": "30,000 lowest SHA256(id) eligible articles across all four complete shards",
+  "text_byte_budget": 160000000,
+  "split_rule": "paragraph-connected groups, SHA256 group key;96/2/2 target",
+  "excluded_v2_ids": 2281,
+  "excluded_v2_paragraph_hashes": 14279,
+  "filters": {
+    "min_chars": 1200,
+    "max_chars": 50000,
+    "min_long_paragraphs": 3,
+    "long_paragraph_chars": 100,
+    "min_alpha_ratio": 0.55,
+    "max_digit_ratio": 0.2,
+    "reference_tail_removed": true
+  },
+  "tokenizer": "frozen v2 train tokenizer; all v2 article IDs excluded from v3",
+  "contexts": [
+    128,
+    256
+  ],
+  "test_policy": "Do not evaluate test before model/config selection lock"
+}

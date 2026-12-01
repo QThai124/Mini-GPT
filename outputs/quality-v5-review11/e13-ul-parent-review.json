@@ -1,0 +1,43 @@
+{
+  "arm": "ul-parent",
+  "probe": 11,
+  "raw": "runs/quality-v5e13-instruction-host/review/ul-parent-probe11.json",
+  "raw_sha256": "9c8a0e70d310e06dc53166d428053d6289473a0dd78cf0e5818fd1c60f2887fb",
+  "checkpoint_sha256": "a056aec9eba790d3a2b3be9665aaa4cec5dba1b3a5f18eeea1b21e8751d48ea9",
+  "time": "2026-11-25T10:57:39.204790+00:00",
+  "accepted": 18,
+  "total": 32,
+  "accepted_ids": [
+    "natural11:2",
+    "natural11:3",
+    "natural11:8",
+    "natural11:10",
+    "natural11:12",
+    "natural11:13",
+    "natural11:14",
+    "natural11:16",
+    "natural11:17",
+    "natural11:19",
+    "natural11:20",
+    "natural11:22",
+    "natural11:23",
+    "natural11:24",
+    "natural11:26",
+    "natural11:28",
+    "natural11:29",
+    "natural11:30"
+  ],
+  "index": "runs\\quality-v5e13-reading\\index.json",
+  "index_sha256": "ddc6fa5f16b502e9aca7c36c50ac24aa9f995be26fe7e160534f22e5521ad711",
+  "judgments": "runs\\quality-v5e13-reading\\judgments.json",
+  "judgments_sha256": "b5eec2974420eb66b5a4d262804c5aa5fa2709d6470a2ca5c2b59ff97ac2bb62",
+  "rubric": "Correct yes/no unless contradicted; reject unsupported additions/malformed answers; copy case and accents strict; summaries retain requested facts.",
+  "limitations": [
+    "Internal known development review; no independent blinded human acceptance or model test.",
+    "Only main-validation-selected checkpoint per parent reviewed; selection bias is not corrected."
+  ],
+  "paired_both_accepted": 6,
+  "total_pairs": 16,
+  "all_four_in_scenario_accepted": 1,
+  "total_scenarios": 8
+}

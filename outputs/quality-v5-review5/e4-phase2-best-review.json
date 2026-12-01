@@ -1,0 +1,29 @@
+{
+  "raw": "runs/quality-v5e4-review/phase2-best-probe5.json",
+  "checkpoint_sha256": "546ba916b16e46e93614335a8aa781b28cea73cf6255d3eb0492292b27237b9e",
+  "accepted": 16,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:1",
+    "natural3:5",
+    "natural3:9",
+    "natural3:11",
+    "natural3:15",
+    "natural3:17",
+    "natural3:18",
+    "natural3:19",
+    "natural3:20",
+    "natural3:24",
+    "natural3:25",
+    "natural3:26",
+    "natural3:27",
+    "natural3:29",
+    "natural3:30",
+    "natural3:31"
+  ],
+  "limitations": [
+    "Internal qualitative development review, not blinded human final test.",
+    "Correct yes/no conclusion accepted if not contradicted by explanation; malformed/truncated text rejected.",
+    "Strict copying preserves case/accents; altered negation and incomplete requested summaries rejected. All raw failures retained."
+  ]
+}

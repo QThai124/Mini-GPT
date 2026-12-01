@@ -1,0 +1,186 @@
+{
+  "locked_utc": "2026-11-15T18:06:15.675807+00:00",
+  "seeds": [
+    43,
+    44
+  ],
+  "models": [
+    "lstm",
+    "gpt_small",
+    "gpt_medium",
+    "gpt_large"
+  ],
+  "changes_from_seed42": "Only seed; no hyperparameter/model/data/sampling tuning.",
+  "source_environment": {
+    "python": "3.12.3",
+    "python_executable": "python",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "tokenizers": "0.23.3",
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "capability": [
+      12,
+      0
+    ],
+    "bf16": true,
+    "gpu_total_bytes": 34190458880,
+    "policy": {
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8",
+      "tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "threads": 2
+    },
+    "source": {
+      "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+      "dirty": true,
+      "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f"
+    },
+    "launcher_sha256": "02d2ed77bdc3aa6d85b593796411cc5c38403162f111dc3f25db8e71b3e69467",
+    "dependencies_note": "Own tokenizers; existing CUDA runtime read-only through shared-cuda-runtime.pth. Do not change source environment during runs."
+  },
+  "configs": {
+    "lstm-43": {
+      "purpose": "experiment",
+      "model_config": "configs/lstm_v1.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.001,
+        "warmup_steps": 50,
+        "seed": 43,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_small-43": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_v1.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 43,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_medium-43": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_medium_v2.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 43,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_large-43": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_large_v2.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 43,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "lstm-44": {
+      "purpose": "experiment",
+      "model_config": "configs/lstm_v1.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.001,
+        "warmup_steps": 50,
+        "seed": 44,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_small-44": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_v1.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 44,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_medium-44": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_medium_v2.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 44,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    },
+    "gpt_large-44": {
+      "purpose": "experiment",
+      "model_config": "configs/gpt_large_v2.json",
+      "manifest": "outputs/v2-grouped/manifest.json",
+      "train": {
+        "epochs": 10,
+        "batch_size": 16,
+        "grad_accumulation": 2,
+        "learning_rate": 0.0003,
+        "warmup_steps": 50,
+        "seed": 44,
+        "device": "cuda",
+        "precision": "bf16",
+        "eval_every": 200,
+        "checkpoint_every": 200
+      }
+    }
+  },
+  "analysis": "Report all 3 seeds (42,43,44), sample SD, no best-seed selection based on test.",
+  "selection": "Minimum full validation NLL within 10 epochs; lock every checkpoint before opening new test results."
+}

@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "path_note": "Paths are relative to the repository root; the build machine's absolute prefix was removed from this copy.",
+  "time": "2026-11-16T09:19:10.923592+07:00",
+  "archive": "dist\\Mini-GPT-1.1.0.zip",
+  "sha256": "211be843b7da50ccc63eb2d3c67e09946cd0a37b550761725c7acc403ed612fb",
+  "bytes": 926227868,
+  "release_manifest": {
+    "status": "verified",
+    "files": 543,
+    "version": "1.1.0"
+  },
+  "extracted_root": "runs\\release-check-v3\\Mini-GPT-1.1.0",
+  "python": ".venv\\Scripts\\python.exe",
+  "environment": "Existing verified CPU venv; not a new dependency installation",
+  "imports": {
+    "inference": "runs\\release-check-v3\\Mini-GPT-1.1.0\\inference\\__init__.py",
+    "train": "runs\\release-check-v3\\Mini-GPT-1.1.0\\train\\__init__.py"
+  },
+  "checks": [
+    {
+      "check": "imports",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\imports.log",
+      "completed_in_first_acceptance_stage": true
+    },
+    {
+      "check": "manifest",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\manifest.log",
+      "completed_in_first_acceptance_stage": true
+    },
+    {
+      "check": "unit-tests",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\unit-tests.log",
+      "completed_in_first_acceptance_stage": true
+    },
+    {
+      "check": "doctor",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\doctor.log"
+    },
+    {
+      "check": "completion",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\completion.log"
+    },
+    {
+      "check": "reference",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\reference.log"
+    },
+    {
+      "check": "current",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\current.log"
+    },
+    {
+      "check": "unknown",
+      "exit_code": 0,
+      "log": "runs\\release-check-v3\\checks\\unknown.log"
+    }
+  ],
+  "unit_tests": 51,
+  "models": 5,
+  "reference_articles": 226145,
+  "gui_scope": "Tested original source GUI separately; not launched from clean extraction",
+  "sealed_archive_modified": false,
+  "harness_note": "Initial receipt check read unittest stdout instead of stderr. Tests passed (51/51 in 2.757s). Resumed remaining acceptance from preserved logs; no product changes."
+}

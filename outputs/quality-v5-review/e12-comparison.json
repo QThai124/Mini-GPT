@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "label": "e10-parent",
+      "checkpoint_sha256": "85966de2168f270fa3cf890ae0ae2a627517799d8c4ae1b3a1bc189718baabc3",
+      "perplexity": 24.21544685833415,
+      "old_perplexity": 24.112624655778767,
+      "retention": 0.639381633611469,
+      "repeat_fraction": 0.556640625,
+      "mean_length": 96.0,
+      "negative_tokens": 3420,
+      "generated_tokens": 6144,
+      "early_eos": 0,
+      "replacement_characters": 2
+    },
+    {
+      "label": "mle-control-best",
+      "checkpoint_sha256": "fdca8371e76e8590786cfd5640cc70b1601b3d019fa560dd45e39c4fa27e039e",
+      "perplexity": 24.244601798318957,
+      "old_perplexity": 24.147222009171124,
+      "retention": 0.6392892790817891,
+      "repeat_fraction": 0.55029296875,
+      "mean_length": 96.0,
+      "negative_tokens": 3381,
+      "generated_tokens": 6144,
+      "early_eos": 0,
+      "replacement_characters": 2
+    },
+    {
+      "label": "mle-control-last",
+      "checkpoint_sha256": "bc93462c15a408c2a61e6ae16e5c0838d6d8747b001e1c8b6b8efb8a7dbd9b62",
+      "perplexity": 24.244601798318957,
+      "old_perplexity": 24.147222009171124,
+      "retention": 0.6392892790817891,
+      "repeat_fraction": 0.55029296875,
+      "mean_length": 96.0,
+      "negative_tokens": 3381,
+      "generated_tokens": 6144,
+      "early_eos": 0,
+      "replacement_characters": 2
+    },
+    {
+      "label": "sequence-ul-best",
+      "checkpoint_sha256": "4a95ce901c856d3f94bcef1478ce27c5c87f0669074a31e13cfdc366ceffea89",
+      "perplexity": 25.156400569711032,
+      "old_perplexity": 25.0129978346755,
+      "retention": 0.6448814283439209,
+      "repeat_fraction": 0.3377278645833333,
+      "mean_length": 96.0,
+      "negative_tokens": 2075,
+      "generated_tokens": 6144,
+      "early_eos": 0,
+      "replacement_characters": 0
+    },
+    {
+      "label": "sequence-ul-last",
+      "checkpoint_sha256": "2bf147f0e325d8ce6fb00dce2611fe0f814109cabbc6603e5a8b2b8de8add5fe",
+      "perplexity": 25.156400569711032,
+      "old_perplexity": 25.0129978346755,
+      "retention": 0.6448814283439209,
+      "repeat_fraction": 0.3377278645833333,
+      "mean_length": 96.0,
+      "negative_tokens": 2075,
+      "generated_tokens": 6144,
+      "early_eos": 0,
+      "replacement_characters": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "choice": "best",
+      "ratios": {
+        "perplexity": 1.037608321183287,
+        "old_perplexity": 1.0358540549788937,
+        "retention": 1.0087474472748297,
+        "repeat_fraction": 0.613723750369713,
+        "mean_length": 1.0
+      },
+      "mechanism_checks": {
+        "repetition": true,
+        "new_validation": true,
+        "old_validation": true,
+        "retention": true,
+        "length": true
+      },
+      "mechanism_pass": true,
+      "repetition_delta_ci95": [
+        -0.28727213541666663,
+        -0.14208984374999994
+      ],
+      "not_product_acceptance": true
+    },
+    {
+      "choice": "last",
+      "ratios": {
+        "perplexity": 1.037608321183287,
+        "old_perplexity": 1.0358540549788937,
+        "retention": 1.0087474472748297,
+        "repeat_fraction": 0.613723750369713,
+        "mean_length": 1.0
+      },
+      "mechanism_checks": {
+        "repetition": true,
+        "new_validation": true,
+        "old_validation": true,
+        "retention": true,
+        "length": true
+      },
+      "mechanism_pass": true,
+      "repetition_delta_ci95": [
+        -0.28727213541666663,
+        -0.14208984374999994
+      ],
+      "not_product_acceptance": true
+    }
+  ],
+  "test_opened": false,
+  "limitations": [
+    "Development64 passages, not independent blind factual evaluation.",
+    "Equal MLE targets/updates and schedules and initial seed; UL adds dropout draws, negatives and compute; dropout RNG trajectories are not matched.",
+    "Best/last selection and repeated development use not covered by bootstrap CI.",
+    "Mechanism gate is necessary but insufficient; inspect raw outputs for meaning and subject errors."
+  ]
+}

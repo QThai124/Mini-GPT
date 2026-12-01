@@ -1,0 +1,74 @@
+"""Checksum-verified, local-only model inference."""
+
+from pathlib import Path
+import threading
+
+import torch
+
+from data.vi_tokenizer import load_text_tokenizer
+from evaluate.generation import GenerationConfig, generate
+from train.common import create_model, file_hash, read_json, resolve_device
+
+
+class InferenceEngine:
+    def __init__(self, bundle, *, device="cpu", threads=2, use_kv_cache=None):
+        self.root = Path(bundle).resolve()
+        descriptor = read_json(self.root / "bundle.json")
+        if descriptor.get("format") != "mini-gpt-inference-v1":
+            raise ValueError("Unsupported inference bundle")
+        required = {"model.pt", "tokenizer.json", "manifest.json"}
+        if set(descriptor.get("files", {})) != required:
+            raise ValueError("Inference bundle file list is incomplete or unexpected")
+        for name, digest in descriptor["files"].items():
+            path = (self.root / name).resolve()
+            if not path.is_relative_to(self.root) or not path.is_file() or file_hash(path) != digest:
+                raise ValueError(f"Bundle checksum mismatch: {name}")
+        if type(threads) is not int or not 1 <= threads <= 32:
+            raise ValueError("threads must be an integer from 1 to 32")
+        torch.set_num_threads(threads)
+        self.device = resolve_device(device)
+        saved = torch.load(self.root / "model.pt", map_location="cpu", weights_only=True)
+        if saved.get("format") != "mini-gpt-weights-v1":
+            raise ValueError("Unsupported weights format")
+        self.manifest = read_json(self.root / "manifest.json")
+        if saved["provenance"]["tokenizer_sha256"] != descriptor["files"]["tokenizer.json"]:
+            raise ValueError("Model and tokenizer do not match")
+        if saved["provenance"]["manifest_sha256"] != descriptor["files"]["manifest.json"]:
+            raise ValueError("Model and dataset manifest do not match")
+        config = saved["model_config"]
+        if use_kv_cache is None:
+            # Measured benefit on CPU; RTX 5090 FP32 runs showed no gain.
+            use_kv_cache = self.device.type == 'cpu'
+        elif type(use_kv_cache) is not bool:
+            raise ValueError('use_kv_cache must be boolean or None for device default')
+        self.use_kv_cache = use_kv_cache and config['model_type'] == 'gpt'
+        if config["vocab_size"] != self.manifest["tokenizer"]["vocab_size"]:
+            raise ValueError("Model and tokenizer vocabulary sizes differ")
+        self.tokenizer = load_text_tokenizer(self.root / "tokenizer.json",
+                                            expected_sha256=descriptor["files"]["tokenizer.json"])
+        self.model = create_model(config).to(self.device)
+        self.model.load_state_dict(saved["model"], strict=True)
+        self.model.eval()
+        self.info = descriptor
+        self._lock = threading.Lock()
+
+    def complete(self, prompt, config=None, *, cancel_event=None):
+        if not isinstance(prompt, str) or len(prompt) > 8000:
+            raise ValueError("Prompt must be text with at most 8000 characters")
+        settings = config or GenerationConfig(temperature=0.8, top_k=40, top_p=0.9,
+                                              repetition_penalty=1.15, no_repeat_ngram_size=3, valid_utf8=True,
+                                              context_length=self.manifest['batch_contract']['context_length'],
+                                              use_kv_cache=self.use_kv_cache)
+        if settings.max_new_tokens > 256:
+            raise ValueError("Local demo allows at most 256 generated tokens per request")
+        with self._lock:
+            result = generate(self.model, self.tokenizer, prompt, settings,
+                              special_ids=self.manifest["tokenizer"]["special_token_ids"], device=self.device,
+                              cancel_event=cancel_event)
+        result["bundle"] = self.info["name"]
+        result['model_checkpoint_sha256']=self.info['checkpoint_sha256']
+        result['weights_sha256']=self.info['files']['model.pt']
+        result['tokenizer_sha256']=self.info['files']['tokenizer.json']
+        result['manifest_sha256']=self.info['files']['manifest.json']
+        result["context_truncated"] = 1 + len(self.tokenizer.encode(prompt, add_special_tokens=False).ids) > settings.context_length
+        return result

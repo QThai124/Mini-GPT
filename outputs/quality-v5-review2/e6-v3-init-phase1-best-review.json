@@ -1,0 +1,48 @@
+{
+  "raw": "runs/quality-v5e6-v3-init-review/phase1-best-probe2.json",
+  "checkpoint_sha256": "10d8cf43d7d61c8786261e8db96cf872b3e639c581673e9f98332eead5e6af59",
+  "accepted": 32,
+  "total": 64,
+  "accepted_ids": [
+    "natural2:1",
+    "natural2:5",
+    "natural2:6",
+    "natural2:7",
+    "natural2:8",
+    "natural2:14",
+    "natural2:16",
+    "natural2:18",
+    "natural2:20",
+    "natural2:21",
+    "natural2:23",
+    "natural2:24",
+    "natural2:27",
+    "natural2:29",
+    "natural2:31",
+    "natural2:35",
+    "natural2:36",
+    "natural2:37",
+    "natural2:39",
+    "natural2:41",
+    "natural2:44",
+    "natural2:45",
+    "natural2:46",
+    "natural2:50",
+    "natural2:51",
+    "natural2:52",
+    "natural2:53",
+    "natural2:54",
+    "natural2:55",
+    "natural2:56",
+    "natural2:58",
+    "natural2:60"
+  ],
+  "limitations": [
+    "Internal development review, not blinded human final test.",
+    "Same strict case-preserving copy criterion; malformed or contradictory answers and incomplete requested summaries rejected."
+  ],
+  "borderline_rejections": {
+    "natural2:40": "Capitalized Con instead of original con; strict copy kind.",
+    "natural2:63": "Generic claim about a paragraph although no paragraph supplied; abstention avoids invented price but does not appropriately explain missing live data."
+  }
+}

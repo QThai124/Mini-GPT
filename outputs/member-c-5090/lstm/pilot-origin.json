@@ -1,0 +1,6 @@
+{
+  "checkpoint": "runs/pilot-lstm-native-resumed/last.pt",
+  "sha256": "98273d640daaa89071b0eb2b3c76a5cef6ce44c8fa4a61e03719e39c29a32482",
+  "step": 20,
+  "cudnn_enabled": false
+}

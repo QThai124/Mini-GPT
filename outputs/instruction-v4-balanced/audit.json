@@ -1,0 +1,92 @@
+{
+  "candidate_definitions": 110969,
+  "selected_articles": 13100,
+  "categories": {
+    "general": 9000,
+    "places": 1200,
+    "people": 1200,
+    "species": 500,
+    "media": 1200
+  },
+  "max_template_articles": 30,
+  "rejections": {
+    "quality_rule": 114657,
+    "old_holdout_id": 6,
+    "answer_token_budget": 512,
+    "old_holdout_sentence": 1,
+    "duplicate_definition_tail": 4459,
+    "balancing_cap": 93410,
+    "full_example_token_budget": 50
+  },
+  "old_holdout_ids_excluded": 1197,
+  "val_test_previous_train_ids": 0,
+  "definition_groups_disjoint": true,
+  "core_titles_present": [
+    "Carbon",
+    "Hà Nội",
+    "Hóa học",
+    "Hệ Mặt Trời",
+    "Internet",
+    "Lịch sử",
+    "Máy tính",
+    "Mặt Trăng",
+    "Mặt Trời",
+    "Nguyên tử",
+    "Năng lượng",
+    "Nước",
+    "Oxy",
+    "Phân tử",
+    "Quang hợp",
+    "Sinh học",
+    "Tiếng Việt",
+    "Toán học",
+    "Trái Đất",
+    "Trí tuệ nhân tạo",
+    "Tế bào",
+    "Việt Nam",
+    "Điện",
+    "Địa lý"
+  ],
+  "core_titles_missing": [
+    "Cacbon",
+    "Hấp dẫn",
+    "Lực hấp dẫn",
+    "Vật lí",
+    "Vật lý"
+  ],
+  "split": {
+    "train": {
+      "file": "outputs/instruction-v4-balanced/splits/train.jsonl",
+      "sha256": "e1496704f600710ef0010bf115dd9e94e30596151766a3eb06d9d0cca0956bb6",
+      "examples": 35677,
+      "articles": 11908,
+      "expected_targets_with_eos": 1385766,
+      "kinds": {
+        "closed_book_definition": 23816,
+        "reading_definition": 11861
+      }
+    },
+    "val": {
+      "file": "outputs/instruction-v4-balanced/splits/val.jsonl",
+      "sha256": "e55a698cfe017cd134819c39de3b3ae8d023da83b093401047c9cae463c8ef11",
+      "examples": 1241,
+      "articles": 621,
+      "expected_targets_with_eos": 46425,
+      "kinds": {
+        "closed_book_definition": 621,
+        "reading_definition": 620
+      }
+    },
+    "test": {
+      "file": "outputs/instruction-v4-balanced/splits/test.jsonl",
+      "sha256": "0e90cd4dc27b17161915c5e3f66b5da8e2d44892ab34e77e779bec3970a47bca",
+      "examples": 1140,
+      "articles": 571,
+      "expected_targets_with_eos": 45291,
+      "kinds": {
+        "closed_book_definition": 571,
+        "reading_definition": 569
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "original": "outputs/quality-v5-review5/e3-phase1-review.json",
+  "accepted": 14,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:1",
+    "natural3:11",
+    "natural3:17",
+    "natural3:18",
+    "natural3:20",
+    "natural3:22",
+    "natural3:24",
+    "natural3:25",
+    "natural3:26",
+    "natural3:27",
+    "natural3:29",
+    "natural3:31",
+    "natural3:5",
+    "natural3:9"
+  ],
+  "reason": "Natural3:1 says Có, correctly answering the violation question, without a contradictory explanation. Apply the same yes/no criterion as E4. E3 selected phase3 remains15/32."
+}

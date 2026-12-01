@@ -1,0 +1,1387 @@
+{
+  "checkpoint": "runs\\quality-v5d-review\\phase1-best.pt",
+  "checkpoint_sha256": "533fe05ee3683e294bda88b94945e0bba68c4cc5381009913efd54eacb60f3b9",
+  "manifest_sha256": "57de99854814d27590437434c83d94530338e8dc53086ffe9ff7f8dff2f69402",
+  "split": "val",
+  "training_provenance": {
+    "data_version": "v5d-narrative-copy-calibration",
+    "manifest_path": "outputs/quality-v5d2/manifest.json",
+    "manifest_sha256": "bbe108926bc010f85e209a4f825f4f1d81a41bb84bde0d8b3868b0ee3a04e9c6",
+    "tokenizer_sha256": "dfabcf87da8f1ac6dcfacbee812a8c228070a7ced0cdca403002da8589acbaa1",
+    "split_sha256": {
+      "train": "a9ee12d67e76f9dd758b4d94f01671e92e8d015afef9acc0845f7359c108540a",
+      "val": "4145b2270861caff34066d596ad817c5a16941ca06a03f421953aeba28f1ad43",
+      "test": "398b1caf403a26f156ab52af7b0d31d33bfea1890f6e93ca98027b1cdc64394c"
+    },
+    "context_length": 512,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "13191a9139a89fc6e41c1fed73d1544ebfb4863db467e580570c60da100c5cb4",
+    "purpose": "quality_v5d_narrative_copy_calibration",
+    "loss": "answer tokens and EOS only; prompt targets masked; sequence_mean",
+    "initialization_checkpoint_sha256": "8c6eb86e78fb98eee32681380b7840bf83b7128c45b6e2baf92994d2bc2934c1",
+    "initialization": "project GPT weights; fresh optimizer/RNG/schedule"
+  },
+  "model_config": {
+    "model_type": "gpt",
+    "vocab_size": 8192,
+    "context_length": 512,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.1,
+    "pad_token_id": 2,
+    "attention_backend": "sdpa"
+  },
+  "evaluation_tokenizer_sha256": "dfabcf87da8f1ac6dcfacbee812a8c228070a7ced0cdca403002da8589acbaa1",
+  "seconds": 3.634452700000111,
+  "summaries": {
+    "all_supported": {
+      "natural_math": {
+        "examples": 4,
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_conversation": {
+        "examples": 4,
+        "exact_match": 0.25,
+        "token_f1": 0.7463541666666667,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_knowledge": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.6901270772238515,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_format": {
+        "examples": 4,
+        "exact_match": 0.75,
+        "token_f1": 0.925,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_uncertainty": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.8203991130820398,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "word_problem": {
+        "examples": 3,
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_missing": {
+        "examples": 4,
+        "exact_match": 0.75,
+        "token_f1": 0.75,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.75,
+        "eos_rate": 1.0
+      },
+      "natural_reading": {
+        "examples": 12,
+        "exact_match": 0.8333333333333334,
+        "token_f1": 0.8666666666666667,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_summary": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.4593301435406698,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      }
+    },
+    "common_context_256": {
+      "natural_math": {
+        "examples": 4,
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_conversation": {
+        "examples": 4,
+        "exact_match": 0.25,
+        "token_f1": 0.7463541666666667,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_knowledge": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.6901270772238515,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_format": {
+        "examples": 4,
+        "exact_match": 0.75,
+        "token_f1": 0.925,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_uncertainty": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.8203991130820398,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "word_problem": {
+        "examples": 3,
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_missing": {
+        "examples": 4,
+        "exact_match": 0.75,
+        "token_f1": 0.75,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.75,
+        "eos_rate": 1.0
+      },
+      "natural_reading": {
+        "examples": 12,
+        "exact_match": 0.8333333333333334,
+        "token_f1": 0.8666666666666667,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      },
+      "natural_summary": {
+        "examples": 2,
+        "exact_match": 0.0,
+        "token_f1": 0.4593301435406698,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0.0,
+        "abstention_rate": 0.0,
+        "eos_rate": 1.0
+      }
+    }
+  },
+  "selection_score": 0.8064307963533216,
+  "unsupported_ids": [],
+  "results": [
+    {
+      "group": "natural-dev:17",
+      "kind": "natural_math",
+      "prompt": "Câu hỏi: Tính 8 cộng 7.\nTrả lời:",
+      "response": "15",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:17",
+      "tokens": 18,
+      "prompt_tokens_with_bos": 16,
+      "common_context_256": true,
+      "prediction": "15",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        19,
+        23
+      ]
+    },
+    {
+      "group": "natural-dev:30",
+      "kind": "natural_conversation",
+      "prompt": "Câu hỏi: Mình cảm ơn nhé.\nTrả lời:",
+      "response": "Không có gì! Tôi rất vui được giúp bạn.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:30",
+      "tokens": 27,
+      "prompt_tokens_with_bos": 16,
+      "common_context_256": true,
+      "prediction": "Không có gì! Tôi rất vui được giúp bạn.",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        2118,
+        341,
+        1887,
+        3,
+        5347,
+        875,
+        3604,
+        340,
+        1511,
+        2394,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:33",
+      "kind": "natural_knowledge",
+      "prompt": "Câu hỏi: Vì sao cây cần ánh sáng?\nTrả lời:",
+      "response": "Cây cần ánh sáng để quang hợp và tạo chất hữu cơ.",
+      "exposure": "legacy public regression",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:33",
+      "tokens": 29,
+      "prompt_tokens_with_bos": 16,
+      "common_context_256": true,
+      "prediction": "Cây cần ánh sáng để quang hợp, tạo ra chất hữu cơ phục vụ sự sống và phát triển.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.7741935483870968,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        4785,
+        1307,
+        1144,
+        908,
+        501,
+        1791,
+        661,
+        14,
+        694,
+        476,
+        743,
+        1239,
+        700,
+        1192,
+        876,
+        489,
+        903,
+        297,
+        554,
+        774,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:26",
+      "kind": "natural_format",
+      "prompt": "Câu hỏi: Viết đúng hai câu về cây xanh.\nTrả lời:",
+      "response": "Cây xanh sử dụng ánh sáng để quang hợp. Cây tạo ra oxy trong quá trình quang hợp.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:26",
+      "tokens": 37,
+      "prompt_tokens_with_bos": 17,
+      "common_context_256": true,
+      "prediction": "Cây xanh sử dụng ánh sáng để quang hợp và tạo chất hữu cơ. Quang hợp ở cây xanh giải phóng oxy.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.7,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        4785,
+        1808,
+        521,
+        579,
+        1144,
+        908,
+        501,
+        1791,
+        661,
+        297,
+        694,
+        743,
+        1239,
+        700,
+        16,
+        1877,
+        661,
+        433,
+        1415,
+        1808,
+        917,
+        1494,
+        2281,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:32",
+      "kind": "natural_conversation",
+      "prompt": "Câu hỏi: Tôi muốn bạn giải thích điều này.\nTrả lời:",
+      "response": "Bạn có thể cung cấp nội dung hoặc ngữ cảnh cần giải thích không?",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:32",
+      "tokens": 33,
+      "prompt_tokens_with_bos": 17,
+      "common_context_256": true,
+      "prediction": "Bạn có thể gửi nội dung cần giải thích hoặc nói rõ yêu cầu hơn không?",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.6666666666666666,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        355,
+        590,
+        341,
+        455,
+        2147,
+        1330,
+        1585,
+        1307,
+        917,
+        708,
+        692,
+        941,
+        1545,
+        1578,
+        891,
+        598,
+        438,
+        33
+      ]
+    },
+    {
+      "group": "natural-dev:34",
+      "kind": "natural_knowledge",
+      "prompt": "Câu hỏi: Mặt Trăng có tự phát sáng không?\nTrả lời:",
+      "response": "Không. Mặt Trăng phản chiếu ánh sáng từ Mặt Trời.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:34",
+      "tokens": 29,
+      "prompt_tokens_with_bos": 17,
+      "common_context_256": true,
+      "prediction": "Không. Mặt Trăng không tự phát sáng; ánh sáng ta nhìn thấy từ Mặt Trăng là ánh sáng Mặt Trời được phản chiếu.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.6060606060606061,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        2118,
+        16,
+        1061,
+        2276,
+        438,
+        627,
+        554,
+        908,
+        29,
+        1144,
+        908,
+        1114,
+        1726,
+        974,
+        409,
+        1061,
+        2276,
+        306,
+        1144,
+        908,
+        1061,
+        1241,
+        340,
+        1095,
+        1810,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:16",
+      "kind": "natural_math",
+      "prompt": "Câu hỏi: 2 + 2 bằng bao nhiêu?\nTrả lời:",
+      "response": "4",
+      "exposure": "legacy public regression",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:16",
+      "tokens": 19,
+      "prompt_tokens_with_bos": 18,
+      "common_context_256": true,
+      "prediction": "4",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        22
+      ]
+    },
+    {
+      "group": "natural-dev:18",
+      "kind": "natural_math",
+      "prompt": "Câu hỏi: 12 trừ 5 bằng mấy?\nTrả lời:",
+      "response": "7",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:18",
+      "tokens": 19,
+      "prompt_tokens_with_bos": 18,
+      "common_context_256": true,
+      "prediction": "7",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        25
+      ]
+    },
+    {
+      "group": "natural-dev:19",
+      "kind": "natural_math",
+      "prompt": "Câu hỏi: 6 nhân 4 bằng bao nhiêu?\nTrả lời:",
+      "response": "24",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:19",
+      "tokens": 20,
+      "prompt_tokens_with_bos": 18,
+      "common_context_256": true,
+      "prediction": "24",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        20,
+        22
+      ]
+    },
+    {
+      "group": "natural-dev:29",
+      "kind": "natural_conversation",
+      "prompt": "Câu hỏi: Chào bạn, mình cần giúp đỡ.\nTrả lời:",
+      "response": "Xin chào! Tôi có thể giúp gì cho bạn?",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:29",
+      "tokens": 30,
+      "prompt_tokens_with_bos": 18,
+      "common_context_256": true,
+      "prediction": "Xin chào! Tôi là Mini-GPT. Bạn cần tôi giúp gì?",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.6,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        665,
+        418,
+        5203,
+        3,
+        5347,
+        306,
+        364,
+        3071,
+        15,
+        41,
+        50,
+        54,
+        16,
+        355,
+        590,
+        1307,
+        1867,
+        1511,
+        1887,
+        33
+      ]
+    },
+    {
+      "group": "natural-dev:31",
+      "kind": "natural_conversation",
+      "prompt": "Câu hỏi: Bạn có thể làm những việc gì?\nTrả lời:",
+      "response": "Tôi có thể thử trả lời câu hỏi ngắn và đọc đoạn văn bạn cung cấp. Câu trả lời của tôi có thể sai.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:31",
+      "tokens": 44,
+      "prompt_tokens_with_bos": 18,
+      "common_context_256": true,
+      "prediction": "Tôi có thể thử trả lời câu hỏi ngắn, tìm thông tin trong đoạn văn bạn cung cấp và làm một số yêu cầu đơn giản. Khả năng của tôi còn hạn chế và câu trả lời có thể sai.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.71875,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        5347,
+        341,
+        455,
+        2753,
+        1942,
+        1527,
+        1506,
+        2084,
+        2001,
+        14,
+        1273,
+        686,
+        921,
+        350,
+        1218,
+        667,
+        2394,
+        1166,
+        849,
+        297,
+        602,
+        346,
+        415,
+        1578,
+        891,
+        1014,
+        2013,
+        16,
+        6597,
+        788,
+        314,
+        1867,
+        652,
+        1083,
+        916,
+        297,
+        1506,
+        1942,
+        1527,
+        341,
+        455,
+        1633,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:35",
+      "kind": "natural_uncertainty",
+      "prompt": "Câu hỏi: Hôm nay ở Hà Nội có mưa không?\nTrả lời:",
+      "response": "Tôi không có dữ liệu thời tiết trực tiếp. Bạn nên kiểm tra dự báo mới nhất.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:35",
+      "tokens": 39,
+      "prompt_tokens_with_bos": 19,
+      "common_context_256": true,
+      "prediction": "Tôi không có dữ liệu thời tiết trực tiếp. Bạn nên kiểm tra dự báo thời tiết cập nhật cho địa điểm của mình.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.7317073170731707,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        5347,
+        438,
+        341,
+        1893,
+        959,
+        561,
+        1523,
+        1306,
+        800,
+        16,
+        355,
+        590,
+        869,
+        1468,
+        1900,
+        716,
+        1134,
+        561,
+        1523,
+        1797,
+        1994,
+        410,
+        646,
+        807,
+        314,
+        1103,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:36",
+      "kind": "natural_uncertainty",
+      "prompt": "Câu hỏi: Bạn biết công ty Zorquavil sản xuất gì không?\nTrả lời:",
+      "response": "Tôi chưa có thông tin đáng tin cậy về tên này. Bạn có thể cung cấp thêm ngữ cảnh không?",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:36",
+      "tokens": 47,
+      "prompt_tokens_with_bos": 24,
+      "common_context_256": true,
+      "prediction": "Tôi chưa có thông tin đáng tin cậy về tên này. Bạn có thể cung cấp thêm ngữ cảnh hoặc nguồn tham khảo không?",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.9090909090909091,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        5347,
+        1398,
+        341,
+        686,
+        921,
+        1548,
+        921,
+        4093,
+        495,
+        804,
+        416,
+        16,
+        355,
+        590,
+        341,
+        455,
+        1166,
+        849,
+        1024,
+        603,
+        1589,
+        692,
+        1005,
+        1168,
+        841,
+        438,
+        33
+      ]
+    },
+    {
+      "group": "natural-dev:25",
+      "kind": "natural_format",
+      "prompt": "Câu hỏi: Chỉ viết lại từ được đặt trong ngoặc kép: \"bình yên\".\nTrả lời:",
+      "response": "bình yên",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:25",
+      "tokens": 28,
+      "prompt_tokens_with_bos": 25,
+      "common_context_256": true,
+      "prediction": "bình yên",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        940,
+        3418
+      ]
+    },
+    {
+      "group": "natural-dev:24",
+      "kind": "natural_format",
+      "prompt": "Câu hỏi: Trong danh sách Hà Nội, Huế, Đà Nẵng, từ thứ ba là gì?\nTrả lời:",
+      "response": "Đà Nẵng",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:24",
+      "tokens": 28,
+      "prompt_tokens_with_bos": 26,
+      "common_context_256": true,
+      "prediction": "Đà Nẵng",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        1221,
+        1460
+      ]
+    },
+    {
+      "group": "natural-dev:22",
+      "kind": "word_problem",
+      "prompt": "Câu hỏi: Mỗi hộp có 3 cây bút. Hai hộp có tất cả bao nhiêu cây bút?\nTrả lời:",
+      "response": "6",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:22",
+      "tokens": 28,
+      "prompt_tokens_with_bos": 27,
+      "common_context_256": true,
+      "prediction": "6",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        24
+      ]
+    },
+    {
+      "group": "natural-dev:12",
+      "kind": "natural_missing",
+      "prompt": "Đoạn văn: Lan sống ở Huế và thích đọc sách.\nCâu hỏi: Lan bao nhiêu tuổi?\nTrả lời:",
+      "response": "Đoạn văn không cung cấp thông tin này.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:12",
+      "tokens": 38,
+      "prompt_tokens_with_bos": 28,
+      "common_context_256": true,
+      "prediction": "Đoạn văn không cung cấp thông tin này.",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": true,
+      "stop": "eos",
+      "new_token_ids": [
+        7316,
+        667,
+        438,
+        1166,
+        849,
+        686,
+        921,
+        416,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:21",
+      "kind": "word_problem",
+      "prompt": "Câu hỏi: Có 10 quả táo, lấy đi 4 quả. Còn lại mấy quả táo?\nTrả lời:",
+      "response": "6",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:21",
+      "tokens": 29,
+      "prompt_tokens_with_bos": 28,
+      "common_context_256": true,
+      "prediction": "6",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        24
+      ]
+    },
+    {
+      "group": "natural-dev:23",
+      "kind": "natural_format",
+      "prompt": "Câu hỏi: Danh sách: mặt trời, mặt trăng, trái đất. Lấy mục thứ 2.\nTrả lời:",
+      "response": "mặt trăng",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:23",
+      "tokens": 31,
+      "prompt_tokens_with_bos": 28,
+      "common_context_256": true,
+      "prediction": "mặt trăng",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        890,
+        5554
+      ]
+    },
+    {
+      "group": "natural-dev:13",
+      "kind": "natural_missing",
+      "prompt": "Đoạn văn: Lan là giáo viên. Bình là kỹ sư.\nCâu hỏi: Mai làm nghề gì?\nTrả lời:",
+      "response": "Đoạn văn không cung cấp thông tin này.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:13",
+      "tokens": 39,
+      "prompt_tokens_with_bos": 29,
+      "common_context_256": true,
+      "prediction": "giáo viên",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        560,
+        772
+      ]
+    },
+    {
+      "group": "natural-dev:11",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Lan sống ở Huế. Minh sống ở Hà Nội.\nCâu hỏi: Ai sống ở Huế?\nTrả lời:",
+      "response": "Lan",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:11",
+      "tokens": 32,
+      "prompt_tokens_with_bos": 30,
+      "common_context_256": true,
+      "prediction": "Lan",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        899
+      ]
+    },
+    {
+      "group": "natural-dev:20",
+      "kind": "word_problem",
+      "prompt": "Câu hỏi: Lan có 3 quyển sách, được tặng thêm 2 quyển. Lan có tất cả bao nhiêu quyển sách?\nTrả lời:",
+      "response": "5",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:20",
+      "tokens": 33,
+      "prompt_tokens_with_bos": 32,
+      "common_context_256": true,
+      "prediction": "5",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        23
+      ]
+    },
+    {
+      "group": "natural-dev:15",
+      "kind": "natural_missing",
+      "prompt": "Đoạn văn: Hộp màu đỏ chứa sách. Hộp màu xanh chứa bút.\nCâu hỏi: Cái hộp màu đen chứa gì?\nTrả lời:",
+      "response": "Đoạn văn không cung cấp thông tin này.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:15",
+      "tokens": 45,
+      "prompt_tokens_with_bos": 35,
+      "common_context_256": true,
+      "prediction": "Đoạn văn không cung cấp thông tin này.",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": true,
+      "stop": "eos",
+      "new_token_ids": [
+        7316,
+        667,
+        438,
+        1166,
+        849,
+        686,
+        921,
+        416,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:3",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Minh sống ở Đà Nẵng và làm giáo viên. Lan sống ở Huế và làm kỹ sư.\nCâu hỏi: Lan sống ở đâu?\nTrả lời:",
+      "response": "Huế",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:3",
+      "tokens": 41,
+      "prompt_tokens_with_bos": 38,
+      "common_context_256": true,
+      "prediction": "Huế",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        2544
+      ]
+    },
+    {
+      "group": "natural-dev:4",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Minh sống ở Đà Nẵng và làm giáo viên. Lan sống ở Huế và làm kỹ sư.\nCâu hỏi: Ai làm kỹ sư?\nTrả lời:",
+      "response": "Lan",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:4",
+      "tokens": 40,
+      "prompt_tokens_with_bos": 38,
+      "common_context_256": true,
+      "prediction": "Lan",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        899
+      ]
+    },
+    {
+      "group": "natural-dev:5",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Minh sống ở Đà Nẵng và làm giáo viên. Lan sống ở Huế và làm kỹ sư.\nCâu hỏi: Minh làm nghề gì?\nTrả lời:",
+      "response": "giáo viên",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:5",
+      "tokens": 41,
+      "prompt_tokens_with_bos": 38,
+      "common_context_256": true,
+      "prediction": "giáo viên",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        560,
+        772
+      ]
+    },
+    {
+      "group": "natural-dev:14",
+      "kind": "natural_missing",
+      "prompt": "Đoạn văn: Cuộc họp bắt đầu lúc 9 giờ và kết thúc lúc 10 giờ.\nCâu hỏi: Cuộc họp được tổ chức ở đâu?\nTrả lời:",
+      "response": "Đoạn văn không cung cấp thông tin này.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:14",
+      "tokens": 49,
+      "prompt_tokens_with_bos": 39,
+      "common_context_256": true,
+      "prediction": "Đoạn văn không cung cấp thông tin này.",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": true,
+      "stop": "eos",
+      "new_token_ids": [
+        7316,
+        667,
+        438,
+        1166,
+        849,
+        686,
+        921,
+        416,
+        16
+      ]
+    },
+    {
+      "group": "natural-dev:0",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Hà Nội là thủ đô của Việt Nam. Sao Hỏa là hành tinh thứ tư tính từ Mặt Trời.\nCâu hỏi: Hà Nội là gì?\nTrả lời:",
+      "response": "Hà Nội là thủ đô của Việt Nam.",
+      "exposure": "legacy public regression",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:0",
+      "tokens": 49,
+      "prompt_tokens_with_bos": 40,
+      "common_context_256": true,
+      "prediction": "Việt Nam",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        499,
+        480
+      ]
+    },
+    {
+      "group": "natural-dev:7",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: An mượn sách vào thứ Hai. Bình trả sách vào thứ Tư. Mai mua một cây bút.\nCâu hỏi: Ai là người trả sách?\nTrả lời:",
+      "response": "Bình",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:7",
+      "tokens": 42,
+      "prompt_tokens_with_bos": 40,
+      "common_context_256": true,
+      "prediction": "An",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        935
+      ]
+    },
+    {
+      "group": "natural-dev:27",
+      "kind": "natural_summary",
+      "prompt": "Đoạn văn: Lan trồng một cây hoa trong vườn. Mỗi buổi sáng, Lan tưới nước cho cây.\nCâu hỏi: Tóm tắt đoạn này bằng một câu.\nTrả lời:",
+      "response": "Lan trồng và chăm sóc một cây hoa trong vườn.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:27",
+      "tokens": 53,
+      "prompt_tokens_with_bos": 41,
+      "common_context_256": true,
+      "prediction": "Lan",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18181818181818182,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        899
+      ]
+    },
+    {
+      "group": "natural-dev:9",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Hộp màu đỏ chứa sách. Hộp màu xanh chứa bút. Hộp màu vàng chứa thước.\nCâu hỏi: Cái hộp màu xanh chứa gì?\nTrả lời:",
+      "response": "bút",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:9",
+      "tokens": 44,
+      "prompt_tokens_with_bos": 42,
+      "common_context_256": true,
+      "prediction": "bút",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        4125
+      ]
+    },
+    {
+      "group": "natural-dev:1",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Sao Hỏa là hành tinh thứ tư tính từ Mặt Trời. Hà Nội là thủ đô của Việt Nam.\nCâu hỏi: Thủ đô của Việt Nam là thành phố nào?\nTrả lời:",
+      "response": "Hà Nội",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:1",
+      "tokens": 47,
+      "prompt_tokens_with_bos": 45,
+      "common_context_256": true,
+      "prediction": "Hà Nội",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        712,
+        1358
+      ]
+    },
+    {
+      "group": "natural-dev:2",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Hà Nội là thủ đô của Việt Nam. Sao Hỏa là hành tinh thứ tư tính từ Mặt Trời.\nCâu hỏi: Sao Hỏa đứng thứ mấy tính từ Mặt Trời?\nTrả lời:",
+      "response": "thứ tư",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:2",
+      "tokens": 48,
+      "prompt_tokens_with_bos": 45,
+      "common_context_256": true,
+      "prediction": "thứ tư",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        529,
+        1022
+      ]
+    },
+    {
+      "group": "natural-dev:8",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Chuyến tàu đi Huế xuất phát lúc 7 giờ; chuyến đi Đà Nẵng xuất phát lúc 9 giờ.\nCâu hỏi: Chuyến tàu đi Huế xuất phát lúc nào?\nTrả lời:",
+      "response": "7 giờ",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:8",
+      "tokens": 49,
+      "prompt_tokens_with_bos": 47,
+      "common_context_256": true,
+      "prediction": "7 giờ",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        25,
+        1405
+      ]
+    },
+    {
+      "group": "natural-dev:10",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Quyển sách có giá 25.000 đồng. Cây bút có giá 8.000 đồng.\nCâu hỏi: Quyển sách giá bao nhiêu?\nTrả lời:",
+      "response": "25.000 đồng",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:10",
+      "tokens": 54,
+      "prompt_tokens_with_bos": 47,
+      "common_context_256": true,
+      "prediction": "25.000 đồng",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        20,
+        23,
+        16,
+        18,
+        18,
+        18,
+        566
+      ]
+    },
+    {
+      "group": "natural-dev:6",
+      "kind": "natural_reading",
+      "prompt": "Đoạn văn: Buổi tham quan bắt đầu lúc 8 giờ. Cuộc họp bắt đầu lúc 9 giờ và kết thúc lúc 10 giờ.\nCâu hỏi: Cuộc họp bắt đầu lúc mấy giờ?\nTrả lời:",
+      "response": "9 giờ",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:6",
+      "tokens": 52,
+      "prompt_tokens_with_bos": 50,
+      "common_context_256": true,
+      "prediction": "9 giờ",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        223,
+        27,
+        1405
+      ]
+    },
+    {
+      "group": "natural-dev:28",
+      "kind": "natural_summary",
+      "prompt": "Đoạn văn: Thư viện mở cửa lúc 8 giờ, đóng cửa lúc 17 giờ. Người đọc cần giữ yên lặng trong thư viện.\nCâu hỏi: Tóm tắt hai ý chính của đoạn văn.\nTrả lời:",
+      "response": "Thư viện mở cửa lúc 8 giờ và đóng cửa lúc 17 giờ. Người đọc cần giữ yên lặng.",
+      "exposure": "new development diagnostic; may guide later training",
+      "source": "project manually authored development cases",
+      "id": "natural-dev:28",
+      "tokens": 77,
+      "prompt_tokens_with_bos": 52,
+      "common_context_256": true,
+      "prediction": "Thư viện mở cửa từ 8 giờ đến 17 giờ. Người đọc cần giữ yên lặng trong thư viện.",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.7368421052631579,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "abstained": false,
+      "stop": "eos",
+      "new_token_ids": [
+        3135,
+        1135,
+        1184,
+        1535,
+        409,
+        223,
+        26,
+        1405,
+        468,
+        223,
+        19,
+        25,
+        1405,
+        16,
+        1448,
+        1717,
+        1307,
+        668,
+        3418,
+        272,
+        1526,
+        350,
+        1210,
+        1135,
+        16
+      ]
+    }
+  ],
+  "limitations": [
+    "Development diagnostics, NOT blind final test",
+    "Reference overlap is diagnostic only; semantic correctness requires manual review",
+    "Legacy public cases identified separately; all raw responses retained"
+  ]
+}

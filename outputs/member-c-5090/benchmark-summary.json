@@ -1,0 +1,62 @@
+[
+  {
+    "model": "LSTM",
+    "parameters": 9977856,
+    "seed": 42,
+    "updates": 5630,
+    "training_targets": 21470230,
+    "best_validation_step": 5600,
+    "best_validation_nll": 4.401792341044172,
+    "final_validation_nll": 4.403527300826011,
+    "test_nll": 4.6538065155238995,
+    "test_ppl": 104.98384860582324,
+    "trainer_seconds": 927.9049179620001,
+    "peak_allocated_vram_GiB": 1.3382129669189453,
+    "checkpoint_sha256": "fc5d9e4a98ff962a54723cb52b120faa6cd568881f538af6aa27599e4f4a0f44"
+  },
+  {
+    "model": "GPT-S",
+    "parameters": 13439232,
+    "seed": 42,
+    "updates": 5630,
+    "training_targets": 21470230,
+    "best_validation_step": 5600,
+    "best_validation_nll": 4.287983976736558,
+    "final_validation_nll": 4.290629897003763,
+    "test_nll": 4.567049640016025,
+    "test_ppl": 96.25968967183883,
+    "trainer_seconds": 114.58069445399951,
+    "peak_allocated_vram_GiB": 0.6401891708374023,
+    "checkpoint_sha256": "944cf22381ab2b5e433bd8dd3f523c47294be194f977dc7dacbbde9d6381fdcf"
+  },
+  {
+    "model": "GPT-M",
+    "parameters": 20537088,
+    "seed": 42,
+    "updates": 5630,
+    "training_targets": 21470230,
+    "best_validation_step": 5600,
+    "best_validation_nll": 4.159912443032565,
+    "final_validation_nll": 4.16254017832623,
+    "test_nll": 4.456899237141262,
+    "test_ppl": 86.21974718800708,
+    "trainer_seconds": 203.14361306499995,
+    "peak_allocated_vram_GiB": 0.9239950180053711,
+    "checkpoint_sha256": "6da483c3fc5787858fd06c577ea2cf6cb22ff0769af17b5d55aba6719f25a696"
+  },
+  {
+    "model": "GPT-L",
+    "parameters": 27634944,
+    "seed": 42,
+    "updates": 5630,
+    "training_targets": 21470230,
+    "best_validation_step": 5000,
+    "best_validation_nll": 4.148440301603716,
+    "final_validation_nll": 4.152766601790537,
+    "test_nll": 4.443478380893434,
+    "test_ppl": 85.07033465801113,
+    "trainer_seconds": 288.6478004440014,
+    "peak_allocated_vram_GiB": 1.2062139511108398,
+    "checkpoint_sha256": "44dc15e8881a9c4a422221adfaf700da0e980f61c45a58e6e5d770f02d5db938"
+  }
+]

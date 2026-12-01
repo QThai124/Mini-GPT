@@ -1,0 +1,343 @@
+{
+  "result": "outputs\\quality-v5-review6\\e3-phase1-interim.json",
+  "result_sha256": "75de6b47ff437db6ebb7e05fd5503bd56c82e9b5f2de77cd6495496a28b7fb23",
+  "checkpoint_sha256": "a8c9cb40943f4e7faa645457fbe6c2b251f93bf7dc480c9af920288a90dbb0fa",
+  "contrasts": {
+    "project_counterfactual_symbol_binding/inverse": {
+      "pairs": 128,
+      "both_exact": 119,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [
+        {
+          "group": "symbol-binding:264107530ea79ba045a5d913006bb27cb1896d14f6b5c176f8b505aa42c95ef2",
+          "ids": [
+            "val:symbol:3",
+            "val:symbol:1"
+          ],
+          "predictions": [
+            "GOS-33",
+            "EO-518"
+          ],
+          "references": [
+            "GOS-333",
+            "EO-518"
+          ]
+        },
+        {
+          "group": "symbol-binding:c56af5a709d826c381a32ae6b7378b8b74f90d0c38bb42215fd1a2e810d251f2",
+          "ids": [
+            "val:symbol:596",
+            "val:symbol:598"
+          ],
+          "predictions": [
+            "tương ứng mã video",
+            "QF-761"
+          ],
+          "references": [
+            "IXQT-096",
+            "QF-761"
+          ]
+        },
+        {
+          "group": "symbol-binding:a8e68860f4fc213fe1c88ae9ae633bf9d17c3616e95b83ce6da9539252f821c4",
+          "ids": [
+            "val:symbol:448",
+            "val:symbol:446"
+          ],
+          "predictions": [
+            "RA-054",
+            "GUA-054"
+          ],
+          "references": [
+            "RA-624",
+            "GUA-054"
+          ]
+        },
+        {
+          "group": "symbol-binding:cf6b37d1413e4032e5a6f2c7181d6d46fc058d0f2ba54cba3c45e45eb46f173a",
+          "ids": [
+            "val:symbol:81",
+            "val:symbol:83"
+          ],
+          "predictions": [
+            "đen",
+            "UMZ-890"
+          ],
+          "references": [
+            "BWY-092",
+            "UMZ-890"
+          ]
+        },
+        {
+          "group": "symbol-binding:2049ef42352f9908de1d9ec40a56a5ba99812b1dbb5c83436dfd762339ab6a1d",
+          "ids": [
+            "val:symbol:313",
+            "val:symbol:311"
+          ],
+          "predictions": [
+            "tương ứng mã video",
+            "YNIK-633"
+          ],
+          "references": [
+            "PR-265",
+            "YNIK-633"
+          ]
+        },
+        {
+          "group": "symbol-binding:5189727a749f2837da4f16a76e99d25db3d5688fb3d2ccca855f9674e62c6745",
+          "ids": [
+            "val:symbol:548",
+            "val:symbol:546"
+          ],
+          "predictions": [
+            "MMC-093",
+            "CGE-093"
+          ],
+          "references": [
+            "MMC-079",
+            "CGE-093"
+          ]
+        },
+        {
+          "group": "symbol-binding:205e9e8f44d835c6cfea55d60d537d19ccdc81d0d72c53b1705439a0a7fa8396",
+          "ids": [
+            "val:symbol:56",
+            "val:symbol:58"
+          ],
+          "predictions": [
+            "XBR-330",
+            "XNLS-370"
+          ],
+          "references": [
+            "XBR-333",
+            "XNLS-370"
+          ]
+        },
+        {
+          "group": "symbol-binding:7a17ef78d58d09020ee3a5806ec968e942e4bc5e9e6acc41e18844642ef99380",
+          "ids": [
+            "val:symbol:66",
+            "val:symbol:68"
+          ],
+          "predictions": [
+            "LVBM-732",
+            "DM-738"
+          ],
+          "references": [
+            "LVQT-732",
+            "DM-738"
+          ]
+        },
+        {
+          "group": "symbol-binding:435f41add57e95dfd256d1500276514e565bcd3d70c6a9eff5b76f8ab02445e6",
+          "ids": [
+            "val:symbol:6",
+            "val:symbol:8"
+          ],
+          "predictions": [
+            "GKJ-302",
+            "OVA-544"
+          ],
+          "references": [
+            "GKJJ-302",
+            "OVA-544"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.9296875
+    },
+    "project_counterfactual_symbol_binding/forward": {
+      "pairs": 128,
+      "both_exact": 116,
+      "same_prediction_on_opposite_facts": 11,
+      "failures": [
+        {
+          "group": "symbol-binding:ee7d749461df38a331e21d3c9b7581e44b9a6bd68adf4392512dc626bb53fcc2",
+          "ids": [
+            "val:symbol:587",
+            "val:symbol:585"
+          ],
+          "predictions": [
+            "vàng",
+            "đỏ"
+          ],
+          "references": [
+            "đỏ",
+            "vàng"
+          ]
+        },
+        {
+          "group": "symbol-binding:19a4eb5c36bdab3d5b1fac5ade80cda637d9554dac2735df6beb9024908ba0a7",
+          "ids": [
+            "val:symbol:37",
+            "val:symbol:35"
+          ],
+          "predictions": [
+            "trắng",
+            "trắng"
+          ],
+          "references": [
+            "trắng",
+            "xanh"
+          ]
+        },
+        {
+          "group": "symbol-binding:815eeb7c028808ea71e747c27da8b0895b2d868a160753319a0d7fcffe89fbe0",
+          "ids": [
+            "val:symbol:250",
+            "val:symbol:252"
+          ],
+          "predictions": [
+            "vàng",
+            "vàng"
+          ],
+          "references": [
+            "vàng",
+            "trắng"
+          ]
+        },
+        {
+          "group": "symbol-binding:3ae968109b3de6a5f5da076d445f61a7b9127bbf324607ceee7a4f1241082fa0",
+          "ids": [
+            "val:symbol:77",
+            "val:symbol:75"
+          ],
+          "predictions": [
+            "trắng",
+            "trắng"
+          ],
+          "references": [
+            "hồng",
+            "trắng"
+          ]
+        },
+        {
+          "group": "symbol-binding:e8e107d0e6345c205e2232092fc1593a449e2058f316aa2c53599a0bfb631807",
+          "ids": [
+            "val:symbol:347",
+            "val:symbol:345"
+          ],
+          "predictions": [
+            "xanh",
+            "xanh"
+          ],
+          "references": [
+            "xanh",
+            "hồng"
+          ]
+        },
+        {
+          "group": "symbol-binding:c7db3d79b106c317e4a445aaf17e7dcc70a09625623c6982e0682a957e8c2ad7",
+          "ids": [
+            "val:symbol:145",
+            "val:symbol:147"
+          ],
+          "predictions": [
+            "tím",
+            "tím"
+          ],
+          "references": [
+            "cam",
+            "tím"
+          ]
+        },
+        {
+          "group": "symbol-binding:61f893c15a33a51a3b6ef87dc8b23b2ff8771c5a5c343a905b57e8ea1bb98078",
+          "ids": [
+            "val:symbol:297",
+            "val:symbol:295"
+          ],
+          "predictions": [
+            "vàng",
+            "vàng"
+          ],
+          "references": [
+            "vàng",
+            "trắng"
+          ]
+        },
+        {
+          "group": "symbol-binding:67a66a141df9be249f40e379d67461e979092a946de4a0756e33d86295dc5961",
+          "ids": [
+            "val:symbol:482",
+            "val:symbol:480"
+          ],
+          "predictions": [
+            "hồng",
+            "hồng"
+          ],
+          "references": [
+            "hồng",
+            "đen"
+          ]
+        },
+        {
+          "group": "symbol-binding:ae75dc22a0d73cc73f75d78aa792f2007d62d55d47abfb187b4ddf9665a31507",
+          "ids": [
+            "val:symbol:225",
+            "val:symbol:227"
+          ],
+          "predictions": [
+            "xanh",
+            "xanh"
+          ],
+          "references": [
+            "xanh",
+            "đen"
+          ]
+        },
+        {
+          "group": "symbol-binding:7d01faf10b84f9be48c372b7ecfa7d1ce299f1e7e19daf2b9bd95fcb9cc0c5f4",
+          "ids": [
+            "val:symbol:460",
+            "val:symbol:462"
+          ],
+          "predictions": [
+            "xanh",
+            "xanh"
+          ],
+          "references": [
+            "xanh",
+            "đen"
+          ]
+        },
+        {
+          "group": "symbol-binding:e0d9ef7d3e1a144658dc96ae364cf1c1f44744a54a7aac287ad93bdfcee16b10",
+          "ids": [
+            "val:symbol:200",
+            "val:symbol:202"
+          ],
+          "predictions": [
+            "xanh",
+            "xanh"
+          ],
+          "references": [
+            "xanh",
+            "tím"
+          ]
+        },
+        {
+          "group": "symbol-binding:594dca124b39382d80b8fb2c2312ad0d3fd754e3a3e94d58ad32218006d5f7c1",
+          "ids": [
+            "val:symbol:375",
+            "val:symbol:377"
+          ],
+          "predictions": [
+            "xanh",
+            "xanh"
+          ],
+          "references": [
+            "xanh",
+            "đen"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.90625
+    }
+  },
+  "limitations": [
+    "Both-exact accepts only case/whitespace/terminal sentence punctuation differences except copy, which preserves all internal characters; valid paraphrases may fail.",
+    "This synthetic paired probe is not factual accuracy or a general confidence measure.",
+    "All failures are retained; inspect paraphrases and polarity directly."
+  ]
+}

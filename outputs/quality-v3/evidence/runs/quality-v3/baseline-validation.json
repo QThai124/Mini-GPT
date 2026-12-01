@@ -1,0 +1,39 @@
+{
+  "sum_nll": 3209081.15234375,
+  "n_scored_tokens": 644994,
+  "mean_nll": 4.975365898510296,
+  "perplexity": 144.80179821846255,
+  "purpose": "explicit_new_domain_evaluation",
+  "split": "val",
+  "checkpoint_sha256": "44dc15e8881a9c4a422221adfaf700da0e980f61c45a58e6e5d770f02d5db938",
+  "training_provenance": {
+    "data_version": "v2-grouped",
+    "manifest_path": "outputs/v2-grouped/manifest.json",
+    "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+      "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+      "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    },
+    "context_length": 128,
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+    "purpose": "experiment"
+  },
+  "evaluation_provenance": {
+    "data_version": "v3-expanded-c128",
+    "manifest_path": "outputs/v3-expanded/manifest-128.json",
+    "manifest_sha256": "8624583adbf3f6b7dbfcfc105d21ef1f404f4a2c5896e47bed97ce3eb2c0da88",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+      "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+      "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606"
+    },
+    "context_length": 128
+  },
+  "model_context": 128,
+  "evaluated_context": 128
+}

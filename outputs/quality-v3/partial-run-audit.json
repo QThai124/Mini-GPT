@@ -1,0 +1,41 @@
+{
+  "scope": "Completed through phase5 only; no final test or selection audited yet",
+  "runs": [
+    {
+      "folder": "runs\\quality-v3\\context-128",
+      "updates": 8800,
+      "targets": 69280830,
+      "best_step": 8800
+    },
+    {
+      "folder": "runs\\quality-v3-extended-r2\\context-256",
+      "updates": 9132,
+      "targets": 69280830,
+      "best_step": 9132
+    },
+    {
+      "folder": "runs\\quality-v3-extended-r2\\phase-2-context-256",
+      "updates": 9132,
+      "targets": 69280830,
+      "best_step": 9000
+    },
+    {
+      "folder": "runs\\quality-v3-extended-r2\\phase-3-context-256",
+      "updates": 9132,
+      "targets": 69280830,
+      "best_step": 9132
+    },
+    {
+      "folder": "runs\\quality-v3-plateau\\phase-4-context-256",
+      "updates": 9132,
+      "targets": 69280830,
+      "best_step": 9000
+    },
+    {
+      "folder": "runs\\quality-v3-plateau\\phase-5-context-256",
+      "updates": 9132,
+      "targets": 69280830,
+      "best_step": 9000
+    }
+  ]
+}

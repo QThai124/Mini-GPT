@@ -1,0 +1,98 @@
+[
+  {
+    "code": "Q01",
+    "result_id": "bigram:categorical:0"
+  },
+  {
+    "code": "Q02",
+    "result_id": "gpt-large-v2:temperature_1.0:9"
+  },
+  {
+    "code": "Q03",
+    "result_id": "lstm-v2:temperature_1.0:6"
+  },
+  {
+    "code": "Q04",
+    "result_id": "gpt-medium-v2:temperature_1.0:3"
+  },
+  {
+    "code": "Q05",
+    "result_id": "gpt-medium-v2:temperature_1.0:6"
+  },
+  {
+    "code": "Q06",
+    "result_id": "gpt-large-v2:temperature_1.0:3"
+  },
+  {
+    "code": "Q07",
+    "result_id": "gpt-quality-v3:temperature_1.0:0"
+  },
+  {
+    "code": "Q08",
+    "result_id": "gpt-small-v2:temperature_1.0:3"
+  },
+  {
+    "code": "Q09",
+    "result_id": "gpt-small-v2:temperature_1.0:0"
+  },
+  {
+    "code": "Q10",
+    "result_id": "gpt-large-v2:temperature_1.0:0"
+  },
+  {
+    "code": "Q11",
+    "result_id": "bigram:categorical:3"
+  },
+  {
+    "code": "Q12",
+    "result_id": "gpt-large-v2:temperature_1.0:6"
+  },
+  {
+    "code": "Q13",
+    "result_id": "lstm-v2:temperature_1.0:9"
+  },
+  {
+    "code": "Q14",
+    "result_id": "bigram:categorical:6"
+  },
+  {
+    "code": "Q15",
+    "result_id": "gpt-quality-v3:temperature_1.0:6"
+  },
+  {
+    "code": "Q16",
+    "result_id": "bigram:categorical:9"
+  },
+  {
+    "code": "Q17",
+    "result_id": "gpt-medium-v2:temperature_1.0:9"
+  },
+  {
+    "code": "Q18",
+    "result_id": "gpt-small-v2:temperature_1.0:6"
+  },
+  {
+    "code": "Q19",
+    "result_id": "gpt-small-v2:temperature_1.0:9"
+  },
+  {
+    "code": "Q20",
+    "result_id": "lstm-v2:temperature_1.0:0"
+  },
+  {
+    "code": "Q21",
+    "result_id": "gpt-medium-v2:temperature_1.0:0"
+  },
+  {
+    "code": "Q22",
+    "result_id": "gpt-quality-v3:temperature_1.0:9"
+  },
+  {
+    "code": "Q23",
+    "result_id": "lstm-v2:temperature_1.0:3"
+  },
+  {
+    "code": "Q24",
+    "result_id": "gpt-quality-v3:temperature_1.0:3"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "groups": {
+    "curated_topic": {
+      "queries": 20,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0
+    },
+    "current": {
+      "queries": 5,
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "correct_abstention_rate": 1.0
+    },
+    "exact_title": {
+      "queries": 100,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0
+    },
+    "unaccented_title": {
+      "queries": 100,
+      "hit_at_1": 0.99,
+      "hit_at_3": 1.0
+    },
+    "unknown": {
+      "queries": 5,
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "correct_abstention_rate": 1.0
+    }
+  },
+  "total_queries": 230,
+  "verified_exact_source_excerpts": 222,
+  "regression_after_alias_fix": true,
+  "all_quotes_and_urls_match_corpus": true,
+  "index_load_checksum_seconds": 0.5360299000021769,
+  "median_query_seconds": 0.0005628999970213044,
+  "p95_query_seconds": 0.0007445000010193326,
+  "scope": "Source lookup only; title cases are covered by construction. No claim of general question answering, factual verification, or current information."
+}

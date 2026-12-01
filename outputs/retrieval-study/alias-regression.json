@@ -1,0 +1,20 @@
+{
+  "mode": "quoted_reference_search",
+  "query": "Cacbon là gì?",
+  "corpus_date": "2023-11-01",
+  "sources": [
+    {
+      "article_id": "2223",
+      "title": "Carbon",
+      "url": "https://vi.wikipedia.org/wiki/Carbon",
+      "excerpt": "Carbon hay Cacbon (bắt nguồn từ tiếng Pháp carbone (/kaʁbɔn/)), là nguyên tố hóa học trong bảng tuần hoàn có ký hiệu là C và số nguyên tử bằng 6, nguyên tử khối bằng 12. Là một nguyên tố phi kim có hóa trị 4 phổ biến, carbon có nhiều dạng thù hình khác nhau, phổ biến nhất là 4 dạng thù hình gồm carbon vô định hình, graphit, kim cương và Q-carbon.",
+      "matched_terms": [
+        "cacbon"
+      ],
+      "coverage": 1.0
+    }
+  ],
+  "model_generated": false,
+  "status": "found",
+  "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Carbon\nCarbon hay Cacbon (bắt nguồn từ tiếng Pháp carbone (/kaʁbɔn/)), là nguyên tố hóa học trong bảng tuần hoàn có ký hiệu là C và số nguyên tử bằng 6, nguyên tử khối bằng 12. Là một nguyên tố phi kim có hóa trị 4 phổ biến, carbon có nhiều dạng thù hình khác nhau, phổ biến nhất là 4 dạng thù hình gồm carbon vô định hình, graphit, kim cương và Q-carbon.\nhttps://vi.wikipedia.org/wiki/Carbon"
+}

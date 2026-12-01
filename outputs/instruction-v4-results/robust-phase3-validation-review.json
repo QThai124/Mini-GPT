@@ -1,0 +1,416 @@
+{
+  "created": "2026-11-16T07:06:33.559147+00:00",
+  "checkpoint_sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+  "sampling": "First8 known and first8 reading, in stored order; one per template; no cherry-picking",
+  "results": [
+    {
+      "article_id": "49421",
+      "title": "Mi giáng thứ",
+      "url": "https://vi.wikipedia.org/wiki/Mi%20gi%C3%A1ng%20th%E1%BB%A9",
+      "group": "ab498121605d3e2315eae17491ffc9e2fb5a405f4d594d863795b0b493d16736",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Bạn giải nghĩa Mi giáng thứ cho tôi nhé.\nTrả lời:",
+      "response": " Mi giáng thứ là một cung thứ dựa trên nốt Mi giáng, bao gồm các nốt nhạc Mi giáng, Fa, Sol giáng, La giáng, Si giáng, Si, Re giáng, và Mi giáng.",
+      "context_article_ids": [],
+      "question_template": "Bạn giải nghĩa {title} cho tôi nhé.",
+      "suite": "known",
+      "prediction": "Mi giáng thứ cho tôi nhé là một bộ phim truyền hình được thực hiện bởi Công ty DOPTV do Quách Khoa Nam làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1724137931034483,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 31,
+      "review": "Sai loại thực thể: trả về phim truyền hình; còn chép hậu tố câu hỏi."
+    },
+    {
+      "article_id": "3210659",
+      "title": "Bệnh gà rù",
+      "url": "https://vi.wikipedia.org/wiki/B%E1%BB%87nh%20g%C3%A0%20r%C3%B9",
+      "group": "4df4a7bf744e16c138b869f2cc2681f1d70feb6c7e1d4c264bbab66b73af1cf8",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Xin hãy nói ngắn gọn Bệnh gà rù là gì.\nTrả lời:",
+      "response": " Bệnh gà rù hay còn gọi là hội chứng Newcastle hay bệnh Niu-cát-xơn trên gà hay còn gọi đơn giản là gà rù là một bệnh truyền nhiễm xảy ra ở trên các loài chim và cũng là bệnh nguy hiểm trên gà do tác nhân là Virus gây ra.",
+      "context_article_ids": [],
+      "question_template": "Xin hãy nói ngắn gọn {title} là gì.",
+      "suite": "known",
+      "prediction": "Xin nói chung được biết tới với tên gọi là hội chứng Newcastle hay hội chứng Newcastle hay bệnh Niu-cát-xơn trên gà hay còn gọi đơn giản là gà rù là một bệnh truyền nhiễm xảy ra ở trên các loài chim và cũng là bệnh nguy hiểm trên gà do tác nhân là Virus gây ra.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.8648648648648649,
+        "word_trigram_repeat": 0.03508771929824561,
+        "replacement_characters": 0
+      },
+      "new_tokens": 71,
+      "review": "Phần lớn trùng nguồn nhưng mở đầu sai và lặp hội chứng Newcastle."
+    },
+    {
+      "article_id": "13481076",
+      "title": "Knots Untie",
+      "url": "https://vi.wikipedia.org/wiki/Knots%20Untie",
+      "group": "ce2a668263a265b3293e261ede6c09399e96d44738c9a2eb16c0f39dccc987a4",
+      "category": "general",
+      "previous_train_id": true,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Tôi chưa hiểu Knots Untie; hãy giải thích.\nTrả lời:",
+      "response": " \"Knots Untie\" là tập thứ mười một trong Phần 6 của series phim truyền hình The Walking Dead.",
+      "context_article_ids": [],
+      "question_template": "Tôi chưa hiểu {title}; hãy giải thích.",
+      "suite": "known",
+      "prediction": "\"Knots Untie\", là tập thứ mười một trong Phần 6 của series phim truyền hình The Walking Dead.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 28,
+      "review": "Khớp nguồn sau chuẩn hóa dấu câu."
+    },
+    {
+      "article_id": "19504586",
+      "title": "Anatoly Vasilyevich Lyapidevsky",
+      "url": "https://vi.wikipedia.org/wiki/Anatoly%20Vasilyevich%20Lyapidevsky",
+      "group": "72a069f48f9b76383bfad3b88dfe41b6c24b9ce7c6e5976321191a69e23f23d7",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Nêu định nghĩa của Anatoly Vasilyevich Lyapidevsky.\nTrả lời:",
+      "response": " Anatoly Vasilyevich Lyapidevsky là một phi công quân sự Liên Xô và là một trong những người đầu tiên được phong tặng danh hiệu Anh hùng Liên Xô.",
+      "context_article_ids": [],
+      "question_template": "Nêu định nghĩa của {title}.",
+      "suite": "known",
+      "prediction": "Nêu định của Anatoly Vasilyevich Lyapidevsky là một phi công quân sự Liên Xô và là một trong những người đầu tiên được phong tặng danh hiệu Anh hùng Liên Xô.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.9491525423728814,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 44,
+      "review": "Giữ nội dung nguồn nhưng chép Nêu định của vào mở đầu."
+    },
+    {
+      "article_id": "3247173",
+      "title": "Bigbang is V.I.P",
+      "url": "https://vi.wikipedia.org/wiki/Bigbang%20is%20V.I.P",
+      "group": "9af1c1f3e9a0fb669d7128eb0ccdfaf1e589e69b8f13b36cb367b8e337047296",
+      "category": "media",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Mô tả ngắn về khái niệm Bigbang is V.I.P.\nTrả lời:",
+      "response": " \"Bigbang is V.I.P\" hay \"La La La\" là album đĩa đơn thứ hai của ban nhạc nam Hàn Quốc Big Bang và được phát hành bởi hãng thu âm YG Entertainment vào ngày 28 tháng 9 năm 2006.",
+      "context_article_ids": [],
+      "question_template": "Mô tả ngắn về khái niệm {title}.",
+      "suite": "known",
+      "prediction": "\"Bigbang is V.I.P\" hay \"La La La\" là album đĩa đơn thứ hai của ban nhạc nam Hàn Quốc Big Bang và được phát hành bởi hãng thu âm YG Entertainment vào ngày 28 tháng 9 năm 2006.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 56,
+      "review": "Khớp nguồn."
+    },
+    {
+      "article_id": "3157339",
+      "title": "Họ Cá hố",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%8D%20C%C3%A1%20h%E1%BB%91",
+      "group": "419616547c10260395391f5c9fa6cb82fd5bd18bc55b92f8c03f9579c7ec73a5",
+      "category": "species",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Họ Cá hố có ý nghĩa gì?\nTrả lời:",
+      "response": " Họ Cá hố là một họ chứa khoảng 44-45 loài cá biển săn mồi, theo truyền thống xếp trong phân bộ Scombroidei của bộ Perciformes, được tìm thấy trong các vùng biển rộng khắp thế giới.",
+      "context_article_ids": [],
+      "question_template": "{title} có ý nghĩa gì?",
+      "suite": "known",
+      "prediction": "Họ Cá hố là một họ chứa khoảng 44-45 loài cá biển săn mồi, theo truyền thống xếp trong phân bộ Scombroidei của bộ Perciformes, được tìm thấy trong các vùng biển rộng khắp thế giới.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 48,
+      "review": "Khớp nguồn."
+    },
+    {
+      "article_id": "19600244",
+      "title": "VTC News",
+      "url": "https://vi.wikipedia.org/wiki/VTC%20News",
+      "group": "759a90db8f9fdae76ba32203b7b7127b4edc7c0f4d0d383b79f62111f3928c0e",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Tôi cần biết về VTC News.\nTrả lời:",
+      "response": " VTC News là một tờ báo điện tử ở Việt Nam, và trực thuộc Đài Truyền hình Kỹ thuật số VTC.",
+      "context_article_ids": [],
+      "question_template": "Tôi cần biết về {title}.",
+      "suite": "known",
+      "prediction": "VTC News là một tờ báo điện tử ở Việt Nam, và trực thuộc Đài Truyền hình Kỹ thuật số VTC.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 25,
+      "review": "Khớp nguồn."
+    },
+    {
+      "article_id": "792100",
+      "title": "Sân bay Tenzing-Hillary",
+      "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20Tenzing-Hillary",
+      "group": "14d77e28b436a6779ae778104d949647ff8652c27558b9e0b600fbc89d903c8a",
+      "category": "places",
+      "previous_train_id": false,
+      "kind": "closed_book_definition",
+      "prompt": "Câu hỏi: Giúp tôi hiểu Sân bay Tenzing-Hillary.\nTrả lời:",
+      "response": " Sân bay Tenzing-Hillary, cũng gọi là Sân bay Lukla, là một sân bay nhỏ tại thị trấn Lukla, ở Khumbu, huyện Solukhumbu, Sagarmatha vùng, miền đông Nepal.",
+      "context_article_ids": [],
+      "question_template": "Giúp tôi hiểu {title}.",
+      "suite": "known",
+      "prediction": "Giúp tôi bay Tenzing-Hillary, hay còn gọi là Giúp tôi 11 thế hệ chẵn Milano và Cuba là một giải bóng đá cấp câu lạc bộ tổ chức bởi Giúp bóng đá vô địch quốc gia của Ý và Ý.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2028985507246377,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 54,
+      "review": "Sai loại thực thể và địa lý; tạo thông tin bóng đá."
+    },
+    {
+      "article_id": "19475593",
+      "title": "GamesRadar+",
+      "url": "https://vi.wikipedia.org/wiki/GamesRadar%2B",
+      "group": "184c5da863a06414bbbdf818f7191dba0e44247193196816a7841d3839774f70",
+      "category": "media",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: GamesRadar+ là một trang web giải trí cung cấp tin tức, bài giới thiệu và bài đánh giá các trò chơi điện tử thuộc sở hữu của Future Mỹ. Femme fatale là một nguyên mẫu về phụ nữ trong giới văn học và nghệ thuật ở phương Tây.\nCâu hỏi: Bạn giải nghĩa GamesRadar+ cho tôi nhé.\nTrả lời:",
+      "response": " GamesRadar+ là một trang web giải trí cung cấp tin tức, bài giới thiệu và bài đánh giá các trò chơi điện tử thuộc sở hữu của Future Mỹ.",
+      "context_article_ids": [
+        "19475593",
+        "15373173"
+      ],
+      "question_template": "Bạn giải nghĩa {title} cho tôi nhé.",
+      "suite": "reading",
+      "prediction": "GamesRadar+ là một trang web giải trí cung cấp tin tức, bài giới thiệu và bài đánh giá các trò chơi điện tử thuộc sở hữu của Future Mỹ.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 38,
+      "review": "Khớp đoạn cung cấp."
+    },
+    {
+      "article_id": "765539",
+      "title": "Misamis Oriental",
+      "url": "https://vi.wikipedia.org/wiki/Misamis%20Oriental",
+      "group": "2aa0f65e70a79775c96af2ea895bcc79772a474abbcaf632ebd9cf02a344988c",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao. Danh nghĩa nhân dân là một loạt phim truyền hình Trung Quốc phát sóng năm 2017 với chủ đề chính trị và chống tham nhũng.\nCâu hỏi: Xin hãy nói ngắn gọn Misamis Oriental là gì.\nTrả lời:",
+      "response": " Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao.",
+      "context_article_ids": [
+        "765539",
+        "18000174"
+      ],
+      "question_template": "Xin hãy nói ngắn gọn {title} là gì.",
+      "suite": "reading",
+      "prediction": "Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 20,
+      "review": "Khớp đoạn cung cấp."
+    },
+    {
+      "article_id": "10393317",
+      "title": "Maximos V Hakim",
+      "url": "https://vi.wikipedia.org/wiki/Maximos%20V%20Hakim",
+      "group": "1eb83f5532f7afad4e84459abe60d7a21b33d8118cead5deccdef4c5fdf11f1e",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Nhật ký Nancy là một câu chuyện có thật của một thiếu nữ 14 tuổi bị nhiễm HIV và qua đời sau đó 2 năm. Maximos V Hakim là một Thượng phụ người Ai Cập của Giáo hội Công giáo nghi lễ Greek-Melkite, trực thuộc Giáo hội Công giáo Rôma.\nCâu hỏi: Tôi chưa hiểu Maximos V Hakim; hãy giải thích.\nTrả lời:",
+      "response": " Maximos V Hakim là một Thượng phụ người Ai Cập của Giáo hội Công giáo nghi lễ Greek-Melkite, trực thuộc Giáo hội Công giáo Rôma.",
+      "context_article_ids": [
+        "10393317",
+        "441299"
+      ],
+      "question_template": "Tôi chưa hiểu {title}; hãy giải thích.",
+      "suite": "reading",
+      "prediction": "Maximos V Hakim là một Thượng phụ người Ai Cập của Giáo hội Công giáo nghi lễ Greek-Melkite, trực thuộc Giáo hội Công giáo Rôma.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.08333333333333337,
+        "replacement_characters": 0
+      },
+      "new_tokens": 37,
+      "review": "Khớp đoạn cung cấp; lặp trigram nằm ngay trong đáp án nguồn."
+    },
+    {
+      "article_id": "1337833",
+      "title": "Valeria Golino",
+      "url": "https://vi.wikipedia.org/wiki/Valeria%20Golino",
+      "group": "99c05641cf7bb4780f6d10a5a72e83ed0e5661a56e5a28f8f585a328cec977d6",
+      "category": "people",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Valeria Golino là nữ diễn viên điện ảnh và truyền hình Ý - Hy Lạp. Peter Ebere Okpaleke là một giám mục của Giáo hội Công giáo Rôma.\nCâu hỏi: Nêu định nghĩa của Valeria Golino.\nTrả lời:",
+      "response": " Valeria Golino là nữ diễn viên điện ảnh và truyền hình Ý - Hy Lạp.",
+      "context_article_ids": [
+        "1337833",
+        "3710044"
+      ],
+      "question_template": "Nêu định nghĩa của {title}.",
+      "suite": "reading",
+      "prediction": "Valeria Golino là nữ diễn viên điện ảnh và truyền hình Ý - Hy Lạp.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 20,
+      "review": "Khớp đoạn cung cấp."
+    },
+    {
+      "article_id": "840916",
+      "title": "Đại học sĩ",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20s%C4%A9",
+      "group": "ecd337bcaa0a5f73da04e3fb9b9c276b9723829bf0554e1eba539db6f115cbe2",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Khởi nguồn là do Minh Thái Tổ phế bỏ chế độ Tể tướng và sau đó 2 năm lập ra Điện các Đại học sĩ, ban đầu chỉ là cố vấn không thực quyền bên cạnh Hoàng đế, phụ giúp Thái tử, hàm quan là chính ngũ phẩm. Chủ nghĩa công xã hay chủ nghĩa duy xã là một thuật ngữ hiện đại dùng để mô tả một loạt các học thuyết và phong trào xã hội trong đó đều có điểm chung là bằng cách này hay cách khác tất cả đều đặt trọng tâm vào cộng đồng.\nCâu hỏi: Mô tả ngắn về khái niệm Đại học sĩ.\nTrả lời:",
+      "response": " Khởi nguồn là do Minh Thái Tổ phế bỏ chế độ Tể tướng và sau đó 2 năm lập ra Điện các Đại học sĩ, ban đầu chỉ là cố vấn không thực quyền bên cạnh Hoàng đế, phụ giúp Thái tử, hàm quan là chính ngũ phẩm.",
+      "context_article_ids": [
+        "840916",
+        "102124"
+      ],
+      "question_template": "Mô tả ngắn về khái niệm {title}.",
+      "suite": "reading",
+      "prediction": "Trường học sĩ hay chủ nghĩa duy xã là một thuật ngữ hiện đại dùng để mô tả một loạt các học thuyết và phong trào xã hội trong đó đều có điểm chung là bằng cách này hay cách khác nhau cùng một cái tên hoặc cách khác nhau.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.16326530612244897,
+        "word_trigram_repeat": 0.02083333333333337,
+        "replacement_characters": 0
+      },
+      "new_tokens": 51,
+      "review": "Trộn với định nghĩa nhiễu chủ nghĩa công xã."
+    },
+    {
+      "article_id": "234423",
+      "title": "Hệ thống thủy lợi Bắc Hưng Hải",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87%20th%E1%BB%91ng%20th%E1%BB%A7y%20l%E1%BB%A3i%20B%E1%BA%AFc%20H%C6%B0ng%20H%E1%BA%A3i",
+      "group": "e585952a038383dc70109a14c8c1b1ab86ef1c2e7095cda92dd6da34e474ddb1",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Hệ thống thủy lợi Bắc Hưng Hải là một hệ thống kênh, đập, trạm bơm, đê điều nhằm phục vụ việc tưới tiêu và thoát ứng cho một vùng tứ giác nước được giới hạn bởi sông Hồng ở phía Tây, sông Đuống ở phía Bắc, sông Thái Bình ở phía Đông, và sông Luộc ở phía Nam. Vũ Tụ là quan thời Lê sơ, đậu Hoàng Giáp và làm đến Tả Thị Lang bộ Hình.\nCâu hỏi: Hệ thống thủy lợi Bắc Hưng Hải có ý nghĩa gì?\nTrả lời:",
+      "response": " Hệ thống thủy lợi Bắc Hưng Hải là một hệ thống kênh, đập, trạm bơm, đê điều nhằm phục vụ việc tưới tiêu và thoát ứng cho một vùng tứ giác nước được giới hạn bởi sông Hồng ở phía Tây, sông Đuống ở phía Bắc, sông Thái Bình ở phía Đông, và sông Luộc ở phía Nam.",
+      "context_article_ids": [
+        "234423",
+        "3691206"
+      ],
+      "question_template": "{title} có ý nghĩa gì?",
+      "suite": "reading",
+      "prediction": "Hệ thống thủy lợi Bắc Hưng Hải là một hệ thống kênh, đập, trạm bơm, vôi điều khiển, vôi điều và thoát ứng cho một vùng tứ giác nước được giới hạn bởi sông Hồng ở phía Tây, sông Đuống ở phía Bắc, và sông Lakhon ở phía Nam.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.822429906542056,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 60,
+      "review": "Có từ ngữ/địa danh bị bịa dù F1 cao."
+    },
+    {
+      "article_id": "366675",
+      "title": "Sân bay Berlin-Schönefeld",
+      "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20Berlin-Sch%C3%B6nefeld",
+      "group": "8830ec6cf978833aec3a6e6f04441351b064ae353c45069c9604b491710db609",
+      "category": "places",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: KB Mashinostroyeniya hay KBM là một trung tâm nghiên cứu phát triển các loại vũ khí của Nga có trụ sở tại Kolomna, tỉnh Moskva, Nga. Sân bay Berlin-Schönefeld là một sân bay quốc tế toạ lạc gần thị xã Schönefeld ở Brandenburg, ngay biên giới phía nam với Berlin.\nCâu hỏi: Tôi cần biết về Sân bay Berlin-Schönefeld.\nTrả lời:",
+      "response": " Sân bay Berlin-Schönefeld là một sân bay quốc tế toạ lạc gần thị xã Schönefeld ở Brandenburg, ngay biên giới phía nam với Berlin.",
+      "context_article_ids": [
+        "366675",
+        "19773517"
+      ],
+      "question_template": "Tôi cần biết về {title}.",
+      "suite": "reading",
+      "prediction": "Sân bay Berlin-Schönefeld là một sân bay quốc tế toạ lạc gần thị xã Schönefeld ở Brandenburg, ngay biên giới phía nam với Berlin.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 35,
+      "review": "Khớp đoạn cung cấp."
+    },
+    {
+      "article_id": "781643",
+      "title": "Tiếng Isan",
+      "url": "https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng%20Isan",
+      "group": "fd450ca3377fb886d159e7a2899a2901c95d99fbfffc6b71acb7dbe055813ef5",
+      "category": "general",
+      "previous_train_id": false,
+      "kind": "reading_definition",
+      "prompt": "Đoạn văn: Tiếng Isan là tên gọi chung cho các phương ngữ của tiếng Lào được sử dụng tại Thái Lan. Trong mật mã học, Advanced Encryption Standard là một thuật toán mã hóa khối được chính phủ Hoa Kỳ áp dụng làm tiêu chuẩn mã hóa.\nCâu hỏi: Giúp tôi hiểu Tiếng Isan.\nTrả lời:",
+      "response": " Tiếng Isan là tên gọi chung cho các phương ngữ của tiếng Lào được sử dụng tại Thái Lan.",
+      "context_article_ids": [
+        "781643",
+        "43912"
+      ],
+      "question_template": "Giúp tôi hiểu {title}.",
+      "suite": "reading",
+      "prediction": "Tiếng Isan là tên gọi chung cho các phương ngữ của tiếng Lào được sử dụng tại Thái Lan.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      },
+      "new_tokens": 21,
+      "review": "Khớp đoạn cung cấp."
+    }
+  ],
+  "conclusion": "Improvement in overlap still coexists with factual errors and instruction-prefix copying; do not call factual accuracy."
+}

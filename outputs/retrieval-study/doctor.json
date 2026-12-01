@@ -1,0 +1,43 @@
+{
+  "python": "3.13.7",
+  "path_note": "Paths are relative to the repository root; the build machine's absolute prefix was removed from this copy.",
+  "executable": ".venv\\Scripts\\python.exe",
+  "checks": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.3",
+    "tokenizers": "0.23.3",
+    "tkinter": "8.6"
+  },
+  "errors": [],
+  "cuda_available": false,
+  "bundles": [
+    {
+      "name": "GPT-L",
+      "parameters": 27634944,
+      "checksum": "verified"
+    },
+    {
+      "name": "GPT-M",
+      "parameters": 20537088,
+      "checksum": "verified"
+    },
+    {
+      "name": "GPT-S",
+      "parameters": 13439232,
+      "checksum": "verified"
+    },
+    {
+      "name": "LSTM",
+      "parameters": 9977856,
+      "checksum": "verified"
+    }
+  ],
+  "knowledge": {
+    "format": "mini-gpt-reference-v3",
+    "articles": 226145,
+    "passages": 596919,
+    "corpus_date": "2023-11-01",
+    "database_sha256": "c27391f4d6edb7802aefdf2bab48ef18088f1bcd352dbd6d3a34698329888b36",
+    "checksum": "verified"
+  }
+}

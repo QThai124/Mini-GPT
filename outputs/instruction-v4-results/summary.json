@@ -1,0 +1,349 @@
+{
+  "round": "robust",
+  "selected": {
+    "label": "phase-3-last",
+    "checkpoint": "runs/instruction-v4-robust/phase-3/last.pt",
+    "sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+    "score": 0.8007990755592,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.4895833333333333,
+        "token_f1": 0.7731660543519117,
+        "word_trigram_repeat": 0.016885826874928393,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.4270833333333333,
+        "token_f1": 0.8284320967664883,
+        "word_trigram_repeat": 0.028281570135365322,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9791666666666666
+      }
+    },
+    "evaluation": "runs/instruction-v4-robust/phase-3-last-val.json"
+  },
+  "stop_reason": "validation_score_gain_below_0.005",
+  "validation": [
+    {
+      "checkpoint": "baseline-diverse",
+      "sha256": "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce",
+      "selection_score": 0.6431641234007823,
+      "known_token_f1": 0.6218250165365972,
+      "known_exact_match": 0.3854166666666667,
+      "known_word_trigram_repeat": 0.02288595203383945,
+      "reading_token_f1": 0.6645032302649674,
+      "reading_exact_match": 0.2604166666666667,
+      "reading_word_trigram_repeat": 0.04704656234086372
+    },
+    {
+      "checkpoint": "candidate-1-best",
+      "sha256": "c57a8a16e4f360d2c9c85c0c0a4d97ea0e036c47a744c5fa75fd98ee6ff8acab",
+      "selection_score": 0.7645084295650455,
+      "known_token_f1": 0.7151569330158428,
+      "known_exact_match": 0.46875,
+      "known_word_trigram_repeat": 0.02574667651026584,
+      "reading_token_f1": 0.8138599261142483,
+      "reading_exact_match": 0.375,
+      "reading_word_trigram_repeat": 0.038636644132551974
+    },
+    {
+      "checkpoint": "candidate-1-last",
+      "sha256": "debb677df4eb381bb38025d968fbce5235abb270b4327833787959d6aaa0ecff",
+      "selection_score": 0.7762701478827674,
+      "known_token_f1": 0.7240285671032823,
+      "known_exact_match": 0.46875,
+      "known_word_trigram_repeat": 0.029504216763166908,
+      "reading_token_f1": 0.8285117286622524,
+      "reading_exact_match": 0.4479166666666667,
+      "reading_word_trigram_repeat": 0.02838675669375888
+    },
+    {
+      "checkpoint": "phase-2-best",
+      "sha256": "57d17e514d49c3c25c030994b80947b705a82cfd1bb2cea1f34764a981888e9c",
+      "selection_score": 0.7679012957785925,
+      "known_token_f1": 0.7047884375735783,
+      "known_exact_match": 0.4895833333333333,
+      "known_word_trigram_repeat": 0.029030953636268692,
+      "reading_token_f1": 0.8310141539836065,
+      "reading_exact_match": 0.4270833333333333,
+      "reading_word_trigram_repeat": 0.024075152352283507
+    },
+    {
+      "checkpoint": "phase-2-last",
+      "sha256": "ac6022f6df495d59a9be7d140a03c62d1a15a7be8819c585b27d14a686c603f7",
+      "selection_score": 0.781367874943687,
+      "known_token_f1": 0.7528527417789547,
+      "known_exact_match": 0.5,
+      "known_word_trigram_repeat": 0.019100568130145063,
+      "reading_token_f1": 0.8098830081084194,
+      "reading_exact_match": 0.4270833333333333,
+      "reading_word_trigram_repeat": 0.02530660147663329
+    },
+    {
+      "checkpoint": "phase-3-best",
+      "sha256": "042fab1bf9b4cc7f0e0ee2a50fb7965460d7bae4906fd15fa8a8779b607311d4",
+      "selection_score": 0.797568151932583,
+      "known_token_f1": 0.7657595059607373,
+      "known_exact_match": 0.4895833333333333,
+      "known_word_trigram_repeat": 0.018554508790330465,
+      "reading_token_f1": 0.8293767979044288,
+      "reading_exact_match": 0.40625,
+      "reading_word_trigram_repeat": 0.02506735668176205
+    },
+    {
+      "checkpoint": "phase-3-last",
+      "sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+      "selection_score": 0.8007990755592,
+      "known_token_f1": 0.7731660543519117,
+      "known_exact_match": 0.4895833333333333,
+      "known_word_trigram_repeat": 0.016885826874928393,
+      "reading_token_f1": 0.8284320967664883,
+      "reading_exact_match": 0.4270833333333333,
+      "reading_word_trigram_repeat": 0.028281570135365322
+    },
+    {
+      "checkpoint": "phase-4-best",
+      "sha256": "7d6da89544b52921c72acb41786e0522075baf79268c6800f3734b4f9d14893f",
+      "selection_score": 0.7989107468650045,
+      "known_token_f1": 0.7518075123476969,
+      "known_exact_match": 0.4895833333333333,
+      "known_word_trigram_repeat": 0.020041601399222262,
+      "reading_token_f1": 0.8460139813823121,
+      "reading_exact_match": 0.4270833333333333,
+      "reading_word_trigram_repeat": 0.017067244533973073
+    },
+    {
+      "checkpoint": "phase-4-last",
+      "sha256": "c43a0719b1edf1b0bb116239f4dedf96c5cc5bda44852a8aba8c374e5e261f33",
+      "selection_score": 0.7807964468056338,
+      "known_token_f1": 0.7221958533020331,
+      "known_exact_match": 0.4895833333333333,
+      "known_word_trigram_repeat": 0.02208578803691737,
+      "reading_token_f1": 0.8393970403092345,
+      "reading_exact_match": 0.4270833333333333,
+      "reading_word_trigram_repeat": 0.022958332744927035
+    }
+  ],
+  "test": {
+    "baseline_diverse": {
+      "known": {
+        "examples": 128,
+        "exact_match": 0.4921875,
+        "token_f1": 0.6612693313751876,
+        "word_trigram_repeat": 0.037778280788982044,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.984375
+      },
+      "reading": {
+        "examples": 128,
+        "exact_match": 0.3125,
+        "token_f1": 0.7572338842893276,
+        "word_trigram_repeat": 0.025488224064160972,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      }
+    },
+    "selected_robust": {
+      "known": {
+        "examples": 128,
+        "exact_match": 0.609375,
+        "token_f1": 0.7423065828250403,
+        "word_trigram_repeat": 0.03779086096573853,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 128,
+        "exact_match": 0.4296875,
+        "token_f1": 0.8901174757075406,
+        "word_trigram_repeat": 0.024094290840885862,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9921875
+      }
+    }
+  },
+  "test_by_template": {
+    "baseline_diverse": {
+      "known": {
+        "Bạn hãy giải thích về {title}.": {
+          "examples": 16,
+          "token_f1": 0.986228813559322,
+          "exact_match": 0.9375
+        },
+        "Hãy cho biết ý nghĩa của {title}.": {
+          "examples": 16,
+          "token_f1": 0.8901030234297514,
+          "exact_match": 0.75
+        },
+        "Mình đang tìm hiểu {title}, bạn giải thích được không?": {
+          "examples": 16,
+          "token_f1": 0.29745934425790493,
+          "exact_match": 0.0
+        },
+        "Nói một cách ngắn gọn, {title} là gì?": {
+          "examples": 16,
+          "token_f1": 0.7964199581641442,
+          "exact_match": 0.6875
+        },
+        "Tôi muốn biết khái niệm {title}.": {
+          "examples": 16,
+          "token_f1": 1.0,
+          "exact_match": 1.0
+        },
+        "Xin cung cấp định nghĩa ngắn của {title}.": {
+          "examples": 16,
+          "token_f1": 0.27189995109443876,
+          "exact_match": 0.0
+        },
+        "{title} nghĩa là thế nào?": {
+          "examples": 16,
+          "token_f1": 0.5644123934178062,
+          "exact_match": 0.25
+        },
+        "Định nghĩa nào mô tả {title}?": {
+          "examples": 16,
+          "token_f1": 0.48363116707813375,
+          "exact_match": 0.3125
+        }
+      },
+      "reading": {
+        "Bạn hãy giải thích về {title}.": {
+          "examples": 16,
+          "token_f1": 0.7868253124251487,
+          "exact_match": 0.25
+        },
+        "Hãy cho biết ý nghĩa của {title}.": {
+          "examples": 16,
+          "token_f1": 0.85844168172607,
+          "exact_match": 0.5625
+        },
+        "Mình đang tìm hiểu {title}, bạn giải thích được không?": {
+          "examples": 16,
+          "token_f1": 0.6276236879544279,
+          "exact_match": 0.1875
+        },
+        "Nói một cách ngắn gọn, {title} là gì?": {
+          "examples": 16,
+          "token_f1": 0.92453929003797,
+          "exact_match": 0.5
+        },
+        "Tôi muốn biết khái niệm {title}.": {
+          "examples": 16,
+          "token_f1": 0.6831451148184731,
+          "exact_match": 0.25
+        },
+        "Xin cung cấp định nghĩa ngắn của {title}.": {
+          "examples": 16,
+          "token_f1": 0.6904165756122904,
+          "exact_match": 0.1875
+        },
+        "{title} nghĩa là thế nào?": {
+          "examples": 16,
+          "token_f1": 0.6956207681196671,
+          "exact_match": 0.3125
+        },
+        "Định nghĩa nào mô tả {title}?": {
+          "examples": 16,
+          "token_f1": 0.7912586436205737,
+          "exact_match": 0.25
+        }
+      }
+    },
+    "selected_robust": {
+      "known": {
+        "Bạn hãy giải thích về {title}.": {
+          "examples": 16,
+          "token_f1": 1.0,
+          "exact_match": 1.0
+        },
+        "Hãy cho biết ý nghĩa của {title}.": {
+          "examples": 16,
+          "token_f1": 1.0,
+          "exact_match": 1.0
+        },
+        "Mình đang tìm hiểu {title}, bạn giải thích được không?": {
+          "examples": 16,
+          "token_f1": 0.4265667367045123,
+          "exact_match": 0.0
+        },
+        "Nói một cách ngắn gọn, {title} là gì?": {
+          "examples": 16,
+          "token_f1": 0.9037503013170294,
+          "exact_match": 0.75
+        },
+        "Tôi muốn biết khái niệm {title}.": {
+          "examples": 16,
+          "token_f1": 1.0,
+          "exact_match": 1.0
+        },
+        "Xin cung cấp định nghĩa ngắn của {title}.": {
+          "examples": 16,
+          "token_f1": 0.1450242573817772,
+          "exact_match": 0.0
+        },
+        "{title} nghĩa là thế nào?": {
+          "examples": 16,
+          "token_f1": 0.8770737671726515,
+          "exact_match": 0.625
+        },
+        "Định nghĩa nào mô tả {title}?": {
+          "examples": 16,
+          "token_f1": 0.5860376000243517,
+          "exact_match": 0.5
+        }
+      },
+      "reading": {
+        "Bạn hãy giải thích về {title}.": {
+          "examples": 16,
+          "token_f1": 0.8947316964417734,
+          "exact_match": 0.375
+        },
+        "Hãy cho biết ý nghĩa của {title}.": {
+          "examples": 16,
+          "token_f1": 0.9456122611133924,
+          "exact_match": 0.625
+        },
+        "Mình đang tìm hiểu {title}, bạn giải thích được không?": {
+          "examples": 16,
+          "token_f1": 0.9168975523518964,
+          "exact_match": 0.4375
+        },
+        "Nói một cách ngắn gọn, {title} là gì?": {
+          "examples": 16,
+          "token_f1": 0.8915685162118363,
+          "exact_match": 0.375
+        },
+        "Tôi muốn biết khái niệm {title}.": {
+          "examples": 16,
+          "token_f1": 0.9066460242038611,
+          "exact_match": 0.4375
+        },
+        "Xin cung cấp định nghĩa ngắn của {title}.": {
+          "examples": 16,
+          "token_f1": 0.8463962672748754,
+          "exact_match": 0.4375
+        },
+        "{title} nghĩa là thế nào?": {
+          "examples": 16,
+          "token_f1": 0.8996045395052013,
+          "exact_match": 0.5
+        },
+        "Định nghĩa nào mô tả {title}?": {
+          "examples": 16,
+          "token_f1": 0.8194829485574885,
+          "exact_match": 0.25
+        }
+      }
+    }
+  },
+  "budget": {
+    "all_candidate_answer_targets_spent": 127628904,
+    "selected_v4_answer_targets_in_lineage": 110064332
+  },
+  "current_round_answer_targets_spent": 36999904,
+  "current_round_training_seconds": 1034.503179030995,
+  "scope": "Fresh multi-template test after old test failure; known facts remain in training; lexical scores are not factual accuracy"
+}

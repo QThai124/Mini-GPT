@@ -1,0 +1,32 @@
+{
+  "created": "2026-11-16T06:42:42.100616+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "87fcb7fd3b09523e14b25185e51ff3498a8eb9cde70fcf8c0f773b1bce248977"
+  },
+  "manifest_path": "outputs/instruction-v4-robust/manifest.json",
+  "manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e",
+  "initialization_checkpoint_sha256": "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce",
+  "baseline_checkpoint_sha256": "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce",
+  "baseline_label": "baseline-diverse",
+  "initial_learning_rates": [
+    0.0001
+  ],
+  "epochs_per_run": 1,
+  "continuation_learning_rates": [
+    5e-05,
+    2e-05,
+    1e-05,
+    1e-05,
+    1e-05,
+    1e-05,
+    1e-05
+  ],
+  "seed_base": 5101,
+  "stop_absolute_validation_score_gain_below": 0.005,
+  "selection": "Mean of known-fact held-out-question F1 and held-out-article reading F1; evaluate best-NLL and last checkpoints",
+  "promotion": "Known-fact F1 improves >=0.02 over baseline-diverse and reading F1 does not regress >0.005",
+  "test_policy": "Do not generate test until final checkpoint hashes are locked; baseline and final only",
+  "limits": "Template-derived definitions; lexical overlap is not factual accuracy. Known facts are in training."
+}

@@ -1,0 +1,6 @@
+{
+  "absolute_nll_difference": 0.0,
+  "tolerance": 1e-06,
+  "batch_size": 16,
+  "checkpoint_sha256": "d6b19089790c7cbbabcdb8c36b660d649695978c6b4140b54b6f18cc554f8184"
+}

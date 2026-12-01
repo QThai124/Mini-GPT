@@ -1,0 +1,66 @@
+{
+  "purpose": "Additional genre-specific development diagnostic authored before this pilot; does not replace everyday development or product promotion gates.",
+  "prompts": [
+    {
+      "id": "f01",
+      "prompt": "Ngày xưa, trong một ngôi làng ven sông, có một người thợ mộc tốt bụng. Một buổi sáng, ông"
+    },
+    {
+      "id": "f02",
+      "prompt": "Một cô gái nghèo nhặt được hạt giống màu bạc trên đường về nhà. Cô mang hạt giống về và"
+    },
+    {
+      "id": "f03",
+      "prompt": "Nhà vua giao cho ba người con trai cùng đi tìm một bông hoa biết hát. Người con út"
+    },
+    {
+      "id": "f04",
+      "prompt": "Ở bìa rừng có một túp lều nhỏ. Bà lão sống trong lều thường giúp đỡ những người lạc đường bằng cách"
+    },
+    {
+      "id": "f05",
+      "prompt": "Chú thỏ muốn sang bên kia suối nhưng cây cầu đã bị nước cuốn mất. Chú nhìn quanh rồi"
+    },
+    {
+      "id": "f06",
+      "prompt": "Cậu bé chia nửa chiếc bánh cuối cùng cho một người ăn xin. Người ấy mỉm cười và"
+    },
+    {
+      "id": "f07",
+      "prompt": "Mỗi đêm, chiếc đèn cũ trong căn nhà lại tự sáng lên. Một hôm, cô chủ nhà quyết định"
+    },
+    {
+      "id": "f08",
+      "prompt": "Hai anh em được cha chia cho mỗi người một mảnh vườn. Người anh lười biếng, còn người em"
+    },
+    {
+      "id": "f09",
+      "prompt": "Con chim bị thương nằm dưới gốc cây. Nàng công chúa cúi xuống, nhẹ nhàng"
+    },
+    {
+      "id": "f10",
+      "prompt": "Người nông dân hứa trả lại chiếc rìu thần sau ba ngày. Đến ngày hẹn, bác"
+    },
+    {
+      "id": "f11",
+      "prompt": "Mụ phù thủy giấu chìa khóa trong một chiếc hộp bằng đá. Muốn mở hộp, chàng trai phải"
+    },
+    {
+      "id": "f12",
+      "prompt": "Sau khi cứu được dân làng khỏi trận lũ, chàng trai không nhận vàng bạc. Chàng chỉ xin"
+    }
+  ],
+  "generation": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "context_length": 256
+  },
+  "rubric": "Same relevance/entities/coherence 0-2 rubric; magic and talking animals allowed if consistent with fairy-tale setup.",
+  "used_for_training": false
+}

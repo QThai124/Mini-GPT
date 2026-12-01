@@ -1,0 +1,163 @@
+{
+  "version": "v5e4-varied-evidence-calibration",
+  "task": "answer_only_instruction",
+  "inference_task": "multitask_instruction",
+  "tokenizer": {
+    "file": "outputs/quality-v5b1/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "dfabcf87da8f1ac6dcfacbee812a8c228070a7ced0cdca403002da8589acbaa1",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true,
+    "resegmentation": "ASCII digits isolated; original vocabulary IDs/merges preserved",
+    "parent_tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305"
+  },
+  "batch_contract": {
+    "context_length": 512,
+    "target_ignore_index": -100
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "outputs/quality-v5e4/train.jsonl",
+        "sha256": "ca279ebe9480ccdf36bdba7748b6b3f26a6c7036d7b201f7859f0b8c5978fe3e",
+        "examples": 449376,
+        "expected_targets_with_eos": 4210165,
+        "kinds": {
+          "copy": 55332,
+          "known": 26456,
+          "reading": 149996,
+          "missing": 59998,
+          "real_reading": 19248,
+          "arithmetic": 33212,
+          "summary": 15000,
+          "translated_reading": 29976,
+          "format": 16666,
+          "arithmetic_word": 18172,
+          "definition_reading": 3860,
+          "conversation": 6960,
+          "uncertainty": 14500
+        }
+      },
+      "val": {
+        "file": "outputs/quality-v5e4/val.jsonl",
+        "sha256": "43b1a51d86f23dc17f5ce1fa1817571b7083077a6a623959dc557bec12a084bd",
+        "examples": 6160,
+        "expected_targets_with_eos": 54165,
+        "kinds": {
+          "summary": 320,
+          "reading": 2240,
+          "missing": 768,
+          "copy": 726,
+          "arithmetic_word": 252,
+          "arithmetic": 513,
+          "format": 298,
+          "uncertainty": 320,
+          "translated_reading": 256,
+          "definition_reading": 96,
+          "real_reading": 180,
+          "known": 162,
+          "conversation": 29
+        }
+      },
+      "test": {
+        "file": "outputs/quality-v5e4/test.jsonl",
+        "sha256": "e711bddaee6c0f796672ac556049e50eb0445fd76137055f76cfad694553df58",
+        "examples": 6263,
+        "expected_targets_with_eos": 57801,
+        "kinds": {
+          "arithmetic_word": 253,
+          "real_reading": 176,
+          "reading": 2240,
+          "summary": 320,
+          "missing": 768,
+          "arithmetic": 555,
+          "known": 194,
+          "copy": 726,
+          "uncertainty": 320,
+          "translated_reading": 256,
+          "format": 298,
+          "definition_reading": 128,
+          "conversation": 29
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "val": {
+      "file": "outputs/quality-v5e4/evaluation-val.json",
+      "sha256": "53d1a42848f6d737239454dabb4791119a2eb5434b6215ff69ab95b148f061be",
+      "examples": 5477
+    },
+    "test": {
+      "file": "outputs/quality-v5e4/evaluation-test.json",
+      "sha256": "1f8f127a8ee1604ebe6744e164f75d217032b834bb122f2162e73daef349fda3",
+      "examples": 5538
+    }
+  },
+  "skipped_full_examples": {},
+  "sources": {
+    "xquad_sha256": "f619a1eb11fb42d3ab0834259e488a65f585447ef6154437bfb7199d85161a04",
+    "curated_sha256": "f0600d3443602ff2a1e777e858c4dfab15364356da2255d037b1ab3a58126ec7",
+    "replay_manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e"
+  },
+  "design": {
+    "seed": 7301,
+    "xquad_split": "32/8/8 whole articles, hash-sorted titles; custom training split, NOT standard zero-shot benchmark",
+    "train_context": 512,
+    "no_answer_centered_crop": true,
+    "retrieval": false,
+    "gates": {
+      "reading_exact_match": 0.9,
+      "arithmetic_exact_match": 0.95,
+      "missing_exact_match": 0.9,
+      "format_exact_match": 0.9,
+      "arithmetic_word_exact_match": 0.9,
+      "copy_exact_match": 0.95
+    },
+    "selection": "Mean of synthetic skill EM (including word arithmetic/copy) and F1 for natural/translated QA, conversation and legacy regressions; inspect every component",
+    "test_policy": "Evaluate only after checkpoint selection lock; v4 known suite is legacy regression",
+    "limitations": [
+      "Synthetic skill tests do not establish general conversation quality",
+      "Conversation tests are held-out wordings of taught intents",
+      "XQuAD article split does not rule out fact overlap with old Wikipedia pretraining",
+      "Translated SQuAD has translation noise; literal answer spans checked, semantic correctness not guaranteed",
+      "New narratives and summaries are synthetic, not real-user or human-authored benchmark data.",
+      "Number words cover0..12; broader arithmetic is not established.",
+      "Fictional-name calibration is a controlled probe, not general factual confidence.",
+      "Curated capitals/planets are common facts shared across splits; only complete fact combinations are separated, not unseen world knowledge.",
+      "Entity tasks are synthetic and use shared attributes/templates; disjoint names do not prove general language understanding.",
+      "Natural review2 has now informed design and remains development, not independent final test.",
+      "New contrasts are authored synthetic cases. Lexical F1 cannot certify negation or role correctness; inspect contrast consistency separately.",
+      "Random-symbol binding is synthetic; transfer to natural names must be measured, not assumed.",
+      "Synthetic fictional-company calibration is not calibrated confidence on arbitrary real-world questions.",
+      "Shared products, cities, years and narrative structures; name/question holdout does not imply broad language generalization."
+    ],
+    "revision_reason": "Development review found wording-dependent abstention and invented missing company attributes.",
+    "loss_reduction": "sequence_mean: each example equal weight, token NLL still reported separately",
+    "missing_instruction_balance": "identical suffix for paired answerable/missing cases; same question variants for present/absent entities",
+    "translated_data": "30k eligible machine-translated SQuAD training questions, custom article groups; not MLQA test. Exclude XQuAD title/ID/24-word overlaps.",
+    "answer_prefix": "One leading space aligns first answer subwords with words inside source passages; no retrieval or output repair",
+    "synthetic_split": "New flexible facts/list cases grouped by full fact assignment or list; vocabulary may be shared. Math operand grouping preserved across all rounds.",
+    "evaluation_sampling": "Exact complete D evaluation plus128 new entity groups with4 queries each. Report new entity source separately; no final test model inference before lock.",
+    "entity_split": "New given-name pools and therefore full names are disjoint. Existing D replay is retained and has its original split semantics.",
+    "contrast_groups": "Both polarities and reversed roles stay within one group/split. New given-name pools disjoint; rule/schedule full fact assignment hash split.",
+    "symbol_split": "Individual full symbols are hash-split; both swapped mappings stay within their group. Letters/digits/colors remain shared vocabulary.",
+    "calibration_split": "Whole fictional company names hash-split using the D name key; question forms 0..7 train, 8 val, 9 test. Contexts answer two attributes and omit one."
+  },
+  "parent_manifest_sha256": "5eed10e5eea63cad26c3dcbf3399d9e29735d89957654a1011cd60050820190e",
+  "translated_source_sha256": "b132b3bb379d2ff33c75e144c5ef7366744de92155b31540e6a686ec7fd35a43",
+  "training_quarantine": {
+    "file": "outputs/quality-v5e/training-quarantine.json",
+    "prompts": 6,
+    "examples": 58
+  }
+}

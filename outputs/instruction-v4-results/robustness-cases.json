@@ -1,0 +1,898 @@
+[
+  {
+    "article_id": "804043",
+    "title": "Châu Phú A",
+    "response": " Địa hình các phường Châu Phú A và Châu Phú B là đồng bằng thấp trũng ven sông nơi ngã ba sông Châu Đốc - sông Hậu, nằm trong khu vực Tứ giác Long Xuyên, một trong hai khu vực đất ngập nước tự nhiên, điều tiết lũ sông Cửu Long cho đồng bằng sông Cửu Long.",
+    "question": "Xin giải thích Châu Phú A giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "804043",
+    "title": "Châu Phú A",
+    "response": " Địa hình các phường Châu Phú A và Châu Phú B là đồng bằng thấp trũng ven sông nơi ngã ba sông Châu Đốc - sông Hậu, nằm trong khu vực Tứ giác Long Xuyên, một trong hai khu vực đất ngập nước tự nhiên, điều tiết lũ sông Cửu Long cho đồng bằng sông Cửu Long.",
+    "question": "Châu Phú A được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "353231",
+    "title": "Giải Sao Thổ",
+    "response": " Giải Sao Thổ là giải thưởng thường niên của Viện Hàn lâm phim khoa học viễn tưởng, kỳ ảo và kinh dị trao cho các hoạt động phim ảnh thuộc các thể loại như phim kinh dị, kỳ ảo và khoa học viễn tưởng, phim truyền hình và video giải trí tại gia.",
+    "question": "Xin giải thích Giải Sao Thổ giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "353231",
+    "title": "Giải Sao Thổ",
+    "response": " Giải Sao Thổ là giải thưởng thường niên của Viện Hàn lâm phim khoa học viễn tưởng, kỳ ảo và kinh dị trao cho các hoạt động phim ảnh thuộc các thể loại như phim kinh dị, kỳ ảo và khoa học viễn tưởng, phim truyền hình và video giải trí tại gia.",
+    "question": "Giải Sao Thổ được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "1376815",
+    "title": "Mộ Dung Siêu",
+    "response": " Mộ Dung Siêu, tên tự Tổ Minh, là hoàng đế cuối cùng của nước Nam Yên thời Ngũ Hồ thập lục quốc.",
+    "question": "Xin giải thích Mộ Dung Siêu giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "1376815",
+    "title": "Mộ Dung Siêu",
+    "response": " Mộ Dung Siêu, tên tự Tổ Minh, là hoàng đế cuối cùng của nước Nam Yên thời Ngũ Hồ thập lục quốc.",
+    "question": "Mộ Dung Siêu được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "90018",
+    "title": "Dòng họ Phan Huy",
+    "response": " Dòng họ Phan Huy là một chi họ thuộc họ Phan ở Việt Nam, một trong những dòng họ giàu truyền thống văn chương và khoa bảng từ thế kỷ 18.",
+    "question": "Xin giải thích Dòng họ Phan Huy giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "90018",
+    "title": "Dòng họ Phan Huy",
+    "response": " Dòng họ Phan Huy là một chi họ thuộc họ Phan ở Việt Nam, một trong những dòng họ giàu truyền thống văn chương và khoa bảng từ thế kỷ 18.",
+    "question": "Dòng họ Phan Huy được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "3539997",
+    "title": "Gwanghwamun",
+    "response": " Gwanghwamun là cổng lớn nhất của Gyeongbokgung, nằm ở giao lộ cuối đại lộ Sejong, Jongno-gu, Seoul, Hàn Quốc, một biểu tượng của lịch sử Seoul.",
+    "question": "Xin giải thích Gwanghwamun giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "3539997",
+    "title": "Gwanghwamun",
+    "response": " Gwanghwamun là cổng lớn nhất của Gyeongbokgung, nằm ở giao lộ cuối đại lộ Sejong, Jongno-gu, Seoul, Hàn Quốc, một biểu tượng của lịch sử Seoul.",
+    "question": "Gwanghwamun được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19740140",
+    "title": "Build the Earth",
+    "response": " Build the Earth là một dự án dành riêng cho việc tạo ra mô hình Trái Đất tỷ lệ 1:1 trong trò chơi điện tử thế giới mở Minecraft.",
+    "question": "Xin giải thích Build the Earth giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19740140",
+    "title": "Build the Earth",
+    "response": " Build the Earth là một dự án dành riêng cho việc tạo ra mô hình Trái Đất tỷ lệ 1:1 trong trò chơi điện tử thế giới mở Minecraft.",
+    "question": "Build the Earth được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "1677225",
+    "title": "Trận Strehla",
+    "response": " Trận Strehla là một cuộc giao tranh trong chiến dịch của người Áo tại Sachsen vào cuộc Chiến tranh Bảy năm, đã diễn ra vào ngày 20 tháng 8 năm 1760, tại thị trấn Strehla trên sông Elbe, cách Meissen 22.53 km về hướng tây bắc, ở Sachsen.",
+    "question": "Xin giải thích Trận Strehla giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "1677225",
+    "title": "Trận Strehla",
+    "response": " Trận Strehla là một cuộc giao tranh trong chiến dịch của người Áo tại Sachsen vào cuộc Chiến tranh Bảy năm, đã diễn ra vào ngày 20 tháng 8 năm 1760, tại thị trấn Strehla trên sông Elbe, cách Meissen 22.53 km về hướng tây bắc, ở Sachsen.",
+    "question": "Trận Strehla được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "17836723",
+    "title": "Tây Ban Nha bảo hộ Maroc",
+    "response": " Tây Ban Nha bảo hộ Maroc là một khu vực của Maroc dưới sự cai trị của đế quốc thực dân Tây Ban Nha thông qua Hiệp ước Fez năm 1912.",
+    "question": "Xin giải thích Tây Ban Nha bảo hộ Maroc giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "17836723",
+    "title": "Tây Ban Nha bảo hộ Maroc",
+    "response": " Tây Ban Nha bảo hộ Maroc là một khu vực của Maroc dưới sự cai trị của đế quốc thực dân Tây Ban Nha thông qua Hiệp ước Fez năm 1912.",
+    "question": "Tây Ban Nha bảo hộ Maroc được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "72712",
+    "title": "Đan Lai",
+    "response": " Bộ tộc Đan Lai là một nhóm người nhỏ, được chính phủ Việt Nam xếp vào dân tộc Thổ.",
+    "question": "Xin giải thích Đan Lai giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "72712",
+    "title": "Đan Lai",
+    "response": " Bộ tộc Đan Lai là một nhóm người nhỏ, được chính phủ Việt Nam xếp vào dân tộc Thổ.",
+    "question": "Đan Lai được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19482211",
+    "title": "Trường Kinh doanh Harvard",
+    "response": " Trường Kinh doanh Harvard là một trong những trường kinh doanh sau đại học tại Hoa Kỳ của Viện Đại học Harvard ở Boston, bang Massachusetts.",
+    "question": "Xin giải thích Trường Kinh doanh Harvard giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19482211",
+    "title": "Trường Kinh doanh Harvard",
+    "response": " Trường Kinh doanh Harvard là một trong những trường kinh doanh sau đại học tại Hoa Kỳ của Viện Đại học Harvard ở Boston, bang Massachusetts.",
+    "question": "Trường Kinh doanh Harvard được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "18325849",
+    "title": "Esporte Clube Juventude",
+    "response": " Esporte Clube Juventude, còn được gọi là Juventude, là một đội bóng đá Brazil ở Caxias do Sul, Rio Grande do Sul.",
+    "question": "Xin giải thích Esporte Clube Juventude giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "18325849",
+    "title": "Esporte Clube Juventude",
+    "response": " Esporte Clube Juventude, còn được gọi là Juventude, là một đội bóng đá Brazil ở Caxias do Sul, Rio Grande do Sul.",
+    "question": "Esporte Clube Juventude được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19806851",
+    "title": "Jambalaya",
+    "response": " Jambalaya là một món cơm trong văn hóa Creole và Cajun, bao gồm thịt và rau trộn với cơm.",
+    "question": "Xin giải thích Jambalaya giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19806851",
+    "title": "Jambalaya",
+    "response": " Jambalaya là một món cơm trong văn hóa Creole và Cajun, bao gồm thịt và rau trộn với cơm.",
+    "question": "Jambalaya được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19827316",
+    "title": "Nham mạc",
+    "response": " Nham mạc còn gọi là hoang mạc đá, là một kiểu cảnh quan hoang mạc bao gồm các cao nguyên đá cứng, cao, cằn cỗi, phần lớn cát đã bị loại bỏ bởi quá trình trầm tích gió.",
+    "question": "Xin giải thích Nham mạc giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19827316",
+    "title": "Nham mạc",
+    "response": " Nham mạc còn gọi là hoang mạc đá, là một kiểu cảnh quan hoang mạc bao gồm các cao nguyên đá cứng, cao, cằn cỗi, phần lớn cát đã bị loại bỏ bởi quá trình trầm tích gió.",
+    "question": "Nham mạc được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "3290371",
+    "title": "Seoul FC",
+    "response": " Seoul FC là một câu lạc bộ bóng đá bán chuyên cũ của Hàn Quốc từng thi đấu 27 năm ở các giải nghiệp dư.",
+    "question": "Xin giải thích Seoul FC giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "3290371",
+    "title": "Seoul FC",
+    "response": " Seoul FC là một câu lạc bộ bóng đá bán chuyên cũ của Hàn Quốc từng thi đấu 27 năm ở các giải nghiệp dư.",
+    "question": "Seoul FC được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "17430065",
+    "title": "Người dùng cùng lúc",
+    "response": " Trong khoa học máy tính, số lượng người dùng cùng lúc đối với một tài nguyên ở một địa điểm nào đó, với điều kiện địa điểm đó phải thuộc bên trong một mạng máy tính hay một máy tính cá nhân, là số lượng người dùng đồng thời truy cập hay sử dụng tài nguyên đó tại thời điểm tức thời.",
+    "question": "Xin giải thích Người dùng cùng lúc giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "17430065",
+    "title": "Người dùng cùng lúc",
+    "response": " Trong khoa học máy tính, số lượng người dùng cùng lúc đối với một tài nguyên ở một địa điểm nào đó, với điều kiện địa điểm đó phải thuộc bên trong một mạng máy tính hay một máy tính cá nhân, là số lượng người dùng đồng thời truy cập hay sử dụng tài nguyên đó tại thời điểm tức thời.",
+    "question": "Người dùng cùng lúc được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14183723",
+    "title": "Hang Guilá Naquitz",
+    "response": " Hang Guilá Naquitz ở Oaxaca, Mexico là nơi sinh trưởng sớm của một số loại cây lương thực, bao gồm teosinte, bí từ chi Cucurbita, bầu bí, và đậu.",
+    "question": "Xin giải thích Hang Guilá Naquitz giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14183723",
+    "title": "Hang Guilá Naquitz",
+    "response": " Hang Guilá Naquitz ở Oaxaca, Mexico là nơi sinh trưởng sớm của một số loại cây lương thực, bao gồm teosinte, bí từ chi Cucurbita, bầu bí, và đậu.",
+    "question": "Hang Guilá Naquitz được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "310934",
+    "title": "Dervio",
+    "response": " Dervio là một đô thị trong tỉnh Lecco, trong vùng Lombardia của Ý, located on the eastern shore of Lake Como, about về phía bắc của Milan và khoảng về phía tây bắc của Lecco.",
+    "question": "Xin giải thích Dervio giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "310934",
+    "title": "Dervio",
+    "response": " Dervio là một đô thị trong tỉnh Lecco, trong vùng Lombardia của Ý, located on the eastern shore of Lake Como, about về phía bắc của Milan và khoảng về phía tây bắc của Lecco.",
+    "question": "Dervio được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "5618610",
+    "title": "Sweet Home Alabama",
+    "response": " \"Sweet Home Alabama\" là bài hát của ban nhạc Southern rock Lynyrd Skynyrd xuất hiện lần đầu tiên vào năm 1974 trong album thứ hai của họ, Second Helping.",
+    "question": "Xin giải thích Sweet Home Alabama giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "5618610",
+    "title": "Sweet Home Alabama",
+    "response": " \"Sweet Home Alabama\" là bài hát của ban nhạc Southern rock Lynyrd Skynyrd xuất hiện lần đầu tiên vào năm 1974 trong album thứ hai của họ, Second Helping.",
+    "question": "Sweet Home Alabama được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19336338",
+    "title": "Black Lives Matter",
+    "response": " Black Lives Matter là một hoạt động xã hội quốc tế, bắt nguồn từ cộng đồng người Mỹ gốc Phi, chiến dịch chống lại bạo lực và phân biệt chủng tộc có hệ thống đối với người da đen.",
+    "question": "Xin giải thích Black Lives Matter giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19336338",
+    "title": "Black Lives Matter",
+    "response": " Black Lives Matter là một hoạt động xã hội quốc tế, bắt nguồn từ cộng đồng người Mỹ gốc Phi, chiến dịch chống lại bạo lực và phân biệt chủng tộc có hệ thống đối với người da đen.",
+    "question": "Black Lives Matter được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "555993",
+    "title": "Cồn Cát Tây",
+    "response": " Cồn Cát Tây là một cồn cát thuộc nhóm đảo An Vĩnh của quần đảo Hoàng Sa.",
+    "question": "Xin giải thích Cồn Cát Tây giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "555993",
+    "title": "Cồn Cát Tây",
+    "response": " Cồn Cát Tây là một cồn cát thuộc nhóm đảo An Vĩnh của quần đảo Hoàng Sa.",
+    "question": "Cồn Cát Tây được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19426481",
+    "title": "Virtual Boy",
+    "response": " Virtual Boy là máy chơi trò chơi điện tử cầm tay 32 bit được phát triển và sản xuất bởi Nintendo.",
+    "question": "Xin giải thích Virtual Boy giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19426481",
+    "title": "Virtual Boy",
+    "response": " Virtual Boy là máy chơi trò chơi điện tử cầm tay 32 bit được phát triển và sản xuất bởi Nintendo.",
+    "question": "Virtual Boy được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "3677353",
+    "title": "What'd I Say",
+    "response": " \"What'd I Say\" là một bài hát Rhythm and blues viết bởi Ray Charles, phát hành vào năm 1959.",
+    "question": "Xin giải thích What'd I Say giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "3677353",
+    "title": "What'd I Say",
+    "response": " \"What'd I Say\" là một bài hát Rhythm and blues viết bởi Ray Charles, phát hành vào năm 1959.",
+    "question": "What'd I Say được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14816022",
+    "title": "Hệ sinh học",
+    "response": " Một hệ sinh học là một mạng lưới phức tạp của các thực thể có liên quan đến sinh học.",
+    "question": "Xin giải thích Hệ sinh học giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14816022",
+    "title": "Hệ sinh học",
+    "response": " Một hệ sinh học là một mạng lưới phức tạp của các thực thể có liên quan đến sinh học.",
+    "question": "Hệ sinh học được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "46318",
+    "title": "Họ Cheo cheo",
+    "response": " Cheo cheo là các loài động vật có vú móng guốc chẵn nhỏ tạo nên Họ Cheo cheo, và là các thành viên duy nhất còn sinh tồn của thứ bộ Tragulina.",
+    "question": "Xin giải thích Họ Cheo cheo giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "46318",
+    "title": "Họ Cheo cheo",
+    "response": " Cheo cheo là các loài động vật có vú móng guốc chẵn nhỏ tạo nên Họ Cheo cheo, và là các thành viên duy nhất còn sinh tồn của thứ bộ Tragulina.",
+    "question": "Họ Cheo cheo được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "823979",
+    "title": "Sông Minnesota",
+    "response": " Sông Minnesota là một nhánh của sông Mississippi, có chiều dài khoảng 332 dặm, trong tiểu bang Minnesota.",
+    "question": "Xin giải thích Sông Minnesota giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "823979",
+    "title": "Sông Minnesota",
+    "response": " Sông Minnesota là một nhánh của sông Mississippi, có chiều dài khoảng 332 dặm, trong tiểu bang Minnesota.",
+    "question": "Sông Minnesota được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "6268",
+    "title": "Chử Đồng Tử",
+    "response": " Chử Đồng Tử một nhân vật truyền thuyết, thần thoại và là một vị thánh nổi tiếng, sống ở thế kỷ thứ IV-III TCN.",
+    "question": "Xin giải thích Chử Đồng Tử giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "6268",
+    "title": "Chử Đồng Tử",
+    "response": " Chử Đồng Tử một nhân vật truyền thuyết, thần thoại và là một vị thánh nổi tiếng, sống ở thế kỷ thứ IV-III TCN.",
+    "question": "Chử Đồng Tử được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14074349",
+    "title": "Thăm dò dầu khí",
+    "response": " Thăm dò dầu khí, hay còn gọi là thăm dò Hydrocarbon, là công tác tìm kiếm dầu mỏ và khí đốt bên dưới bề mặt Trái Đất, được thực hiện bởi các kỹ sư địa chất và kỹ sư địa vật lý.",
+    "question": "Xin giải thích Thăm dò dầu khí giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14074349",
+    "title": "Thăm dò dầu khí",
+    "response": " Thăm dò dầu khí, hay còn gọi là thăm dò Hydrocarbon, là công tác tìm kiếm dầu mỏ và khí đốt bên dưới bề mặt Trái Đất, được thực hiện bởi các kỹ sư địa chất và kỹ sư địa vật lý.",
+    "question": "Thăm dò dầu khí được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "397231",
+    "title": "Ninja Assassin",
+    "response": " Ninja Assassin là một bộ phim hành động - võ thuật Mỹ đạo diễn bởi James McTeigue và nam ca sĩ Hàn Quốc Rain đảm nhiệm vai chính.",
+    "question": "Xin giải thích Ninja Assassin giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "397231",
+    "title": "Ninja Assassin",
+    "response": " Ninja Assassin là một bộ phim hành động - võ thuật Mỹ đạo diễn bởi James McTeigue và nam ca sĩ Hàn Quốc Rain đảm nhiệm vai chính.",
+    "question": "Ninja Assassin được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19639097",
+    "title": "Vị cách",
+    "response": " Vị cách là trạng thái cơ bản hay thực thể cơ bản và là thực tại cơ sở nâng đỡ vạn vật.",
+    "question": "Xin giải thích Vị cách giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19639097",
+    "title": "Vị cách",
+    "response": " Vị cách là trạng thái cơ bản hay thực thể cơ bản và là thực tại cơ sở nâng đỡ vạn vật.",
+    "question": "Vị cách được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "3173783",
+    "title": "Điền Trù",
+    "response": " Điền Trù, tên tự là Tử Thái, người huyện Vô Chung, quận Hữu Bắc Bình, là ẩn sĩ cuối đời Đông Hán trong lịch sử Trung Quốc.",
+    "question": "Xin giải thích Điền Trù giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "3173783",
+    "title": "Điền Trù",
+    "response": " Điền Trù, tên tự là Tử Thái, người huyện Vô Chung, quận Hữu Bắc Bình, là ẩn sĩ cuối đời Đông Hán trong lịch sử Trung Quốc.",
+    "question": "Điền Trù được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "787400",
+    "title": "Jessie J",
+    "response": " Jessie J, tên khai sinh là Jessica Ellen Cornish, là nghệ sĩ–nhạc sĩ người Anh.",
+    "question": "Xin giải thích Jessie J giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "787400",
+    "title": "Jessie J",
+    "response": " Jessie J, tên khai sinh là Jessica Ellen Cornish, là nghệ sĩ–nhạc sĩ người Anh.",
+    "question": "Jessie J được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "10841421",
+    "title": "Mickey Mouse in Vietnam",
+    "response": " Mickey Mouse in Vietnam là một bộ phim hoạt hình ngắn 16mm không chính thức.",
+    "question": "Xin giải thích Mickey Mouse in Vietnam giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "10841421",
+    "title": "Mickey Mouse in Vietnam",
+    "response": " Mickey Mouse in Vietnam là một bộ phim hoạt hình ngắn 16mm không chính thức.",
+    "question": "Mickey Mouse in Vietnam được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19831374",
+    "title": "Namcito",
+    "response": " Nam Nguyễn, còn được biết đến với nghệ danh Namcito, sinh ngày 11 tháng 03 năm 1983, là một nhà sản xuất phim, đạo diễn, nhà làm phim kiêm doanh nhân người Việt Nam.",
+    "question": "Xin giải thích Namcito giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19831374",
+    "title": "Namcito",
+    "response": " Nam Nguyễn, còn được biết đến với nghệ danh Namcito, sinh ngày 11 tháng 03 năm 1983, là một nhà sản xuất phim, đạo diễn, nhà làm phim kiêm doanh nhân người Việt Nam.",
+    "question": "Namcito được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "802188",
+    "title": "Chuncheon",
+    "response": " Chuncheon là thủ phủ của tỉnh tự trị đặc biệt Gangwon, Hàn Quốc.",
+    "question": "Xin giải thích Chuncheon giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "802188",
+    "title": "Chuncheon",
+    "response": " Chuncheon là thủ phủ của tỉnh tự trị đặc biệt Gangwon, Hàn Quốc.",
+    "question": "Chuncheon được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "1414857",
+    "title": "Charioteer",
+    "response": " Charioteer hay FV4101 Cromwell hoặc xe tăng hạng trung FV4101, Charioteer là một loại pháo tự hành chống tăng.Nó được sản xuất vào những năm 1950 và phục vụ trong các đơn vị tại Tây Đức.Charioteer được thiết kế bằng cách gắn một khẩu pháo 20 pdr trên thân tăng Cromwell.",
+    "question": "Xin giải thích Charioteer giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "1414857",
+    "title": "Charioteer",
+    "response": " Charioteer hay FV4101 Cromwell hoặc xe tăng hạng trung FV4101, Charioteer là một loại pháo tự hành chống tăng.Nó được sản xuất vào những năm 1950 và phục vụ trong các đơn vị tại Tây Đức.Charioteer được thiết kế bằng cách gắn một khẩu pháo 20 pdr trên thân tăng Cromwell.",
+    "question": "Charioteer được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "13483860",
+    "title": "Nhiên liệu hạt nhân",
+    "response": " Nhiên liệu hạt nhân là chất được sử dụng trong các nhà máy năng lượng hạt nhân để tạo ra nhiệt cung cấp cho các tua bin.",
+    "question": "Xin giải thích Nhiên liệu hạt nhân giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "13483860",
+    "title": "Nhiên liệu hạt nhân",
+    "response": " Nhiên liệu hạt nhân là chất được sử dụng trong các nhà máy năng lượng hạt nhân để tạo ra nhiệt cung cấp cho các tua bin.",
+    "question": "Nhiên liệu hạt nhân được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "324668",
+    "title": "Ý chí quyền lực",
+    "response": " Ý chí quyền lực hay còn được gọi Ý chí Hùng cường là một khái niệm nổi bật trong triết thuyết của Friedrich Nietzsche.",
+    "question": "Xin giải thích Ý chí quyền lực giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "324668",
+    "title": "Ý chí quyền lực",
+    "response": " Ý chí quyền lực hay còn được gọi Ý chí Hùng cường là một khái niệm nổi bật trong triết thuyết của Friedrich Nietzsche.",
+    "question": "Ý chí quyền lực được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "13658890",
+    "title": "Guwançmuhammet Öwekow",
+    "response": " Guwançmuhammet Öwekow là một cựu cầu thủ bóng đá người Turkmenistan.",
+    "question": "Xin giải thích Guwançmuhammet Öwekow giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "13658890",
+    "title": "Guwançmuhammet Öwekow",
+    "response": " Guwançmuhammet Öwekow là một cựu cầu thủ bóng đá người Turkmenistan.",
+    "question": "Guwançmuhammet Öwekow được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14075223",
+    "title": "Kỳ thi TOCFL",
+    "response": " Kỳ thi TOCFL trước đây được biết đến với tên gọi TOP là một bài thi đánh giá năng lực tiếng Hán phổ thông của Đài Loan.",
+    "question": "Xin giải thích Kỳ thi TOCFL giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14075223",
+    "title": "Kỳ thi TOCFL",
+    "response": " Kỳ thi TOCFL trước đây được biết đến với tên gọi TOP là một bài thi đánh giá năng lực tiếng Hán phổ thông của Đài Loan.",
+    "question": "Kỳ thi TOCFL được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19478003",
+    "title": "Phiravich Attachitsataporn",
+    "response": " Phiravich Attachitsataporn còn có nghệ danh là Mean, là một diễn viên và người mẫu người Thái Lan.",
+    "question": "Xin giải thích Phiravich Attachitsataporn giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19478003",
+    "title": "Phiravich Attachitsataporn",
+    "response": " Phiravich Attachitsataporn còn có nghệ danh là Mean, là một diễn viên và người mẫu người Thái Lan.",
+    "question": "Phiravich Attachitsataporn được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "57916",
+    "title": "Tổng cầu",
+    "response": " Trong kinh tế vĩ mô, tổng cầu, AD hay cầu cuối cùng nội địa là lượng hàng hóa và dịch vụ được tạo ra trên lãnh thổ một nước mà các tác nhân kinh tế sẵn sàng và có khả năng mua tại mỗi mức giá.",
+    "question": "Xin giải thích Tổng cầu giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "57916",
+    "title": "Tổng cầu",
+    "response": " Trong kinh tế vĩ mô, tổng cầu, AD hay cầu cuối cùng nội địa là lượng hàng hóa và dịch vụ được tạo ra trên lãnh thổ một nước mà các tác nhân kinh tế sẵn sàng và có khả năng mua tại mỗi mức giá.",
+    "question": "Tổng cầu được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "17204506",
+    "title": "Chủng tộc thượng đẳng",
+    "response": " Chủng tộc thượng đẳng là một khái niệm trong ý thức hệ của Đức Quốc xã, trong đó các chủng tộc Bắc Âu hay chủng tộc Aryan giả định, chiếm ưu thế trong số người Đức và các dân tộc Bắc Âu khác, được coi là cao nhất trong hệ thống phân cấp chủng tộc.",
+    "question": "Xin giải thích Chủng tộc thượng đẳng giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "17204506",
+    "title": "Chủng tộc thượng đẳng",
+    "response": " Chủng tộc thượng đẳng là một khái niệm trong ý thức hệ của Đức Quốc xã, trong đó các chủng tộc Bắc Âu hay chủng tộc Aryan giả định, chiếm ưu thế trong số người Đức và các dân tộc Bắc Âu khác, được coi là cao nhất trong hệ thống phân cấp chủng tộc.",
+    "question": "Chủng tộc thượng đẳng được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "332112",
+    "title": "Sênh tiền",
+    "response": " Sênh tiền là nhạc cụ gõ độc đáo, xuất hiện ở Việt Nam ít nhất vài trăm năm nay, có lẽ người Mường sử dụng loại nhạc cụ này sớm nhất.",
+    "question": "Xin giải thích Sênh tiền giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "332112",
+    "title": "Sênh tiền",
+    "response": " Sênh tiền là nhạc cụ gõ độc đáo, xuất hiện ở Việt Nam ít nhất vài trăm năm nay, có lẽ người Mường sử dụng loại nhạc cụ này sớm nhất.",
+    "question": "Sênh tiền được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "12495125",
+    "title": "Tái bảo hiểm",
+    "response": " Tái bảo hiểm là việc chuyển rủi ro từ một doanh nghiệp bảo hiểm sang một doanh nghiệp bảo hiểm khác.",
+    "question": "Xin giải thích Tái bảo hiểm giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "12495125",
+    "title": "Tái bảo hiểm",
+    "response": " Tái bảo hiểm là việc chuyển rủi ro từ một doanh nghiệp bảo hiểm sang một doanh nghiệp bảo hiểm khác.",
+    "question": "Tái bảo hiểm được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "788325",
+    "title": "Dầu bao",
+    "response": " Dầu bao hay dầu bao đi, dầu baud, dầu lông, chò lông là cây thuộc họ Dầu, phân bố từ Myanmar, Thái Lan, Việt Nam, Campuchia đến Indonesia.",
+    "question": "Xin giải thích Dầu bao giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "788325",
+    "title": "Dầu bao",
+    "response": " Dầu bao hay dầu bao đi, dầu baud, dầu lông, chò lông là cây thuộc họ Dầu, phân bố từ Myanmar, Thái Lan, Việt Nam, Campuchia đến Indonesia.",
+    "question": "Dầu bao được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14793683",
+    "title": "Apache Ant",
+    "response": " Apache Ant là một công cụ phần mềm để tự động hóa các quy trình xây dựng phần mềm, bắt nguồn từ dự án Apache Tomcat vào đầu năm 2000.",
+    "question": "Xin giải thích Apache Ant giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14793683",
+    "title": "Apache Ant",
+    "response": " Apache Ant là một công cụ phần mềm để tự động hóa các quy trình xây dựng phần mềm, bắt nguồn từ dự án Apache Tomcat vào đầu năm 2000.",
+    "question": "Apache Ant được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "185982",
+    "title": "Nhân Hóa",
+    "response": " Nhân Hóa là một huyện của địa cấp thị Thiều Quan, tỉnh Quảng Đông, Cộng hòa Nhân dân Trung Hoa.",
+    "question": "Xin giải thích Nhân Hóa giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "185982",
+    "title": "Nhân Hóa",
+    "response": " Nhân Hóa là một huyện của địa cấp thị Thiều Quan, tỉnh Quảng Đông, Cộng hòa Nhân dân Trung Hoa.",
+    "question": "Nhân Hóa được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "18607936",
+    "title": "Vật lý tính toán",
+    "response": " Vật lý tính toán là việc nghiên cứu và thực hiện phân tích số để giải quyết các vấn đề trong vật lý học mà đã tồn tại một lý thuyết định lượng.",
+    "question": "Xin giải thích Vật lý tính toán giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "18607936",
+    "title": "Vật lý tính toán",
+    "response": " Vật lý tính toán là việc nghiên cứu và thực hiện phân tích số để giải quyết các vấn đề trong vật lý học mà đã tồn tại một lý thuyết định lượng.",
+    "question": "Vật lý tính toán được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19687578",
+    "title": "Ân Ngạn quân",
+    "response": " Ân Ngạn quân, tên thật là Lý Nhân, tự Minh Hưng, là một Hoàng thân nhà Triều Tiên trong lịch sử bán đảo Triều Tiên.",
+    "question": "Xin giải thích Ân Ngạn quân giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19687578",
+    "title": "Ân Ngạn quân",
+    "response": " Ân Ngạn quân, tên thật là Lý Nhân, tự Minh Hưng, là một Hoàng thân nhà Triều Tiên trong lịch sử bán đảo Triều Tiên.",
+    "question": "Ân Ngạn quân được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "186220",
+    "title": "Senusret III",
+    "response": " Khakhaure Senusret III là Pharaon của Vương triều thứ Mười Hai của Ai Cập.",
+    "question": "Xin giải thích Senusret III giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "186220",
+    "title": "Senusret III",
+    "response": " Khakhaure Senusret III là Pharaon của Vương triều thứ Mười Hai của Ai Cập.",
+    "question": "Senusret III được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "829279",
+    "title": "Trận đồn Henry",
+    "response": " Trận đồn Henry là một cuộc chiến diễn ra vào ngày 6 tháng 2 năm 1862 tại tây Tennessee, trong thời Nội chiến Hoa Kỳ.",
+    "question": "Xin giải thích Trận đồn Henry giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "829279",
+    "title": "Trận đồn Henry",
+    "response": " Trận đồn Henry là một cuộc chiến diễn ra vào ngày 6 tháng 2 năm 1862 tại tây Tennessee, trong thời Nội chiến Hoa Kỳ.",
+    "question": "Trận đồn Henry được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "803248",
+    "title": "Châu Lăng",
+    "response": " Quyết định 56-CP ngày 11 tháng 3 năm 1977 của Hội đồng Chính phủ, hợp nhất huyện Tri Tôn và huyện Tịnh Biên thành một huyện lấy tên là huyện Bảy Núi, xã Châu Lăng thuộc huyện Bảy Núi.",
+    "question": "Xin giải thích Châu Lăng giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "803248",
+    "title": "Châu Lăng",
+    "response": " Quyết định 56-CP ngày 11 tháng 3 năm 1977 của Hội đồng Chính phủ, hợp nhất huyện Tri Tôn và huyện Tịnh Biên thành một huyện lấy tên là huyện Bảy Núi, xã Châu Lăng thuộc huyện Bảy Núi.",
+    "question": "Châu Lăng được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "14894111",
+    "title": "Hunga Tonga",
+    "response": " Hunga Tonga-Hunga Haapai là một ngọn núi lửa cách Fonuafoʻou về phía đông nam khoảng, là một phần của quốc gia Tonga.",
+    "question": "Xin giải thích Hunga Tonga giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "14894111",
+    "title": "Hunga Tonga",
+    "response": " Hunga Tonga-Hunga Haapai là một ngọn núi lửa cách Fonuafoʻou về phía đông nam khoảng, là một phần của quốc gia Tonga.",
+    "question": "Hunga Tonga được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "12434547",
+    "title": "Luật không gửi trả",
+    "response": " Luật không gửi trả là một nguyên tắc cơ bản của luật quốc tế ngăn cấm một quốc gia nhận người tị nạn trả lại cho một quốc gia mà họ có nguy cơ bị khủng bố dựa trên \"chủng tộc, tôn giáo, quốc tịch, một nhóm xã hội cụ thể hoặc quan điểm chính trị \".",
+    "question": "Xin giải thích Luật không gửi trả giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "12434547",
+    "title": "Luật không gửi trả",
+    "response": " Luật không gửi trả là một nguyên tắc cơ bản của luật quốc tế ngăn cấm một quốc gia nhận người tị nạn trả lại cho một quốc gia mà họ có nguy cơ bị khủng bố dựa trên \"chủng tộc, tôn giáo, quốc tịch, một nhóm xã hội cụ thể hoặc quan điểm chính trị \".",
+    "question": "Luật không gửi trả được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "207826",
+    "title": "Robertsganj",
+    "response": " Robertsganj là một thành phố và là nơi đặt ban đô thị của quận Sonbhadra thuộc bang Uttar Pradesh, Ấn Độ.",
+    "question": "Xin giải thích Robertsganj giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "207826",
+    "title": "Robertsganj",
+    "response": " Robertsganj là một thành phố và là nơi đặt ban đô thị của quận Sonbhadra thuộc bang Uttar Pradesh, Ấn Độ.",
+    "question": "Robertsganj được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "125884",
+    "title": "Ta pòl",
+    "response": " Ta pòl là nhạc cụ của người Ba Na, nhưng phổ biến trong nhiều cộng đồng dân tộc ở Tây Nguyên, Việt Nam.",
+    "question": "Xin giải thích Ta pòl giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "125884",
+    "title": "Ta pòl",
+    "response": " Ta pòl là nhạc cụ của người Ba Na, nhưng phổ biến trong nhiều cộng đồng dân tộc ở Tây Nguyên, Việt Nam.",
+    "question": "Ta pòl được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "278496",
+    "title": "Van Darkholme",
+    "response": " Van Darkholme là một nam diễn viên khiêu dâm đồng tính nam, đạo diễn và nhà nhiếp ảnh người Mỹ gốc Việt.",
+    "question": "Xin giải thích Van Darkholme giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "278496",
+    "title": "Van Darkholme",
+    "response": " Van Darkholme là một nam diễn viên khiêu dâm đồng tính nam, đạo diễn và nhà nhiếp ảnh người Mỹ gốc Việt.",
+    "question": "Van Darkholme được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "261508",
+    "title": "Santa Giustina",
+    "response": " Santa Giustina là một đô thị ở tỉnh Belluno trong vùng Veneto, có vị trí cách khoảng 80 km về phía tây bắc của Venice và khoảng 15 km về phía tây nam của Belluno.",
+    "question": "Xin giải thích Santa Giustina giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "261508",
+    "title": "Santa Giustina",
+    "response": " Santa Giustina là một đô thị ở tỉnh Belluno trong vùng Veneto, có vị trí cách khoảng 80 km về phía tây bắc của Venice và khoảng 15 km về phía tây nam của Belluno.",
+    "question": "Santa Giustina được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "15002122",
+    "title": "Cấp cứu y tế",
+    "response": " Cấp cứu y tế là một chấn thương cấp tính hoặc bệnh tật có nguy cơ ngay lập tức đối với tính mạng hoặc sức khỏe lâu dài của một người, đôi khi được gọi là tình huống có nguy cơ mất \"tính mạng hoặc tay chân\".",
+    "question": "Xin giải thích Cấp cứu y tế giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "15002122",
+    "title": "Cấp cứu y tế",
+    "response": " Cấp cứu y tế là một chấn thương cấp tính hoặc bệnh tật có nguy cơ ngay lập tức đối với tính mạng hoặc sức khỏe lâu dài của một người, đôi khi được gọi là tình huống có nguy cơ mất \"tính mạng hoặc tay chân\".",
+    "question": "Cấp cứu y tế được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "19676520",
+    "title": "Gianni Schicchi",
+    "response": " Gianni Schicchi là một vở opera truyện tranh trong một vở kịch của Giacomo Puccini với bản libretto tiếng Ý của Giovacchino Forzano, được sáng tác vào năm 1917–18.",
+    "question": "Xin giải thích Gianni Schicchi giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "19676520",
+    "title": "Gianni Schicchi",
+    "response": " Gianni Schicchi là một vở opera truyện tranh trong một vở kịch của Giacomo Puccini với bản libretto tiếng Ý của Giovacchino Forzano, được sáng tác vào năm 1917–18.",
+    "question": "Gianni Schicchi được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "13084416",
+    "title": "Cớm tập sự",
+    "response": " Cớm tập sự là một bộ phim hành động hài của Mỹ năm 2016 do Tim Story đạo diễn và kịch bản chắp bút bởi Phil Hay và Matt Manfredi.",
+    "question": "Xin giải thích Cớm tập sự giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "13084416",
+    "title": "Cớm tập sự",
+    "response": " Cớm tập sự là một bộ phim hành động hài của Mỹ năm 2016 do Tim Story đạo diễn và kịch bản chắp bút bởi Phil Hay và Matt Manfredi.",
+    "question": "Cớm tập sự được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "2426433",
+    "title": "Hong Seok-cheon",
+    "response": " Hong Seok-cheon là một nam diễn viên, nhân vật truyền hình, chủ nhà hàng và là thành viên Đảng Lao động Dân chủ đã giải thể người Hàn Quốc.",
+    "question": "Xin giải thích Hong Seok-cheon giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "2426433",
+    "title": "Hong Seok-cheon",
+    "response": " Hong Seok-cheon là một nam diễn viên, nhân vật truyền hình, chủ nhà hàng và là thành viên Đảng Lao động Dân chủ đã giải thể người Hàn Quốc.",
+    "question": "Hong Seok-cheon được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "2353705",
+    "title": "Pagan giáo",
+    "response": " Đa thần giáo, ngoại giáo hay pagan giáo là một thuật ngữ được sử dụng lần đầu vào thế kỷ thứ tư bởi các tín hữu Kitô sơ khai để chỉ những nhóm dân cư có nguồn gốc từ Đế quốc La Mã thực hành theo tín ngưỡng đa thần giáo, cả vì bởi sự liên đới ngày càng tăng ở cả nông thôn và thành thị của họ với cộng đồng dân cư theo Kitô giáo, và vì họ không phải là milites Christi.",
+    "question": "Xin giải thích Pagan giáo giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "2353705",
+    "title": "Pagan giáo",
+    "response": " Đa thần giáo, ngoại giáo hay pagan giáo là một thuật ngữ được sử dụng lần đầu vào thế kỷ thứ tư bởi các tín hữu Kitô sơ khai để chỉ những nhóm dân cư có nguồn gốc từ Đế quốc La Mã thực hành theo tín ngưỡng đa thần giáo, cả vì bởi sự liên đới ngày càng tăng ở cả nông thôn và thành thị của họ với cộng đồng dân cư theo Kitô giáo, và vì họ không phải là milites Christi.",
+    "question": "Pagan giáo được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  },
+  {
+    "article_id": "15106366",
+    "title": "Bloudan",
+    "response": " Bloudan là một ngôi làng Syria nằm cách Damascus 51 km về phía tây bắc, thuộc Tỉnh bang Dimashq; nó có độ cao khoảng 1500 mét.",
+    "question": "Xin giải thích Bloudan giúp tôi.",
+    "template": "Xin giải thích {title} giúp tôi."
+  },
+  {
+    "article_id": "15106366",
+    "title": "Bloudan",
+    "response": " Bloudan là một ngôi làng Syria nằm cách Damascus 51 km về phía tây bắc, thuộc Tỉnh bang Dimashq; nó có độ cao khoảng 1500 mét.",
+    "question": "Bloudan được hiểu như thế nào?",
+    "template": "{title} được hiểu như thế nào?"
+  }
+]

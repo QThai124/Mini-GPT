@@ -1,2 +1,4 @@
 # Keep the original bytes of the tokenizer, manifests and benchmark artifacts.
 /outputs/**/*.json -text
+/outputs/**/*.jsonl -text
+/outputs/**/*.csv -text

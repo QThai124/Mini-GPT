@@ -1,0 +1,44 @@
+test_existing_dataset_cannot_be_retrained_in_place (test_dataset_versions.DatasetVersionTests.test_existing_dataset_cannot_be_retrained_in_place) ... train: 63 articles, 810 targets; round-trip pass
+val: 4 articles, 51 targets; round-trip pass
+test: 3 articles, 39 targets; round-trip pass
+ok
+test_loader_rejects_tokenizer_from_another_version (test_dataset_versions.DatasetVersionTests.test_loader_rejects_tokenizer_from_another_version) ... train: 63 articles, 810 targets; round-trip pass
+val: 4 articles, 51 targets; round-trip pass
+test: 3 articles, 39 targets; round-trip pass
+ok
+test_only_train_reaches_tokenizer_and_loader_uses_selected_manifest (test_dataset_versions.DatasetVersionTests.test_only_train_reaches_tokenizer_and_loader_uses_selected_manifest) ... train: 63 articles, 810 targets; round-trip pass
+val: 4 articles, 51 targets; round-trip pass
+test: 3 articles, 39 targets; round-trip pass
+ok
+test_wrong_split_hash_is_rejected_before_training (test_dataset_versions.DatasetVersionTests.test_wrong_split_hash_is_rejected_before_training) ... ok
+test_backward_and_small_batch_learning (test_gpt.GPTTests.test_backward_and_small_batch_learning) ... ok
+test_context_limit (test_gpt.GPTTests.test_context_limit) ... ok
+test_right_padding_does_not_change_valid_logits (test_gpt.GPTTests.test_right_padding_does_not_change_valid_logits) ... ok
+test_shape_and_causal_independence (test_gpt.GPTTests.test_shape_and_causal_independence) ... ok
+test_cannot_split_fewer_than_three_groups (test_grouped_split.GroupedSplitTests.test_cannot_split_fewer_than_three_groups) ... ok
+test_detects_original_template_leakage (test_grouped_split.GroupedSplitTests.test_detects_original_template_leakage) ... ok
+test_holdouts_receive_text_not_only_short_stubs (test_grouped_split.GroupedSplitTests.test_holdouts_receive_text_not_only_short_stubs) ... ok
+test_invalid_record_fails_before_writing (test_grouped_split.GroupedSplitTests.test_invalid_record_fails_before_writing) ... ok
+test_length_cutoff_and_missing_title_in_text (test_grouped_split.GroupedSplitTests.test_length_cutoff_and_missing_title_in_text) ... ok
+test_restores_original_order_from_verified_v1_splits (test_grouped_split.GroupedSplitTests.test_restores_original_order_from_verified_v1_splits) ... ok
+test_seed_and_input_order_are_reproducible (test_grouped_split.GroupedSplitTests.test_seed_and_input_order_are_reproducible) ... ok
+test_three_groups_stay_nonempty_even_when_unbalanced (test_grouped_split.GroupedSplitTests.test_three_groups_stay_nonempty_even_when_unbalanced) ... ok
+test_unicode_and_whitespace_match_the_same_template (test_grouped_split.GroupedSplitTests.test_unicode_and_whitespace_match_the_same_template) ... ok
+test_whole_groups_and_every_article_are_preserved (test_grouped_split.GroupedSplitTests.test_whole_groups_and_every_article_are_preserved) ... ok
+test_write_checksums_deduplication_and_no_overwrite (test_grouped_split.GroupedSplitTests.test_write_checksums_deduplication_and_no_overwrite) ... ok
+test_batch_contract_and_independent_windows (test_lstm.LSTMTests.test_batch_contract_and_independent_windows) ... ok
+test_loss_ignores_padded_targets_and_can_decrease (test_lstm.LSTMTests.test_loss_ignores_padded_targets_and_can_decrease) ... ok
+test_repository_configs_and_checkpoint_roundtrip (test_model_handoff.ModelHandoffTests.test_repository_configs_and_checkpoint_roundtrip) ... ok
+test_comparability_guards (test_result_summary.ResultSummaryTests.test_comparability_guards) ... ok
+test_generation_stops_at_eos_and_masks_bos_pad (test_training.SamplingTests.test_generation_stops_at_eos_and_masks_bos_pad) ... ok
+test_nucleus_keeps_first_token_crossing_threshold (test_training.SamplingTests.test_nucleus_keeps_first_token_crossing_threshold) ... ok
+test_sampling_is_reproducible_without_consuming_global_rng (test_training.SamplingTests.test_sampling_is_reproducible_without_consuming_global_rng) ... ok
+test_accumulation_matches_combined_batch_with_partial_microbatch (test_training.TrainingTests.test_accumulation_matches_combined_batch_with_partial_microbatch) ... ok
+test_loss_ignores_padding_and_evaluation_weights_tokens (test_training.TrainingTests.test_loss_ignores_padding_and_evaluation_weights_tokens) ... ok
+test_resume_matches_uninterrupted_training_with_dropout (test_training.TrainingTests.test_resume_matches_uninterrupted_training_with_dropout) ... ok
+test_resume_refuses_different_provenance (test_training.TrainingTests.test_resume_refuses_different_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.417s
+
+OK

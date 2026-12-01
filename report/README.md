@@ -1,0 +1,9 @@
+# Dựng báo cáo
+
+Nguồn `mini-gpt.tex`, XeLaTeX, Times New Roman/Arial/Consolas. Style ACL và BibTeX lấy từ https://github.com/acl-org/acl-style-files (16/11/2026); giữ nguyên chú thích và nguồn gốc. Dùng chế độ `final` không ẩn danh theo đề môn học; không tuyên bố đây là bài được ACL chấp nhận.
+
+Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. Bảng `results-table.tex` tái tạo bằng `python -m scripts.reproduce_course_tables --output outputs/course-tables-new` từ gốc repo, rồi chép bảng đã kiểm vào report; hình lấy từ kết quả thật. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng.
+
+Không thay số thủ công để làm đẹp kết quả. Khi cập nhật run phải chạy lại kiểm tra/summarizer và dựng lại bảng/hình. Nguồn tham khảo chính được ghi trong `references.bib`.
+
+Bản kỹ thuật ngày 29/11 gồm scaling/validation ba seed, khảo sát cân bằng 432 mẫu, phân tích thiên lệch corpus và chấm lại validation năm bundle. Biểu đồ mới ở `outputs/course-training-analysis-20261129-r2`, tái tạo theo `docs/COURSE_TECHNICAL.md`. Báo cáo 8 trang tổng cộng; nội dung chính kết thúc trang 6, phần sau gồm giới hạn, đóng góp, tài liệu tham khảo và phụ lục.

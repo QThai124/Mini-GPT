@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "python_executable": "python",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.5.4",
+  "tokenizers": "0.23.3",
+  "cuda_runtime": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "capability": [
+    12,
+    0
+  ],
+  "bf16": true,
+  "gpu_total_bytes": 34190458880,
+  "policy": {
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "threads": 2
+  },
+  "source": {
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f"
+  },
+  "launcher_sha256": "02d2ed77bdc3aa6d85b593796411cc5c38403162f111dc3f25db8e71b3e69467",
+  "dependencies_note": "Own tokenizers; existing CUDA runtime read-only through shared-cuda-runtime.pth. Do not change source environment during runs."
+}

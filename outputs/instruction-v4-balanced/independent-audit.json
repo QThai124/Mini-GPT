@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "manifest_sha256": "4806781799bc6e2e661f5f4d9351a31cebce329c60bd740eb9fc2ff8eb9f88e4",
+  "split_articles": {
+    "train": 11908,
+    "val": 621,
+    "test": 571
+  },
+  "split_article_and_definition_groups_disjoint": true,
+  "contexts_only_from_same_split": true,
+  "old_holdout_id_intersection": 0,
+  "val_test_previous_train_id_intersection": 0,
+  "known_question_exact_training_prompt_matches": 0,
+  "known_val_test_entity_overlap": 0,
+  "limitations": "Known facts deliberately occur in training. ID and normalized-tail checks do not establish semantic independence."
+}

@@ -1,0 +1,128 @@
+{
+  "raw": "runs\\quality-v5e8-natural-review\\extra\\phase1-last-probe13.json",
+  "raw_sha256": "7152c6d4a9e0b2e86732452d72b58e722d5388c8c9052de533ee9586fdaf1455",
+  "checkpoint_sha256": "7fe8c31119575c3485c8fd5b7daacf304b4c7e3a1a74c499919e29f120fee4f8",
+  "reports": {
+    "all": {
+      "pairs": 144,
+      "original_exact": 89,
+      "seen_form0_exact": 108,
+      "both_exact": 89,
+      "changed_prediction": 21,
+      "improved_ids": [
+        "val:composition:906",
+        "val:composition:909",
+        "val:composition:908",
+        "val:composition:911",
+        "val:composition:1086",
+        "val:composition:1089",
+        "val:composition:882",
+        "val:composition:885",
+        "val:composition:787",
+        "val:composition:786",
+        "val:composition:789",
+        "val:composition:954",
+        "val:composition:957",
+        "val:composition:1134",
+        "val:composition:1137",
+        "val:composition:784",
+        "val:composition:783",
+        "val:composition:924",
+        "val:composition:927"
+      ],
+      "regressed_ids": []
+    },
+    "project_compositional_transfer_e8/recipient": {
+      "pairs": 16,
+      "original_exact": 13,
+      "seen_form0_exact": 15,
+      "both_exact": 13,
+      "changed_prediction": 3,
+      "improved_ids": [
+        "val:composition:787",
+        "val:composition:784"
+      ],
+      "regressed_ids": []
+    },
+    "project_compositional_transfer_e8/giver": {
+      "pairs": 16,
+      "original_exact": 0,
+      "seen_form0_exact": 15,
+      "both_exact": 0,
+      "changed_prediction": 16,
+      "improved_ids": [
+        "val:composition:906",
+        "val:composition:909",
+        "val:composition:1086",
+        "val:composition:1089",
+        "val:composition:882",
+        "val:composition:885",
+        "val:composition:786",
+        "val:composition:789",
+        "val:composition:954",
+        "val:composition:957",
+        "val:composition:1134",
+        "val:composition:1137",
+        "val:composition:783",
+        "val:composition:924",
+        "val:composition:927"
+      ],
+      "regressed_ids": []
+    },
+    "project_compositional_transfer_e8/observer": {
+      "pairs": 16,
+      "original_exact": 12,
+      "seen_form0_exact": 14,
+      "both_exact": 12,
+      "changed_prediction": 2,
+      "improved_ids": [
+        "val:composition:908",
+        "val:composition:911"
+      ],
+      "regressed_ids": []
+    },
+    "project_compositional_policy_e8/forbidden": {
+      "pairs": 16,
+      "original_exact": 16,
+      "seen_form0_exact": 16,
+      "both_exact": 16,
+      "changed_prediction": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    },
+    "project_compositional_policy_e8/permitted": {
+      "pairs": 16,
+      "original_exact": 16,
+      "seen_form0_exact": 16,
+      "both_exact": 16,
+      "changed_prediction": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    },
+    "project_compositional_policy_e8/allowed": {
+      "pairs": 32,
+      "original_exact": 16,
+      "seen_form0_exact": 16,
+      "both_exact": 16,
+      "changed_prediction": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    },
+    "project_compositional_policy_e8/violation": {
+      "pairs": 32,
+      "original_exact": 16,
+      "seen_form0_exact": 16,
+      "both_exact": 16,
+      "changed_prediction": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    }
+  },
+  "test_opened": false,
+  "limitations": [
+    "Selected 16 existing dev groups after inspecting E8 phase1 failures; not blind/general accuracy.",
+    "Train form0 intentionally shared; gain isolates template sensitivity, not new unseen-question competence.",
+    "Exact normalized comparison can reject valid paraphrases; retain all raw outputs.",
+    "288 outputs but only 144 paired facts; groups and counterfactuals correlated."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "status": "verified_completed_phases",
+  "studies": [
+    {
+      "root": "runs/quality-v5e3",
+      "source_sha256": "b235e8da4310a25aa4ffba830ef1b5a83396f93291d276a941c51047f2565678",
+      "manifest_sha256": "5eed10e5eea63cad26c3dcbf3399d9e29735d89957654a1011cd60050820190e",
+      "completed_phases": [
+        {
+          "folder": "runs/quality-v5e3/phase-1",
+          "epochs": 3,
+          "steps": 18816,
+          "answer_targets": 10977609,
+          "seconds": 1180.807629977,
+          "checkpoints": {
+            "best": {
+              "sha256": "b1f6dbb57333822bd1f6b6e462689b9fd114a73804a0ab37e35b0a543d68354d",
+              "parent_sha256": "cc7083a048d4091373cfa74f73dd3ba9283b212941dd46dd61bb2586f123a732",
+              "step": 16000,
+              "answer_targets": 9331533
+            },
+            "last": {
+              "sha256": "2e0a4b1840228dba299b8e7275a93d6e27e0027b628ceb166cc609af50a0695d",
+              "parent_sha256": "cc7083a048d4091373cfa74f73dd3ba9283b212941dd46dd61bb2586f123a732",
+              "step": 18816,
+              "answer_targets": 10977609
+            }
+          }
+        },
+        {
+          "folder": "runs/quality-v5e3/phase-2",
+          "epochs": 3,
+          "steps": 18816,
+          "answer_targets": 10977609,
+          "seconds": 1176.3612489320003,
+          "checkpoints": {
+            "best": {
+              "sha256": "c6c70dc5f67e0901fea8b8004a33d42a3f71ccc0325f5225e70848db17a1dce2",
+              "parent_sha256": "2e0a4b1840228dba299b8e7275a93d6e27e0027b628ceb166cc609af50a0695d",
+              "step": 18500,
+              "answer_targets": 10794360
+            },
+            "last": {
+              "sha256": "5422443692f0daac7c4ca495c8cb5abf7b4b2f7b3f02f564d9c61a01091ee736",
+              "parent_sha256": "2e0a4b1840228dba299b8e7275a93d6e27e0027b628ceb166cc609af50a0695d",
+              "step": 18816,
+              "answer_targets": 10977609
+            }
+          }
+        },
+        {
+          "folder": "runs/quality-v5e3/phase-3",
+          "epochs": 3,
+          "steps": 18816,
+          "answer_targets": 10977609,
+          "seconds": 1484.9960435229996,
+          "checkpoints": {
+            "best": {
+              "sha256": "1c8f3655cf2f2b06396e3621609fd77a8e02ca4f0bd4e3f56f970fa80027e978",
+              "parent_sha256": "5422443692f0daac7c4ca495c8cb5abf7b4b2f7b3f02f564d9c61a01091ee736",
+              "step": 8000,
+              "answer_targets": 4666267
+            },
+            "last": {
+              "sha256": "c6258fe668a819c3568da7779b229c2558a57a1674563f14f7e51b337b79a2b3",
+              "parent_sha256": "5422443692f0daac7c4ca495c8cb5abf7b4b2f7b3f02f564d9c61a01091ee736",
+              "step": 18816,
+              "answer_targets": 10977609
+            }
+          }
+        }
+      ],
+      "incomplete_phases": [],
+      "planned_phases": 3,
+      "actual_completed_phases": 3,
+      "actual_completed_answer_targets": 32932827,
+      "pilot": {
+        "model_bitwise_equal": true,
+        "optimizer_bitwise_equal": true,
+        "train_metrics_equal": true,
+        "validation_equal": true
+      }
+    }
+  ],
+  "scope": "Checks full completed phases, not unfinished/planned work. Does not open model test results, certify factual quality or audit pre-v5 training."
+}

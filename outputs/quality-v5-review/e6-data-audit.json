@@ -1,0 +1,48 @@
+{
+  "status": "verified",
+  "manifest_sha256": "bc876232f3e736230776af53bece4676155a2146609b7874d65c895c5db455b2",
+  "natural_article_counts": {
+    "train": 11434,
+    "val": 76,
+    "test": 73
+  },
+  "source_counts": {
+    "Wikipedia 20231101.vi natural continuation replay": 40000,
+    "project_fictional_name_calibration": 5000,
+    "project_schedule_evidence": 12000,
+    "project_synthetic_variable_evidence": 12000,
+    "project_counterfactual_symbol_binding": 12000,
+    "project_entity_disjoint_copy": 12000,
+    "project_verified_narrative": 12000,
+    "project_counterfactual_roles": 12000,
+    "project_verified_arithmetic": 12000,
+    "project_verified_word_problem_ellipsis": 8172,
+    "project_random_symbol_copy": 10000,
+    "project_verified_list_selection": 10000,
+    "project_varied_evidence_calibration": 12000,
+    "project_counterfactual_policy": 12000,
+    "project_synthetic": 10000,
+    "project_curated_relation_reading": 2500,
+    "MLQA machine-translated SQuAD TRAIN; CC BY-SA 3.0; not human-translated QA": 29957,
+    "project_curated_basic_fact_replay": 2760,
+    "Google DeepMind XQuAD vi": 19248,
+    "v4_train_replay": 27676,
+    "project_verified_word_problem": 10000,
+    "project_entity_disjoint_evidence": 12000,
+    "project_verified_grounded_summary": 3000,
+    "project_unicode_literal_copy": 12000,
+    "project_verified_text_operation": 10000,
+    "project_handwritten": 6840,
+    "project_verified_case_sensitive_copy": 6000
+  },
+  "checks": [
+    "Natural article IDs and normalized paragraphs disjoint across splits.",
+    "No punctuation-only QA labels in training.",
+    "All parent validation/test records preserved exactly apart from IDs; generation evaluation paths unchanged.",
+    "New raw prefixes and suffixes fit256tokens without truncation."
+  ],
+  "limitations": [
+    "Existing instruction source knowledge/split semantics retained; no full semantic leakage or factual audit.",
+    "Synthetic capping samples individual training rows, not an isolated causal ablation."
+  ]
+}

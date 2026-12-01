@@ -1,0 +1,644 @@
+{
+  "result": "runs\\quality-v5e6-review\\validation\\phase-2-best-val.json",
+  "result_sha256": "e3a9fa96ec9a93b00b9018960371c56edba6925dff3dd3387242bf7a42475c5f",
+  "checkpoint_sha256": "5d672fe4e66d14825e17133c4dba90d9d3549faab4384bce0146b063eb7a092c",
+  "contrasts": {
+    "project_counterfactual_roles/giver": {
+      "pairs": 64,
+      "both_exact": 63,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [
+        {
+          "group": "role-pair:f5b2e336ea585fa1613469b89d4e78bb4fc232a87e55ff4c9e62eb48e995d032",
+          "ids": [
+            "val:contrast:870",
+            "val:contrast:868"
+          ],
+          "predictions": [
+            "Chinh gửi một hộp kẹo",
+            "Đỗ Quốc Khoa"
+          ],
+          "references": [
+            "Chinh",
+            "Đỗ Quốc Khoa"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.984375
+    },
+    "project_counterfactual_roles/recipient": {
+      "pairs": 64,
+      "both_exact": 59,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [
+        {
+          "group": "role-pair:c5df70d8d104f95dfb2f20b7d86d0aaf284f200712d66415bcdb920eae903b12",
+          "ids": [
+            "val:contrast:769",
+            "val:contrast:771"
+          ],
+          "predictions": [
+            "Cảnh",
+            "tặng"
+          ],
+          "references": [
+            "Cảnh",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:49f135007a49efdce218ce23fc7838e72938700244f92a3cc579d4802caa589a",
+          "ids": [
+            "val:contrast:725",
+            "val:contrast:727"
+          ],
+          "predictions": [
+            "thưởng",
+            "Nhung"
+          ],
+          "references": [
+            "Chinh",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:863cca2a903092101c94b748c5e682c395275fdc774a52aaadce300939aaf2ac",
+          "ids": [
+            "val:contrast:659",
+            "val:contrast:657"
+          ],
+          "predictions": [
+            "tặng",
+            "Trần Hải Bách"
+          ],
+          "references": [
+            "Chinh",
+            "Trần Hải Bách"
+          ]
+        },
+        {
+          "group": "role-pair:1ecf94d8ef0fc852e55d306229ec2309c683b8185125b36524f762b4cceffaac",
+          "ids": [
+            "val:contrast:681",
+            "val:contrast:683"
+          ],
+          "predictions": [
+            "thưởng",
+            "Nhung"
+          ],
+          "references": [
+            "Chinh",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:61f5dc4a2f0773117815218c198a05fde3204043f5c106041e4358169da22f87",
+          "ids": [
+            "val:contrast:891",
+            "val:contrast:889"
+          ],
+          "predictions": [
+            "tặng",
+            "Phạm Minh Hồng"
+          ],
+          "references": [
+            "Chinh",
+            "Phạm Minh Hồng"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.921875
+    },
+    "project_counterfactual_symbol_binding/inverse": {
+      "pairs": 128,
+      "both_exact": 127,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [
+        {
+          "group": "symbol-binding:815eeb7c028808ea71e747c27da8b0895b2d868a160753319a0d7fcffe89fbe0",
+          "ids": [
+            "val:symbol:251",
+            "val:symbol:253"
+          ],
+          "predictions": [
+            "TDTS-392",
+            "PXF-392"
+          ],
+          "references": [
+            "TDTS-348",
+            "PXF-392"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.9921875
+    },
+    "project_counterfactual_symbol_binding/forward": {
+      "pairs": 128,
+      "both_exact": 127,
+      "same_prediction_on_opposite_facts": 1,
+      "failures": [
+        {
+          "group": "symbol-binding:ee7d749461df38a331e21d3c9b7581e44b9a6bd68adf4392512dc626bb53fcc2",
+          "ids": [
+            "val:symbol:587",
+            "val:symbol:585"
+          ],
+          "predictions": [
+            "đỏ",
+            "đỏ"
+          ],
+          "references": [
+            "đỏ",
+            "vàng"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.9921875
+    },
+    "project_counterfactual_policy/policy": {
+      "pairs": 64,
+      "both_exact": 33,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [
+        {
+          "group": "polarity-hours:65fef65e67ef96f20f4b54472b823a5657c10eee756a87053ece7cc9edb46110",
+          "ids": [
+            "val:contrast:300",
+            "val:contrast:303"
+          ],
+          "predictions": [
+            "Bảo tàng mở cửa từ 9 giờ đến 18 giờ vào thứ Ba. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:b31e06a5497142fa5a60387aed79b0c03a1b35c70e1bc71bcbe46bc9cb58a67e",
+          "ids": [
+            "val:contrast:102",
+            "val:contrast:105"
+          ],
+          "predictions": [
+            "Nhà văn hóa mở cửa từ 8 giờ đến 22 giờ vào thứ Sáu. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:18a3eb57eaad60fb81ca9bf7a3ace456b3c5763789ca856819375cde238acf56",
+          "ids": [
+            "val:contrast:132",
+            "val:contrast:135"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 9 giờ đến 16 giờ vào Chủ nhật. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b7334068617e955f987a08eb7c0db10af458ef217f79f37151f45540430c1fa",
+          "ids": [
+            "val:contrast:138",
+            "val:contrast:141"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:d1ceda6c697d6be12dacbdc1aa199fedeff0f5ae1d9eff5df9177b120cebef09",
+          "ids": [
+            "val:contrast:252",
+            "val:contrast:255"
+          ],
+          "predictions": [
+            "Không. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b88495fc1081e558efbafbce264efee943bdad57dabb7eb2b497a3d2ccc2c85",
+          "ids": [
+            "val:contrast:258",
+            "val:contrast:261"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Tư. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:c9ca89ea1562de08a4d45a516216e74dfa18ce9c79f4f6cdb8bbbc65aab4dac4",
+          "ids": [
+            "val:contrast:294",
+            "val:contrast:297"
+          ],
+          "predictions": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 18 giờ vào thứ Sáu. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:f0b510c2490ae3805c187e3295daca7e364499db3b5dd07bf027d6c8ca1b2d2d",
+          "ids": [
+            "val:contrast:372",
+            "val:contrast:375"
+          ],
+          "predictions": [
+            "Không. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:0a85cb4e38426ae0151120aa680b53fc82e2d91e007bf1ea7d1863bd641c4e31",
+          "ids": [
+            "val:contrast:156",
+            "val:contrast:159"
+          ],
+          "predictions": [
+            "Không. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:170c4fb4f630663af4b555bf92d06c3b0eae3ed0ff23633bb32cb2df5a602194",
+          "ids": [
+            "val:contrast:228",
+            "val:contrast:231"
+          ],
+          "predictions": [
+            "Bảo tàng mở cửa từ 8 giờ đến 19 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:ade211ca8fe8ebc7f73893d238a18ed4906877f67eba92c362e7786ee553f3fa",
+          "ids": [
+            "val:contrast:18",
+            "val:contrast:21"
+          ],
+          "predictions": [
+            "Khu vui chơi mở cửa từ 6 giờ đến 16 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:2bef07ccdb0ccaf44fc1f4b550c0deb462e92afb9eb461d8ea51f7d3ab67d444",
+          "ids": [
+            "val:contrast:42",
+            "val:contrast:45"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 16 giờ vào thứ Bảy. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:97c37760ee277c2be4c83d5576e9981400a3fff01cb680e5f6b90484b6f11edb",
+          "ids": [
+            "val:contrast:306",
+            "val:contrast:309"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 6 giờ đến 22 giờ vào thứ Ba. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:7204906a19baa14e639b388f448bacc36cfa0f48b560a83803b8f5f499fbe2ab",
+          "ids": [
+            "val:contrast:342",
+            "val:contrast:345"
+          ],
+          "predictions": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:af495adf772b2b78fb4436e9bfd8aec707956f0ee5466b9ef217a5526c02b730",
+          "ids": [
+            "val:contrast:36",
+            "val:contrast:39"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Ba. Khách được phép mang nước vào.",
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Ba. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:488fe97dc558dd65f14e1d93dc7a73459ab5932252d0bf80fd8973d78c50ed71",
+          "ids": [
+            "val:contrast:126",
+            "val:contrast:129"
+          ],
+          "predictions": [
+            "Bảo tàng mở cửa từ 6 giờ đến 18 giờ vào thứ Ba. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:916b1698eb9183aede490f13d50452401905365c8403d5530ffde617be9ba9e1",
+          "ids": [
+            "val:contrast:330",
+            "val:contrast:333"
+          ],
+          "predictions": [
+            "Phòng đọc mở cửa từ 8 giờ đến 16 giờ vào thứ Hai. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:5801151c218a022c109ee6a7a20c9c0c50b7ecf2b0ffa45c26fd42eaae29bab6",
+          "ids": [
+            "val:contrast:150",
+            "val:contrast:153"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 21 giờ vào thứ Sáu. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:916ae23b42ded07293112daf4fdb3f1d4e74dcb0fab18fad4455793040e3a47e",
+          "ids": [
+            "val:contrast:162",
+            "val:contrast:165"
+          ],
+          "predictions": [
+            "Nhà văn hóa mở cửa từ 8 giờ đến 20 giờ vào Chủ nhật. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:138c01721aced2936abdc88a6521786506b13091d4b5861b42c6cda6e3e6f5a9",
+          "ids": [
+            "val:contrast:180",
+            "val:contrast:183"
+          ],
+          "predictions": [
+            "Không. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:a363caf08e2050878b392a2d97cf7f508e20761592954164c5f22c882f00e4c8",
+          "ids": [
+            "val:contrast:210",
+            "val:contrast:213"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách được phép mang đồ ăn vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:88ab3b6369820b60609a1601478511ea320041fed208702c0addf4970b2d6390",
+          "ids": [
+            "val:contrast:240",
+            "val:contrast:243"
+          ],
+          "predictions": [
+            "Không. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:497702200b74d84c750527a43a7c7b850ad2263acf802766559fc23640f3b1fd",
+          "ids": [
+            "val:contrast:72",
+            "val:contrast:75"
+          ],
+          "predictions": [
+            "Không. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:0104534d9f970037b123326870203b318a18f82a74ef418a7a36a88c73bc527d",
+          "ids": [
+            "val:contrast:96",
+            "val:contrast:99"
+          ],
+          "predictions": [
+            "Không. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:61a16c448e74b2813bf0e0aea28fbdafd36400f9491b8bb9f37c36363ca1f752",
+          "ids": [
+            "val:contrast:204",
+            "val:contrast:207"
+          ],
+          "predictions": [
+            "Nhà triển lãm mở cửa từ 11 giờ đến 18 giờ vào thứ Hai. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:018aba4e29e3895134c5e036c85ad6b49f4f1e8bc968e130151b277b7cc70420",
+          "ids": [
+            "val:contrast:360",
+            "val:contrast:363"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Tư. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:13e6d02a137035501791381d32ee38feae37531ab140879c56f3af8defc10834",
+          "ids": [
+            "val:contrast:168",
+            "val:contrast:171"
+          ],
+          "predictions": [
+            "Phòng học mở cửa từ 10 giờ đến 19 giờ vào thứ Năm. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:5b885a1a002f134919cf4280fc7bbe2759764208161f97865c4c7b8cf2c7254f",
+          "ids": [
+            "val:contrast:288",
+            "val:contrast:291"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 22 giờ vào thứ Hai. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:5320ba57f291448e11c3bb46c357483649ce8094ddd6549c1e27b90e985cc10e",
+          "ids": [
+            "val:contrast:24",
+            "val:contrast:27"
+          ],
+          "predictions": [
+            "Không. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:45274143a1b61533a4da9f2d61b6272d44243e1034d750e0b3d7cd4f3970be06",
+          "ids": [
+            "val:contrast:192",
+            "val:contrast:195"
+          ],
+          "predictions": [
+            "Không. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:331d86bfa3147f50c5cb795def6a59b0394ecff84220381b3ea695431aef2873",
+          "ids": [
+            "val:contrast:336",
+            "val:contrast:339"
+          ],
+          "predictions": [
+            "Không. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        }
+      ],
+      "both_exact_rate": 0.515625
+    },
+    "project_counterfactual_policy/summary": {
+      "pairs": 64,
+      "both_exact": 64,
+      "same_prediction_on_opposite_facts": 0,
+      "failures": [],
+      "both_exact_rate": 1.0
+    }
+  },
+  "limitations": [
+    "Both-exact accepts only case/whitespace/terminal sentence punctuation differences except copy, which preserves all internal characters; valid paraphrases may fail.",
+    "This synthetic paired probe is not factual accuracy or a general confidence measure.",
+    "All failures are retained; inspect paraphrases and polarity directly."
+  ]
+}

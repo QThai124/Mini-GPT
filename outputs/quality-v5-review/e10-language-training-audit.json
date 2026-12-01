@@ -1,0 +1,49 @@
+{
+  "status": "verified",
+  "phases": [
+    {
+      "phase": 1,
+      "steps": 7755,
+      "targets": 117653982,
+      "elapsed_seconds": 356.48223796499997,
+      "peak_vram_bytes": 4998519808,
+      "initialization_sha256": "fc04b0e417fbd57b449acdeb816581ea159ae1c20ffa05c4faadf195eadd8fc0"
+    },
+    {
+      "phase": 2,
+      "steps": 7755,
+      "targets": 117653982,
+      "elapsed_seconds": 356.38242771299997,
+      "peak_vram_bytes": 4998519808,
+      "initialization_sha256": "66039c6fd98637c0a0bc471b9e1e3be79244121a7b600254a5cf12e0f8bccf04"
+    },
+    {
+      "phase": 3,
+      "steps": 7755,
+      "targets": 117653982,
+      "elapsed_seconds": 350.97985017899987,
+      "peak_vram_bytes": 4998519808,
+      "initialization_sha256": "e75b1fb86978a782ae2202db018fd9d66f8149f4049a8d0e8394557272c7f338"
+    },
+    {
+      "phase": 4,
+      "steps": 7755,
+      "targets": 117653982,
+      "elapsed_seconds": 356.43974142199977,
+      "peak_vram_bytes": 4998519808,
+      "initialization_sha256": "2f221aa40e5a6b7153663ca0f76848eb732a9ddb51385613f58123597f0b46e1"
+    }
+  ],
+  "total_full_training_targets": 470615928,
+  "pilot_targets_separate": true,
+  "source_sha256": "fdd0a197f149770468b1467fc39e75f020404131547f46490cca4ef1e8e63401",
+  "selected": {
+    "label": "phase-4-best",
+    "checkpoint": "runs/quality-v5e10-language/phase-4/best.pt",
+    "sha256": "85966de2168f270fa3cf890ae0ae2a627517799d8c4ae1b3a1bc189718baabc3",
+    "mean_nll": 3.1869907294670483,
+    "perplexity": 24.21544685833415,
+    "evaluation": "runs/quality-v5e10-language/phase-4-best-val.json"
+  },
+  "test_opened": false
+}

@@ -1,0 +1,7 @@
+{
+  "stage": "completed",
+  "time": "2026-11-16T06:28:30.946221+00:00",
+  "selected": "phase-6-last",
+  "stop_reason": "validation_score_gain_below_0.005",
+  "validation_promotion_passed": true
+}

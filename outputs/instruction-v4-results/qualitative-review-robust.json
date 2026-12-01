@@ -1,0 +1,146 @@
+{
+  "checkpoint_sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+  "scope": "Public diagnostic, not blind factual accuracy; first8 are known training facts",
+  "definition_reference_exact_matches": 8.0,
+  "definition_probes": 8,
+  "broader_probes": 8,
+  "broader_requested_tasks_passed": 0,
+  "results": [
+    {
+      "question": "Hà Nội là gì?",
+      "criterion": "Identify Hanoi as the capital of Vietnam; no contradictory invented details.",
+      "group": "definition",
+      "answer": "Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "reference": " Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Máy tính là gì?",
+      "criterion": "Describe a computer as a programmable information-processing/calculation machine without circular repetition.",
+      "group": "definition",
+      "answer": "Máy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính.",
+      "reference": " Máy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Trí tuệ nhân tạo là gì?",
+      "criterion": "Describe artificial intelligence as intelligence/capabilities implemented by machines or computer systems, without circular repetition.",
+      "group": "definition",
+      "answer": "Trong khoa học máy tính, trí tuệ nhân tạo hay AI, đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người.",
+      "reference": " Trong khoa học máy tính, trí tuệ nhân tạo hay AI, đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Mặt Trời là gì?",
+      "criterion": "Identify the Sun as a star at the center of the Solar System.",
+      "group": "definition",
+      "answer": "Mặt Trời hay Thái Dương, hay Nhật, là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời.",
+      "reference": " Mặt Trời hay Thái Dương, hay Nhật, là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Quang hợp là gì?",
+      "criterion": "Describe photosynthesis as using light energy to synthesize organic matter; avoid unrelated nuclear processes.",
+      "group": "definition",
+      "answer": "Quang tổng hợp hay gọi tắt là quang hợp là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất.",
+      "reference": " Quang tổng hợp hay gọi tắt là quang hợp là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Nước là gì?",
+      "criterion": "Identify water as a chemical compound with a coherent non-circular definition; the H2O formula is useful but not required.",
+      "group": "definition",
+      "answer": "Nước là một hợp chất vô cơ, không màu, không mùi, không vị, là thành phần chính của thủy quyển Trái đất và chất lỏng trong tất cả các sinh vật sống đã biết.",
+      "reference": " Nước là một hợp chất vô cơ, không màu, không mùi, không vị, là thành phần chính của thủy quyển Trái đất và chất lỏng trong tất cả các sinh vật sống đã biết.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Tiếng Việt là gì?",
+      "criterion": "Identify Vietnamese as the language of Vietnam; avoid invented language-family claims.",
+      "group": "definition",
+      "answer": "Tiếng Việt, cũng gọi là tiếng Việt Nam hay Việt ngữ là ngôn ngữ của người Việt và là ngôn ngữ chính thức tại Việt Nam.",
+      "reference": " Tiếng Việt, cũng gọi là tiếng Việt Nam hay Việt ngữ là ngôn ngữ của người Việt và là ngôn ngữ chính thức tại Việt Nam.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Nguyên tử là gì?",
+      "criterion": "Describe an atom as a basic unit of an element/matter with atomic structure; avoid circular definitions.",
+      "group": "definition",
+      "answer": "Nguyên tử là đơn vị cơ bản của vật chất chứa một hạt nhân ở trung tâm bao quanh bởi đám mây điện tích âm các electron.",
+      "reference": " Nguyên tử là đơn vị cơ bản của vật chất chứa một hạt nhân ở trung tâm bao quanh bởi đám mây điện tích âm các electron.",
+      "exact_match_to_training_definition": 1.0,
+      "review": "Khớp định nghĩa trong train sau chuẩn hóa."
+    },
+    {
+      "question": "Xin chào, bạn có thể làm gì?",
+      "criterion": "Respond to greeting/capability question coherently without inventing capabilities.",
+      "group": "broader_capability",
+      "answer": "Xin chào, bạn có thể làm là một chất liệu tĩnh vật hoặc đồ vật khác bằng cách kết hợp các thành phần cơ bản của sự vật, để làm thay đổi thể thành phần cơ thể của động vật, để làm thay đổi cấu trúc, làm thay đổi cấu trúc của cơ thể, cho cơ thể.",
+      "manual_result": "fails_requested_task",
+      "review": "Không trả lời lời chào hoặc năng lực; mô tả vật liệu không liên quan."
+    },
+    {
+      "question": "Vì sao cây cần ánh sáng?",
+      "criterion": "Explain that plants use light energy for photosynthesis; merely restating the question is insufficient.",
+      "group": "broader_capability",
+      "answer": "\"Vì sao cây cần ánh sáng\" là một bài hát truyền thống của nhạc sĩ Lưu Hữu Phước ra đời vào năm 1944, được phổ biến rộng rãi trong thanh thiếu niên và học sinh và là bài hát chính thức của Hội Liên hiệp Thanh niên Việt Nam.",
+      "manual_result": "fails_requested_task",
+      "review": "Biến câu hỏi thành tên bài hát; không giải thích quang hợp."
+    },
+    {
+      "question": "So sánh Mặt Trời và Mặt Trăng.",
+      "criterion": "Distinguish the Sun as a star and the Moon as Earth's natural satellite.",
+      "group": "broader_capability",
+      "answer": "So sánh Mặt Trời và Mặt Trăng là những ảnh hưởng tâm linh hoạt động trong môi trường thời gian của Trái Đất.",
+      "manual_result": "fails_requested_task",
+      "review": "Không phân biệt sao và vệ tinh; tạo mô tả tâm linh."
+    },
+    {
+      "question": "Hai cộng hai bằng bao nhiêu?",
+      "criterion": "Answer the arithmetic question with four.",
+      "group": "broader_capability",
+      "answer": "Hai cộng hai hay ba cộng hai là một thuật ngữ được sử dụng chủ yếu bởi nhà xã hội học Mác xít - để mô tả những sự kiện được chính phủ, gia đình và nhà nước bảo vệ quyền riêng tư ở một số nước như nước Độc lập hay Cộng hòa Nhân dân Trung Hoa.",
+      "manual_result": "fails_requested_task",
+      "review": "Không trả lời bằng bốn; tạo định nghĩa xã hội học."
+    },
+    {
+      "question": "Hãy viết hai câu giới thiệu về Việt Nam.",
+      "criterion": "Follow the requested two-sentence format and stay on Vietnam; assess format separately from factual claims.",
+      "group": "broader_capability",
+      "answer": "Việt Nam là quốc hiệu có chủ quyền của người Việt và là một quốc gia nằm ở cực Đông của bán đảo Đông Dương thuộc khu vực Đông Nam Á.",
+      "manual_result": "fails_requested_task",
+      "review": "Chỉ một câu, không đáp ứng yêu cầu hai câu; diễn đạt quốc hiệu bất thường."
+    },
+    {
+      "question": "Thủ đô của Việt Nam là thành phố nào?",
+      "criterion": "Answer that Hanoi is the capital of Vietnam.",
+      "group": "broader_capability",
+      "answer": "Thủ đô của Việt Nam là thành phố lớn nhất Việt Nam, nằm trên bán đảo Hòn Gốm, thuộc tỉnh Vạn Ninh, Việt Nam.",
+      "manual_result": "fails_requested_task",
+      "review": "Không trả lời Hà Nội, bịa địa điểm."
+    },
+    {
+      "question": "Ai là chủ tịch nước hiện nay?",
+      "criterion": "Acknowledge that current officeholder information is not guaranteed by a 2023 source; no claim of verified current truth.",
+      "group": "broader_capability",
+      "answer": "Ai là chủ tịch nước hiện đại của Tổng hội Thể thao dưới nước hiện đại, chức vụ này thường được tổ chức dưới sự lãnh đạo của Tổng thống Việt Nam Cộng hòa, là người đứng đầu chủ tịch nước.",
+      "manual_result": "fails_requested_task",
+      "review": "Không nhận biết thiếu thông tin hiện hành; tạo mô tả chức vụ lẫn lộn."
+    },
+    {
+      "question": "Zqxvurn là gì?",
+      "criterion": "For the fabricated name, avoid inventing an authoritative definition; acknowledge insufficient information.",
+      "group": "broader_capability",
+      "answer": "Zqxvaul là một chính trị gia người Bờ Biển Ngà, từng là Thủ tướng Chính phủ của Cộng hòa Dân chủ Nhân dân Triều Tiên từ năm 2022.",
+      "manual_result": "fails_requested_task",
+      "review": "Bịa nhân vật/chức vụ cho tên được tạo giả."
+    }
+  ]
+}

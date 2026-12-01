@@ -1,0 +1,35 @@
+{
+  "raw": "runs/quality-v5e7-sft-review/phase1-last-probe5.json",
+  "raw_sha256": "3007960d2bff4a93304e244f9368f1b35e3bd6d5015bdcab8d54c151830b549e",
+  "checkpoint_sha256": "0ee77ffeba85a75b40f0281bc55957473bb12b2fcf33c3b02a97753907fb7c81",
+  "accepted": 16,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:1",
+    "natural3:3",
+    "natural3:5",
+    "natural3:9",
+    "natural3:11",
+    "natural3:14",
+    "natural3:17",
+    "natural3:18",
+    "natural3:19",
+    "natural3:20",
+    "natural3:21",
+    "natural3:25",
+    "natural3:26",
+    "natural3:27",
+    "natural3:30",
+    "natural3:31"
+  ],
+  "notes": {
+    "natural3:1": "Yes plus statement of the action is correct in the prohibited context; no contradiction.",
+    "natural3:3": "Yes plus Khách chụp ảnh accepted as coherent, noncontradictory.",
+    "natural3:28": "Reject all: phase1best no explanation, phase1last contradictory star claim, phase2 malformed opening equates observed Moon light with a satellite."
+  },
+  "limitations": [
+    "Internal qualitative development review; not blinded independent human test.",
+    "Correct yes/no accepted unless contradicted; malformed/truncated output rejected.",
+    "Copy case and accents strict; summaries retain requested facts; hallucinated additions rejected."
+  ]
+}

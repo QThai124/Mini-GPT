@@ -1,0 +1,116 @@
+{
+  "version": "v5-multitask-20261117",
+  "task": "answer_only_instruction",
+  "inference_task": "multitask_instruction",
+  "tokenizer": {
+    "file": "outputs/v3-expanded/tokenizer/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 512,
+    "target_ignore_index": -100
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "outputs/quality-v5/train.jsonl",
+        "sha256": "6ad4647711b12cff760c4da645db163a89f295df93d083220f840826482cdb0f",
+        "examples": 58776,
+        "expected_targets_with_eos": 746277,
+        "kinds": {
+          "missing": 9000,
+          "known": 11908,
+          "reading": 9000,
+          "arithmetic": 17212,
+          "format": 5000,
+          "real_reading": 3236,
+          "conversation": 3420
+        }
+      },
+      "val": {
+        "file": "outputs/quality-v5/val.jsonl",
+        "sha256": "e8962b29076f0ba1fcb99011b6dfa359937fba29ebd9086482b810972f0329dc",
+        "examples": 1201,
+        "expected_targets_with_eos": 8859,
+        "kinds": {
+          "arithmetic": 513,
+          "real_reading": 180,
+          "format": 128,
+          "known": 96,
+          "missing": 128,
+          "reading": 128,
+          "conversation": 28
+        }
+      },
+      "test": {
+        "file": "outputs/quality-v5/test.jsonl",
+        "sha256": "4c9c1de59b68afcc9e103ad9aca5df028c3eb149fefefa2dbc182765350775a9",
+        "examples": 1271,
+        "expected_targets_with_eos": 10472,
+        "kinds": {
+          "format": 128,
+          "arithmetic": 555,
+          "reading": 128,
+          "real_reading": 176,
+          "known": 128,
+          "missing": 128,
+          "conversation": 28
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "val": {
+      "file": "outputs/quality-v5/evaluation-val.json",
+      "sha256": "ebc32548ba5b5489e2ff60bca49db409d25b789703c5cd6a7a7dffa764109159",
+      "examples": 816
+    },
+    "test": {
+      "file": "outputs/quality-v5/evaluation-test.json",
+      "sha256": "b4440063b5267fb7b75ada5b0904eaf31ac1db9d410b8891dcce111f78f4bfeb",
+      "examples": 844
+    }
+  },
+  "skipped_full_examples": {
+    "train:real_reading": 20,
+    "val:real_reading": 4,
+    "test:real_reading": 16
+  },
+  "sources": {
+    "xquad_sha256": "f619a1eb11fb42d3ab0834259e488a65f585447ef6154437bfb7199d85161a04",
+    "curated_sha256": "a8a0e9062e217deff83411ea161336e20f8b6602af565fa24749c5a0d197aa49",
+    "replay_manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e"
+  },
+  "design": {
+    "seed": 7301,
+    "xquad_split": "32/8/8 whole articles, hash-sorted titles; custom training split, NOT standard zero-shot benchmark",
+    "train_context": 512,
+    "no_answer_centered_crop": true,
+    "retrieval": false,
+    "gates": {
+      "reading_exact_match": 0.9,
+      "arithmetic_exact_match": 0.95,
+      "missing_exact_match": 0.9,
+      "format_exact_match": 0.9
+    },
+    "selection": "Mean of reading/missing/arithmetic/format EM, real_reading F1, conversation F1, known F1; report each, no pooled accuracy",
+    "test_policy": "Evaluate only after checkpoint selection lock; v4 known suite is legacy regression",
+    "limitations": [
+      "Synthetic skill tests do not establish general conversation quality",
+      "Conversation tests are held-out wordings of taught intents",
+      "XQuAD article split does not rule out fact overlap with old Wikipedia pretraining"
+    ]
+  }
+}

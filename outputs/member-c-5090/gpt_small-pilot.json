@@ -1,0 +1,68 @@
+{
+  "purpose": "cuda_pilot_not_final_benchmark",
+  "cudnn_enabled": true,
+  "steps": 20,
+  "tokens_seen": 75410,
+  "model_bitwise_equal": true,
+  "optimizer_bitwise_equal": true,
+  "train_metrics_equal": true,
+  "max_parameter_absolute_difference": 0.0,
+  "peak_vram_bytes": 687397888,
+  "continuous_elapsed_seconds": 1.0305192089999764,
+  "continuous_tokens_per_second": 73176.68915762837,
+  "first_train_nll": 9.15406507266465,
+  "last_train_nll": 8.675082672977306,
+  "source": {
+    "data_version": "v2-grouped",
+    "manifest_path": "outputs/v2-grouped/manifest.json",
+    "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+      "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+      "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    },
+    "context_length": 128,
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+    "purpose": "experiment"
+  },
+  "launcher_sha256": "02d2ed77bdc3aa6d85b593796411cc5c38403162f111dc3f25db8e71b3e69467",
+  "validation": {
+    "model": "gpt",
+    "model_config": {
+      "model_type": "gpt",
+      "vocab_size": 8192,
+      "context_length": 128,
+      "n_layer": 4,
+      "n_head": 6,
+      "n_embd": 384,
+      "dropout": 0.1,
+      "pad_token_id": 2
+    },
+    "parameters": 13439232,
+    "split": "val",
+    "checkpoint_sha256": "de668fefce3e57e6291a3097319657ac1243610f114c8989f8385af21d6ed0d7",
+    "step": 20,
+    "seed": 42,
+    "data_version": "v2-grouped",
+    "manifest_path": "outputs/v2-grouped/manifest.json",
+    "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+      "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+      "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    },
+    "context_length": 128,
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+    "purpose": "experiment",
+    "sum_nll": 1031954.5968017578,
+    "n_scored_tokens": 119909,
+    "mean_nll": 8.606147968891058,
+    "perplexity": 5465.156127882632
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "created": "2026-11-16T05:57:25.578700+00:00",
+  "reason": "Continue while validation improves, instead of stopping at an arbitrary epoch ceiling",
+  "original_design": {
+    "created": "2026-11-16T05:42:44.292220+00:00",
+    "source": {
+      "commit": null,
+      "dirty": true,
+      "source_sha256": "d863757ae4824ab4ad8799a135a839aa99dcad8c5603be57ca10565f978e7255"
+    },
+    "manifest_path": "outputs/instruction-v4-diverse/manifest.json",
+    "manifest_sha256": "6d1a435422f94aad3e8229d92c61bf35afbf3042d9b1abd31928f354f06bfee5",
+    "initialization_checkpoint_sha256": "4d52594a368f2a7ae337b11eb00c92c4e27fe1da903f9fdde5f46d8dd56af667",
+    "baseline_checkpoint_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+    "initial_learning_rates": [
+      0.0001
+    ],
+    "epochs_per_run": 4,
+    "continuation_learning_rates": [
+      5e-05,
+      2e-05,
+      1e-05
+    ],
+    "stop_absolute_validation_score_gain_below": 0.005,
+    "selection": "Mean of known-fact held-out-question F1 and held-out-article reading F1; evaluate best-NLL and last checkpoints",
+    "promotion": "Known-fact F1 improves >=0.02 over v3 and reading F1 does not regress >0.005",
+    "test_policy": "Do not generate test until final checkpoint hashes are locked; baseline and final only",
+    "limits": "Template-derived definitions; lexical overlap is not factual accuracy. Known facts are in training."
+  },
+  "supervisor_sha256": "6c5088ff4e4858e49ea94d3dcbd057cdfe39121b831f3af8780d8f9d485bd694",
+  "remaining_original_phases": [
+    {
+      "phase": 3,
+      "epochs": 4,
+      "lr": 2e-05
+    },
+    {
+      "phase": 4,
+      "epochs": 4,
+      "lr": 1e-05
+    }
+  ],
+  "extra_phases_if_still_improving": [
+    {
+      "phase": 5,
+      "epochs": 8,
+      "lr": 3e-05
+    },
+    {
+      "phase": 6,
+      "epochs": 8,
+      "lr": 2e-05
+    },
+    {
+      "phase": 7,
+      "epochs": 8,
+      "lr": 1e-05
+    }
+  ],
+  "stop_absolute_validation_score_gain_below": 0.005,
+  "test_opened": false,
+  "source_sha256": "d863757ae4824ab4ad8799a135a839aa99dcad8c5603be57ca10565f978e7255",
+  "scope": "Validation amendment before test; unchanged data, selection metric and decoding"
+}
