@@ -2,6 +2,8 @@
 
 Bản mở rộng ngày 02/12/2026 có 99.999.991 token train, dùng tokenizer gốc và val/test v3. Chạy `python -m data.restore_diverse_vi` từ thư mục gốc để khôi phục. [Nguồn, kiểm tra và cách tích hợp bản mới](docs/data/DIVERSE_VI_100M.md)
 
+[Tải ZIP dữ liệu](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip), giải nén vào gốc repo rồi chạy lệnh khôi phục. ZIP đã được tải lại và xác minh SHA-256.
+
 Các số liệu v1 bên dưới là hồ sơ baseline lịch sử.
 
 Lô văn kể đã đọc riêng gồm 25 ứng viên, nhận 12 truyện với 6.060 target, giữ chờ 4 và loại 9. Có raw, ghi công, quyết định từng truyện và kiểm họ bài. [Hồ sơ lô văn kể](datasets/reviewed-narrative-20261202/README.md)

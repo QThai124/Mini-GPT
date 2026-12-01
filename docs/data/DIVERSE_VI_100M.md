@@ -4,6 +4,8 @@ Bản train ngày 02/12/2026 có **99.999.991 token đích** trong **410.888 đo
 
 ## Khôi phục trên nhánh manhnguyen
 
+[Tải ZIP dữ liệu](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip) từ [bản phát hành](https://github.com/QThai124/Mini-GPT/releases/tag/data-manhnguyen-20261202). Link tải dùng quyền truy cập của repo. ZIP đã được tải lại qua GitHub và xác minh SHA-256.
+
 Gói `mini-gpt-manhnguyen-data-100m.zip` chứa các phần nén của dữ liệu. Repo lưu `distribution.json` và mã khôi phục; hash ZIP nằm trong [archive-100m.json](archive-100m.json). Giải nén ZIP vào thư mục gốc repo trước khi chạy lệnh khôi phục. Các phần nén được đặt vào `datasets/diverse-vi-100m/`.
 
 ```powershell
