@@ -1,4 +1,9 @@
 /.venv/
+/artifacts/
+/dist/
+/tmp/
+/outputs/diverse-vi-100m/
+/datasets/diverse-vi-100m/*.gz
 __pycache__/
 *.py[cod]
 /outputs/**/*.zip

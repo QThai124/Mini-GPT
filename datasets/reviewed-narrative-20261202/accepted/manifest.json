@@ -1,0 +1,49 @@
+{
+  "version": "reviewed-narrative-20261202",
+  "tokenizer": {
+    "file": "datasets/reviewed-narrative-20261202/accepted/tokenizer.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    }
+  },
+  "batch_contract": {
+    "context_length": 256,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "datasets/reviewed-narrative-20261202/accepted/train.jsonl",
+        "sha256": "a6afd07ee8a1dabd898e8cff0c2073198249750e004ecd46b8fa25621aaa59f0",
+        "articles": 12,
+        "expected_targets_with_eos": 6060
+      },
+      "val": {
+        "file": "outputs/diverse-vi-100m/splits/val.jsonl",
+        "sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+        "articles": 458,
+        "text_bytes_utf8": 2886097,
+        "expected_targets_with_eos": 644994
+      },
+      "test": {
+        "file": "outputs/diverse-vi-100m/splits/test.jsonl",
+        "sha256": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+        "articles": 489,
+        "text_bytes_utf8": 3303393,
+        "expected_targets_with_eos": 749144
+      }
+    }
+  },
+  "base_manifest_sha256": "3b0d4e202b19560c6be5097bd81b5ccdeb482f5c6017c996e7aca5b2e98b4235",
+  "sources_sha256": "daa7e19da09ac903802c5738bb5c1d26f5d4eda95095149a6caec661467221cc",
+  "review_decisions_sha256": "2e737fb76a4944c9f055651b9c7a9f44f808f5ab28d822e71adf9562bb23e2cf",
+  "reference_audit_sha256": "917800809bd33f8164edff44a5ac08ae305f0d64e78b39cec48f12f5419b3bed",
+  "private_reference_supplied": false,
+  "group_adoption_confirmed": false,
+  "purpose": "A separately reviewed narrative lot; group chooses exposure and validates private references."
+}

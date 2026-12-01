@@ -1,0 +1,438 @@
+{
+  "review_method": "Read the complete Vietnamese body of every frozen candidate; preserve the source wording and record content decisions.",
+  "scope": "Content review of the narrative lot, with public-reference overlap checks and separate private-reference confirmation.",
+  "decisions": [
+    {
+      "id": "asp-0001",
+      "decision": "accept",
+      "family_id": "asp-tall-man-adapts-tools",
+      "characters": [
+        "anh chàng cao kều"
+      ],
+      "dialogue": false,
+      "sequence": "Đồ dùng quá ngắn/thấp; nhân vật sửa hoặc thay đồ dùng; chuyển chỗ ở.",
+      "reason": "Chủ thể nhất quán, các vấn đề và cách giải quyết nối nhau rõ. Nhận làm truyện cực ngắn có cấu trúc lặp.",
+      "quality_flags": [
+        "Kết chuyển vào rừng khá đột ngột",
+        "Cấu trúc câu lặp có chủ đích"
+      ]
+    },
+    {
+      "id": "asp-0008",
+      "decision": "reject",
+      "family_id": "asp-activity-question-book",
+      "characters": [
+        "tôi",
+        "cô ấy",
+        "anh ta"
+      ],
+      "dialogue": false,
+      "sequence": "Liệt kê các hoạt động riêng biệt rồi hỏi người đọc.",
+      "reason": "Các câu đổi chủ thể mà thiếu quan hệ sự kiện. Ngoài mục tiêu lô văn kể liền mạch này.",
+      "quality_flags": [
+        "Danh sách hoạt động",
+        "Không có tuyến diễn biến"
+      ]
+    },
+    {
+      "id": "asp-0027",
+      "decision": "accept",
+      "family_id": "asp-village-water-community-decision",
+      "characters": [
+        "người kể",
+        "bố",
+        "Juma",
+        "dân làng"
+      ],
+      "dialogue": true,
+      "sequence": "Làng thiếu nước và gặp khó khăn; vòi nước cạn; họp làng; các thành viên nhận việc để giải quyết.",
+      "reason": "Có tình huống, biến cố, lời thoại phân vai và hành động chung giải quyết vấn đề.",
+      "quality_flags": [
+        "Giữ lỗi chữ vói và toi của bản nguồn"
+      ]
+    },
+    {
+      "id": "asp-0052",
+      "decision": "hold",
+      "family_id": "asp-simbegwire-stepmother-blanket",
+      "characters": [
+        "Simbegwire",
+        "bố",
+        "Anita",
+        "dì"
+      ],
+      "dialogue": true,
+      "sequence": "Mẹ mất; bố có bạn đời mới; cô bé bị đối xử tệ, bỏ đi; dì cứu; gia đình hòa giải.",
+      "reason": "Truyện có mạch rõ nhưng vật kỷ niệm bị gọi cả chăn và khăn. Giữ chờ đối chiếu bản dịch vì lỗi có thể ảnh hưởng nhận dạng đồ vật trung tâm.",
+      "quality_flags": [
+        "Chiếc chăn nhiều màu chuyển thành chiếc khăn nhiều màu",
+        "Một số lỗi chữ",
+        "Có chi tiết bạo hành gia đình"
+      ]
+    },
+    {
+      "id": "asp-0087",
+      "decision": "accept",
+      "family_id": "asp-reader-finds-own-audience",
+      "characters": [
+        "người kể",
+        "em gái",
+        "mẹ",
+        "bà",
+        "ba",
+        "ông"
+      ],
+      "dialogue": false,
+      "sequence": "Muốn đọc cho người nhà; lần lượt gặp người ngủ hoặc bận; chọn đọc cho chính mình.",
+      "reason": "Một mục tiêu xuyên đoạn và kết giải quyết mục tiêu, chủ thể tôi được giữ rõ.",
+      "quality_flags": [
+        "Câu hỏi lặp có chủ đích",
+        "Truyện cực ngắn"
+      ]
+    },
+    {
+      "id": "asp-0089",
+      "decision": "accept",
+      "family_id": "asp-khalai-day-and-orange-tree",
+      "characters": [
+        "Khalai",
+        "cây cam",
+        "cỏ",
+        "hoa",
+        "cây ở trường"
+      ],
+      "dialogue": true,
+      "sequence": "Khalai nói với cây cam; đi học và nói với cây cỏ; về nhà hỏi cam chín chưa rồi hẹn ngày mai.",
+      "reason": "Giữ Khalai làm chủ thể xuyên hành trình và quay lại mục tiêu đầu truyện. Lời thoại gắn đúng đối tượng.",
+      "quality_flags": [
+        "Câu hãy lớn lên và chúng tôi nhiều quả cam chín thiếu từ cho",
+        "Giữ lỗi hang rào",
+        "Cấu trúc cầu khiến lặp"
+      ]
+    },
+    {
+      "id": "asp-0090",
+      "decision": "reject",
+      "family_id": "asp-village-hut-description",
+      "characters": [
+        "người kể"
+      ],
+      "dialogue": false,
+      "sequence": "Mô tả cấu tạo và công dụng nhà chòi.",
+      "reason": "Phù hợp văn mô tả nhưng thiếu diễn biến và tương tác nhân vật cho mục tiêu lô này.",
+      "quality_flags": [
+        "Văn mô tả"
+      ]
+    },
+    {
+      "id": "asp-0095",
+      "decision": "hold",
+      "family_id": "asp-zama-morning-routine",
+      "characters": [
+        "Zama/người kể",
+        "em trai",
+        "mẹ",
+        "ông",
+        "dì"
+      ],
+      "dialogue": true,
+      "sequence": "Thức dậy; tự tắm, đánh răng, chào người nhà, mặc quần áo; đến lớp và chơi.",
+      "reason": "Trình tự sinh hoạt phù hợp, lời mẹ và lời tôi rõ người nói. Giữ chờ vì phát hiện chuỗi trùng chỉ mục prompt công khai; cần Trường chốt cách xử lý theo giao thức bảo vệ.",
+      "quality_flags": [
+        "Một vài cách diễn đạt dịch sát nghĩa",
+        "Mô tả thói quen"
+      ]
+    },
+    {
+      "id": "asp-0110",
+      "decision": "reject",
+      "family_id": "wangari-maathai-life-green-belt",
+      "characters": [
+        "Wangari Maathai",
+        "mẹ",
+        "anh trai",
+        "phụ nữ Kenya"
+      ],
+      "dialogue": false,
+      "sequence": "Tuổi nhỏ gần thiên nhiên; đi học và du học; về Kenya, giúp phụ nữ trồng cây; được trao Nobel; mất năm 2011.",
+      "reason": "Nội dung phù hợp văn kể nhưng trùng họ tiểu sử với widewiki-269271-0/1/2 trong tập 100 triệu, cùng các chặng đi học, du học, trở về Kenya, trồng cây và Nobel. Đã đọc đối chiếu ba đoạn; loại khỏi phần nguồn mới độc lập của lô này.",
+      "quality_flags": [
+        "Giữ lỗi thông mình, đến nổi và phụ nữa",
+        "Cần đối chiếu họ tiểu sử/sự kiện"
+      ]
+    },
+    {
+      "id": "asp-0127",
+      "decision": "reject",
+      "family_id": "asp-fun-activity-list",
+      "characters": [],
+      "dialogue": false,
+      "sequence": "Bốn cụm hoạt động.",
+      "reason": "Danh sách từ/cụm từ, thiếu câu chuyện và chủ thể cần theo dõi.",
+      "quality_flags": [
+        "Danh sách",
+        "Không có diễn biến"
+      ]
+    },
+    {
+      "id": "asp-0156",
+      "decision": "reject",
+      "family_id": "asp-hungry-crocodile-cycle",
+      "characters": [
+        "cá sấu"
+      ],
+      "dialogue": false,
+      "sequence": "Cá sấu đói, tìm và tấn công thức ăn, vui rồi lại đói.",
+      "reason": "Khung chu kỳ rất ngắn, đoạn tấn công dựa vào âm thanh/hình minh họa và thiếu đối tượng cụ thể. Giá trị cho mục tiêu giữ nhân vật/diễn biến của lô này thấp.",
+      "quality_flags": [
+        "Âm thanh Pow",
+        "Đoạn lược bỏ bằng dấu ba chấm",
+        "Chu kỳ lặp"
+      ]
+    },
+    {
+      "id": "asp-0201",
+      "decision": "accept",
+      "family_id": "asp-donkey-child-mother-reconciliation",
+      "characters": [
+        "mẹ",
+        "Lừa",
+        "cô bé",
+        "ông già"
+      ],
+      "dialogue": true,
+      "sequence": "Người phụ nữ sinh bé lừa; mẹ và con khó sống cùng nhau; Lừa bỏ đi, học với ông già; mơ thấy mẹ, trở về hòa giải.",
+      "reason": "Truyện hư cấu có quan hệ mẹ-con và tuyến thay đổi cảm xúc rõ. Giấc mơ nối hành động trở về với kết truyện.",
+      "quality_flags": [
+        "Giữ lỗi nhẩy, cùa, đến nổi, giất và chầm chầm",
+        "Ông già biến mất theo mô-típ hư cấu"
+      ]
+    },
+    {
+      "id": "asp-0210",
+      "decision": "accept",
+      "family_id": "asp-tingi-grandmother-cattle-escape",
+      "characters": [
+        "Tingi",
+        "bà",
+        "bọn lính"
+      ],
+      "dialogue": false,
+      "sequence": "Bò bị bắt; Tingi và bà trốn; bà giấu Tingi dưới lá; họ giữ im lặng rồi về nhà khi an toàn.",
+      "reason": "Các hành động nối bằng nguy hiểm và cách thoát, hai nhân vật chính được giữ nhất quán.",
+      "quality_flags": [
+        "Bối cảnh chiến tranh",
+        "Truyện rất ngắn"
+      ]
+    },
+    {
+      "id": "asp-0243",
+      "decision": "accept",
+      "family_id": "asp-odongo-apiyo-holiday-grandmother",
+      "characters": [
+        "Odongo",
+        "Apiyo",
+        "bố",
+        "bà Nyar-Kanyada",
+        "người nông dân"
+      ],
+      "dialogue": true,
+      "sequence": "Chuẩn bị và đi thăm bà; ở làng, giúp việc và đi chợ; bò gây rắc rối; hết kỳ nghỉ, trở về trường kể chuyện.",
+      "reason": "Có hành trình và các sự kiện sinh hoạt nối nhau; tên, vai trò và quan hệ bà-cháu nhất quán.",
+      "quality_flags": [
+        "Giữ lỗi với và Nyar-Kanyada, buối, gậm và tuyệt với",
+        "Vài cách nói dịch sát nghĩa"
+      ]
+    },
+    {
+      "id": "asp-0253",
+      "decision": "reject",
+      "family_id": "asp-picture-naming-book",
+      "characters": [
+        "bé gái",
+        "chim",
+        "sư tử",
+        "mèo"
+      ],
+      "dialogue": false,
+      "sequence": "Bốn câu gọi tên hình ảnh.",
+      "reason": "Các đối tượng rời nhau, thiếu diễn biến hoặc quan hệ để học nối đoạn.",
+      "quality_flags": [
+        "Danh sách hình ảnh"
+      ]
+    },
+    {
+      "id": "asp-0262",
+      "decision": "accept",
+      "family_id": "asp-magozwe-street-child-literacy",
+      "characters": [
+        "Magozwe",
+        "chú",
+        "Thomas",
+        "Cissy",
+        "những bé trai"
+      ],
+      "dialogue": true,
+      "sequence": "Mồ côi, bị chú ngược đãi; sống trên đường phố và giữ sách; dần tin Thomas; chuyển vào nơi ở, đi học và đọc được.",
+      "reason": "Giữ nhân vật và động lực học đọc xuyên nhiều đoạn; cuộc đối thoại đầu/cuối cho thấy sự thay đổi. Nhà mái xanh da trời là nơi ăn, nhà mái xanh lá cây là nơi ở mới, hai địa điểm có vai trò riêng.",
+      "quality_flags": [
+        "Giữ lỗi Naiobi, vì sau và lắm nghe",
+        "Có bạo hành và cảnh sống vô gia cư"
+      ]
+    },
+    {
+      "id": "asp-0291",
+      "decision": "accept",
+      "family_id": "asp-vusi-sisters-wedding-exchanges",
+      "characters": [
+        "Vusi",
+        "bà",
+        "hai người hái quả",
+        "thợ xây",
+        "bò",
+        "người nông dân",
+        "chị"
+      ],
+      "dialogue": true,
+      "sequence": "Mang trứng đi đám cưới; trứng vỡ đổi lấy gậy, gậy gẫy đổi cỏ, cỏ mất đổi bò; bò chạy mất; chị vui vì em đã đến.",
+      "reason": "Chuỗi đổi vật có quan hệ nhân quả và lời thoại nhắc lại đúng nguồn từng vật; kết thúc giải quyết nỗi lo của Vusi.",
+      "quality_flags": [
+        "Giữ lỗi đúng cây gậy và tối giờ ăn tối",
+        "Lời thoại tích lũy lặp có chủ đích",
+        "Bò biết nói trong truyện hư cấu"
+      ]
+    },
+    {
+      "id": "asp-0294",
+      "decision": "hold",
+      "family_id": "asp-grandmother-hidden-ripening-bananas",
+      "characters": [
+        "người cháu kể chuyện",
+        "bà",
+        "bố",
+        "mẹ"
+      ],
+      "dialogue": true,
+      "sequence": "Tò mò nơi ủ chuối; phát hiện rổ giấu trong phòng; lấy trộm tăng dần; bị gia đình gọi lại và quyết tâm dừng.",
+      "reason": "Nội dung giữ người kể và bí mật ủ chuối xuyên đoạn. Giữ chờ vì phát hiện chuỗi trùng chỉ mục prompt công khai; cần Trường xác nhận theo giao thức bảo vệ.",
+      "quality_flags": [
+        "Giữ lỗi là chuối và những quả cuối"
+      ]
+    },
+    {
+      "id": "asp-0296",
+      "decision": "accept",
+      "family_id": "asp-tom-banana-market-gender-norm",
+      "characters": [
+        "Tom",
+        "người mua",
+        "người phụ nữ"
+      ],
+      "dialogue": true,
+      "sequence": "Tom mang chuối ra chợ; bị định kiến cản việc bán; kiên trì rao; khách đầu tiên mua rồi bán hết, mua đồ và về nhà.",
+      "reason": "Một mục tiêu và một nhân vật xuyên câu chuyện, trở ngại và cách giải quyết rõ. Khác truyện người cháu lấy trộm chuối dù cùng loại quả.",
+      "quality_flags": [
+        "Giữ lỗi Tom đến số tiền thay vì đếm",
+        "Một số câu thiếu từ trong bản dịch"
+      ]
+    },
+    {
+      "id": "asp-0302",
+      "decision": "reject",
+      "family_id": "asp-fire-uses-description",
+      "characters": [],
+      "dialogue": false,
+      "sequence": "Nêu công dụng và sức mạnh của lửa.",
+      "reason": "Văn mô tả công dụng, thiếu nhân vật và chuỗi sự kiện phù hợp mục tiêu lô.",
+      "quality_flags": [
+        "Mô tả liệt kê"
+      ]
+    },
+    {
+      "id": "asp-0315",
+      "decision": "accept",
+      "family_id": "asp-sakima-song-comfort-rich-man",
+      "characters": [
+        "Sakima",
+        "em gái",
+        "bố mẹ",
+        "phú ông",
+        "con phú ông"
+      ],
+      "dialogue": true,
+      "sequence": "Sakima mù nhưng biết hát; nghe tin con phú ông mất tích; tới hát để an ủi; con được tìm thấy, phú ông giúp Sakima đến bệnh viện.",
+      "reason": "Tài năng, trở ngại và hành động của Sakima được nối bằng lời thoại; mục tiêu an ủi người khác có kết quả trong truyện hư cấu.",
+      "quality_flags": [
+        "Giữ lỗi khac",
+        "Kết được giúp điều trị là chi tiết hư cấu, không dùng làm kiến thức y tế"
+      ]
+    },
+    {
+      "id": "asp-0324",
+      "decision": "hold",
+      "family_id": "asp-village-to-city-bus-journey",
+      "characters": [
+        "người kể",
+        "người kiểm vé",
+        "hành khách",
+        "chú"
+      ],
+      "dialogue": true,
+      "sequence": "Đợi xe ở làng; đi về thành phố, nhớ nhà; tới nơi tìm chú.",
+      "reason": "Mạch hành trình phù hợp nhưng nhan đề nói rời khỏi thành phố trong khi thân bài nói rời làng để tới thành phố. Giữ chờ đối chiếu tên bản dịch, giữ nguyên nguồn.",
+      "quality_flags": [
+        "Nhan đề mâu thuẫn hướng hành trình",
+        "Giữ lỗi cuả, cúa và thoái mái"
+      ]
+    },
+    {
+      "id": "asp-0327",
+      "decision": "reject",
+      "family_id": "asp-counting-animals-waterhole",
+      "characters": [
+        "các con thú",
+        "sư tử"
+      ],
+      "dialogue": false,
+      "sequence": "Đếm các loài tới uống nước; sư tử gầm; câu cuối gọi tên con vật không rõ.",
+      "reason": "Thiên về sách học đếm, tuyến diễn biến rất hạn chế và câu cuối có lỗi tên con vật. Ngoài lô văn kể hiện tại.",
+      "quality_flags": [
+        "Danh sách đếm",
+        "hươu coa cổ",
+        "con vui không rõ nghĩa"
+      ]
+    },
+    {
+      "id": "asp-0331",
+      "decision": "reject",
+      "family_id": "asp-rain-preferences-book",
+      "characters": [
+        "người kể",
+        "ba"
+      ],
+      "dialogue": false,
+      "sequence": "Nói thích nước, mưa, chơi và tắm mưa; tóc ướt rồi ba sửa tóc.",
+      "reason": "Chủ yếu là các câu sở thích và hiện tượng mưa; quan hệ hành động ở kết truyện thiếu rõ. Ưu tiên các truyện có chuỗi nhân quả chắc hơn trong lô này.",
+      "quality_flags": [
+        "Câu tách rời",
+        "Ba sửa tóc là diễn đạt dịch chưa rõ"
+      ]
+    },
+    {
+      "id": "asp-0342",
+      "decision": "accept",
+      "family_id": "asp-rahim-fruit-greed-stomachache",
+      "characters": [
+        "Rahim",
+        "mẹ",
+        "người kể",
+        "em trai"
+      ],
+      "dialogue": true,
+      "sequence": "Mẹ hẹn tối ăn trái cây; Rahim ăn trước nhiều quả; mọi người giận; Rahim đau bụng rồi xin lỗi.",
+      "reason": "Giữ quan hệ gia đình, người ăn trái cây và hậu quả rõ; lời thoại có đúng vai và kết sửa hành vi.",
+      "quality_flags": []
+    }
+  ],
+  "review_completed_at": "2026-12-01T19:55:24.982761+00:00"
+}
