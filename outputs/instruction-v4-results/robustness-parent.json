@@ -1,0 +1,1937 @@
+{
+  "purpose": "Additional predeclared paraphrase diagnostic, evaluated after final selection and never used for tuning",
+  "design_sha256": "4689731beb133e635a671498cf1a4665818a83cc629304377c36d285dc8870fa",
+  "checkpoint_sha256": "4d52594a368f2a7ae337b11eb00c92c4e27fe1da903f9fdde5f46d8dd56af667",
+  "examples": 128,
+  "summary": {
+    "token_f1": 0.2282615698402109,
+    "exact_match": 0.0,
+    "word_trigram_repeat": 0.13857660182335177,
+    "replacement_characters": 0.0
+  },
+  "seconds_cpu": 133.2093489000108,
+  "results": [
+    {
+      "article_id": "804043",
+      "title": "Châu Phú A",
+      "response": " Địa hình các phường Châu Phú A và Châu Phú B là đồng bằng thấp trũng ven sông nơi ngã ba sông Châu Đốc - sông Hậu, nằm trong khu vực Tứ giác Long Xuyên, một trong hai khu vực đất ngập nước tự nhiên, điều tiết lũ sông Cửu Long cho đồng bằng sông Cửu Long.",
+      "question": "Xin giải thích Châu Phú A giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Châu Phú A giúp tôi là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1276595744680851,
+        "word_trigram_repeat": 0.08333333333333337,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "804043",
+      "title": "Châu Phú A",
+      "response": " Địa hình các phường Châu Phú A và Châu Phú B là đồng bằng thấp trũng ven sông nơi ngã ba sông Châu Đốc - sông Hậu, nằm trong khu vực Tứ giác Long Xuyên, một trong hai khu vực đất ngập nước tự nhiên, điều tiết lũ sông Cửu Long cho đồng bằng sông Cửu Long.",
+      "question": "Châu Phú A được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Châu Phú A được hiểu như thế nào là một trong những tác phẩm văn học cổ nhất của Trung Quốc, được xem như thế nào, hiện vật chất là thế nào, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện vật chất, hiện",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0821917808219178,
+        "word_trigram_repeat": 0.6477272727272727,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "353231",
+      "title": "Giải Sao Thổ",
+      "response": " Giải Sao Thổ là giải thưởng thường niên của Viện Hàn lâm phim khoa học viễn tưởng, kỳ ảo và kinh dị trao cho các hoạt động phim ảnh thuộc các thể loại như phim kinh dị, kỳ ảo và khoa học viễn tưởng, phim truyền hình và video giải trí tại gia.",
+      "question": "Xin giải thích Giải Sao Thổ giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích trong Sao Thổ giúp tôi là một phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2,
+        "word_trigram_repeat": 0.08571428571428574,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "353231",
+      "title": "Giải Sao Thổ",
+      "response": " Giải Sao Thổ là giải thưởng thường niên của Viện Hàn lâm phim khoa học viễn tưởng, kỳ ảo và kinh dị trao cho các hoạt động phim ảnh thuộc các thể loại như phim kinh dị, kỳ ảo và khoa học viễn tưởng, phim truyền hình và video giải trí tại gia.",
+      "question": "Giải Sao Thổ được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Một ngôi sao Thổ được hiểu như thế nào là một trong năm chòm sao mở, được ghi nhận là một trong năm chòm sao mở rộng vành đai chính.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0963855421686747,
+        "word_trigram_repeat": 0.1785714285714286,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1376815",
+      "title": "Mộ Dung Siêu",
+      "response": " Mộ Dung Siêu, tên tự Tổ Minh, là hoàng đế cuối cùng của nước Nam Yên thời Ngũ Hồ thập lục quốc.",
+      "question": "Xin giải thích Mộ Dung Siêu giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Mộ Dung Siêu giúp tôi là một bộ phim truyền hình Trung Quốc năm 2019 với sự tham gia của Kim Hee-joo, Lee Hee-joon, Kim Hee-joon, Kim Hee-joon, Kim Hee-joon, Kim Hee-joon, Kim Hee-joon, Kim Hee-joon, Kim Hee-joon.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "word_trigram_repeat": 0.375,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1376815",
+      "title": "Mộ Dung Siêu",
+      "response": " Mộ Dung Siêu, tên tự Tổ Minh, là hoàng đế cuối cùng của nước Nam Yên thời Ngũ Hồ thập lục quốc.",
+      "question": "Mộ Dung Siêu được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Mộ Dung Siêu được hiểu như thế nào là một trong 5 chư hầu của nước Hậu Yên, một trong 5 chư hầu của Yên, chư hầu như của Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương, Yên vương",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13333333333333333,
+        "word_trigram_repeat": 0.6666666666666667,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "90018",
+      "title": "Dòng họ Phan Huy",
+      "response": " Dòng họ Phan Huy là một chi họ thuộc họ Phan ở Việt Nam, một trong những dòng họ giàu truyền thống văn chương và khoa bảng từ thế kỷ 18.",
+      "question": "Xin giải thích Dòng họ Phan Huy giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Dòng họ Phan Huy giúp tôi là một bộ phim truyền hình của Việt Nam được phát sóng trên kênh VTV3 vào 10h00 sáng thứ hai hàng tuần từ ngày 13 tháng 4 năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2898550724637681,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "90018",
+      "title": "Dòng họ Phan Huy",
+      "response": " Dòng họ Phan Huy là một chi họ thuộc họ Phan ở Việt Nam, một trong những dòng họ giàu truyền thống văn chương và khoa bảng từ thế kỷ 18.",
+      "question": "Dòng họ Phan Huy được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Dòng họ Phan Huy được hiểu như thế nào là một họ Phan ở Việt Nam, một trong những dòng họ giàu có tại Việt Nam.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.631578947368421,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3539997",
+      "title": "Gwanghwamun",
+      "response": " Gwanghwamun là cổng lớn nhất của Gyeongbokgung, nằm ở giao lộ cuối đại lộ Sejong, Jongno-gu, Seoul, Hàn Quốc, một biểu tượng của lịch sử Seoul.",
+      "question": "Xin giải thích Gwanghwamun giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Gwanghwamun giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Sung-woo, Lee Sung-hyun và Jang Hyun-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.20689655172413793,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3539997",
+      "title": "Gwanghwamun",
+      "response": " Gwanghwamun là cổng lớn nhất của Gyeongbokgung, nằm ở giao lộ cuối đại lộ Sejong, Jongno-gu, Seoul, Hàn Quốc, một biểu tượng của lịch sử Seoul.",
+      "question": "Gwanghwamun được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Gwanghwamun được hiểu như thế nào là một thế lực người Hàn Quốc, người đã bỏ trốn khỏi Quốc gia này để giúp đỡ cho Quốc dân Cách mạng Hàn Quốc khi họ rời khỏi Quốc gia này để trở thành Quốc dân Cách mạng Hàn Quốc sau khi bắt đầu Chiến tranh Hàn Quốc.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.12195121951219512,
+        "word_trigram_repeat": 0.13207547169811318,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19740140",
+      "title": "Build the Earth",
+      "response": " Build the Earth là một dự án dành riêng cho việc tạo ra mô hình Trái Đất tỷ lệ 1:1 trong trò chơi điện tử thế giới mở Minecraft.",
+      "question": "Xin giải thích Build the Earth giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Build the Earth giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun và Jang Hyun-joo.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.17391304347826086,
+        "word_trigram_repeat": 0.18918918918918914,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19740140",
+      "title": "Build the Earth",
+      "response": " Build the Earth là một dự án dành riêng cho việc tạo ra mô hình Trái Đất tỷ lệ 1:1 trong trò chơi điện tử thế giới mở Minecraft.",
+      "question": "Build the Earth được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Build the Earth được hiểu như thế nào là một dự án được tạo nên bởi nhà thiết kế thời trang người Mỹ Robert Zemeckis và được xem như là một trong những nhà thiết kế thời trang nổi tiếng nhất của thế giới Fieldis và được xem như là một trong những nhà thiết kế thời trang nổi tiếng nhất của thế giới Fieldis và được xem là một trong những nhà thiết kế thời trang nổi tiếng nhất của thế giới Fieldis.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.19298245614035087,
+        "word_trigram_repeat": 0.46341463414634143,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1677225",
+      "title": "Trận Strehla",
+      "response": " Trận Strehla là một cuộc giao tranh trong chiến dịch của người Áo tại Sachsen vào cuộc Chiến tranh Bảy năm, đã diễn ra vào ngày 20 tháng 8 năm 1760, tại thị trấn Strehla trên sông Elbe, cách Meissen 22.53 km về hướng tây bắc, ở Sachsen.",
+      "question": "Xin giải thích Trận Strehla giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích trận Strehla giúp tôi là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.11627906976744186,
+        "word_trigram_repeat": 0.08571428571428574,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1677225",
+      "title": "Trận Strehla",
+      "response": " Trận Strehla là một cuộc giao tranh trong chiến dịch của người Áo tại Sachsen vào cuộc Chiến tranh Bảy năm, đã diễn ra vào ngày 20 tháng 8 năm 1760, tại thị trấn Strehla trên sông Elbe, cách Meissen 22.53 km về hướng tây bắc, ở Sachsen.",
+      "question": "Trận Strehla được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Trận Strehla được hiểu như thế nào là một cuộc chiến trong cuộc Chiến tranh Pháp-Đức và Chiến tranh Pháp-Đức, diễn ra vào ngày 2 tháng 8 năm 1870, tại thị trấn Strehla được biết như thế nào là một cuộc chiến tranh của người Pháp và diễn ra vào ngày 2 tháng 8 năm 1870, tại thị trấn Strehla được biết như thế nào.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.46551724137931033,
+        "word_trigram_repeat": 0.36923076923076925,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17836723",
+      "title": "Tây Ban Nha bảo hộ Maroc",
+      "response": " Tây Ban Nha bảo hộ Maroc là một khu vực của Maroc dưới sự cai trị của đế quốc thực dân Tây Ban Nha thông qua Hiệp ước Fez năm 1912.",
+      "question": "Xin giải thích Tây Ban Nha bảo hộ Maroc giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Tây Ban Nha bảo hộ Maroc giúp tôi là một nhà nước của Maroc chống lại Maroc chống lại Maroc chống lại Maroc chống lại Maroc xâm chiếm Maroc.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.31746031746031744,
+        "word_trigram_repeat": 0.2666666666666667,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17836723",
+      "title": "Tây Ban Nha bảo hộ Maroc",
+      "response": " Tây Ban Nha bảo hộ Maroc là một khu vực của Maroc dưới sự cai trị của đế quốc thực dân Tây Ban Nha thông qua Hiệp ước Fez năm 1912.",
+      "question": "Tây Ban Nha bảo hộ Maroc được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Tây Ban Nha bảo hộ Maroc được hiểu như thế nào là một thế lực chính thức tại Tây Ban Nha, và cũng là một thế lực chính thức được phê chuẩn bởi các nhà nước Tây Ban Nha và Đức Quốc xã.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.32432432432432434,
+        "word_trigram_repeat": 0.1707317073170732,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "72712",
+      "title": "Đan Lai",
+      "response": " Bộ tộc Đan Lai là một nhóm người nhỏ, được chính phủ Việt Nam xếp vào dân tộc Thổ.",
+      "question": "Xin giải thích Đan Lai giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích uyên bác sĩ y khoa Hà Lan, là một trong những người bạn thân của ông là người sáng lập và quản lý môn đệ của Đại học Y tế Hà Lan.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1111111111111111,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "72712",
+      "title": "Đan Lai",
+      "response": " Bộ tộc Đan Lai là một nhóm người nhỏ, được chính phủ Việt Nam xếp vào dân tộc Thổ.",
+      "question": "Đan Lai được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Trong kinh tế và chính trị gia, thủ phủ của tỉnh là một bộ phận của chính phủ của tỉnh, thành phần của tỉnh, trong đó có một khu vực kinh tế thông thường là phụ thuộc vào các nhà nước và nhà nước.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.19047619047619047,
+        "word_trigram_repeat": 0.023809523809523836,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19482211",
+      "title": "Trường Kinh doanh Harvard",
+      "response": " Trường Kinh doanh Harvard là một trong những trường kinh doanh sau đại học tại Hoa Kỳ của Viện Đại học Harvard ở Boston, bang Massachusetts.",
+      "question": "Xin giải thích Trường Kinh doanh Harvard giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Trường Kinh doanh Harvard giúp tôi là một trong những đóng góp nổi bật trong lĩnh vực kinh doanh của nền kinh tế học tân cổ điển.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.42857142857142855,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19482211",
+      "title": "Trường Kinh doanh Harvard",
+      "response": " Trường Kinh doanh Harvard là một trong những trường kinh doanh sau đại học tại Hoa Kỳ của Viện Đại học Harvard ở Boston, bang Massachusetts.",
+      "question": "Trường Kinh doanh Harvard được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Trường Kinh doanh Harvard được hiểu như thế nào là một trường kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh doanh chuyên kinh",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13043478260869565,
+        "word_trigram_repeat": 0.8727272727272728,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "18325849",
+      "title": "Esporte Clube Juventude",
+      "response": " Esporte Clube Juventude, còn được gọi là Juventude, là một đội bóng đá Brazil ở Caxias do Sul, Rio Grande do Sul.",
+      "question": "Xin giải thích Esporte Clube Juventude giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Esporte Clube Juventude giúp tôi là một bộ phim truyền hình được thực hiện bởi Esporte Clube Entertainment do S.A.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.30434782608695654,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "18325849",
+      "title": "Esporte Clube Juventude",
+      "response": " Esporte Clube Juventude, còn được gọi là Juventude, là một đội bóng đá Brazil ở Caxias do Sul, Rio Grande do Sul.",
+      "question": "Esporte Clube Juventude được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Esporte Clube Juventude được hiểu như thế nào là một trò chơi điện tử nhập vai do hãng Paradox Interactive phát triển và phát hành cho hệ máy PlayStation 4.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2692307692307692,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19806851",
+      "title": "Jambalaya",
+      "response": " Jambalaya là một món cơm trong văn hóa Creole và Cajun, bao gồm thịt và rau trộn với cơm.",
+      "question": "Xin giải thích Jambalaya giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Jambalaya giúp tôi là một bộ phim truyền hình Ấn Độ được phát sóng trên kênh SBS2 vào năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14285714285714285,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19806851",
+      "title": "Jambalaya",
+      "response": " Jambalaya là một món cơm trong văn hóa Creole và Cajun, bao gồm thịt và rau trộn với cơm.",
+      "question": "Jambalaya được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Jambalaya được hiểu như thế nào là một thành phố ở miền nam Indonesia, là thủ phủ của tỉnh lỵ của tỉnh Jambalaya.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14285714285714285,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19827316",
+      "title": "Nham mạc",
+      "response": " Nham mạc còn gọi là hoang mạc đá, là một kiểu cảnh quan hoang mạc bao gồm các cao nguyên đá cứng, cao, cằn cỗi, phần lớn cát đã bị loại bỏ bởi quá trình trầm tích gió.",
+      "question": "Xin giải thích Nham mạc giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Nham mạc giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Jang Yoo-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.11428571428571428,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19827316",
+      "title": "Nham mạc",
+      "response": " Nham mạc còn gọi là hoang mạc đá, là một kiểu cảnh quan hoang mạc bao gồm các cao nguyên đá cứng, cao, cằn cỗi, phần lớn cát đã bị loại bỏ bởi quá trình trầm tích gió.",
+      "question": "Nham mạc được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Nham mạc được hiểu như thế nào là một hoang mạc trong hoang mạc được tìm thấy ở các cao nguyên đá vôi và đá vôi như ao tù, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm, đầm,...",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3058823529411765,
+        "word_trigram_repeat": 0.33333333333333337,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3290371",
+      "title": "Seoul FC",
+      "response": " Seoul FC là một câu lạc bộ bóng đá bán chuyên cũ của Hàn Quốc từng thi đấu 27 năm ở các giải nghiệp dư.",
+      "question": "Xin giải thích Seoul FC giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Seoul FC giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Lee Seo-hyun, Lee Seo-hyun, Lee Seo-hyun, Lee Seo-hyun và Jang Hyun-jin.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.31746031746031744,
+        "word_trigram_repeat": 0.19444444444444442,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3290371",
+      "title": "Seoul FC",
+      "response": " Seoul FC là một câu lạc bộ bóng đá bán chuyên cũ của Hàn Quốc từng thi đấu 27 năm ở các giải nghiệp dư.",
+      "question": "Seoul FC được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Seoul FC được hiểu như thế nào là một câu lạc bộ bóng đá chuyên nghiệp Hàn Quốc có trụ sở tại Seoul, Hàn Quốc.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.52,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17430065",
+      "title": "Người dùng cùng lúc",
+      "response": " Trong khoa học máy tính, số lượng người dùng cùng lúc đối với một tài nguyên ở một địa điểm nào đó, với điều kiện địa điểm đó phải thuộc bên trong một mạng máy tính hay một máy tính cá nhân, là số lượng người dùng đồng thời truy cập hay sử dụng tài nguyên đó tại thời điểm tức thời.",
+      "question": "Xin giải thích Người dùng cùng lúc giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Người dùng cùng lúc giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14583333333333334,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17430065",
+      "title": "Người dùng cùng lúc",
+      "response": " Trong khoa học máy tính, số lượng người dùng cùng lúc đối với một tài nguyên ở một địa điểm nào đó, với điều kiện địa điểm đó phải thuộc bên trong một mạng máy tính hay một máy tính cá nhân, là số lượng người dùng đồng thời truy cập hay sử dụng tài nguyên đó tại thời điểm tức thời.",
+      "question": "Người dùng cùng lúc được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Người dùng cùng lúc được hiểu như thế nào là một bộ phim truyền hình Hàn Quốc được sản xuất bởi đài TVB với sự tham gia của Park Ji-hyun và Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14183723",
+      "title": "Hang Guilá Naquitz",
+      "response": " Hang Guilá Naquitz ở Oaxaca, Mexico là nơi sinh trưởng sớm của một số loại cây lương thực, bao gồm teosinte, bí từ chi Cucurbita, bầu bí, và đậu.",
+      "question": "Xin giải thích Hang Guilá Naquitz giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Hang Guilá Naquitz giúp tôi là một bộ phim truyền hình được thực hiện bởi Công ty Sóng Vàng, đạo diễn bởi MCTV, với sự tham gia của MCTV, MCTV, MCTV và MCTV.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.24615384615384617,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14183723",
+      "title": "Hang Guilá Naquitz",
+      "response": " Hang Guilá Naquitz ở Oaxaca, Mexico là nơi sinh trưởng sớm của một số loại cây lương thực, bao gồm teosinte, bí từ chi Cucurbita, bầu bí, và đậu.",
+      "question": "Hang Guilá Naquitz được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Hang Guilá Naquitz được hiểu như thế nào là một hang động ở Guiláshire ở Guiltabria, Guiltabria, Guiltabria, Tây Ban Nha.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.24,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "310934",
+      "title": "Dervio",
+      "response": " Dervio là một đô thị trong tỉnh Lecco, trong vùng Lombardia của Ý, located on the eastern shore of Lake Como, about về phía bắc của Milan và khoảng về phía tây bắc của Lecco.",
+      "question": "Xin giải thích Dervio giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Dervio cho biết, Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho X",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.01639344262295082,
+        "word_trigram_repeat": 0.8823529411764706,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "310934",
+      "title": "Dervio",
+      "response": " Dervio là một đô thị trong tỉnh Lecco, trong vùng Lombardia của Ý, located on the eastern shore of Lake Como, about về phía bắc của Milan và khoảng về phía tây bắc của Lecco.",
+      "question": "Dervio được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Dervio được hiểu như thế nào là một đô thị ở tỉnh Torino trong vùng Piedmont, có vị trí cách khoảng 70 km về phía đông bắc của Torino, nước Ý.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.42424242424242425,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "5618610",
+      "title": "Sweet Home Alabama",
+      "response": " \"Sweet Home Alabama\" là bài hát của ban nhạc Southern rock Lynyrd Skynyrd xuất hiện lần đầu tiên vào năm 1974 trong album thứ hai của họ, Second Helping.",
+      "question": "Xin giải thích Sweet Home Alabama giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Sweet Home Alabama cho rằng tôi là một bộ phim tài liệu về khoa học viễn tưởng được thực hiện bởi Mike M.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18181818181818182,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "5618610",
+      "title": "Sweet Home Alabama",
+      "response": " \"Sweet Home Alabama\" là bài hát của ban nhạc Southern rock Lynyrd Skynyrd xuất hiện lần đầu tiên vào năm 1974 trong album thứ hai của họ, Second Helping.",
+      "question": "Sweet Home Alabama được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Sweet Home Alabama được hiểu như thế nào là một bộ phim truyền hình Ấn Độ phát sóng năm 2021 với sự tham gia của Worra Worrawat và Worrawat.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.20689655172413793,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19336338",
+      "title": "Black Lives Matter",
+      "response": " Black Lives Matter là một hoạt động xã hội quốc tế, bắt nguồn từ cộng đồng người Mỹ gốc Phi, chiến dịch chống lại bạo lực và phân biệt chủng tộc có hệ thống đối với người da đen.",
+      "question": "Xin giải thích Black Lives Matter giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "word_trigram_repeat": 0.9540229885057472,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19336338",
+      "title": "Black Lives Matter",
+      "response": " Black Lives Matter là một hoạt động xã hội quốc tế, bắt nguồn từ cộng đồng người Mỹ gốc Phi, chiến dịch chống lại bạo lực và phân biệt chủng tộc có hệ thống đối với người da đen.",
+      "question": "Black Lives Matter được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Black Lives Matter được hiểu như thế nào là một dự án truyền hình thực tế của Mỹ được tạo ra bởi Mike Mills, một nhà phát triển trò chơi điện tử chuyên về thể loại kinh dị, đồng thời là một phần của thế hệ đầu tiên mà dự án Black Lives đã được phát triển bởi Mike Mills.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18181818181818182,
+        "word_trigram_repeat": 0.017241379310344862,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "555993",
+      "title": "Cồn Cát Tây",
+      "response": " Cồn Cát Tây là một cồn cát thuộc nhóm đảo An Vĩnh của quần đảo Hoàng Sa.",
+      "question": "Xin giải thích Cồn Cát Tây giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Cồn Cát Tây giúp tôi là một bộ phim truyền hình của Trung Quốc được công chiếu vào năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "555993",
+      "title": "Cồn Cát Tây",
+      "response": " Cồn Cát Tây là một cồn cát thuộc nhóm đảo An Vĩnh của quần đảo Hoàng Sa.",
+      "question": "Cồn Cát Tây được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Cồn Cát Tây được hiểu như thế nào là một cồn cát thuộc nhóm cồn cát Amazon ở miền nam Việt Nam.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.46153846153846156,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19426481",
+      "title": "Virtual Boy",
+      "response": " Virtual Boy là máy chơi trò chơi điện tử cầm tay 32 bit được phát triển và sản xuất bởi Nintendo.",
+      "question": "Xin giải thích Virtual Boy giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Virtual Boy để tôi là một bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun và Jang Hyun-joo.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13559322033898305,
+        "word_trigram_repeat": 0.19444444444444442,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19426481",
+      "title": "Virtual Boy",
+      "response": " Virtual Boy là máy chơi trò chơi điện tử cầm tay 32 bit được phát triển và sản xuất bởi Nintendo.",
+      "question": "Virtual Boy được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Virtual Boy được hiểu như thế nào là một thể loại nhạc pop của Nhật Bản có sự tương đồng với các yếu tố cốt lõi.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1702127659574468,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3677353",
+      "title": "What'd I Say",
+      "response": " \"What'd I Say\" là một bài hát Rhythm and blues viết bởi Ray Charles, phát hành vào năm 1959.",
+      "question": "Xin giải thích What'd I Say giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "\"Xin giải thích What'd I Say giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Sung-hyun, Lee Sung-hyun và Jang Hyun-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25925925925925924,
+        "word_trigram_repeat": 0.03125,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3677353",
+      "title": "What'd I Say",
+      "response": " \"What'd I Say\" là một bài hát Rhythm and blues viết bởi Ray Charles, phát hành vào năm 1959.",
+      "question": "What'd I Say được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "\"What'd I Say được hiểu như thế nào\" là một bài hát của nghệ sĩ thu âm người Mỹ Madonna nằm trong album phòng thu thứ hai của cô, The Whatest Whitaker.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3018867924528302,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14816022",
+      "title": "Hệ sinh học",
+      "response": " Một hệ sinh học là một mạng lưới phức tạp của các thực thể có liên quan đến sinh học.",
+      "question": "Xin giải thích Hệ sinh học giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Hệ sinh học giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Jang Yoo-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.22641509433962265,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14816022",
+      "title": "Hệ sinh học",
+      "response": " Một hệ sinh học là một mạng lưới phức tạp của các thực thể có liên quan đến sinh học.",
+      "question": "Hệ sinh học được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Hệ sinh học được hiểu như thế nào là hệ sinh học được nghiên cứu trong một lĩnh vực sinh học.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.34146341463414637,
+        "word_trigram_repeat": 0.10526315789473684,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "46318",
+      "title": "Họ Cheo cheo",
+      "response": " Cheo cheo là các loài động vật có vú móng guốc chẵn nhỏ tạo nên Họ Cheo cheo, và là các thành viên duy nhất còn sinh tồn của thứ bộ Tragulina.",
+      "question": "Xin giải thích Họ Cheo cheo giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích họ Cheo cheo giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2019 với sự tham gia của Lee Seo-hyun và Jang Hyun-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.22580645161290322,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "46318",
+      "title": "Họ Cheo cheo",
+      "response": " Cheo cheo là các loài động vật có vú móng guốc chẵn nhỏ tạo nên Họ Cheo cheo, và là các thành viên duy nhất còn sinh tồn của thứ bộ Tragulina.",
+      "question": "Họ Cheo cheo được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Họ Cheo cheo được hiểu như thế nào là một họ của các loài động vật có vú trong bộ Sẻ.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4528301886792453,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "823979",
+      "title": "Sông Minnesota",
+      "response": " Sông Minnesota là một nhánh của sông Mississippi, có chiều dài khoảng 332 dặm, trong tiểu bang Minnesota.",
+      "question": "Xin giải thích Sông Minnesota giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Sông Minnesota giúp tôi là một bộ phim truyền hình Thái Lan phát sóng năm 2022 với sự tham gia của Katiejorn Pongpan và Ishikawa Plowden.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2127659574468085,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "823979",
+      "title": "Sông Minnesota",
+      "response": " Sông Minnesota là một nhánh của sông Mississippi, có chiều dài khoảng 332 dặm, trong tiểu bang Minnesota.",
+      "question": "Sông Minnesota được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Sông Minnesota được hiểu như thế nào là một con sông ở Thái Bình Dương, là một con sông ở phía tây bắc Thái Bình Dương, và là một con sông ở phía tây bắc Thái Bình Dương.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.17857142857142858,
+        "word_trigram_repeat": 0.36111111111111116,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "6268",
+      "title": "Chử Đồng Tử",
+      "response": " Chử Đồng Tử một nhân vật truyền thuyết, thần thoại và là một vị thánh nổi tiếng, sống ở thế kỷ thứ IV-III TCN.",
+      "question": "Xin giải thích Chử Đồng Tử giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Chử Đồng Tử giúp tôi là một phim truyền hình Trung Quốc năm 2019 với sự tham gia của Kim Hae-young và Kim Hae-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25925925925925924,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "6268",
+      "title": "Chử Đồng Tử",
+      "response": " Chử Đồng Tử một nhân vật truyền thuyết, thần thoại và là một vị thánh nổi tiếng, sống ở thế kỷ thứ IV-III TCN.",
+      "question": "Chử Đồng Tử được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Chử Đồng Tử được hiểu như thế nào là một bộ phim truyền hình cổ trang Trung Quốc được công chiếu vào năm 2023 với sự tham gia của Huỳnh Hiểu Tử, Khương Hồng, Khương Hồng, Khương Hồng Nhung, Khương Hồng Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần Quốc Nhung, Trần",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1346153846153846,
+        "word_trigram_repeat": 0.4675324675324676,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14074349",
+      "title": "Thăm dò dầu khí",
+      "response": " Thăm dò dầu khí, hay còn gọi là thăm dò Hydrocarbon, là công tác tìm kiếm dầu mỏ và khí đốt bên dưới bề mặt Trái Đất, được thực hiện bởi các kỹ sư địa chất và kỹ sư địa vật lý.",
+      "question": "Xin giải thích Thăm dò dầu khí giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Thăm dò dầu khí là một phương pháp để thăm dò, thăm dò, thăm dò, thăm dò, thăm dò, thăm dò, và thăm dò, thăm dò, thăm dò, và thăm dò Hydrocarbon.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2597402597402597,
+        "word_trigram_repeat": 0.4545454545454546,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14074349",
+      "title": "Thăm dò dầu khí",
+      "response": " Thăm dò dầu khí, hay còn gọi là thăm dò Hydrocarbon, là công tác tìm kiếm dầu mỏ và khí đốt bên dưới bề mặt Trái Đất, được thực hiện bởi các kỹ sư địa chất và kỹ sư địa vật lý.",
+      "question": "Thăm dò dầu khí được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Thăm dò dầu khí được hiểu như thế nào là một loại thăm dò Hydrocarbon của Hoa Kỳ, và cũng là một phần của Dự án Dollshire.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3188405797101449,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "397231",
+      "title": "Ninja Assassin",
+      "response": " Ninja Assassin là một bộ phim hành động - võ thuật Mỹ đạo diễn bởi James McTeigue và nam ca sĩ Hàn Quốc Rain đảm nhiệm vai chính.",
+      "question": "Xin giải thích Ninja Assassin giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xinja Assassin giúp tôi là bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2545454545454545,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "397231",
+      "title": "Ninja Assassin",
+      "response": " Ninja Assassin là một bộ phim hành động - võ thuật Mỹ đạo diễn bởi James McTeigue và nam ca sĩ Hàn Quốc Rain đảm nhiệm vai chính.",
+      "question": "Ninja Assassin được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Ninja Assassin được hiểu như thế nào là thế nào, là một trong những triết gia Hy Lạp cổ đại và là một trong những triết gia Hy Lạp cổ đại.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1724137931034483,
+        "word_trigram_repeat": 0.31034482758620685,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19639097",
+      "title": "Vị cách",
+      "response": " Vị cách là trạng thái cơ bản hay thực thể cơ bản và là thực tại cơ sở nâng đỡ vạn vật.",
+      "question": "Xin giải thích Vị cách giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Vị cách để tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14814814814814814,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19639097",
+      "title": "Vị cách",
+      "response": " Vị cách là trạng thái cơ bản hay thực thể cơ bản và là thực tại cơ sở nâng đỡ vạn vật.",
+      "question": "Vị cách được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Vị cách được hiểu như thế nào là một hiện tượng xã hội học xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, tâm lý xã hội, và tâm lý xã hội.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.07766990291262135,
+        "word_trigram_repeat": 0.7341772151898734,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3173783",
+      "title": "Điền Trù",
+      "response": " Điền Trù, tên tự là Tử Thái, người huyện Vô Chung, quận Hữu Bắc Bình, là ẩn sĩ cuối đời Đông Hán trong lịch sử Trung Quốc.",
+      "question": "Xin giải thích Điền Trù giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Điền Trù giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Seo-joo, Lee Seo-joo, Lee Seo-jin, Lee Seo-jin, Lee Seo-jin, Jin-hyun và Jang Hyun-joo.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.11428571428571428,
+        "word_trigram_repeat": 0.1707317073170732,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "3173783",
+      "title": "Điền Trù",
+      "response": " Điền Trù, tên tự là Tử Thái, người huyện Vô Chung, quận Hữu Bắc Bình, là ẩn sĩ cuối đời Đông Hán trong lịch sử Trung Quốc.",
+      "question": "Điền Trù được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Điền Trù được hiểu như thế nào là một trong những tác phẩm lịch sử nổi tiếng của nhà văn La Mã cổ đại, được xem như là một trong những tác phẩm lịch sử nổi tiếng nhất của nền văn học cổ đại Trung Quốc, được xem như là một trong những tác phẩm lịch sử nổi tiếng nhất của nền văn học cổ đại Trung Quốc, được xem như là một trong những tác phẩm lịch sử nổi tiếng nhất của nền văn học cổ đại Trung Quốc, được xem như là một trong những tác phẩm lịch sử cổ nhất của văn học cổ",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13432835820895522,
+        "word_trigram_repeat": 0.5904761904761905,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "787400",
+      "title": "Jessie J",
+      "response": " Jessie J, tên khai sinh là Jessica Ellen Cornish, là nghệ sĩ–nhạc sĩ người Anh.",
+      "question": "Xin giải thích Jessie J giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Jessie Jessie J trợ tôi là một bộ phim truyền hình Hàn Quốc năm 2013 do Lee Sang-geun đạo diễn, với sự tham gia của Park Ji-geun, Lee Sung-hyun, Kim So-hyun, Kim So-hyun, Lee Joon-hyun và Kim Min-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.09375,
+        "word_trigram_repeat": 0.04347826086956519,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "787400",
+      "title": "Jessie J",
+      "response": " Jessie J, tên khai sinh là Jessica Ellen Cornish, là nghệ sĩ–nhạc sĩ người Anh.",
+      "question": "Jessie J được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Jessie J được hiểu như thế nào là một bộ phim truyền hình Thái Lan phát sóng năm 2023 với sự tham gia của Thanapat Lowkhunsombat, Prachaya Ruang Phunsombat, Prachaya Ruang Phunsawat, Prachaya Ruang Phunsawat, Prachaya Ruang Phunsawat, Prachaya Ruang Phunsawat, Prachaya Ruang Phunsawat, Prachaya Ruang Phunsang Ph",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.09375,
+        "word_trigram_repeat": 0.26086956521739135,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "10841421",
+      "title": "Mickey Mouse in Vietnam",
+      "response": " Mickey Mouse in Vietnam là một bộ phim hoạt hình ngắn 16mm không chính thức.",
+      "question": "Xin giải thích Mickey Mouse in Vietnam giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Mickey Mouse in Vietnam giúp tôi là một bộ phim truyền hình Mỹ được sản xuất bởi Walt Disney Pictures.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.47368421052631576,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "10841421",
+      "title": "Mickey Mouse in Vietnam",
+      "response": " Mickey Mouse in Vietnam là một bộ phim hoạt hình ngắn 16mm không chính thức.",
+      "question": "Mickey Mouse in Vietnam được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Mickey Mouse in Vietnam được hiểu như thế nào là một bộ phim truyền hình của Mỹ năm 2006 do Michael Douglas đạo diễn và Jason Zher thực hiện.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4090909090909091,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19831374",
+      "title": "Namcito",
+      "response": " Nam Nguyễn, còn được biết đến với nghệ danh Namcito, sinh ngày 11 tháng 03 năm 1983, là một nhà sản xuất phim, đạo diễn, nhà làm phim kiêm doanh nhân người Việt Nam.",
+      "question": "Xin giải thích Namcito giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Namcito giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Min-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18461538461538463,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19831374",
+      "title": "Namcito",
+      "response": " Nam Nguyễn, còn được biết đến với nghệ danh Namcito, sinh ngày 11 tháng 03 năm 1983, là một nhà sản xuất phim, đạo diễn, nhà làm phim kiêm doanh nhân người Việt Nam.",
+      "question": "Namcito được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Namcito được hiểu như thế nào là một thế lực của một vương quốc cổ đại, được cho là đã bị quân chủ Habsburg kiểm soát và chinh phục các vùng đất của vùng đất Đại Tây Dương trong thời kỳ Trung cổ, ngày nay là vùng đất bản địa của Cameroon, Ý.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.11494252873563218,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "802188",
+      "title": "Chuncheon",
+      "response": " Chuncheon là thủ phủ của tỉnh tự trị đặc biệt Gangwon, Hàn Quốc.",
+      "question": "Xin giải thích Chuncheon giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Chuncheon giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Min-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.22727272727272727,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "802188",
+      "title": "Chuncheon",
+      "response": " Chuncheon là thủ phủ của tỉnh tự trị đặc biệt Gangwon, Hàn Quốc.",
+      "question": "Chuncheon được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Chuncheon được hiểu như thế nào là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Jung-hyun và Jung Bye-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.22727272727272727,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1414857",
+      "title": "Charioteer",
+      "response": " Charioteer hay FV4101 Cromwell hoặc xe tăng hạng trung FV4101, Charioteer là một loại pháo tự hành chống tăng.Nó được sản xuất vào những năm 1950 và phục vụ trong các đơn vị tại Tây Đức.Charioteer được thiết kế bằng cách gắn một khẩu pháo 20 pdr trên thân tăng Cromwell.",
+      "question": "Xin giải thích Charioteer giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Charioteer giúp tôi là một bộ phim truyền hình Ấn Độ phát sóng trên kênh VTV3 từ năm 2005 đến năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1282051282051282,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "1414857",
+      "title": "Charioteer",
+      "response": " Charioteer hay FV4101 Cromwell hoặc xe tăng hạng trung FV4101, Charioteer là một loại pháo tự hành chống tăng.Nó được sản xuất vào những năm 1950 và phục vụ trong các đơn vị tại Tây Đức.Charioteer được thiết kế bằng cách gắn một khẩu pháo 20 pdr trên thân tăng Cromwell.",
+      "question": "Charioteer được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Charioteer được hiểu như thế nào là một loại pharaon được dùng để chỉ một loại pharaon được dùng làm thế nào để chỉ một loại đồ uống có cồn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1686746987951807,
+        "word_trigram_repeat": 0.1785714285714286,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13483860",
+      "title": "Nhiên liệu hạt nhân",
+      "response": " Nhiên liệu hạt nhân là chất được sử dụng trong các nhà máy năng lượng hạt nhân để tạo ra nhiệt cung cấp cho các tua bin.",
+      "question": "Xin giải thích Nhiên liệu hạt nhân giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Nhiên liệu hạt nhân giúp tôi là một phương pháp hạt nhân để hạt nhân để năng lượng hạt nhân để nó được thay đổi thành một hạt nhân nguyên tử.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.36065573770491804,
+        "word_trigram_repeat": 0.0625,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13483860",
+      "title": "Nhiên liệu hạt nhân",
+      "response": " Nhiên liệu hạt nhân là chất được sử dụng trong các nhà máy năng lượng hạt nhân để tạo ra nhiệt cung cấp cho các tua bin.",
+      "question": "Nhiên liệu hạt nhân được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Nhiên liệu hạt nhân được hiểu là hiện tượng các hạt nhân nguyên tử không có năng lượng cao được biết đến như thế nào.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4230769230769231,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "324668",
+      "title": "Ý chí quyền lực",
+      "response": " Ý chí quyền lực hay còn được gọi Ý chí Hùng cường là một khái niệm nổi bật trong triết thuyết của Friedrich Nietzsche.",
+      "question": "Xin giải thích Ý chí quyền lực giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Ý chí quyền lực để lại Ý chí quyền lực để lại Ý chí là một trong số những tác phẩm của ông.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4,
+        "word_trigram_repeat": 0.25,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "324668",
+      "title": "Ý chí quyền lực",
+      "response": " Ý chí quyền lực hay còn được gọi Ý chí Hùng cường là một khái niệm nổi bật trong triết thuyết của Friedrich Nietzsche.",
+      "question": "Ý chí quyền lực được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Ý chí quyền lực được hiểu như thế nào là một lý thuyết triết học về thế giới, triết học và triết học về các ý thức hệ chính trị, tâm lý, tâm lý, tâm lý và ý thức hệ chính trị, tâm lý, tâm lý, tâm lý, tâm lý và tâm lý học.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2564102564102564,
+        "word_trigram_repeat": 0.28846153846153844,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13658890",
+      "title": "Guwançmuhammet Öwekow",
+      "response": " Guwançmuhammet Öwekow là một cựu cầu thủ bóng đá người Turkmenistan.",
+      "question": "Xin giải thích Guwançmuhammet Öwekow giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Guwançmuhammet Öwekow cho biết, Xin giải thích những câu lạc bộ bóng đá đến từ Ghanaçmuhammet Öwekow.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25806451612903225,
+        "word_trigram_repeat": 0.05555555555555558,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13658890",
+      "title": "Guwançmuhammet Öwekow",
+      "response": " Guwançmuhammet Öwekow là một cựu cầu thủ bóng đá người Turkmenistan.",
+      "question": "Guwançmuhammet Öwekow được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Guwançmuhammet Öwekow được hiểu như thế nào là một trong những sinh vật nổi tiếng nhất trong thần thoại Hy Lạp.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14075223",
+      "title": "Kỳ thi TOCFL",
+      "response": " Kỳ thi TOCFL trước đây được biết đến với tên gọi TOP là một bài thi đánh giá năng lực tiếng Hán phổ thông của Đài Loan.",
+      "question": "Xin giải thích Kỳ thi TOCFL giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Kỳ thi TOCFL giúp tôi là một bộ phim truyền hình được thực hiện bởi Hãng phim Truyền hình Thành phố Hồ Chí Minh do Nguyễn Chánh Phương làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.19672131147540983,
+        "word_trigram_repeat": 0.03125,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14075223",
+      "title": "Kỳ thi TOCFL",
+      "response": " Kỳ thi TOCFL trước đây được biết đến với tên gọi TOP là một bài thi đánh giá năng lực tiếng Hán phổ thông của Đài Loan.",
+      "question": "Kỳ thi TOCFL được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Kỳ thi TOCFL được hiểu như thế nào là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2153846153846154,
+        "word_trigram_repeat": 0.08333333333333337,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19478003",
+      "title": "Phiravich Attachitsataporn",
+      "response": " Phiravich Attachitsataporn còn có nghệ danh là Mean, là một diễn viên và người mẫu người Thái Lan.",
+      "question": "Xin giải thích Phiravich Attachitsataporn giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Phiravich Attachitsataporn giúp tôi là một nhà thơ, nhà văn và nhà phê bình văn học người Uruguay.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3076923076923077,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19478003",
+      "title": "Phiravich Attachitsataporn",
+      "response": " Phiravich Attachitsataporn còn có nghệ danh là Mean, là một diễn viên và người mẫu người Thái Lan.",
+      "question": "Phiravich Attachitsataporn được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Phiravich Attachitsataporn được hiểu như thế nào là một trong những sinh vật nổi tiếng nhất trong thần thoại Hy Lạp.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.20512820512820512,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "57916",
+      "title": "Tổng cầu",
+      "response": " Trong kinh tế vĩ mô, tổng cầu, AD hay cầu cuối cùng nội địa là lượng hàng hóa và dịch vụ được tạo ra trên lãnh thổ một nước mà các tác nhân kinh tế sẵn sàng và có khả năng mua tại mỗi mức giá.",
+      "question": "Xin giải thích Tổng cầu giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Tổng cầu giúp tôi là một trong những bài hát nổi tiếng nhất trong lịch sử nước Mỹ.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1791044776119403,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "57916",
+      "title": "Tổng cầu",
+      "response": " Trong kinh tế vĩ mô, tổng cầu, AD hay cầu cuối cùng nội địa là lượng hàng hóa và dịch vụ được tạo ra trên lãnh thổ một nước mà các tác nhân kinh tế sẵn sàng và có khả năng mua tại mỗi mức giá.",
+      "question": "Tổng cầu được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Trong kinh tế học, tổng cầu được hiểu như thế nào là một hệ thống các phương pháp và lý thuyết kinh tế để giải thích sự phát triển của các phương pháp và kinh tế để giải thích sự phát triển của các phương pháp và kinh tế để giải thích sự phát triển của các phương pháp sản phẩm.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.24299065420560748,
+        "word_trigram_repeat": 0.423728813559322,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17204506",
+      "title": "Chủng tộc thượng đẳng",
+      "response": " Chủng tộc thượng đẳng là một khái niệm trong ý thức hệ của Đức Quốc xã, trong đó các chủng tộc Bắc Âu hay chủng tộc Aryan giả định, chiếm ưu thế trong số người Đức và các dân tộc Bắc Âu khác, được coi là cao nhất trong hệ thống phân cấp chủng tộc.",
+      "question": "Xin giải thích Chủng tộc thượng đẳng giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Chủng tộc thượng đẳng giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Seo-jin, Lee Seo-jin, Lee Seo-jin, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang Ki-young, Jang",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13793103448275862,
+        "word_trigram_repeat": 0.4576271186440678,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "17204506",
+      "title": "Chủng tộc thượng đẳng",
+      "response": " Chủng tộc thượng đẳng là một khái niệm trong ý thức hệ của Đức Quốc xã, trong đó các chủng tộc Bắc Âu hay chủng tộc Aryan giả định, chiếm ưu thế trong số người Đức và các dân tộc Bắc Âu khác, được coi là cao nhất trong hệ thống phân cấp chủng tộc.",
+      "question": "Chủng tộc thượng đẳng được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Chủng tộc thượng đẳng được hiểu như thế nào là một khái niệm để chỉ một hệ thống phân loại chủng tộc trong đó các chủng tộc không phải chủng tộc được xác định như thế nào.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "word_trigram_repeat": 0.02857142857142858,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "332112",
+      "title": "Sênh tiền",
+      "response": " Sênh tiền là nhạc cụ gõ độc đáo, xuất hiện ở Việt Nam ít nhất vài trăm năm nay, có lẽ người Mường sử dụng loại nhạc cụ này sớm nhất.",
+      "question": "Xin giải thích Sênh tiền giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Sênh tiền giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Jung-hyun và Jung Byung-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.12698412698412698,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "332112",
+      "title": "Sênh tiền",
+      "response": " Sênh tiền là nhạc cụ gõ độc đáo, xuất hiện ở Việt Nam ít nhất vài trăm năm nay, có lẽ người Mường sử dụng loại nhạc cụ này sớm nhất.",
+      "question": "Sênh tiền được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Sênh tiền được hiểu như thế nào là một bộ phim truyền hình cổ trang, thần thoại cổ trang Trung Quốc được công chiếu vào năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13793103448275862,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "12495125",
+      "title": "Tái bảo hiểm",
+      "response": " Tái bảo hiểm là việc chuyển rủi ro từ một doanh nghiệp bảo hiểm sang một doanh nghiệp bảo hiểm khác.",
+      "question": "Xin giải thích Tái bảo hiểm giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Tái bảo hiểm giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Ji-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18518518518518517,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "12495125",
+      "title": "Tái bảo hiểm",
+      "response": " Tái bảo hiểm là việc chuyển rủi ro từ một doanh nghiệp bảo hiểm sang một doanh nghiệp bảo hiểm khác.",
+      "question": "Tái bảo hiểm được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Tái bảo hiểm được hiểu như thế nào là một điều gì đó, hoặc một điều gì đó, hoặc một điều gì đó được gọi là việc bảo hiểm được bảo hiểm có khả năng bảo hiểm khác nhau.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4,
+        "word_trigram_repeat": 0.21621621621621623,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "788325",
+      "title": "Dầu bao",
+      "response": " Dầu bao hay dầu bao đi, dầu baud, dầu lông, chò lông là cây thuộc họ Dầu, phân bố từ Myanmar, Thái Lan, Việt Nam, Campuchia đến Indonesia.",
+      "question": "Xin giải thích Dầu bao giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Dầu bao giúp tôi là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.15384615384615385,
+        "word_trigram_repeat": 0.08571428571428574,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "788325",
+      "title": "Dầu bao",
+      "response": " Dầu bao hay dầu bao đi, dầu baud, dầu lông, chò lông là cây thuộc họ Dầu, phân bố từ Myanmar, Thái Lan, Việt Nam, Campuchia đến Indonesia.",
+      "question": "Dầu bao được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Dầu bao được hiểu như thế nào là một loại dầu thực vật có hoa trong họ Dầu, có quả nón, được tìm thấy trong các loại cây bụi và cây bụi.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.23333333333333334,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14793683",
+      "title": "Apache Ant",
+      "response": " Apache Ant là một công cụ phần mềm để tự động hóa các quy trình xây dựng phần mềm, bắt nguồn từ dự án Apache Tomcat vào đầu năm 2000.",
+      "question": "Xin giải thích Apache Ant giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Apache Ant giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun, Lee Sung-hyun và Jang Hyun-joo.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14705882352941177,
+        "word_trigram_repeat": 0.19444444444444442,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14793683",
+      "title": "Apache Ant",
+      "response": " Apache Ant là một công cụ phần mềm để tự động hóa các quy trình xây dựng phần mềm, bắt nguồn từ dự án Apache Tomcat vào đầu năm 2000.",
+      "question": "Apache Ant được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Apache Ant được hiểu như thế nào là một cuốn sách Phúc âm được viết vào năm Minh Tân Giác ngộ, xuất bản lần đầu vào năm Minh Tân Giác ngộ, bản lần đầu vào năm Minh Tân Giác ngộ, bản lần đầu vào năm Minh Tân Giác ngộ, bản lần đầu vào năm Minh Giác ngộ.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.16091954022988506,
+        "word_trigram_repeat": 0.4727272727272728,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "185982",
+      "title": "Nhân Hóa",
+      "response": " Nhân Hóa là một huyện của địa cấp thị Thiều Quan, tỉnh Quảng Đông, Cộng hòa Nhân dân Trung Hoa.",
+      "question": "Xin giải thích Nhân Hóa giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Nhân Hóa giúp tôi là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.17543859649122806,
+        "word_trigram_repeat": 0.08571428571428574,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "185982",
+      "title": "Nhân Hóa",
+      "response": " Nhân Hóa là một huyện của địa cấp thị Thiều Quan, tỉnh Quảng Đông, Cộng hòa Nhân dân Trung Hoa.",
+      "question": "Nhân Hóa được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Nhân Hóa được hiểu như thế nào là một trong những sinh vật sống ở đất nước, được coi là một trong những sinh vật sống ở nước sâu trong môi trường nước sâu.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14814814814814814,
+        "word_trigram_repeat": 0.1875,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "18607936",
+      "title": "Vật lý tính toán",
+      "response": " Vật lý tính toán là việc nghiên cứu và thực hiện phân tích số để giải quyết các vấn đề trong vật lý học mà đã tồn tại một lý thuyết định lượng.",
+      "question": "Xin giải thích Vật lý tính toán giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Vật lý tính toán giúp tôi là một trong những ngành khoa học máy tính có khả năng xử lý các dữ liệu máy tính để giải quyết các vấn đề như xử lý tính toán, máy tính, máy tính, máy tính, máy tính, máy tính, máy tính, máy tính, máy tính, máy tính, máy tính, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy, máy",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2831858407079646,
+        "word_trigram_repeat": 0.46153846153846156,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "18607936",
+      "title": "Vật lý tính toán",
+      "response": " Vật lý tính toán là việc nghiên cứu và thực hiện phân tích số để giải quyết các vấn đề trong vật lý học mà đã tồn tại một lý thuyết định lượng.",
+      "question": "Vật lý tính toán được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Vật lý tính toán được hiểu như thế nào là một nhánh của vật lý tính toán, trong đó có nghiệm một chiều.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.32142857142857145,
+        "word_trigram_repeat": 0.09523809523809523,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19687578",
+      "title": "Ân Ngạn quân",
+      "response": " Ân Ngạn quân, tên thật là Lý Nhân, tự Minh Hưng, là một Hoàng thân nhà Triều Tiên trong lịch sử bán đảo Triều Tiên.",
+      "question": "Xin giải thích Ân Ngạn quân giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Ân Ngạn quân giúp tôi là một bộ phim truyền hình Trung Quốc năm 2019 với sự tham gia của Kim Hee-joo, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee Hee-hee, Lee H",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.11627906976744186,
+        "word_trigram_repeat": 0.4915254237288136,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19687578",
+      "title": "Ân Ngạn quân",
+      "response": " Ân Ngạn quân, tên thật là Lý Nhân, tự Minh Hưng, là một Hoàng thân nhà Triều Tiên trong lịch sử bán đảo Triều Tiên.",
+      "question": "Ân Ngạn quân được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Ân Ngạn quân được hiểu như thế nào là một tướng lĩnh và tài liệu tham gia vào cuộc chiến tranh Vệ quốc vĩ đại, một trong những trận đánh đầu tiên của nước Tần - chư hầu nhà Chu trong lịch sử Trung Quốc.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2898550724637681,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "186220",
+      "title": "Senusret III",
+      "response": " Khakhaure Senusret III là Pharaon của Vương triều thứ Mười Hai của Ai Cập.",
+      "question": "Xin giải thích Senusret III giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Senusret III giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Kim Min-hyun, Kim Min-hyun, Lee Joon-hyun và Kim Min-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.15384615384615385,
+        "word_trigram_repeat": 0.05555555555555558,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "186220",
+      "title": "Senusret III",
+      "response": " Khakhaure Senusret III là Pharaon của Vương triều thứ Mười Hai của Ai Cập.",
+      "question": "Senusret III được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Khakhret III được hiểu như thế nào là một vương tử sống vào thời kỳ Vương triều thứ 18 trong lịch sử Ai Cập cổ đại.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.35,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "829279",
+      "title": "Trận đồn Henry",
+      "response": " Trận đồn Henry là một cuộc chiến diễn ra vào ngày 6 tháng 2 năm 1862 tại tây Tennessee, trong thời Nội chiến Hoa Kỳ.",
+      "question": "Xin giải thích Trận đồn Henry giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích về lý do Henry giúp tôi là một bộ phim truyền hình Anh-Mỹ của đạo diễn George V.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1702127659574468,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "829279",
+      "title": "Trận đồn Henry",
+      "response": " Trận đồn Henry là một cuộc chiến diễn ra vào ngày 6 tháng 2 năm 1862 tại tây Tennessee, trong thời Nội chiến Hoa Kỳ.",
+      "question": "Trận đồn Henry được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Trận đồn Henry được hiểu như thế nào là một cuộc chiến trong cuộc chiến tranh Pháp-Đức, diễn ra vào ngày 5 tháng 8 năm 1870, tại pháo đài Henry được gọi là trận đánh đầu tiên của quân đội Pháp tại trận chiến dịch Barbarossa.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.4444444444444444,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "803248",
+      "title": "Châu Lăng",
+      "response": " Quyết định 56-CP ngày 11 tháng 3 năm 1977 của Hội đồng Chính phủ, hợp nhất huyện Tri Tôn và huyện Tịnh Biên thành một huyện lấy tên là huyện Bảy Núi, xã Châu Lăng thuộc huyện Bảy Núi.",
+      "question": "Xin giải thích Châu Lăng giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Châu Lăng giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Seo-joo, Lee Seo-jin, Lee Seo-joon, Jang Hyun-joo, Lee Joon-joon và Jang Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1728395061728395,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "803248",
+      "title": "Châu Lăng",
+      "response": " Quyết định 56-CP ngày 11 tháng 3 năm 1977 của Hội đồng Chính phủ, hợp nhất huyện Tri Tôn và huyện Tịnh Biên thành một huyện lấy tên là huyện Bảy Núi, xã Châu Lăng thuộc huyện Bảy Núi.",
+      "question": "Châu Lăng được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Châu Lăng được hiểu như thế nào là một trong những bộ phim truyền hình cổ trang của Trung Quốc, được chuyển thể từ cuốn tiểu thuyết cùng tên của tác giả Cửu Long.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.16216216216216217,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14894111",
+      "title": "Hunga Tonga",
+      "response": " Hunga Tonga-Hunga Haapai là một ngọn núi lửa cách Fonuafoʻou về phía đông nam khoảng, là một phần của quốc gia Tonga.",
+      "question": "Xin giải thích Hunga Tonga giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Hunga Tonga giúp tôi là một phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Seo-joo, Lee Seo-joo, Lee Seo-jin, Lee Seo-jin, Jang Ki-young, Jang Hyun-sung, Lee Sung-hyun và Jang Hyun-sung.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2028985507246377,
+        "word_trigram_repeat": 0.11363636363636365,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "14894111",
+      "title": "Hunga Tonga",
+      "response": " Hunga Tonga-Hunga Haapai là một ngọn núi lửa cách Fonuafoʻou về phía đông nam khoảng, là một phần của quốc gia Tonga.",
+      "question": "Hunga Tonga được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Hunga Tonga được hiểu như thế nào là một trong những tiểu thuyết gia đình nổi tiếng của Nigeria.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2857142857142857,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "12434547",
+      "title": "Luật không gửi trả",
+      "response": " Luật không gửi trả là một nguyên tắc cơ bản của luật quốc tế ngăn cấm một quốc gia nhận người tị nạn trả lại cho một quốc gia mà họ có nguy cơ bị khủng bố dựa trên \"chủng tộc, tôn giáo, quốc tịch, một nhóm xã hội cụ thể hoặc quan điểm chính trị \".",
+      "question": "Xin giải thích Luật không gửi trả giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Luật không gửi trả lời cho tôi là một phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun, Lee Joon-hyun, Kim Yoon-hyun, Kim Yoon-hyun, Kim Min-hyun và Kim Min-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.19607843137254902,
+        "word_trigram_repeat": 0.11363636363636365,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "12434547",
+      "title": "Luật không gửi trả",
+      "response": " Luật không gửi trả là một nguyên tắc cơ bản của luật quốc tế ngăn cấm một quốc gia nhận người tị nạn trả lại cho một quốc gia mà họ có nguy cơ bị khủng bố dựa trên \"chủng tộc, tôn giáo, quốc tịch, một nhóm xã hội cụ thể hoặc quan điểm chính trị \".",
+      "question": "Luật không gửi trả được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Luật không gửi trả được hiểu như thế nào là một lý thuyết triết học về các chủ đề liên quan đến sự phát triển của triết học.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.19047619047619047,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "207826",
+      "title": "Robertsganj",
+      "response": " Robertsganj là một thành phố và là nơi đặt ban đô thị của quận Sonbhadra thuộc bang Uttar Pradesh, Ấn Độ.",
+      "question": "Xin giải thích Robertsganj giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Robertsganj giúp tôi là một nhà văn, nhà báo, nhà báo, nhà văn, dịch giả và nhà báo người Anh.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.18181818181818182,
+        "word_trigram_repeat": 0.04761904761904767,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "207826",
+      "title": "Robertsganj",
+      "response": " Robertsganj là một thành phố và là nơi đặt ban đô thị của quận Sonbhadra thuộc bang Uttar Pradesh, Ấn Độ.",
+      "question": "Robertsganj được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Robertsganj được hiểu như thế nào là một nhà triết học, nhà triết học, nhà triết học, nhà phê bình văn học, nhà phê bình văn học người Đức.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.12,
+        "word_trigram_repeat": 0.33333333333333337,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "125884",
+      "title": "Ta pòl",
+      "response": " Ta pòl là nhạc cụ của người Ba Na, nhưng phổ biến trong nhiều cộng đồng dân tộc ở Tây Nguyên, Việt Nam.",
+      "question": "Xin giải thích Ta pòl giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Ta pòl giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Lee Sung-joo, Lee Sung-jae, Lee Sung-hyun và Jang Hyun-sung.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.13793103448275862,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "125884",
+      "title": "Ta pòl",
+      "response": " Ta pòl là nhạc cụ của người Ba Na, nhưng phổ biến trong nhiều cộng đồng dân tộc ở Tây Nguyên, Việt Nam.",
+      "question": "Ta pòl được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Ta pòl được hiểu như thế nào là một phương pháp để chỉ một phương pháp xác định trước đây trong một danh pháp khoa học của một loài chim trong họ Boidae.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.17857142857142858,
+        "word_trigram_repeat": 0.032258064516129004,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "278496",
+      "title": "Van Darkholme",
+      "response": " Van Darkholme là một nam diễn viên khiêu dâm đồng tính nam, đạo diễn và nhà nhiếp ảnh người Mỹ gốc Việt.",
+      "question": "Xin giải thích Van Darkholme giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin Darkholme giúp tôi là một bộ phim truyền hình Ấn Độ được phát sóng trên kênh VTV3 từ ngày 07 tháng 04 năm 2005 đến ngày 07 tháng 06 năm 2006.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1111111111111111,
+        "word_trigram_repeat": 0.033333333333333326,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "278496",
+      "title": "Van Darkholme",
+      "response": " Van Darkholme là một nam diễn viên khiêu dâm đồng tính nam, đạo diễn và nhà nhiếp ảnh người Mỹ gốc Việt.",
+      "question": "Van Darkholme được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Van Darkholme được hiểu như thế nào là một \"nông minh tinh thần\" trong truyền thuyết dân gian về thần thoại Hy Lạp cổ đại.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1702127659574468,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "261508",
+      "title": "Santa Giustina",
+      "response": " Santa Giustina là một đô thị ở tỉnh Belluno trong vùng Veneto, có vị trí cách khoảng 80 km về phía tây bắc của Venice và khoảng 15 km về phía tây nam của Belluno.",
+      "question": "Xin giải thích Santa Giustina giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Santa Giustina giúp tôi là một bộ phim truyền hình được thực hiện bởi M&T Pictures Television, phát hành ngày 22 tháng 6 năm 2005.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.125,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "261508",
+      "title": "Santa Giustina",
+      "response": " Santa Giustina là một đô thị ở tỉnh Belluno trong vùng Veneto, có vị trí cách khoảng 80 km về phía tây bắc của Venice và khoảng 15 km về phía tây nam của Belluno.",
+      "question": "Santa Giustina được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Santa Giustina được hiểu như thế nào là một đô thị ở tỉnh Torino trong vùng Piedmont, có vị trí cách khoảng 70 km về phía đông bắc của Torino, nước Ý.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.5970149253731343,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "15002122",
+      "title": "Cấp cứu y tế",
+      "response": " Cấp cứu y tế là một chấn thương cấp tính hoặc bệnh tật có nguy cơ ngay lập tức đối với tính mạng hoặc sức khỏe lâu dài của một người, đôi khi được gọi là tình huống có nguy cơ mất \"tính mạng hoặc tay chân\".",
+      "question": "Xin giải thích Cấp cứu y tế giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích khoản cứu y tế giúp tôi là một bộ phim truyền hình Hàn Quốc năm 2013 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Kim Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1728395061728395,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "15002122",
+      "title": "Cấp cứu y tế",
+      "response": " Cấp cứu y tế là một chấn thương cấp tính hoặc bệnh tật có nguy cơ ngay lập tức đối với tính mạng hoặc sức khỏe lâu dài của một người, đôi khi được gọi là tình huống có nguy cơ mất \"tính mạng hoặc tay chân\".",
+      "question": "Cấp cứu y tế được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Cấp cứu y tế được hiểu như thế nào, bệnh tật, bệnh tật, bệnh tật, bệnh tật, và các phương pháp y tế được gọi là tăng sức khỏe để chữa bệnh, chữa bệnh, chữa bệnh, giải trí, và các phương pháp y tế được gọi là bệnh tật, bệnh tật, bệnh tật, và các phương pháp y tế được gọi là bệnh tâm thần.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.21428571428571427,
+        "word_trigram_repeat": 0.4444444444444444,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19676520",
+      "title": "Gianni Schicchi",
+      "response": " Gianni Schicchi là một vở opera truyện tranh trong một vở kịch của Giacomo Puccini với bản libretto tiếng Ý của Giovacchino Forzano, được sáng tác vào năm 1917–18.",
+      "question": "Xin giải thích Gianni Schicchi giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Gianni Schicchi giúp tôi là một phim truyền hình của Ý năm 2016 do Olivia Gianni đạo diễn và Jason Fuchler đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "19676520",
+      "title": "Gianni Schicchi",
+      "response": " Gianni Schicchi là một vở opera truyện tranh trong một vở kịch của Giacomo Puccini với bản libretto tiếng Ý của Giovacchino Forzano, được sáng tác vào năm 1917–18.",
+      "question": "Gianni Schicchi được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Gianni Schicchi được hiểu như thế nào là một trong những tác phẩm quan trọng nhất của nghệ thuật, được xuất bản trong hơn năm 1917, bởi Giusepori.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3793103448275862,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13084416",
+      "title": "Cớm tập sự",
+      "response": " Cớm tập sự là một bộ phim hành động hài của Mỹ năm 2016 do Tim Story đạo diễn và kịch bản chắp bút bởi Phil Hay và Matt Manfredi.",
+      "question": "Xin giải thích Cớm tập sự giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của Xin giải thích sự hiểu biết của",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.03125,
+        "word_trigram_repeat": 0.9270833333333334,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "13084416",
+      "title": "Cớm tập sự",
+      "response": " Cớm tập sự là một bộ phim hành động hài của Mỹ năm 2016 do Tim Story đạo diễn và kịch bản chắp bút bởi Phil Hay và Matt Manfredi.",
+      "question": "Cớm tập sự được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Cớm tập sự được hiểu như thế nào là một bộ phim truyền hình được thực hiện bởi Trung tâm Phim truyền hình Việt Nam, Đài Truyền hình Việt Nam do NSƯT Vũ Trường Khoa làm đạo diễn.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3235294117647059,
+        "word_trigram_repeat": 0.08333333333333337,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "2426433",
+      "title": "Hong Seok-cheon",
+      "response": " Hong Seok-cheon là một nam diễn viên, nhân vật truyền hình, chủ nhà hàng và là thành viên Đảng Lao động Dân chủ đã giải thể người Hàn Quốc.",
+      "question": "Xin giải thích Hong Seok-cheon giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Hong Seok-cheon giúp tôi là bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Kim Hyun-joo, Lee Joon-hyun và Jang Yoon-hyun.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.3225806451612903,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "2426433",
+      "title": "Hong Seok-cheon",
+      "response": " Hong Seok-cheon là một nam diễn viên, nhân vật truyền hình, chủ nhà hàng và là thành viên Đảng Lao động Dân chủ đã giải thể người Hàn Quốc.",
+      "question": "Hong Seok-cheon được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Hong Seok-cheon được hiểu như thế nào là một bộ phim truyền hình Hàn Quốc năm 2017 với sự tham gia của Lee Seok-woo, Lee Seok-woon, Lee Seok-woon, Kim So-hyun, Lee Seok-hyun và Jang Hyun-sung.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.2777777777777778,
+        "word_trigram_repeat": 0.025000000000000022,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "2353705",
+      "title": "Pagan giáo",
+      "response": " Đa thần giáo, ngoại giáo hay pagan giáo là một thuật ngữ được sử dụng lần đầu vào thế kỷ thứ tư bởi các tín hữu Kitô sơ khai để chỉ những nhóm dân cư có nguồn gốc từ Đế quốc La Mã thực hành theo tín ngưỡng đa thần giáo, cả vì bởi sự liên đới ngày càng tăng ở cả nông thôn và thành thị của họ với cộng đồng dân cư theo Kitô giáo, và vì họ không phải là milites Christi.",
+      "question": "Xin giải thích Pagan giáo giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích Pagan giáo giúp tôi là một cuốn sách giáo khoa năm 2017 của Mỹ được viết bởi J.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.1509433962264151,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "2353705",
+      "title": "Pagan giáo",
+      "response": " Đa thần giáo, ngoại giáo hay pagan giáo là một thuật ngữ được sử dụng lần đầu vào thế kỷ thứ tư bởi các tín hữu Kitô sơ khai để chỉ những nhóm dân cư có nguồn gốc từ Đế quốc La Mã thực hành theo tín ngưỡng đa thần giáo, cả vì bởi sự liên đới ngày càng tăng ở cả nông thôn và thành thị của họ với cộng đồng dân cư theo Kitô giáo, và vì họ không phải là milites Christi.",
+      "question": "Pagan giáo được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Pagan giáo được hiểu như thế nào, là một thuật ngữ được sử dụng bởi các giáo phái Kitô giáo sơ khai để chỉ thế nào về thần học và thần học Kitô giáo.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.40336134453781514,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "15106366",
+      "title": "Bloudan",
+      "response": " Bloudan là một ngôi làng Syria nằm cách Damascus 51 km về phía tây bắc, thuộc Tỉnh bang Dimashq; nó có độ cao khoảng 1500 mét.",
+      "question": "Xin giải thích Bloudan giúp tôi.",
+      "template": "Xin giải thích {title} giúp tôi.",
+      "prediction": "Xin giải thích cho Xin giải thích cho Xin giải thích cho Xin giải thích cho Xinecyper's Childan, là một trò chơi điện tử thuộc thể loại hành động - chiến thuật - chiến thuật - chiến thuật - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh - chiến tranh -",
+      "stop": "max_new_tokens",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.058823529411764705,
+        "word_trigram_repeat": 0.6621621621621622,
+        "replacement_characters": 0
+      }
+    },
+    {
+      "article_id": "15106366",
+      "title": "Bloudan",
+      "response": " Bloudan là một ngôi làng Syria nằm cách Damascus 51 km về phía tây bắc, thuộc Tỉnh bang Dimashq; nó có độ cao khoảng 1500 mét.",
+      "question": "Bloudan được hiểu như thế nào?",
+      "template": "{title} được hiểu như thế nào?",
+      "prediction": "Bloudan được hiểu như thế nào là một cuốn sách về thế giới của triết học Hy Lạp cổ đại.",
+      "stop": "eos",
+      "scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.17391304347826086,
+        "word_trigram_repeat": 0.0,
+        "replacement_characters": 0
+      }
+    }
+  ],
+  "used_for_selection": false,
+  "scope": "Training facts, new phrasings, facts disjoint from main known validation/test; not unseen-knowledge accuracy"
+}

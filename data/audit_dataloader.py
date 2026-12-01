@@ -17,8 +17,8 @@ def window_key(inputs, targets):
     return array("I", inputs + targets).tobytes()
 
 
-def audit_split(name, root, split, tokenizer, batch_size):
-    dataset = NextTokenDataset(name, root)
+def audit_split(name, root, split, tokenizer, batch_size, manifest_path="outputs/ngay-2/manifest-v1.json"):
+    dataset = NextTokenDataset(name, root, manifest_path=manifest_path)
     bos, eos, pad = (dataset.special_token_ids[key] for key in ("<bos>", "<eos>", "<pad>"))
     context, ignore = dataset.context_length, dataset.ignore_index
     expected = []
@@ -57,16 +57,21 @@ def audit_split(name, root, split, tokenizer, batch_size):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, default=Path("."))
-    parser.add_argument("--output", type=Path, default=Path("outputs/ngay-3/doi-chieu-target.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("outputs/ngay-2/manifest-v1.json"))
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = args.project_root
-    manifest = json.loads((root / "outputs/ngay-2/manifest-v1.json").read_text(encoding="utf-8"))
+    manifest = json.loads((root / args.manifest).read_text(encoding="utf-8"))
+    if args.output is None:
+        if manifest["version"] != "v1":
+            parser.error("Use --output for a new data version to preserve the v1 audit")
+        args.output = Path("outputs/ngay-3/doi-chieu-target.json")
     config = manifest["tokenizer"]
     tokenizer = load_text_tokenizer(root / config["file"], expected_sha256=config["sha256"])
     batch_size = 64
     results = {}
     for name, split in manifest["split"]["files"].items():
-        results[name] = audit_split(name, root, split, tokenizer, batch_size)
+        results[name] = audit_split(name, root, split, tokenizer, batch_size, args.manifest)
         print(name, results[name], flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"data_version": manifest["version"], "batch_size": batch_size,

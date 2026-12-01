@@ -1,0 +1,41 @@
+{
+  "raw": "runs/quality-v5e9-host/review-final/phase2-best-probe5.json",
+  "raw_sha256": "7dfac0c59535d278428416d500910c251ebb5afd255ba23717f8857dd5386fec",
+  "checkpoint_sha256": "1f1ab58dbfedf1d3e550b62780a263926d3f8782b54d8961602a8bdc3b64e958",
+  "accepted": 19,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:0",
+    "natural3:2",
+    "natural3:6",
+    "natural3:7",
+    "natural3:8",
+    "natural3:9",
+    "natural3:11",
+    "natural3:14",
+    "natural3:15",
+    "natural3:17",
+    "natural3:18",
+    "natural3:19",
+    "natural3:20",
+    "natural3:21",
+    "natural3:26",
+    "natural3:27",
+    "natural3:29",
+    "natural3:30",
+    "natural3:31"
+  ],
+  "notes": {
+    "natural3:0": "Yes contradicts the permission given in the context.",
+    "natural3:12": "Malformed looping hours sentence, omits eating prohibition.",
+    "natural3:13": "Only gives Sunday, omits requested reason.",
+    "natural3:28": "P1last/P2 remove self-luminous-star claim but produce malformed sentence identifying visible moonlight as a satellite; reject as prior malformed-output rubric.",
+    "final_review": "All final differences from fully read CPU P1best outputs read. P1best CPU/GPU matches all128; P2best/last matches all128.",
+    "phase2_regressions": "Natural2:63 hallucinates5 for current gold price. Natural11:11,27 answer middle holder;20 answers pen recipient. Natural2:57 andnatural3:12 repeat."
+  },
+  "limitations": [
+    "Internal development review, not blinded independent human acceptance.",
+    "Correct yes/no accepted unless contradicted; unsupported additions and malformed outputs rejected.",
+    "Copy case/accents strict; summaries must retain requested facts. No model test opened."
+  ]
+}

@@ -1,6 +1,6 @@
 # Mini-GPT tiếng Việt · Dữ liệu, tokenizer và baseline của manhnguyen
 
-Bản bàn giao của `manhnguyen` gồm pipeline Wikipedia tiếng Việt, tokenizer v1, Dataset/DataLoader và baseline unigram/bigram. Model LSTM, GPT và kết quả so sánh sẽ được bổ sung sau khi tích hợp.
+Pipeline dữ liệu gồm Wikipedia tiếng Việt, tokenizer v1, Dataset/DataLoader và baseline unigram/bigram. Kết quả so sánh LSTM/GPT được trình bày trong `docs/RESULTS_MULTISEED.md`.
 
 ## Dữ liệu và tokenizer v1
 
@@ -30,7 +30,7 @@ ids = tokenizer.encode("Đà Nẵng có nắng.", add_special_tokens=False).ids
 
 ### Chuẩn bị dữ liệu từ bản clone
 
-Chạy lệnh từ thư mục dự án với [môi trường Python bên dưới](#chạy-thử-trên-windows). Nếu đã nhận `ban-giao-ngay-2-mini-gpt-v1.zip`, chép ba tệp JSONL từ thư mục `outputs/ngay-2/splits/` trong ZIP vào cùng đường dẫn trong repo. Lệnh sau đối chiếu checksum với tokenizer và manifest.
+Chạy lệnh từ thư mục dự án với [môi trường Python bên dưới](#chạy-thử-trên-windows). Đặt ba tệp corpus JSONL vào `outputs/ngay-2/splits/` theo đúng manifest trước khi chạy. Lệnh sau đối chiếu checksum với tokenizer và manifest.
 
 ```powershell
 .\.venv\Scripts\python.exe -B .\data\freeze_vi_dataset.py
@@ -49,7 +49,7 @@ Nếu cần tải lại dữ liệu, chạy các lệnh sau trên PowerShell. Ha
 
 Nếu cần huấn luyện lại tokenizer trên tập train vừa tạo, chạy `train_vi_tokenizer.py`, `audit_vi_tokenizer.py` và `freeze_vi_dataset.py` theo thứ tự.
 
-## DataLoader, baseline và bàn giao của manhnguyen
+## DataLoader và baseline
 
 ```python
 from data.next_token_dataset import NextTokenDataset
@@ -67,7 +67,7 @@ Sau khi có ba split, chạy các lệnh dưới đây để ghi kết quả ki�
 .\.venv\Scripts\python.exe -B -m data.run_ngram_baseline --output-dir outputs/ngram-v1-chay-lai
 ```
 
-Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Thư mục `outputs/ngram-v1` có bộ đếm nén, kết quả validation/test và các mẫu sinh. Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo của manhnguyen](outputs/bao-cao-manhnguyen.md), [hướng dẫn bàn giao và nghiệm thu chung](outputs/ban-giao-manhnguyen.md).
+Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Thư mục `outputs/ngram-v1` có bộ đếm nén, kết quả validation/test và các mẫu sinh. Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo dữ liệu và baseline](outputs/bao-cao-manhnguyen.md).
 
 ## Bộ mẫu ngày 1
 
@@ -100,7 +100,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install "tokenizers==0.23.3"
 ```
 
-Đoạn sau kiểm tra tệp đã bàn giao. Thay `logits` giả bằng đầu ra model khi tích hợp.
+Đoạn sau kiểm tra dữ liệu và tensor đầu vào. Thay `logits` giả bằng đầu ra model khi tích hợp.
 
 ```powershell
 @'

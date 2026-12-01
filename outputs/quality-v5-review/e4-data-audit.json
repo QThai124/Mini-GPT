@@ -1,0 +1,18 @@
+{
+  "status": "verified",
+  "manifest_sha256": "fa4ad970afa028d5baf703ce22eb7ee0653c606cfb97a45d55bac7a85a5c397b",
+  "new_counts": {
+    "train": 48000,
+    "val": 768,
+    "test": 768
+  },
+  "checks": [
+    "Whole new entity groups disjoint; same hash scheme as D.",
+    "New prompts have no contradictory labels across combined rows.",
+    "New validation/test prompts absent from all training prompts.",
+    "No exact new training prompt overlaps review2/5/7."
+  ],
+  "limits": [
+    "Existing replay/evaluation shared facts retained; this is not a full semantic leakage audit."
+  ]
+}

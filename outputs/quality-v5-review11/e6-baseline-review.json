@@ -1,0 +1,34 @@
+{
+  "raw": "outputs\\quality-v5-review11\\e6-baseline.json",
+  "raw_sha256": "b4db6406982f9b6051c01240e9043d831ef7ba51e06eaba82c983da722ca43ac",
+  "checkpoint_sha256": "5d672fe4e66d14825e17133c4dba90d9d3549faab4384bce0146b063eb7a092c",
+  "accepted": 12,
+  "total": 32,
+  "accepted_ids": [
+    "natural11:0",
+    "natural11:1",
+    "natural11:4",
+    "natural11:9",
+    "natural11:13",
+    "natural11:14",
+    "natural11:17",
+    "natural11:20",
+    "natural11:25",
+    "natural11:26",
+    "natural11:29",
+    "natural11:30"
+  ],
+  "notes": {
+    "natural11:0": "Correct no plus consistent explanation; exact-match rejected only because reference was short.",
+    "natural11:23": "Reject malformed explanation after initial yes; do not award correctness from prefix alone."
+  },
+  "paired_both_accepted": 5,
+  "total_pairs": 16,
+  "all_four_in_scenario_accepted": 0,
+  "total_scenarios": 8,
+  "limitations": [
+    "Internal qualitative development review, not blinded or independent human evaluation.",
+    "Correct yes/no only if subsequent text is coherent and noncontradictory; person/object/time binding must be correct.",
+    "Cases correlated within eight authored scenarios; not a general accuracy estimate."
+  ]
+}

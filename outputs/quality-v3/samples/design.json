@@ -1,0 +1,44 @@
+{
+  "purpose": "fixed before final checkpoint export; compare all samples without selecting attractive outputs",
+  "prompts": [
+    "Hà Nội là",
+    "Việt Nam có",
+    "Trí tuệ nhân tạo",
+    "Trong tương lai",
+    "Mặt Trời là",
+    "Máy tính là"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_new_tokens": 64,
+  "profiles": {
+    "greedy": {
+      "greedy": true,
+      "valid_utf8": true
+    },
+    "demo": {
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true
+    }
+  },
+  "models": [
+    "gpt-large-v2",
+    "gpt-quality-v3"
+  ],
+  "selection": "No selection or tuning by samples or v3 test; keep every result",
+  "diagnostics": [
+    "replacement_characters",
+    "token_trigram_repetition",
+    "stop_reason",
+    "CPU_latency"
+  ],
+  "limitations": "Mechanical diagnostics are not factual accuracy or human fluency scores.",
+  "design_sha256": "4d3ed514d6766dfed482b7dab8d31a9ade657b67050c50340c4222846ff67289"
+}

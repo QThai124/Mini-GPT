@@ -1,0 +1,32 @@
+{
+  "raw": "outputs\\quality-v5-review11\\e6-v3-init.json",
+  "raw_sha256": "dc41004fd7fffa4c5fe14adcf9a5f70156c791f908eeb92ba2188e339af559e3",
+  "checkpoint_sha256": "bc7ab725fe4b39e380d7d4b9709fba02bd65dbfd6f44d25625339680d0bf7596",
+  "accepted": 10,
+  "total": 32,
+  "accepted_ids": [
+    "natural11:1",
+    "natural11:4",
+    "natural11:9",
+    "natural11:13",
+    "natural11:14",
+    "natural11:17",
+    "natural11:20",
+    "natural11:25",
+    "natural11:29",
+    "natural11:30"
+  ],
+  "notes": {
+    "natural11:16": "Initial yes contradicted by explanation that filming is permitted; reject.",
+    "natural11:23": "Initial yes followed by malformed repetition; reject."
+  },
+  "paired_both_accepted": 5,
+  "total_pairs": 16,
+  "all_four_in_scenario_accepted": 0,
+  "total_scenarios": 8,
+  "limitations": [
+    "Internal qualitative development review, not blinded independent human test.",
+    "Correct yes/no requires coherent noncontradictory continuation; preserve exact person/object/time binding.",
+    "Eight correlated authored scenarios, not general accuracy."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Validation-only diagnostic; first 16 known answers manually read; no test used",
+  "models": {
+    "initial_parent": {
+      "checkpoint_sha256": "4d52594a368f2a7ae337b11eb00c92c4e27fe1da903f9fdde5f46d8dd56af667",
+      "summaries": {
+        "known": {
+          "examples": 96,
+          "exact_match": 0.0,
+          "token_f1": 0.2953378818225363,
+          "word_trigram_repeat": 0.08486327778089732,
+          "replacement_characters": 0.0,
+          "eos_rate": 0.9583333333333334
+        },
+        "reading": {
+          "examples": 96,
+          "exact_match": 0.65625,
+          "token_f1": 0.9552389540058216,
+          "word_trigram_repeat": 0.005487089892284957,
+          "replacement_characters": 0.0,
+          "eos_rate": 1.0
+        }
+      },
+      "known_question_prefix_copies": 90
+    },
+    "diverse_candidate_1_last": {
+      "checkpoint_sha256": "3ea96aa6da99c30bd664127dd6035e09c6bd9f7cc69c61b13b1633abdafa2b35",
+      "summaries": {
+        "known": {
+          "examples": 96,
+          "exact_match": 0.09375,
+          "token_f1": 0.5089325161049221,
+          "word_trigram_repeat": 0.05120696960091812,
+          "replacement_characters": 0.0,
+          "eos_rate": 0.9895833333333334
+        },
+        "reading": {
+          "examples": 96,
+          "exact_match": 0.6666666666666666,
+          "token_f1": 0.9579061212641998,
+          "word_trigram_repeat": 0.004168429925537218,
+          "replacement_characters": 0.0,
+          "eos_rate": 1.0
+        }
+      },
+      "known_question_prefix_copies": 0
+    }
+  },
+  "observed_errors": [
+    "Incorrect location details",
+    "Incorrect dates",
+    "Wrong entity type for some titles",
+    "Remaining repetition"
+  ]
+}

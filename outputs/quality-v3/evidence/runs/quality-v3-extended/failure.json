@@ -1,0 +1,3 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"scripts/continue_quality_experiments.py\", line 108, in <module>\n    try:main()\n        ^^^^^^\n  File \"scripts/continue_quality_experiments.py\", line 67, in main\n    result=validate(first,128,'validation-128')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"scripts/continue_quality_experiments.py\", line 36, in validate\n    assert result['mean_nll']==summary['state']['best_val_loss']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

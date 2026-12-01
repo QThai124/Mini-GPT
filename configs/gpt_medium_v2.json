@@ -1,0 +1,10 @@
+{
+  "model_type": "gpt",
+  "vocab_size": 8192,
+  "context_length": 128,
+  "n_layer": 8,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.1,
+  "pad_token_id": 2
+}

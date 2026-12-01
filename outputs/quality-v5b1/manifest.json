@@ -1,0 +1,134 @@
+{
+  "version": "v5b-balanced-digit-reading",
+  "task": "answer_only_instruction",
+  "inference_task": "multitask_instruction",
+  "tokenizer": {
+    "file": "outputs/quality-v5b1/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "dfabcf87da8f1ac6dcfacbee812a8c228070a7ced0cdca403002da8589acbaa1",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true,
+    "resegmentation": "ASCII digits isolated; original vocabulary IDs/merges preserved",
+    "parent_tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305"
+  },
+  "batch_contract": {
+    "context_length": 512,
+    "target_ignore_index": -100
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "outputs/quality-v5b1/train.jsonl",
+        "sha256": "c5f884a86ffb2b1f8649734af4c42544502d4df7ead8214e7c3dcaa35728c082",
+        "examples": 134048,
+        "expected_targets_with_eos": 1368949,
+        "kinds": {
+          "format": 10000,
+          "arithmetic": 33212,
+          "missing": 16000,
+          "real_reading": 9648,
+          "translated_reading": 30000,
+          "known": 11908,
+          "reading": 16000,
+          "conversation": 3420,
+          "definition_reading": 3860
+        }
+      },
+      "val": {
+        "file": "outputs/quality-v5b1/val.jsonl",
+        "sha256": "c3a94ec5820653a92e079a0c6e04a7a4f30717916ca34e945709d3e990377d0a",
+        "examples": 1553,
+        "expected_targets_with_eos": 15003,
+        "kinds": {
+          "arithmetic": 513,
+          "reading": 128,
+          "format": 128,
+          "definition_reading": 96,
+          "missing": 128,
+          "known": 96,
+          "translated_reading": 256,
+          "real_reading": 180,
+          "conversation": 28
+        }
+      },
+      "test": {
+        "file": "outputs/quality-v5b1/test.jsonl",
+        "sha256": "3d9a5fa926ac7c0378e6eb8e750cd83fb51610d627c3067c8bcd26b8abc80a91",
+        "examples": 1655,
+        "expected_targets_with_eos": 18575,
+        "kinds": {
+          "real_reading": 176,
+          "definition_reading": 128,
+          "arithmetic": 555,
+          "known": 128,
+          "format": 128,
+          "missing": 128,
+          "translated_reading": 256,
+          "conversation": 28,
+          "reading": 128
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "val": {
+      "file": "outputs/quality-v5b1/evaluation-val.json",
+      "sha256": "c0e3057afeb27116ae3f23da8f6532b77d90b5aecb51be6d72f2b7f86502337d",
+      "examples": 1040
+    },
+    "test": {
+      "file": "outputs/quality-v5b1/evaluation-test.json",
+      "sha256": "604d48e8978efb88ed9ecb6f26f5dcc7e33cc725fbe2da20d6cf0530bf648e3e",
+      "examples": 1100
+    }
+  },
+  "skipped_full_examples": {
+    "train:translated_reading": 480,
+    "train:real_reading": 120,
+    "val:translated_reading": 9,
+    "val:real_reading": 4,
+    "test:translated_reading": 6,
+    "test:real_reading": 16
+  },
+  "sources": {
+    "xquad_sha256": "f619a1eb11fb42d3ab0834259e488a65f585447ef6154437bfb7199d85161a04",
+    "curated_sha256": "f0600d3443602ff2a1e777e858c4dfab15364356da2255d037b1ab3a58126ec7",
+    "replay_manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e"
+  },
+  "design": {
+    "seed": 7301,
+    "xquad_split": "32/8/8 whole articles, hash-sorted titles; custom training split, NOT standard zero-shot benchmark",
+    "train_context": 512,
+    "no_answer_centered_crop": true,
+    "retrieval": false,
+    "gates": {
+      "reading_exact_match": 0.9,
+      "arithmetic_exact_match": 0.95,
+      "missing_exact_match": 0.9,
+      "format_exact_match": 0.9
+    },
+    "selection": "Mean of 4 synthetic skill EM and F1 for human/translated QA, conversation and legacy regressions; report every component",
+    "test_policy": "Evaluate only after checkpoint selection lock; v4 known suite is legacy regression",
+    "limitations": [
+      "Synthetic skill tests do not establish general conversation quality",
+      "Conversation tests are held-out wordings of taught intents",
+      "XQuAD article split does not rule out fact overlap with old Wikipedia pretraining",
+      "Translated SQuAD has translation noise; literal answer spans checked, semantic correctness not guaranteed"
+    ],
+    "revision_reason": "v5a exposed positive-only instruction shortcut, short-answer underweighting and opaque integer BPE tokens",
+    "loss_reduction": "sequence_mean: each example equal weight, token NLL still reported separately",
+    "missing_instruction_balance": "identical suffix for paired answerable/missing cases; same question variants for present/absent entities",
+    "translated_data": "30k eligible machine-translated SQuAD training questions, custom article groups; not MLQA test. Exclude XQuAD title/ID/24-word overlaps."
+  },
+  "parent_manifest_sha256": "31e2b84a2406a49610c158d11a5ed6421fa968b1a6e48526a291a53d59ed8294",
+  "translated_source_sha256": "b132b3bb379d2ff33c75e144c5ef7366744de92155b31540e6a686ec7fd35a43"
+}

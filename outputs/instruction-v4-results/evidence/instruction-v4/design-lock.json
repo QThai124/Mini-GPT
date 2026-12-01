@@ -1,0 +1,25 @@
+{
+  "created": "2026-11-16T02:50:51.214040+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "2b60950a0d9e3842d6f6ebe63d6f8ebec7bc248f06a57ab8042fa3da8753e5a9"
+  },
+  "manifest_sha256": "4806781799bc6e2e661f5f4d9351a31cebce329c60bd740eb9fc2ff8eb9f88e4",
+  "initialization_checkpoint_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+  "initial_learning_rates": [
+    0.0003,
+    0.0001
+  ],
+  "epochs_per_run": 6,
+  "continuation_learning_rates": [
+    5e-05,
+    2e-05,
+    1e-05
+  ],
+  "stop_absolute_validation_score_gain_below": 0.005,
+  "selection": "Mean of known-fact held-out-question F1 and held-out-article reading F1; evaluate best-NLL and last checkpoints",
+  "promotion": "Known-fact F1 improves >=0.02 over v3 and reading F1 does not regress >0.005",
+  "test_policy": "Do not generate test until final checkpoint hashes are locked; baseline and final only",
+  "limits": "Template-derived definitions; lexical overlap is not factual accuracy. Known facts are in training."
+}

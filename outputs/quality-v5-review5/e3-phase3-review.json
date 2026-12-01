@@ -1,0 +1,27 @@
+{
+  "raw": "runs/quality-v5e3-review/phase3-probe5.json",
+  "checkpoint_sha256": "1c8f3655cf2f2b06396e3621609fd77a8e02ca4f0bd4e3f56f970fa80027e978",
+  "accepted": 15,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:3",
+    "natural3:4",
+    "natural3:5",
+    "natural3:9",
+    "natural3:11",
+    "natural3:17",
+    "natural3:18",
+    "natural3:20",
+    "natural3:21",
+    "natural3:24",
+    "natural3:25",
+    "natural3:26",
+    "natural3:27",
+    "natural3:29",
+    "natural3:31"
+  ],
+  "limitations": [
+    "Internal qualitative development review, not independent human/blind test.",
+    "Strict exact case for copying; malformed knowledge, altered negation and incomplete summaries rejected; raw failures retained."
+  ]
+}

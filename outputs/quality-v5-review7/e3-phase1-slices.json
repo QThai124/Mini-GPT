@@ -1,0 +1,36 @@
+{
+  "checkpoint_sha256": "b1f6dbb57333822bd1f6b6e462689b9fd114a73804a0ab37e35b0a543d68354d",
+  "groups": {
+    "new_wording/uncertainty": {
+      "examples": 60,
+      "exact_match": 0.5666666666666667
+    },
+    "original_val/uncertainty": {
+      "examples": 20,
+      "exact_match": 0.05
+    },
+    "original_train/uncertainty": {
+      "examples": 20,
+      "exact_match": 1.0
+    },
+    "new_wording/reading": {
+      "examples": 60,
+      "exact_match": 0.9333333333333333
+    },
+    "original_val/reading": {
+      "examples": 20,
+      "exact_match": 1.0
+    },
+    "missing_attribute/missing": {
+      "examples": 20,
+      "exact_match": 0.0
+    },
+    "original_train/reading": {
+      "examples": 20,
+      "exact_match": 1.0
+    }
+  },
+  "limitations": [
+    "Synthetic development probe, not general confidence calibration."
+  ]
+}

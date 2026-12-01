@@ -1,0 +1,25 @@
+{
+  "data_version": "v3-expanded-c256",
+  "batch_size": 64,
+  "seed": 42,
+  "splits": {
+    "train": {
+      "windows": 146082,
+      "scored_targets": 34640415,
+      "eos_targets": 22043,
+      "ignored_padding": 2756577
+    },
+    "val": {
+      "windows": 2738,
+      "scored_targets": 644994,
+      "eos_targets": 458,
+      "ignored_padding": 55934
+    },
+    "test": {
+      "windows": 3158,
+      "scored_targets": 749144,
+      "eos_targets": 489,
+      "ignored_padding": 59304
+    }
+  }
+}

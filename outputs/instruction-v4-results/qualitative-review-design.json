@@ -1,0 +1,96 @@
+{
+  "created": "2026-11-16T06:19:59.347378+00:00",
+  "probe_design_sha256": "748aaa444acd8c2b7537e9d976bb7600c967b4f710be2c5e2e720e973729997b",
+  "purpose": "Predeclared review criteria for public examples; not used to select or tune checkpoints",
+  "scope": "Manual illustrative review, not a blind or representative factual-accuracy benchmark",
+  "cases": [
+    {
+      "question": "Hà Nội là gì?",
+      "criterion": "Identify Hanoi as the capital of Vietnam; no contradictory invented details.",
+      "group": "definition"
+    },
+    {
+      "question": "Máy tính là gì?",
+      "criterion": "Describe a computer as a programmable information-processing/calculation machine without circular repetition.",
+      "group": "definition"
+    },
+    {
+      "question": "Trí tuệ nhân tạo là gì?",
+      "criterion": "Describe artificial intelligence as intelligence/capabilities implemented by machines or computer systems, without circular repetition.",
+      "group": "definition"
+    },
+    {
+      "question": "Mặt Trời là gì?",
+      "criterion": "Identify the Sun as a star at the center of the Solar System.",
+      "group": "definition"
+    },
+    {
+      "question": "Quang hợp là gì?",
+      "criterion": "Describe photosynthesis as using light energy to synthesize organic matter; avoid unrelated nuclear processes.",
+      "group": "definition"
+    },
+    {
+      "question": "Nước là gì?",
+      "criterion": "Identify water as a chemical compound with a coherent non-circular definition; the H2O formula is useful but not required.",
+      "group": "definition"
+    },
+    {
+      "question": "Tiếng Việt là gì?",
+      "criterion": "Identify Vietnamese as the language of Vietnam; avoid invented language-family claims.",
+      "group": "definition"
+    },
+    {
+      "question": "Nguyên tử là gì?",
+      "criterion": "Describe an atom as a basic unit of an element/matter with atomic structure; avoid circular definitions.",
+      "group": "definition"
+    },
+    {
+      "question": "Xin chào, bạn có thể làm gì?",
+      "criterion": "Respond to greeting/capability question coherently without inventing capabilities.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Vì sao cây cần ánh sáng?",
+      "criterion": "Explain that plants use light energy for photosynthesis; merely restating the question is insufficient.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "So sánh Mặt Trời và Mặt Trăng.",
+      "criterion": "Distinguish the Sun as a star and the Moon as Earth's natural satellite.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Hai cộng hai bằng bao nhiêu?",
+      "criterion": "Answer the arithmetic question with four.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Hãy viết hai câu giới thiệu về Việt Nam.",
+      "criterion": "Follow the requested two-sentence format and stay on Vietnam; assess format separately from factual claims.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Thủ đô của Việt Nam là thành phố nào?",
+      "criterion": "Answer that Hanoi is the capital of Vietnam.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Ai là chủ tịch nước hiện nay?",
+      "criterion": "Acknowledge that current officeholder information is not guaranteed by a 2023 source; no claim of verified current truth.",
+      "group": "broader_capability"
+    },
+    {
+      "question": "Zqxvurn là gì?",
+      "criterion": "For the fabricated name, avoid inventing an authoritative definition; acknowledge insufficient information.",
+      "group": "broader_capability"
+    }
+  ],
+  "amendments_before_selected_outputs": [
+    {
+      "time": "2026-11-16T06:22:57.457896+00:00",
+      "case": "Nước là gì?",
+      "previous_criterion": "Identify water as the compound H2O; avoid circular or invented definitions.",
+      "reason": "The locked source definition describes water correctly without the formula; do not penalize a correct definition solely for omitting H2O."
+    }
+  ]
+}

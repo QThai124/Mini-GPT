@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "tests": 51,
+  "seconds": 1.542,
+  "source_zip_sha256": "790eeda2333409e7d962c948a835794a9f8d4824775bb41a41cf9add9105ade6",
+  "runtime": "Python3.12.3 torch2.10.0+cu128 Ubuntu24",
+  "test_device": "CPU",
+  "first_attempt": "Six setup errors from omitted configs and outputs/ngay-2 manifest in staging; no code assertions failed. Preserved unittest.log.",
+  "repair": "Copied unchanged frozen configs and linked original manifest; unittest-r2.log has 51/51 OK. Frozen training source untouched.",
+  "gui": "Not tested on Linux",
+  "latest_log": "runs/improvement-20261116/unittest-r3.log",
+  "changes_after_snapshot": {
+    "inference/results.py": "39bf916e0a932494d56b92584390440003b3548e77c2d75fb7c2f8edc5b84dac",
+    "scripts/demo_gui.py": "9803c2643688808d40c35f1db86467ce492f7e4a647de43a1864d46086624b52",
+    "scripts/reference_gui.py": "1764e11baa440921a3899a281789fcdc5518e1b6ca34fb090d1b3d8aa4ed2a4b"
+  }
+}

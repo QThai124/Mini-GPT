@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "training_examples": 237972,
+  "targets": 9249976,
+  "train_eval_prompt_overlap": 0,
+  "known_val_test_id_overlap": 0,
+  "old_known_ids_excluded": 288,
+  "new_known_ids": [
+    96,
+    128
+  ],
+  "evaluation_counts": {
+    "val_known": 96,
+    "val_reading": 96,
+    "test_known": 128,
+    "test_reading": 128
+  },
+  "every_pair_fits_context_without_truncation": true,
+  "old_data_unchanged": true
+}

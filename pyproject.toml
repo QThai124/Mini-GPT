@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=78", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-gpt-vi"
+version = "1.2.1"
+description = "Project-trained Vietnamese definitions, supplied-passage reading and reproducible language-model experiments"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = ["torch>=2.10,<3", "numpy>=2.3,<3", "tokenizers==0.23.3"]
+
+[project.scripts]
+mini-gpt-demo = "scripts.demo:main"
+mini-gpt-gui = "scripts.demo_gui:main"
+mini-gpt-export = "scripts.export_model:main"
+mini-gpt-ask = "scripts.ask:main"
+mini-gpt-answer = "scripts.answer:main"
+
+[tool.setuptools.packages.find]
+include = ["data*", "models*", "train*", "evaluate*", "inference*", "scripts*"]
+

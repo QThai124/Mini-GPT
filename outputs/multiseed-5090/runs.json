@@ -1,0 +1,134 @@
+[
+  {
+    "model": "LSTM",
+    "seed": 42,
+    "parameters": 9977856,
+    "val_nll": 4.401792341044172,
+    "best_step": 5600,
+    "test_nll": 4.6538065155238995,
+    "test_ppl": 104.98384860582324,
+    "trainer_seconds": 927.9049179620001,
+    "peak_GiB": 1.3382129669189453
+  },
+  {
+    "model": "GPT-S",
+    "seed": 42,
+    "parameters": 13439232,
+    "val_nll": 4.287983976736558,
+    "best_step": 5600,
+    "test_nll": 4.567049640016025,
+    "test_ppl": 96.25968967183883,
+    "trainer_seconds": 114.58069445399951,
+    "peak_GiB": 0.6401891708374023
+  },
+  {
+    "model": "GPT-M",
+    "seed": 42,
+    "parameters": 20537088,
+    "val_nll": 4.159912443032565,
+    "best_step": 5600,
+    "test_nll": 4.456899237141262,
+    "test_ppl": 86.21974718800708,
+    "trainer_seconds": 203.14361306499995,
+    "peak_GiB": 0.9239950180053711
+  },
+  {
+    "model": "GPT-L",
+    "seed": 42,
+    "parameters": 27634944,
+    "val_nll": 4.148440301603716,
+    "best_step": 5000,
+    "test_nll": 4.443478380893434,
+    "test_ppl": 85.07033465801113,
+    "trainer_seconds": 288.6478004440014,
+    "peak_GiB": 1.2062139511108398
+  },
+  {
+    "model": "LSTM",
+    "seed": 43,
+    "parameters": 9977856,
+    "val_nll": 4.426834914120584,
+    "best_step": 5630,
+    "test_nll": 4.678555416748648,
+    "test_ppl": 107.61450212385232,
+    "trainer_seconds": 918.6885889530004,
+    "peak_GiB": 1.3382129669189453
+  },
+  {
+    "model": "GPT-S",
+    "seed": 43,
+    "parameters": 13439232,
+    "val_nll": 4.280245811366263,
+    "best_step": 5600,
+    "test_nll": 4.5595979812960366,
+    "test_ppl": 95.54506120640475,
+    "trainer_seconds": 113.33853703600016,
+    "peak_GiB": 0.6401891708374023
+  },
+  {
+    "model": "GPT-M",
+    "seed": 43,
+    "parameters": 20537088,
+    "val_nll": 4.192834885923339,
+    "best_step": 5630,
+    "test_nll": 4.478443124485003,
+    "test_ppl": 88.09740915302338,
+    "trainer_seconds": 200.73480085499978,
+    "peak_GiB": 0.9239950180053711
+  },
+  {
+    "model": "GPT-L",
+    "seed": 43,
+    "parameters": 27634944,
+    "val_nll": 4.15899495853651,
+    "best_step": 5000,
+    "test_nll": 4.462637476585385,
+    "test_ppl": 86.71591895692191,
+    "trainer_seconds": 287.6055831900003,
+    "peak_GiB": 1.2062139511108398
+  },
+  {
+    "model": "LSTM",
+    "seed": 44,
+    "parameters": 9977856,
+    "val_nll": 4.367563073964309,
+    "best_step": 5600,
+    "test_nll": 4.641764660220379,
+    "test_ppl": 103.72722948926037,
+    "trainer_seconds": 928.2999627549998,
+    "peak_GiB": 1.3382129669189453
+  },
+  {
+    "model": "GPT-S",
+    "seed": 44,
+    "parameters": 13439232,
+    "val_nll": 4.267004057870513,
+    "best_step": 5630,
+    "test_nll": 4.548516190779993,
+    "test_ppl": 94.49209599905258,
+    "trainer_seconds": 113.64798433700071,
+    "peak_GiB": 0.6401891708374023
+  },
+  {
+    "model": "GPT-M",
+    "seed": 44,
+    "parameters": 20537088,
+    "val_nll": 4.164894335031866,
+    "best_step": 5630,
+    "test_nll": 4.462968485775462,
+    "test_ppl": 86.74462747415195,
+    "trainer_seconds": 202.40456388500024,
+    "peak_GiB": 0.9239950180053711
+  },
+  {
+    "model": "GPT-L",
+    "seed": 44,
+    "parameters": 27634944,
+    "val_nll": 4.136538754596422,
+    "best_step": 5067,
+    "test_nll": 4.444050680442681,
+    "test_ppl": 85.11903430625435,
+    "trainer_seconds": 289.2460200020014,
+    "peak_GiB": 1.2062139511108398
+  }
+]

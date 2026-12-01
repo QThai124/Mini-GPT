@@ -1,0 +1,113 @@
+{
+  "locked_utc": "2026-11-16T01:19:03.531618+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b"
+  },
+  "controller_sha256": "6cee8621fb2b3e79bbfcd6b43f5cc6608715f627af4d5cdce9b2e82470952a12",
+  "previous_controller_sha256": "8c3c69f3dcc8da55657d421e87691923881a3b4d8ab603cbe77562bfad82dd79",
+  "previous_design": {
+    "locked_utc": "2026-11-16T00:56:51.585389+00:00",
+    "source": {
+      "commit": null,
+      "dirty": true,
+      "source_sha256": "c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b"
+    },
+    "supersedes": "quality-v3-extended stopped on overly strict exact scalar equality after batch16 versus train32; no test was opened",
+    "supervisor_sha256": "8c3c69f3dcc8da55657d421e87691923881a3b4d8ab603cbe77562bfad82dd79",
+    "reason": "Validation still improving substantially after first epoch",
+    "starting_plan": {
+      "locked_utc": "2026-11-16T00:45:05.002713+00:00",
+      "source": {
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b"
+      },
+      "initial_checkpoint_sha256": "44dc15e8881a9c4a422221adfaf700da0e980f61c45a58e6e5d770f02d5db938",
+      "candidates": {
+        "128": {
+          "model_config": "runs/quality-v3/configs/model-128.json",
+          "manifest": "outputs/v3-expanded/manifest-128.json",
+          "train": {
+            "epochs": 2,
+            "batch_size": 32,
+            "grad_accumulation": 2,
+            "learning_rate": 0.00015,
+            "weight_decay": 0.01,
+            "warmup_steps": 100,
+            "min_lr_ratio": 0.1,
+            "clip_norm": 1.0,
+            "seed": 2026,
+            "device": "cuda",
+            "precision": "bf16",
+            "eval_every": 1000,
+            "checkpoint_every": 1000,
+            "deterministic": true,
+            "allow_tf32": false,
+            "cudnn_enabled": true
+          },
+          "purpose": "quality_improvement_v3"
+        },
+        "256": {
+          "model_config": "runs/quality-v3/configs/model-256.json",
+          "manifest": "outputs/v3-expanded/manifest-256.json",
+          "train": {
+            "epochs": 2,
+            "batch_size": 16,
+            "grad_accumulation": 2,
+            "learning_rate": 0.00015,
+            "weight_decay": 0.01,
+            "warmup_steps": 100,
+            "min_lr_ratio": 0.1,
+            "clip_norm": 1.0,
+            "seed": 2026,
+            "device": "cuda",
+            "precision": "bf16",
+            "eval_every": 1000,
+            "checkpoint_every": 1000,
+            "deterministic": true,
+            "allow_tf32": false,
+            "cudnn_enabled": true
+          },
+          "purpose": "quality_improvement_v3"
+        }
+      },
+      "selection": "Minimum native-context validation NLL; lock hash before any v3 test",
+      "comparison": "Original v2 GPT-L scores the same v3 holdout at context128; selected model also evaluated at128",
+      "budget": "Each candidate sees exactly 2 full epochs of the identical expanded train corpus",
+      "quality_prompts": [
+        "Hà Nội là",
+        "Việt Nam có",
+        "Trí tuệ nhân tạo",
+        "Trong tương lai",
+        "Mặt Trời là",
+        "Máy tính là"
+      ]
+    },
+    "selection": "Compare context128/256 after two epochs; continue minimum native validation NLL candidate",
+    "extension": "Up to three further two-epoch phases, warmstart preceding validation-best weights; fresh optimizer each phase",
+    "learning_rates": [
+      7.5e-05,
+      5e-05,
+      3e-05
+    ],
+    "stop_rule": "Stop after a phase improves validation perplexity by less than 1 percent, or after three phases",
+    "final_selection": "Minimum validation NLL across completed candidates/phases; hash lock before any v3 test",
+    "no_test_opened": true
+  },
+  "reason": "Phase2 validation PPL improved another 15.108 percent; an eight-epoch cap could stop substantial progress",
+  "phase_learning_rates": {
+    "4": 3e-05,
+    "5": 2e-05,
+    "6": 1.5e-05,
+    "7": 1e-05,
+    "8": 5e-06
+  },
+  "epochs_per_phase": 2,
+  "stop_if_relative_val_ppl_improvement_below": 0.01,
+  "maximum_total_epochs_on_selected_branch": 16,
+  "fresh_optimizer_each_phase": true,
+  "final_selection": "minimum native-context validation NLL among all completed phases and both original contexts",
+  "test_not_previously_opened": true
+}

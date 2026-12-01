@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "state": {
+    "epoch": 10,
+    "sample_offset": 0,
+    "step": 5630,
+    "tokens_seen": 21470230,
+    "best_val_loss": 4.136538754596422,
+    "elapsed_seconds": 289.2460200020014
+  },
+  "last_validation": {
+    "sum_nll": 496173.3380126953,
+    "n_scored_tokens": 119909,
+    "mean_nll": 4.13791573620575,
+    "perplexity": 62.67206012016755
+  },
+  "provenance": {
+    "data_version": "v2-grouped",
+    "manifest_path": "outputs/v2-grouped/manifest.json",
+    "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+      "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+      "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    },
+    "context_length": 128,
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+    "purpose": "experiment"
+  }
+}

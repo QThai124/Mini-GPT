@@ -1,0 +1,146 @@
+{
+  "version": "v4-robust-question-instruction",
+  "task": "answer_only_instruction",
+  "tokenizer": {
+    "file": "outputs/v3-expanded/tokenizer/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 256,
+    "target_ignore_index": -100
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "outputs/instruction-v4-robust/train.jsonl",
+        "sha256": "bc13cd8777dcbfde2733237450f30fb08456ce31240b6ad92d9a4bb0bedc3279",
+        "examples": 237972,
+        "articles": 11908,
+        "expected_targets_with_eos": 9249976,
+        "kinds": {
+          "closed_book_definition": 190528,
+          "reading_definition": 47444
+        }
+      },
+      "val": {
+        "file": "outputs/instruction-v4-balanced/splits/val.jsonl",
+        "sha256": "e55a698cfe017cd134819c39de3b3ae8d023da83b093401047c9cae463c8ef11",
+        "examples": 1241,
+        "articles": 621,
+        "expected_targets_with_eos": 46425,
+        "kinds": {
+          "closed_book_definition": 621,
+          "reading_definition": 620
+        }
+      },
+      "test": {
+        "file": "outputs/instruction-v4-balanced/splits/test.jsonl",
+        "sha256": "0e90cd4dc27b17161915c5e3f66b5da8e2d44892ab34e77e779bec3970a47bca",
+        "examples": 1140,
+        "articles": 571,
+        "expected_targets_with_eos": 45291,
+        "kinds": {
+          "closed_book_definition": 571,
+          "reading_definition": 569
+        }
+      }
+    }
+  },
+  "source": {
+    "file": "runs\\improvement-20261116\\mini-gpt-reference-20261116\\articles.jsonl",
+    "sha256": "6ec8836e0d16a0496c6e77a0075f4b8733c20902b99b0874ed53ee6209b4bbb2",
+    "wikipedia_revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "date": "2023-11-01",
+    "derivation": "First definition sentence; parenthetical asides removed; mechanically generated question templates"
+  },
+  "evaluation": {
+    "val_known": {
+      "file": "outputs/instruction-v4-robust/evaluation/val_known.json",
+      "sha256": "262745fb19918b1886f27a0d96fa954e6a0c81ea7f041aa8ad3e25d7b0218daa",
+      "examples": 96
+    },
+    "val_reading": {
+      "file": "outputs/instruction-v4-robust/evaluation/val_reading.json",
+      "sha256": "6be723323b22a64b2faab36303b0662125c62a721983a37c17273c1cdc1e8854",
+      "examples": 96
+    },
+    "test_known": {
+      "file": "outputs/instruction-v4-robust/evaluation/test_known.json",
+      "sha256": "2f1164fcb1a9e204d67e0b023fa047489dfceb2341dd9c795dfe7efc70619631",
+      "examples": 128
+    },
+    "test_reading": {
+      "file": "outputs/instruction-v4-robust/evaluation/test_reading.json",
+      "sha256": "7bc07a93c521765895c3f64ada4d94d49de292a69c9d7b728d6a65c2b27db1e8",
+      "examples": 128
+    }
+  },
+  "limitations": [
+    "Not human-authored QA",
+    "Reading task selects a definition from two supplied definitions",
+    "Known-fact paraphrase evaluation contains facts present in training; not unseen-knowledge accuracy",
+    "Article-ID holdout does not prove no semantic overlap with old pretraining"
+  ],
+  "parent_manifest_sha256": "4806781799bc6e2e661f5f4d9351a31cebce329c60bd740eb9fc2ff8eb9f88e4",
+  "round_design": {
+    "created": "2026-11-16T06:35:58.432853+00:00",
+    "reason": "Previous v4 test exposed question-prefix copying; previous test is now legacy development/regression only",
+    "train_templates": [
+      "{title} là gì?",
+      "Giải thích ngắn gọn về {title}.",
+      "Hãy định nghĩa {title}.",
+      "Tôi muốn tìm hiểu về {title}.",
+      "Khái niệm {title} có nghĩa là gì?",
+      "Viết một câu giới thiệu về {title}.",
+      "Hãy mô tả {title} bằng một câu.",
+      "Giải đáp giúp tôi: {title} là gì?",
+      "Mình cần một lời giải thích ngắn về {title}.",
+      "Bạn hãy giới thiệu khái niệm {title}.",
+      "Cho tôi biết {title} là gì.",
+      "Bạn có thể cho biết {title} là gì không?",
+      "{title} được hiểu là gì?",
+      "Tóm tắt ý nghĩa của {title}.",
+      "Cho mình một định nghĩa về {title}.",
+      "{title}: giải thích ngắn gọn."
+    ],
+    "val_templates": [
+      "Bạn giải nghĩa {title} cho tôi nhé.",
+      "Xin hãy nói ngắn gọn {title} là gì.",
+      "Tôi chưa hiểu {title}; hãy giải thích.",
+      "Nêu định nghĩa của {title}.",
+      "Mô tả ngắn về khái niệm {title}.",
+      "{title} có ý nghĩa gì?",
+      "Tôi cần biết về {title}.",
+      "Giúp tôi hiểu {title}."
+    ],
+    "test_templates": [
+      "Tôi muốn biết khái niệm {title}.",
+      "Hãy cho biết ý nghĩa của {title}.",
+      "{title} nghĩa là thế nào?",
+      "Bạn hãy giải thích về {title}.",
+      "Xin cung cấp định nghĩa ngắn của {title}.",
+      "Nói một cách ngắn gọn, {title} là gì?",
+      "Mình đang tìm hiểu {title}, bạn giải thích được không?",
+      "Định nghĩa nào mô tả {title}?"
+    ],
+    "fresh_known_fact_ids": true,
+    "fresh_reading_context_ids_relative_to_previous_generation_suites": true,
+    "reading_train_variants_per_article": 4,
+    "rejected_overlength_reading_variants": 9,
+    "old_validation_and_test_phrases_in_training": true,
+    "new_test_not_generated_before_lock": true,
+    "scope": "Known facts remain training facts; only IDs of evaluation probes and question templates are fresh."
+  }
+}

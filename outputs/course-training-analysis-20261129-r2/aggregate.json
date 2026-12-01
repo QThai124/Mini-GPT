@@ -1,0 +1,58 @@
+[
+  {
+    "model": "LSTM",
+    "parameters": 9977856,
+    "nll_mean": 4.658042197497642,
+    "nll_sd": 0.018757550288286948,
+    "ppl_mean": 105.44186007297864,
+    "ppl_sd": 1.9836968044401961,
+    "seconds_mean": 924.9644898900001,
+    "seconds_sd": 5.438677644923868,
+    "best_validation_nll_mean": 4.398730109709688,
+    "best_validation_nll_sd": 0.029754339253916823,
+    "final_validation_nll_mean": 4.399486714589537,
+    "final_validation_nll_sd": 0.029576225474894975
+  },
+  {
+    "model": "GPT-S",
+    "parameters": 13439232,
+    "nll_mean": 4.558387937364018,
+    "nll_sd": 0.00932578896845759,
+    "ppl_mean": 95.43228229243205,
+    "ppl_sd": 0.8891772380105895,
+    "seconds_mean": 113.85573860900013,
+    "seconds_sd": 0.6466143680148242,
+    "best_validation_nll_mean": 4.2784112819911115,
+    "best_validation_nll_sd": 0.010609588702097725,
+    "final_validation_nll_mean": 4.279497791148576,
+    "final_validation_nll_sd": 0.011871629652941503
+  },
+  {
+    "model": "GPT-M",
+    "parameters": 20537088,
+    "nll_mean": 4.466103615800575,
+    "nll_sd": 0.01110885010591688,
+    "ppl_mean": 87.02059460506081,
+    "ppl_sd": 0.968773454799297,
+    "seconds_mean": 202.094325935,
+    "seconds_sd": 1.2340096251556367,
+    "best_validation_nll_mean": 4.172547221329256,
+    "best_validation_nll_sd": 0.01774533214636064,
+    "final_validation_nll_mean": 4.173423133093811,
+    "final_validation_nll_sd": 0.016852229062787622
+  },
+  {
+    "model": "GPT-L",
+    "parameters": 27634944,
+    "nll_mean": 4.4500555126405,
+    "nll_sd": 0.010900057074452095,
+    "ppl_mean": 85.63509597372914,
+    "ppl_sd": 0.9363368275802557,
+    "seconds_mean": 288.49980121200105,
+    "seconds_sd": 0.8301723092506809,
+    "best_validation_nll_mean": 4.147991338245549,
+    "best_validation_nll_sd": 0.011234831993511872,
+    "final_validation_nll_mean": 4.150773753979418,
+    "final_validation_nll_sd": 0.01198649201771033
+  }
+]

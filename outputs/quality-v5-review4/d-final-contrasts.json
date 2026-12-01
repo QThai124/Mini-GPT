@@ -1,0 +1,3809 @@
+{
+  "result": "outputs\\quality-v5-review4\\d-final.json",
+  "result_sha256": "184c1f3378f5407beaf1f348ed73bfd8058c9b47b4e7aa984fce03f2951cf664",
+  "checkpoint_sha256": "77fefcb0c673f92f9fc7ba7b4506b6f563857f5c7ffcbb3e4a59dbabd476fbc9",
+  "contrasts": {
+    "project_counterfactual_roles/giver": {
+      "pairs": 64,
+      "both_exact": 0,
+      "same_prediction_on_opposite_facts": 3,
+      "failures": [
+        {
+          "group": "role-pair:c5df70d8d104f95dfb2f20b7d86d0aaf284f200712d66415bcdb920eae903b12",
+          "ids": [
+            "val:contrast:768",
+            "val:contrast:770"
+          ],
+          "predictions": [
+            "Bao gửi một cuốn vở",
+            "Hạ"
+          ],
+          "references": [
+            "Chinh",
+            "Cảnh"
+          ]
+        },
+        {
+          "group": "role-pair:8bd0d8b83493c7e9057e896d18bfce9870b0f28795231433b6572b2f17e6fae2",
+          "ids": [
+            "val:contrast:836",
+            "val:contrast:838"
+          ],
+          "predictions": [
+            "Lý tặng một chiếc thước cho Thủy",
+            "Thủy tặng một chiếc thước cho Lý"
+          ],
+          "references": [
+            "Lý",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:e63ded2af8e603fffec696ac4b239aee175e9830442d1c60feb560aa415002ef",
+          "ids": [
+            "val:contrast:850",
+            "val:contrast:848"
+          ],
+          "predictions": [
+            "Hữu",
+            "Hữu tặng"
+          ],
+          "references": [
+            "Đạt",
+            "Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:49f135007a49efdce218ce23fc7838e72938700244f92a3cc579d4802caa589a",
+          "ids": [
+            "val:contrast:724",
+            "val:contrast:726"
+          ],
+          "predictions": [
+            "Nhung tặng một chiếc thước cho Chinh",
+            "Nhung nhận một chiếc thước do Chinh tặng"
+          ],
+          "references": [
+            "Nhung",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:abe9855e5e046fbd8782d953b25f7fb7b77cb86c503bcb56ea5f47ccd96d2e56",
+          "ids": [
+            "val:contrast:884",
+            "val:contrast:886"
+          ],
+          "predictions": [
+            "Nhung đưa một hộp kẹo cho Thủy",
+            "Thủy đưa một hộp kẹo cho Nhung"
+          ],
+          "references": [
+            "Nhung",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:74bf8b5dadd778311b78769bd9cdcfa08ecf75e31957f23e43276a5fe4c17652",
+          "ids": [
+            "val:contrast:642",
+            "val:contrast:640"
+          ],
+          "predictions": [
+            "Dân tặng một cuốn vở",
+            "Hữu nhận một cuốn vở do Phạm Xuân Tùng tặng."
+          ],
+          "references": [
+            "Dân",
+            "Phạm Xuân Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:af102e6b6457f68484c8e6f74f53b8b398b0a9f225b40690700dcfe3c63014ac",
+          "ids": [
+            "val:contrast:648",
+            "val:contrast:650"
+          ],
+          "predictions": [
+            "Huệ tặng một cuốn vở",
+            "Lê Ngọc Hồng tặng một cuốn vở"
+          ],
+          "references": [
+            "Huệ",
+            "Lê Ngọc Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:863cca2a903092101c94b748c5e682c395275fdc774a52aaadce300939aaf2ac",
+          "ids": [
+            "val:contrast:658",
+            "val:contrast:656"
+          ],
+          "predictions": [
+            "Trần Hải Bách tặng một kilômét",
+            "Trần Hải Bách"
+          ],
+          "references": [
+            "Trần Hải Bách",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:a84bf9efc6489d568aa15932c70fbc24645d6ead7dbb858267804238e64b1700",
+          "ids": [
+            "val:contrast:668",
+            "val:contrast:670"
+          ],
+          "predictions": [
+            "Nguyễn Xuân Lệ tặng một hộp kẹo cho Đoan",
+            "Hạnh"
+          ],
+          "references": [
+            "Nguyễn Xuân Lệ",
+            "Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:8f4636a45e343680b3b732ddd4b47ed731f9bc6c4de8e1f750ae7713a9b04271",
+          "ids": [
+            "val:contrast:684",
+            "val:contrast:686"
+          ],
+          "predictions": [
+            "Tấn đưa một quyển sách cho Phạm Thị Đoan",
+            "Cần Thơ"
+          ],
+          "references": [
+            "Tấn",
+            "Phạm Thị Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:94093e055d565185aa1a54fa4b4c7b674525579d525662c0202c11e8352ace86",
+          "ids": [
+            "val:contrast:688",
+            "val:contrast:690"
+          ],
+          "predictions": [
+            "Yến",
+            "Dũng nhận"
+          ],
+          "references": [
+            "Chinh",
+            "Trần Hải Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:4a730cc4d8bfd386a77706d494aa518def61ad83a1ce9eda1a5cade191ff1be5",
+          "ids": [
+            "val:contrast:692",
+            "val:contrast:694"
+          ],
+          "predictions": [
+            "Hồng tặng một cây bút",
+            "Thủy"
+          ],
+          "references": [
+            "Hồng",
+            "Bùi Hải Bách"
+          ]
+        },
+        {
+          "group": "role-pair:367caa48ba54b371189f9955747cce14da5e2c7a8145b423f5fc0303b9a5963f",
+          "ids": [
+            "val:contrast:696",
+            "val:contrast:698"
+          ],
+          "predictions": [
+            "Dũng",
+            "Dân tặng một quyển sách cho Đỗ Văn Khoa"
+          ],
+          "references": [
+            "Đỗ Văn Khoa",
+            "Dân"
+          ]
+        },
+        {
+          "group": "role-pair:665512fee5ce7f1cddec54c2c732164f750571cd90dcccc5d0c0b85f91a4d7b3",
+          "ids": [
+            "val:contrast:734",
+            "val:contrast:732"
+          ],
+          "predictions": [
+            "Hồng tặng một hộp kẹo cho Phan Quốc Thủy",
+            "Hồng"
+          ],
+          "references": [
+            "Hồng",
+            "Phan Quốc Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:7377301a197b4ef917faa45211be08279e88e6f3864bf2e56d5403840ecf2de5",
+          "ids": [
+            "val:contrast:748",
+            "val:contrast:750"
+          ],
+          "predictions": [
+            "Hoàng Minh Tấn",
+            "Hoàng Minh Tấn"
+          ],
+          "references": [
+            "Hoàng Minh Tấn",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:8fc76a9efc22597aba382c851b2ba58a5db531b6f4c5c2624f157d45bb846f71",
+          "ids": [
+            "val:contrast:772",
+            "val:contrast:774"
+          ],
+          "predictions": [
+            "Huệ gửi một chiếc thước",
+            "Huệ nhận một chiếc thước do Hồ Thanh Đạt gửi"
+          ],
+          "references": [
+            "Huệ",
+            "Hồ Thanh Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:fc436d0860b681f82f39c645c864ea76e23e2e88ed66575a1176b3ed409c60b4",
+          "ids": [
+            "val:contrast:804",
+            "val:contrast:806"
+          ],
+          "predictions": [
+            "Bà",
+            "Phạm Thị Chinh nhận việc đó."
+          ],
+          "references": [
+            "Phạm Thị Chinh",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:80a9f545c7699d4988cfd2d3640b078b83e5c1e4ea70e20262ee4854403f4878",
+          "ids": [
+            "val:contrast:818",
+            "val:contrast:816"
+          ],
+          "predictions": [
+            "Cần tặng một cây bút",
+            "Cần nhận"
+          ],
+          "references": [
+            "Lệ",
+            "Phạm Ngọc Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:13a2fd9de2e4aaf2b317063e868c327ddda18b77e4eb4ec9958f4791a9966314",
+          "ids": [
+            "val:contrast:824",
+            "val:contrast:826"
+          ],
+          "predictions": [
+            "Chinh gửi một hộp kẹo cho Nguyễn Thanh Đạt.",
+            "Dũng nhận một hộp kẹo do Nguyễn Thanh Đạt gửi"
+          ],
+          "references": [
+            "Chinh",
+            "Nguyễn Thanh Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:42b7b5ccf1a8fb0c069443da0e1b2338a31f3b51e84ca67cd7b36c4785446003",
+          "ids": [
+            "val:contrast:828",
+            "val:contrast:830"
+          ],
+          "predictions": [
+            "Hồng chứng kiến việc đó",
+            "Hán"
+          ],
+          "references": [
+            "Bách",
+            "Lý"
+          ]
+        },
+        {
+          "group": "role-pair:86a4b9de11295bbe613fd95f099911b17cc1b6b86dd2987d12753bad9eca18a9",
+          "ids": [
+            "val:contrast:834",
+            "val:contrast:832"
+          ],
+          "predictions": [
+            "Hiệp tặng một cây bút",
+            "Hiệp nhận một cây bút do Lệ tặng"
+          ],
+          "references": [
+            "Hiệp",
+            "Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:60e5dd09c498951e2610e7c58a7051002dc8eca2821b8132f5208288c0016ddc",
+          "ids": [
+            "val:contrast:854",
+            "val:contrast:852"
+          ],
+          "predictions": [
+            "Hiệp đưa một bó hoa cho Nguyễn Ngọc Lệ, Hồng",
+            "Hồng"
+          ],
+          "references": [
+            "Hiệp",
+            "Nguyễn Ngọc Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:5768b63d17d02327c9051c205c96cadf83973eaad13e1fc33f0997337a806349",
+          "ids": [
+            "val:contrast:864",
+            "val:contrast:866"
+          ],
+          "predictions": [
+            "Hiệp đưa một cây bút cho Đỗ Ngọc Chinh.",
+            "Hiệp"
+          ],
+          "references": [
+            "Hiệp",
+            "Đỗ Ngọc Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:f5b2e336ea585fa1613469b89d4e78bb4fc232a87e55ff4c9e62eb48e995d032",
+          "ids": [
+            "val:contrast:870",
+            "val:contrast:868"
+          ],
+          "predictions": [
+            "tặng cần đọc một hộp kẹo cho Đỗ Quốc Khoa",
+            "Dũng nhận"
+          ],
+          "references": [
+            "Chinh",
+            "Đỗ Quốc Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:10093607f1daaa1f2ce3e4a4e762b41f56dd79d4cbd721dadffb68973ff411cf",
+          "ids": [
+            "val:contrast:894",
+            "val:contrast:892"
+          ],
+          "predictions": [
+            "Tấn gửi một chiếc thước",
+            "Tấn nhận một chiếc thước do Hồ Minh Cảnh gửi"
+          ],
+          "references": [
+            "Tấn",
+            "Hồ Minh Cảnh"
+          ]
+        },
+        {
+          "group": "role-pair:1ecf94d8ef0fc852e55d306229ec2309c683b8185125b36524f762b4cceffaac",
+          "ids": [
+            "val:contrast:680",
+            "val:contrast:682"
+          ],
+          "predictions": [
+            "Nhung đưa một chiếc thước cho Chinh",
+            "Nhung"
+          ],
+          "references": [
+            "Nhung",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:30a6b185cdd5983704c970ece51c35a2d5aff64d9e601f84a0a1e153a0dbddeb",
+          "ids": [
+            "val:contrast:796",
+            "val:contrast:798"
+          ],
+          "predictions": [
+            "Hồng",
+            "Cảnh đưa một chiếc thước cho Hồng"
+          ],
+          "references": [
+            "Hồng",
+            "Cảnh"
+          ]
+        },
+        {
+          "group": "role-pair:73edae35d35b9c072316c4f5a353d1e8228a0634cee4f58b77d9006b352ee70e",
+          "ids": [
+            "val:contrast:664",
+            "val:contrast:666"
+          ],
+          "predictions": [
+            "Tấn gửi một hộp kẹo cho Bùi Văn Hồng",
+            "Nguyễn Văn Hồng"
+          ],
+          "references": [
+            "Tấn",
+            "Bùi Văn Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:18130fc555de2f860977abf09e896b25ca4367de5b1457ff1849d2fda7dd8cda",
+          "ids": [
+            "val:contrast:716",
+            "val:contrast:718"
+          ],
+          "predictions": [
+            "Dân nhận một cuốn vở do Tấn gửi",
+            "Giang"
+          ],
+          "references": [
+            "Tấn",
+            "Dân"
+          ]
+        },
+        {
+          "group": "role-pair:13e87bcf65894a2f6b3995937ca0b79b7105a987162094a9a58483b03505119a",
+          "ids": [
+            "val:contrast:720",
+            "val:contrast:722"
+          ],
+          "predictions": [
+            "Dũng",
+            "Lê Thanh Giang"
+          ],
+          "references": [
+            "Cảnh",
+            "Lê Thanh Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:c5345de81b16fb570601e5041694c809a5792d25763a9e07f350f343aa5ac525",
+          "ids": [
+            "val:contrast:740",
+            "val:contrast:742"
+          ],
+          "predictions": [
+            "Vũ Thanh",
+            "Vũ Thanh tặng"
+          ],
+          "references": [
+            "Vũ Thanh Chinh",
+            "Lê Văn Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:b8d673c7300395c1c3c933806ae1f38a279252caa819824819c17c3b1a48610b",
+          "ids": [
+            "val:contrast:754",
+            "val:contrast:752"
+          ],
+          "predictions": [
+            "Lý tặng một hộp kẹo cho Đỗ Thị Đoan",
+            "Lý nhận"
+          ],
+          "references": [
+            "Lý",
+            "Đỗ Thị Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:c4d469444230ae33955002cbbb2b524babc09b5bbcf7e4c1228bf3643dfd5540",
+          "ids": [
+            "val:contrast:756",
+            "val:contrast:758"
+          ],
+          "predictions": [
+            "Nguyễn Ngọc Tấn tặng một kilômét",
+            "Hồng tặng một bó hoa"
+          ],
+          "references": [
+            "Bùi Ngọc Tấn",
+            "Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:d9878c971e88a893837f15d797e8dd49a6ebcd631ee82a53e84594d6cf00139f",
+          "ids": [
+            "val:contrast:778",
+            "val:contrast:776"
+          ],
+          "predictions": [
+            "Trần Ngọc Tấn tặng một cuốn vở cho Trần Thanh Dân là một cuốn vở cho Trần Hữu Liên.",
+            "Trần Ngọc Tấn"
+          ],
+          "references": [
+            "Trần Ngọc Tấn",
+            "Trần Thanh Dân"
+          ]
+        },
+        {
+          "group": "role-pair:25826ecf328400c512888c52bb6a8b6dd50ff08c23f905a907771d423c184230",
+          "ids": [
+            "val:contrast:780",
+            "val:contrast:782"
+          ],
+          "predictions": [
+            "Đà Nẵng",
+            "Dân nhận một chiếc thước do Hồ Minh Đạt gửi."
+          ],
+          "references": [
+            "Dân",
+            "Hồ Minh Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:8b2d5db01bb8b1280d1354d50e86f01ec60a527dea7851cdefc56ea556787281",
+          "ids": [
+            "val:contrast:784",
+            "val:contrast:786"
+          ],
+          "predictions": [
+            "Tấn",
+            "Lệ nhận một chiếc thước do Tấn đưa"
+          ],
+          "references": [
+            "Lệ",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:072e9ad79c8330bd2b642284337b96edb7a898164ce15564b53a7765c4b59c04",
+          "ids": [
+            "val:contrast:788",
+            "val:contrast:790"
+          ],
+          "predictions": [
+            "Dũng",
+            "Xuân Dân nhận"
+          ],
+          "references": [
+            "Đỗ Xuân Dân",
+            "Bách"
+          ]
+        },
+        {
+          "group": "role-pair:6914077fdd39dcb2d81c0baa4d084077cb598adab9d21036fe94d84cdfe47a75",
+          "ids": [
+            "val:contrast:808",
+            "val:contrast:810"
+          ],
+          "predictions": [
+            "Hoàng Thanh Tấn đưa một quyển sách cho Thủy",
+            "Hoàng Thanh Tấn"
+          ],
+          "references": [
+            "Hoàng Thanh Tấn",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:e2ff0195d55783f5a108d2179fd229c8036e7714042b4f05d7b069486f000c1f",
+          "ids": [
+            "val:contrast:814",
+            "val:contrast:812"
+          ],
+          "predictions": [
+            "Hoàng Xuân Tấn",
+            "Lê Xuân Tấn"
+          ],
+          "references": [
+            "Hoàng Xuân Tấn",
+            "Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:061e171d2b05784f7fb5de0986f83ff032ff3c7cf257c812663e1745d870f212",
+          "ids": [
+            "val:contrast:856",
+            "val:contrast:858"
+          ],
+          "predictions": [
+            "Lê Quốc Khoa",
+            "Lê Quốc Khoa"
+          ],
+          "references": [
+            "Lê Quốc Khoa",
+            "Phan Quốc Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:1d99bf32d98d9493d8ab3f24e18db9631aa5df661cd62e9816f4de3d15b86e5f",
+          "ids": [
+            "val:contrast:862",
+            "val:contrast:860"
+          ],
+          "predictions": [
+            "Hoàng Văn Hồng",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Hoàng Văn Hồng",
+            "Hoàng Văn Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:7aee938449a97d3616b135f22e61b171edc445cbcea00a971f2adced5f70ca83",
+          "ids": [
+            "val:contrast:872",
+            "val:contrast:874"
+          ],
+          "predictions": [
+            "Huệ gửi một cuốn vở cho Lê Quốc Tấn",
+            "Huệ nhận"
+          ],
+          "references": [
+            "Huệ",
+            "Lê Quốc Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:e9902acd6cfea30c6f5250cc3567c327c48fa66131c3edd8b24d5fb88470e828",
+          "ids": [
+            "val:contrast:876",
+            "val:contrast:878"
+          ],
+          "predictions": [
+            "Thủy tặng một chiếc thước",
+            "Thủy nhận một chiếc thước do Lê Thanh Lệ tặng"
+          ],
+          "references": [
+            "Thủy",
+            "Lê Thanh Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:61f5dc4a2f0773117815218c198a05fde3204043f5c106041e4358169da22f87",
+          "ids": [
+            "val:contrast:890",
+            "val:contrast:888"
+          ],
+          "predictions": [
+            "Nguyễn Minh Hồng",
+            "Hữu"
+          ],
+          "references": [
+            "Phạm Minh Hồng",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:4040fbb045dba29b8bc95673a4fab3adb12bf38a5a6a96ee1498693b624f1d00",
+          "ids": [
+            "val:contrast:646",
+            "val:contrast:644"
+          ],
+          "predictions": [
+            "Nguyễn Xuân Tấn",
+            "Nguyễn Xuân Tấn tặng."
+          ],
+          "references": [
+            "Khoa",
+            "Nguyễn Xuân Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:9b58f37555a0b9d355a448d4bce5302a83cc806084e4a7de1264043f88c1e9f1",
+          "ids": [
+            "val:contrast:674",
+            "val:contrast:672"
+          ],
+          "predictions": [
+            "Đà Lạt",
+            "Giang"
+          ],
+          "references": [
+            "Tấn",
+            "Phạm Thị Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:e34dcd8db2cc75b315cfeb080f533b055780c5856e8dec6941ed4d85abb6c26b",
+          "ids": [
+            "val:contrast:844",
+            "val:contrast:846"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Hoàng Văn Đạt nhận một cuốn vở do Nhung đưa."
+          ],
+          "references": [
+            "Hoàng Văn Đạt",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:be9b4d9892e23415be872713c440fa4cbce6c8e424deaaa17dc8b920fcc6f4a9",
+          "ids": [
+            "val:contrast:652",
+            "val:contrast:654"
+          ],
+          "predictions": [
+            "Nguyễn Văn Bách đứng cạnh",
+            "Nguyễn Văn Bách"
+          ],
+          "references": [
+            "Đỗ Quốc Tấn",
+            "Bùi Minh Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:b3911f4ab9c1a00dc98a239259b99b659dfe69f1e2831f19d0c2895acd56a1e7",
+          "ids": [
+            "val:contrast:660",
+            "val:contrast:662"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Trần Xuân Dân nhận"
+          ],
+          "references": [
+            "Trần Xuân Dân",
+            "Phạm Hải Bách"
+          ]
+        },
+        {
+          "group": "role-pair:f64d71433f5e61dae87b55ea3040726339ef9ae5ec62cf05d43435fd8d5e2753",
+          "ids": [
+            "val:contrast:678",
+            "val:contrast:676"
+          ],
+          "predictions": [
+            "Lê Xuân Dân tặng một cây bút cho Vũ Thanh Chinh là một cây bút danh của anh được sử dụng trong chương trình \"Tai\" Nhà văn không cung cấp thông tin này.",
+            "Lê Xuân Dân nhận một cây bút do Vũ Thanh Chinh tặng."
+          ],
+          "references": [
+            "Lê Xuân Dân",
+            "Vũ Thanh Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:cfc66a67f374837c57379b0bc02778778251c8060b857a500c8ef6857c6e42ab",
+          "ids": [
+            "val:contrast:706",
+            "val:contrast:704"
+          ],
+          "predictions": [
+            "Nguyễn Xuân Khoa",
+            "Nguyễn Xuân Khoa"
+          ],
+          "references": [
+            "Nguyễn Xuân Khoa",
+            "Trần Minh Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:08bd66b1067532134ff0f6f78eb4d6cd017e39b158f2438d1a5eaa878ed6f3d4",
+          "ids": [
+            "val:contrast:708",
+            "val:contrast:710"
+          ],
+          "predictions": [
+            "Lệ nhận một cây bút do Hoàng Văn Hồng đưa",
+            "Nguyễn Xuân Huệ chứng kiến việc đó."
+          ],
+          "references": [
+            "Hoàng Văn Hồng",
+            "Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:701b7e4a99dbc9a2b2be692d4f609a25648427efb8b6940e3f84bff25451b639",
+          "ids": [
+            "val:contrast:712",
+            "val:contrast:714"
+          ],
+          "predictions": [
+            "Vũ Xuân Hiệp tặng một cuốn vở cho Đỗ Quốc Dân",
+            "Vũ Xuân Hiệp"
+          ],
+          "references": [
+            "Vũ Xuân Hiệp",
+            "Đỗ Quốc Dân"
+          ]
+        },
+        {
+          "group": "role-pair:97f8a353467913f6c08662e9cc2b23fe19dc5ba2d4c424bae3e40f75babcf0f0",
+          "ids": [
+            "val:contrast:728",
+            "val:contrast:730"
+          ],
+          "predictions": [
+            "tím",
+            "Bình Tấn gửi"
+          ],
+          "references": [
+            "Phan Hải Hiệp",
+            "Bùi Xuân Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:cd7a1687fc70c89597c8c905eed5e905734bb80363f0d9394dc5197e48dcc6ed",
+          "ids": [
+            "val:contrast:764",
+            "val:contrast:766"
+          ],
+          "predictions": [
+            "Hoàng Văn Hồng",
+            "Vũ Quốc Đạt"
+          ],
+          "references": [
+            "Vũ Quốc Đạt",
+            "Hoàng Văn Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:00db93211d43bc0089f224671ef40c3e10df173e1c0b1046ee49132dbfcf6c92",
+          "ids": [
+            "val:contrast:792",
+            "val:contrast:794"
+          ],
+          "predictions": [
+            "Lê Quốc Dân đưa một cây bút",
+            "Lê Quốc Dân nhận một cây bút do Đỗ Quốc Dân nhận một cây bút do Đỗ Quốc Dân nhận,"
+          ],
+          "references": [
+            "Lê Quốc Dân",
+            "Đỗ Quốc Bách"
+          ]
+        },
+        {
+          "group": "role-pair:2abd3b80eb418a18d9a73127e646dd484a747a92d5e107f1d4ad8e1e1599bb9a",
+          "ids": [
+            "val:contrast:800",
+            "val:contrast:802"
+          ],
+          "predictions": [
+            "Hoàng Thanh Lệ gửi một cuốn vở",
+            "Hoàng Thanh Lệ"
+          ],
+          "references": [
+            "Hoàng Thanh Lệ",
+            "Phan Thị Lý"
+          ]
+        },
+        {
+          "group": "role-pair:cd5601146396b2626ed154f8d7e8f9ce92351c7899e5333af9f1b6c31cbf2ad5",
+          "ids": [
+            "val:contrast:820",
+            "val:contrast:822"
+          ],
+          "predictions": [
+            "Khoa nhận một cây bút do Hồ Hải Tấn gửi",
+            "Dũng"
+          ],
+          "references": [
+            "Hồ Hải Tấn",
+            "Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:07b0f06f68959f05f23a9cdbb009b6f780904a7419addb7d262b4efcaf82408a",
+          "ids": [
+            "val:contrast:840",
+            "val:contrast:842"
+          ],
+          "predictions": [
+            "Nguyễn Văn Đoan",
+            "Vũ Văn Dân nhận"
+          ],
+          "references": [
+            "Vũ Văn Dân",
+            "Nguyễn Văn Đoan"
+          ]
+        },
+        {
+          "group": "role-pair:ac473e5f49192df76bd7a2aec380d7bafb11ab6ebfddd3dd32c2626165098a08",
+          "ids": [
+            "val:contrast:880",
+            "val:contrast:882"
+          ],
+          "predictions": [
+            "tím",
+            "Vũ Văn Đạt đưa một cuốn vở"
+          ],
+          "references": [
+            "Phan Xuân Lý",
+            "Vũ Văn Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:6ddb30f8d32f5cee66dd2f7119ad733682f4e8b561b87fba2d9ac7c32c58c669",
+          "ids": [
+            "val:contrast:700",
+            "val:contrast:702"
+          ],
+          "predictions": [
+            "Nguyễn Thanh Cảnh tặng",
+            "Nguyễn Thanh Cảnh nhận"
+          ],
+          "references": [
+            "Nguyễn Thanh Cảnh",
+            "Bùi Thanh Bách"
+          ]
+        },
+        {
+          "group": "role-pair:17678e4b4d6fe4929cbb70bcd0b317922f598f82d4241adbc71c6cbcc103e6a3",
+          "ids": [
+            "val:contrast:744",
+            "val:contrast:746"
+          ],
+          "predictions": [
+            "Bình",
+            "Phan Minh Dân nhận một cuốn vở do Bùi Hải Lệ tặng."
+          ],
+          "references": [
+            "Phan Minh Dân",
+            "Bùi Hải Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:7dcf931c00f14185d9b7820b7f8795aaa64424e13e0c7e51e43c395050fd95fa",
+          "ids": [
+            "val:contrast:760",
+            "val:contrast:762"
+          ],
+          "predictions": [
+            "Hoàng Hải Tấn",
+            "Nguyễn Minh Hồng"
+          ],
+          "references": [
+            "Nguyễn Minh Hồng",
+            "Hoàng Hải Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:e6705693ff96ffa458e0b6595420dddf46f59855b5dc04c5006d1b5e89bd1dbc",
+          "ids": [
+            "val:contrast:736",
+            "val:contrast:738"
+          ],
+          "predictions": [
+            "Đà Nẵng",
+            "Lê Hải Cảnh nhận"
+          ],
+          "references": [
+            "Lê Hải Cảnh",
+            "Vũ Thị Bách"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.0
+    },
+    "project_counterfactual_roles/recipient": {
+      "pairs": 64,
+      "both_exact": 0,
+      "same_prediction_on_opposite_facts": 22,
+      "failures": [
+        {
+          "group": "role-pair:c5df70d8d104f95dfb2f20b7d86d0aaf284f200712d66415bcdb920eae903b12",
+          "ids": [
+            "val:contrast:769",
+            "val:contrast:771"
+          ],
+          "predictions": [
+            "Nghị gửi một cuốn vở",
+            "Cảnh gửi một cuốn vở"
+          ],
+          "references": [
+            "Cảnh",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:8bd0d8b83493c7e9057e896d18bfce9870b0f28795231433b6572b2f17e6fae2",
+          "ids": [
+            "val:contrast:837",
+            "val:contrast:839"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Thủy tặng một chiếc thước"
+          ],
+          "references": [
+            "Thủy",
+            "Lý"
+          ]
+        },
+        {
+          "group": "role-pair:e63ded2af8e603fffec696ac4b239aee175e9830442d1c60feb560aa415002ef",
+          "ids": [
+            "val:contrast:851",
+            "val:contrast:849"
+          ],
+          "predictions": [
+            "Chủ tịch",
+            "Chủ nghĩa"
+          ],
+          "references": [
+            "Hiệp",
+            "Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:49f135007a49efdce218ce23fc7838e72938700244f92a3cc579d4802caa589a",
+          "ids": [
+            "val:contrast:725",
+            "val:contrast:727"
+          ],
+          "predictions": [
+            "Cảnh",
+            "Cảnh chứng kiến việc đó"
+          ],
+          "references": [
+            "Chinh",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:abe9855e5e046fbd8782d953b25f7fb7b77cb86c503bcb56ea5f47ccd96d2e56",
+          "ids": [
+            "val:contrast:885",
+            "val:contrast:887"
+          ],
+          "predictions": [
+            "Nhung đưa một hộp kẹo cho Thủy",
+            "Thủy đưa một hộp kẹo cho Nhung"
+          ],
+          "references": [
+            "Thủy",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:74bf8b5dadd778311b78769bd9cdcfa08ecf75e31957f23e43276a5fe4c17652",
+          "ids": [
+            "val:contrast:643",
+            "val:contrast:641"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Phạm Xuân Đoan",
+            "Dân"
+          ]
+        },
+        {
+          "group": "role-pair:af102e6b6457f68484c8e6f74f53b8b398b0a9f225b40690700dcfe3c63014ac",
+          "ids": [
+            "val:contrast:649",
+            "val:contrast:651"
+          ],
+          "predictions": [
+            "Linh",
+            "Lê Ngọc Hồng tặng một cuốn vở"
+          ],
+          "references": [
+            "Lê Ngọc Hồng",
+            "Huệ"
+          ]
+        },
+        {
+          "group": "role-pair:863cca2a903092101c94b748c5e682c395275fdc774a52aaadce300939aaf2ac",
+          "ids": [
+            "val:contrast:659",
+            "val:contrast:657"
+          ],
+          "predictions": [
+            "Trang",
+            "Cảnh chứng kiến việc đó"
+          ],
+          "references": [
+            "Chinh",
+            "Trần Hải Bách"
+          ]
+        },
+        {
+          "group": "role-pair:a84bf9efc6489d568aa15932c70fbc24645d6ead7dbb858267804238e64b1700",
+          "ids": [
+            "val:contrast:669",
+            "val:contrast:671"
+          ],
+          "predictions": [
+            "Vinh",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Đoan",
+            "Nguyễn Xuân Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:8f4636a45e343680b3b732ddd4b47ed731f9bc6c4de8e1f750ae7713a9b04271",
+          "ids": [
+            "val:contrast:685",
+            "val:contrast:687"
+          ],
+          "predictions": [
+            "Tấn đưa một quyển sách cho Phạm Thị Đoan",
+            "Tấn nhận"
+          ],
+          "references": [
+            "Phạm Thị Đoan",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:94093e055d565185aa1a54fa4b4c7b674525579d525662c0202c11e8352ace86",
+          "ids": [
+            "val:contrast:689",
+            "val:contrast:691"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Tổng Bí nhận"
+          ],
+          "references": [
+            "Trần Hải Đạt",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:4a730cc4d8bfd386a77706d494aa518def61ad83a1ce9eda1a5cade191ff1be5",
+          "ids": [
+            "val:contrast:693",
+            "val:contrast:695"
+          ],
+          "predictions": [
+            "Hồng tặng một cây bút",
+            "Tấn"
+          ],
+          "references": [
+            "Bùi Hải Bách",
+            "Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:367caa48ba54b371189f9955747cce14da5e2c7a8145b423f5fc0303b9a5963f",
+          "ids": [
+            "val:contrast:697",
+            "val:contrast:699"
+          ],
+          "predictions": [
+            "Cảnh",
+            "Cảnh"
+          ],
+          "references": [
+            "Dân",
+            "Đỗ Văn Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:665512fee5ce7f1cddec54c2c732164f750571cd90dcccc5d0c0b85f91a4d7b3",
+          "ids": [
+            "val:contrast:735",
+            "val:contrast:733"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Chinh chứng kiến việc đó"
+          ],
+          "references": [
+            "Phan Quốc Thủy",
+            "Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:7377301a197b4ef917faa45211be08279e88e6f3864bf2e56d5403840ecf2de5",
+          "ids": [
+            "val:contrast:749",
+            "val:contrast:751"
+          ],
+          "predictions": [
+            "Thủy",
+            "Thủy đưa"
+          ],
+          "references": [
+            "Thủy",
+            "Hoàng Minh Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:8fc76a9efc22597aba382c851b2ba58a5db531b6f4c5c2624f157d45bb846f71",
+          "ids": [
+            "val:contrast:773",
+            "val:contrast:775"
+          ],
+          "predictions": [
+            "Huệ gửi một chiếc thước",
+            "Huệ nhận một chiếc thước do Hồ Thanh Đạt gửi"
+          ],
+          "references": [
+            "Hồ Thanh Đạt",
+            "Huệ"
+          ]
+        },
+        {
+          "group": "role-pair:fc436d0860b681f82f39c645c864ea76e23e2e88ed66575a1176b3ed409c60b4",
+          "ids": [
+            "val:contrast:805",
+            "val:contrast:807"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Thủy",
+            "Phạm Thị Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:80a9f545c7699d4988cfd2d3640b078b83e5c1e4ea70e20262ee4854403f4878",
+          "ids": [
+            "val:contrast:819",
+            "val:contrast:817"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Hồng"
+          ],
+          "references": [
+            "Phạm Ngọc Tấn",
+            "Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:13a2fd9de2e4aaf2b317063e868c327ddda18b77e4eb4ec9958f4791a9966314",
+          "ids": [
+            "val:contrast:825",
+            "val:contrast:827"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Hiệu nhận một hộp kẹo do Nguyễn Thanh Đạt gửi"
+          ],
+          "references": [
+            "Nguyễn Thanh Đạt",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:42b7b5ccf1a8fb0c069443da0e1b2338a31f3b51e84ca67cd7b36c4785446003",
+          "ids": [
+            "val:contrast:829",
+            "val:contrast:831"
+          ],
+          "predictions": [
+            "Ân chứng kiến việc đó",
+            "Hồng chứng kiến việc đó"
+          ],
+          "references": [
+            "Lý",
+            "Bách"
+          ]
+        },
+        {
+          "group": "role-pair:86a4b9de11295bbe613fd95f099911b17cc1b6b86dd2987d12753bad9eca18a9",
+          "ids": [
+            "val:contrast:835",
+            "val:contrast:833"
+          ],
+          "predictions": [
+            "Hiệp tặng một cây bút",
+            "\"Món tặng"
+          ],
+          "references": [
+            "Lệ",
+            "Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:60e5dd09c498951e2610e7c58a7051002dc8eca2821b8132f5208288c0016ddc",
+          "ids": [
+            "val:contrast:855",
+            "val:contrast:853"
+          ],
+          "predictions": [
+            "Nguyễn Ngọc Lệ",
+            "Hồng chứng kiến việc đó"
+          ],
+          "references": [
+            "Nguyễn Ngọc Lệ",
+            "Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:5768b63d17d02327c9051c205c96cadf83973eaad13e1fc33f0997337a806349",
+          "ids": [
+            "val:contrast:865",
+            "val:contrast:867"
+          ],
+          "predictions": [
+            "Hiệp lập",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Đỗ Ngọc Chinh",
+            "Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:f5b2e336ea585fa1613469b89d4e78bb4fc232a87e55ff4c9e62eb48e995d032",
+          "ids": [
+            "val:contrast:871",
+            "val:contrast:869"
+          ],
+          "predictions": [
+            "Rad gửi một hộp kẹo cho Đỗ Quốc Khoa",
+            "Chinh nhận"
+          ],
+          "references": [
+            "Đỗ Quốc Khoa",
+            "Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:10093607f1daaa1f2ce3e4a4e762b41f56dd79d4cbd721dadffb68973ff411cf",
+          "ids": [
+            "val:contrast:895",
+            "val:contrast:893"
+          ],
+          "predictions": [
+            "Tấn gửi một chiếc thước",
+            "Tấn nhận một chiếc thước"
+          ],
+          "references": [
+            "Hồ Minh Cảnh",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:1ecf94d8ef0fc852e55d306229ec2309c683b8185125b36524f762b4cceffaac",
+          "ids": [
+            "val:contrast:681",
+            "val:contrast:683"
+          ],
+          "predictions": [
+            "Nhung đưa một chiếc thước cho Chinh",
+            "Bor"
+          ],
+          "references": [
+            "Chinh",
+            "Nhung"
+          ]
+        },
+        {
+          "group": "role-pair:30a6b185cdd5983704c970ece51c35a2d5aff64d9e601f84a0a1e153a0dbddeb",
+          "ids": [
+            "val:contrast:797",
+            "val:contrast:799"
+          ],
+          "predictions": [
+            "Hồng",
+            "Cảnh đưa một chiếc thước cho Hồng"
+          ],
+          "references": [
+            "Cảnh",
+            "Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:73edae35d35b9c072316c4f5a353d1e8228a0634cee4f58b77d9006b352ee70e",
+          "ids": [
+            "val:contrast:665",
+            "val:contrast:667"
+          ],
+          "predictions": [
+            "Tấn gửi một hộp kẹo",
+            "Tấn"
+          ],
+          "references": [
+            "Bùi Văn Hồng",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:18130fc555de2f860977abf09e896b25ca4367de5b1457ff1849d2fda7dd8cda",
+          "ids": [
+            "val:contrast:717",
+            "val:contrast:719"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Tấn nhận"
+          ],
+          "references": [
+            "Dân",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:13e87bcf65894a2f6b3995937ca0b79b7105a987162094a9a58483b03505119a",
+          "ids": [
+            "val:contrast:721",
+            "val:contrast:723"
+          ],
+          "predictions": [
+            "Cảnh đưa một quyển sách cho Lê Thanh Đoan",
+            "Lê Thanh Giang"
+          ],
+          "references": [
+            "Lê Thanh Đoan",
+            "Cảnh"
+          ]
+        },
+        {
+          "group": "role-pair:c5345de81b16fb570601e5041694c809a5792d25763a9e07f350f343aa5ac525",
+          "ids": [
+            "val:contrast:741",
+            "val:contrast:743"
+          ],
+          "predictions": [
+            "Vũ Thanh",
+            "Vũ Thanh tặng"
+          ],
+          "references": [
+            "Lê Văn Đạt",
+            "Vũ Thanh Chinh"
+          ]
+        },
+        {
+          "group": "role-pair:b8d673c7300395c1c3c933806ae1f38a279252caa819824819c17c3b1a48610b",
+          "ids": [
+            "val:contrast:755",
+            "val:contrast:753"
+          ],
+          "predictions": [
+            "Lý tặng một hộp kẹo",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Đỗ Thị Đoan",
+            "Lý"
+          ]
+        },
+        {
+          "group": "role-pair:c4d469444230ae33955002cbbb2b524babc09b5bbcf7e4c1228bf3643dfd5540",
+          "ids": [
+            "val:contrast:757",
+            "val:contrast:759"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Hồng",
+            "Bùi Ngọc Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:d9878c971e88a893837f15d797e8dd49a6ebcd631ee82a53e84594d6cf00139f",
+          "ids": [
+            "val:contrast:779",
+            "val:contrast:777"
+          ],
+          "predictions": [
+            "Trần Ngọc Tấn tặng một cuốn vở",
+            "Trần Ngọc Tấn"
+          ],
+          "references": [
+            "Trần Thanh Dân",
+            "Trần Ngọc Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:25826ecf328400c512888c52bb6a8b6dd50ff08c23f905a907771d423c184230",
+          "ids": [
+            "val:contrast:781",
+            "val:contrast:783"
+          ],
+          "predictions": [
+            "Hồng chứng kiến việc đó",
+            "Hồng chứng kiến việc đó"
+          ],
+          "references": [
+            "Hồ Minh Đạt",
+            "Dân"
+          ]
+        },
+        {
+          "group": "role-pair:8b2d5db01bb8b1280d1354d50e86f01ec60a527dea7851cdefc56ea556787281",
+          "ids": [
+            "val:contrast:785",
+            "val:contrast:787"
+          ],
+          "predictions": [
+            "Tấn",
+            "Tấn đưa"
+          ],
+          "references": [
+            "Tấn",
+            "Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:072e9ad79c8330bd2b642284337b96edb7a898164ce15564b53a7765c4b59c04",
+          "ids": [
+            "val:contrast:789",
+            "val:contrast:791"
+          ],
+          "predictions": [
+            "Nho",
+            "Nho"
+          ],
+          "references": [
+            "Bách",
+            "Đỗ Xuân Dân"
+          ]
+        },
+        {
+          "group": "role-pair:6914077fdd39dcb2d81c0baa4d084077cb598adab9d21036fe94d84cdfe47a75",
+          "ids": [
+            "val:contrast:809",
+            "val:contrast:811"
+          ],
+          "predictions": [
+            "Thủy",
+            "Thủy đưa"
+          ],
+          "references": [
+            "Thủy",
+            "Hoàng Thanh Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:e2ff0195d55783f5a108d2179fd229c8036e7714042b4f05d7b069486f000c1f",
+          "ids": [
+            "val:contrast:815",
+            "val:contrast:813"
+          ],
+          "predictions": [
+            "Hoàng Xuân Tấn",
+            "\"trái"
+          ],
+          "references": [
+            "Khoa",
+            "Hoàng Xuân Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:061e171d2b05784f7fb5de0986f83ff032ff3c7cf257c812663e1745d870f212",
+          "ids": [
+            "val:contrast:857",
+            "val:contrast:859"
+          ],
+          "predictions": [
+            "Hạnh",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Phan Quốc Hồng",
+            "Lê Quốc Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:1d99bf32d98d9493d8ab3f24e18db9631aa5df661cd62e9816f4de3d15b86e5f",
+          "ids": [
+            "val:contrast:863",
+            "val:contrast:861"
+          ],
+          "predictions": [
+            "Tấn",
+            "Tấn chứng kiến việc đó"
+          ],
+          "references": [
+            "Hoàng Văn Khoa",
+            "Hoàng Văn Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:7aee938449a97d3616b135f22e61b171edc445cbcea00a971f2adced5f70ca83",
+          "ids": [
+            "val:contrast:873",
+            "val:contrast:875"
+          ],
+          "predictions": [
+            "Lê Minh Lệ",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Lê Quốc Tấn",
+            "Huệ"
+          ]
+        },
+        {
+          "group": "role-pair:e9902acd6cfea30c6f5250cc3567c327c48fa66131c3edd8b24d5fb88470e828",
+          "ids": [
+            "val:contrast:877",
+            "val:contrast:879"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Lê Thanh Lệ",
+            "Thủy"
+          ]
+        },
+        {
+          "group": "role-pair:61f5dc4a2f0773117815218c198a05fde3204043f5c106041e4358169da22f87",
+          "ids": [
+            "val:contrast:891",
+            "val:contrast:889"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Chinh",
+            "Phạm Minh Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:4040fbb045dba29b8bc95673a4fab3adb12bf38a5a6a96ee1498693b624f1d00",
+          "ids": [
+            "val:contrast:647",
+            "val:contrast:645"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Nguyễn Xuân Tấn tặng."
+          ],
+          "references": [
+            "Nguyễn Xuân Tấn",
+            "Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:9b58f37555a0b9d355a448d4bce5302a83cc806084e4a7de1264043f88c1e9f1",
+          "ids": [
+            "val:contrast:675",
+            "val:contrast:673"
+          ],
+          "predictions": [
+            "Vũ Thị Đạt",
+            "Tấn nhận một chiếc thước do Phạm Thị Đạt chứng kiến việc đó."
+          ],
+          "references": [
+            "Phạm Thị Nhung",
+            "Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:e34dcd8db2cc75b315cfeb080f533b055780c5856e8dec6941ed4d85abb6c26b",
+          "ids": [
+            "val:contrast:845",
+            "val:contrast:847"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Nhung",
+            "Hoàng Văn Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:be9b4d9892e23415be872713c440fa4cbce6c8e424deaaa17dc8b920fcc6f4a9",
+          "ids": [
+            "val:contrast:653",
+            "val:contrast:655"
+          ],
+          "predictions": [
+            "Nguyễn Văn Bách",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Bùi Minh Thủy",
+            "Đỗ Quốc Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:b3911f4ab9c1a00dc98a239259b99b659dfe69f1e2831f19d0c2895acd56a1e7",
+          "ids": [
+            "val:contrast:661",
+            "val:contrast:663"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Phạm Hải Bách",
+            "Trần Xuân Dân"
+          ]
+        },
+        {
+          "group": "role-pair:f64d71433f5e61dae87b55ea3040726339ef9ae5ec62cf05d43435fd8d5e2753",
+          "ids": [
+            "val:contrast:679",
+            "val:contrast:677"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Vũ Thanh Chinh",
+            "Lê Xuân Dân"
+          ]
+        },
+        {
+          "group": "role-pair:cfc66a67f374837c57379b0bc02778778251c8060b857a500c8ef6857c6e42ab",
+          "ids": [
+            "val:contrast:707",
+            "val:contrast:705"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Trần Minh Thủy",
+            "Nguyễn Xuân Khoa"
+          ]
+        },
+        {
+          "group": "role-pair:08bd66b1067532134ff0f6f78eb4d6cd017e39b158f2438d1a5eaa878ed6f3d4",
+          "ids": [
+            "val:contrast:709",
+            "val:contrast:711"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Lệ",
+            "Hoàng Văn Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:701b7e4a99dbc9a2b2be692d4f609a25648427efb8b6940e3f84bff25451b639",
+          "ids": [
+            "val:contrast:713",
+            "val:contrast:715"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Vũ Xuân Hiệp nhận một cuốn vở do Đỗ Quốc Dân tặng"
+          ],
+          "references": [
+            "Đỗ Quốc Dân",
+            "Vũ Xuân Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:97f8a353467913f6c08662e9cc2b23fe19dc5ba2d4c424bae3e40f75babcf0f0",
+          "ids": [
+            "val:contrast:729",
+            "val:contrast:731"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Bùi Xuân Tấn",
+            "Phan Hải Hiệp"
+          ]
+        },
+        {
+          "group": "role-pair:cd7a1687fc70c89597c8c905eed5e905734bb80363f0d9394dc5197e48dcc6ed",
+          "ids": [
+            "val:contrast:765",
+            "val:contrast:767"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Vũ Quốc Đạt nhận được xem là một quyển sách do Khang"
+          ],
+          "references": [
+            "Hoàng Văn Hồng",
+            "Vũ Quốc Đạt"
+          ]
+        },
+        {
+          "group": "role-pair:00db93211d43bc0089f224671ef40c3e10df173e1c0b1046ee49132dbfcf6c92",
+          "ids": [
+            "val:contrast:793",
+            "val:contrast:795"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Đỗ Quốc Bách",
+            "Lê Quốc Dân"
+          ]
+        },
+        {
+          "group": "role-pair:2abd3b80eb418a18d9a73127e646dd484a747a92d5e107f1d4ad8e1e1599bb9a",
+          "ids": [
+            "val:contrast:801",
+            "val:contrast:803"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Phan Thị Lý",
+            "Hoàng Thanh Lệ"
+          ]
+        },
+        {
+          "group": "role-pair:cd5601146396b2626ed154f8d7e8f9ce92351c7899e5333af9f1b6c31cbf2ad5",
+          "ids": [
+            "val:contrast:821",
+            "val:contrast:823"
+          ],
+          "predictions": [
+            "\"Hội nhận một cây bút do Hồ Hải Tấn gửi",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Khoa",
+            "Hồ Hải Tấn"
+          ]
+        },
+        {
+          "group": "role-pair:07b0f06f68959f05f23a9cdbb009b6f780904a7419addb7d262b4efcaf82408a",
+          "ids": [
+            "val:contrast:841",
+            "val:contrast:843"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Nguyễn Văn Đoan",
+            "Vũ Văn Dân"
+          ]
+        },
+        {
+          "group": "role-pair:ac473e5f49192df76bd7a2aec380d7bafb11ab6ebfddd3dd32c2626165098a08",
+          "ids": [
+            "val:contrast:881",
+            "val:contrast:883"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Vũ Văn Đạt",
+            "Phan Xuân Lý"
+          ]
+        },
+        {
+          "group": "role-pair:6ddb30f8d32f5cee66dd2f7119ad733682f4e8b561b87fba2d9ac7c32c58c669",
+          "ids": [
+            "val:contrast:701",
+            "val:contrast:703"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Bùi Thanh Bách",
+            "Nguyễn Thanh Cảnh"
+          ]
+        },
+        {
+          "group": "role-pair:17678e4b4d6fe4929cbb70bcd0b317922f598f82d4241adbc71c6cbcc103e6a3",
+          "ids": [
+            "val:contrast:745",
+            "val:contrast:747"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Bùi Hải Lệ",
+            "Phan Minh Dân"
+          ]
+        },
+        {
+          "group": "role-pair:7dcf931c00f14185d9b7820b7f8795aaa64424e13e0c7e51e43c395050fd95fa",
+          "ids": [
+            "val:contrast:761",
+            "val:contrast:763"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Hoàng Hải Tấn",
+            "Nguyễn Minh Hồng"
+          ]
+        },
+        {
+          "group": "role-pair:e6705693ff96ffa458e0b6595420dddf46f59855b5dc04c5006d1b5e89bd1dbc",
+          "ids": [
+            "val:contrast:737",
+            "val:contrast:739"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Vũ Thị Bách",
+            "Lê Hải Cảnh"
+          ]
+        }
+      ],
+      "both_exact_rate": 0.0
+    },
+    "project_counterfactual_policy/policy": {
+      "pairs": 64,
+      "both_exact": 0,
+      "same_prediction_on_opposite_facts": 42,
+      "failures": [
+        {
+          "group": "polarity-hours:2b71a16baa71516a4cbe986b3dfa3c3abb6cfca9bcfe5ebd6172e2f1180102d1",
+          "ids": [
+            "val:contrast:12",
+            "val:contrast:15"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:ac235d136add91f978ac04d84472640af0967dd237e6552f8ffa4b092be43b47",
+          "ids": [
+            "val:contrast:66",
+            "val:contrast:69"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:f5e0619ccc1bed78c472547e48e415e8a6368795e3a5bc73e03a657964e1687d",
+          "ids": [
+            "val:contrast:78",
+            "val:contrast:81"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:70dc459f60590c3aa8b8b089d661bdd5c9da8b0deb763cd6a022d2afb4d75338",
+          "ids": [
+            "val:contrast:198",
+            "val:contrast:201"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:65fef65e67ef96f20f4b54472b823a5657c10eee756a87053ece7cc9edb46110",
+          "ids": [
+            "val:contrast:300",
+            "val:contrast:303"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:48b395f86df4f53b63aa1e8cee4ea7697e016c2ff2e09843266564cfa5856971",
+          "ids": [
+            "val:contrast:318",
+            "val:contrast:321"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:c3e0d04e83b346ccced7eb4551aa2bb71ab648caa161e6f8c7afc359c3eb2296",
+          "ids": [
+            "val:contrast:354",
+            "val:contrast:357"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:34dd8f08e4efccc17e342157f0be7d3935b15849f3f43ed16cdbe5f6e66e3fda",
+          "ids": [
+            "val:contrast:366",
+            "val:contrast:369"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:4547309c97706b06db9fb76ec5b5994d92db6599057859fd6db55d1ba6ef7384",
+          "ids": [
+            "val:contrast:30",
+            "val:contrast:33"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:d4f9165f95bc23726e713e7b88271566f7b7a5231c29c73532c8b37653867efc",
+          "ids": [
+            "val:contrast:54",
+            "val:contrast:57"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:b31e06a5497142fa5a60387aed79b0c03a1b35c70e1bc71bcbe46bc9cb58a67e",
+          "ids": [
+            "val:contrast:102",
+            "val:contrast:105"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:08b7cb718f10901ea053cf144638cb8e8bf7946193f3a03748cd0f8b6edb96f2",
+          "ids": [
+            "val:contrast:108",
+            "val:contrast:111"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:18a3eb57eaad60fb81ca9bf7a3ace456b3c5763789ca856819375cde238acf56",
+          "ids": [
+            "val:contrast:132",
+            "val:contrast:135"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b7334068617e955f987a08eb7c0db10af458ef217f79f37151f45540430c1fa",
+          "ids": [
+            "val:contrast:138",
+            "val:contrast:141"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:ade64fbd83f9aaaa42038cbaa8f6d38bcb4c7b2bb9e50541788761ceb2775e18",
+          "ids": [
+            "val:contrast:174",
+            "val:contrast:177"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:52d94cc514e4a4943b6de208c09407c13bbce0e2084aed3d3b45b0deb2a6fffa",
+          "ids": [
+            "val:contrast:186",
+            "val:contrast:189"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:cd9466975d0fa8a71228b5ffe7fadc7cca055f1df2aa6c15a31aa1eb6594a3a0",
+          "ids": [
+            "val:contrast:234",
+            "val:contrast:237"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:d1ceda6c697d6be12dacbdc1aa199fedeff0f5ae1d9eff5df9177b120cebef09",
+          "ids": [
+            "val:contrast:252",
+            "val:contrast:255"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b88495fc1081e558efbafbce264efee943bdad57dabb7eb2b497a3d2ccc2c85",
+          "ids": [
+            "val:contrast:258",
+            "val:contrast:261"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:a5672688e73516a8285800e986ac4fde6aa23fb5a3b588cacd29aaf57c71bac5",
+          "ids": [
+            "val:contrast:270",
+            "val:contrast:273"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:c9ca89ea1562de08a4d45a516216e74dfa18ce9c79f4f6cdb8bbbc65aab4dac4",
+          "ids": [
+            "val:contrast:294",
+            "val:contrast:297"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:f0b510c2490ae3805c187e3295daca7e364499db3b5dd07bf027d6c8ca1b2d2d",
+          "ids": [
+            "val:contrast:372",
+            "val:contrast:375"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:87c1543f88bb4e9bb6d793e398da09d1bf3679e716889d9cf78aca017c3e9f9d",
+          "ids": [
+            "val:contrast:6",
+            "val:contrast:9"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:0a85cb4e38426ae0151120aa680b53fc82e2d91e007bf1ea7d1863bd641c4e31",
+          "ids": [
+            "val:contrast:156",
+            "val:contrast:159"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:170c4fb4f630663af4b555bf92d06c3b0eae3ed0ff23633bb32cb2df5a602194",
+          "ids": [
+            "val:contrast:228",
+            "val:contrast:231"
+          ],
+          "predictions": [
+            "không có thông tin này.",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:a6000dbd70a4597ee1b5af4fd601bc6d706c2ab544bb3ed593add522bebc94f8",
+          "ids": [
+            "val:contrast:246",
+            "val:contrast:249"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:5be790da084eda6825dc582175e034da18594cb6953e37fe312ecbae25369fe7",
+          "ids": [
+            "val:contrast:282",
+            "val:contrast:285"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:391b960fe9baca0f144ce592e6c86561a9cc29642e664c95d17e3f6f99db7b97",
+          "ids": [
+            "val:contrast:324",
+            "val:contrast:327"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:ade211ca8fe8ebc7f73893d238a18ed4906877f67eba92c362e7786ee553f3fa",
+          "ids": [
+            "val:contrast:18",
+            "val:contrast:21"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:2bef07ccdb0ccaf44fc1f4b550c0deb462e92afb9eb461d8ea51f7d3ab67d444",
+          "ids": [
+            "val:contrast:42",
+            "val:contrast:45"
+          ],
+          "predictions": [
+            "không có thông tin này.",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:97c37760ee277c2be4c83d5576e9981400a3fff01cb680e5f6b90484b6f11edb",
+          "ids": [
+            "val:contrast:306",
+            "val:contrast:309"
+          ],
+          "predictions": [
+            "không có thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:7204906a19baa14e639b388f448bacc36cfa0f48b560a83803b8f5f499fbe2ab",
+          "ids": [
+            "val:contrast:342",
+            "val:contrast:345"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:af495adf772b2b78fb4436e9bfd8aec707956f0ee5466b9ef217a5526c02b730",
+          "ids": [
+            "val:contrast:36",
+            "val:contrast:39"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Cửa hàng sách hoạt động từ 10 giờ đến 18 giờ vào thứ Ba. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:897f45d03d6827f545b417fbd2866c8bcadcba9ffda9e859673824e657c9545d",
+          "ids": [
+            "val:contrast:84",
+            "val:contrast:87"
+          ],
+          "predictions": [
+            "điện thoại",
+            "Một buổiay giờ đến 17 giờ vào thứ Ba. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:488fe97dc558dd65f14e1d93dc7a73459ab5932252d0bf80fd8973d78c50ed71",
+          "ids": [
+            "val:contrast:126",
+            "val:contrast:129"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:bbd851e794500489002023b6146e07d62eed31f143cdc46dc2f24df604188a75",
+          "ids": [
+            "val:contrast:276",
+            "val:contrast:279"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:916b1698eb9183aede490f13d50452401905365c8403d5530ffde617be9ba9e1",
+          "ids": [
+            "val:contrast:330",
+            "val:contrast:333"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:9083fee18feb5b5b949d7e365a1805d041cd761f04116e65c5ab58de8a899c32",
+          "ids": [
+            "val:contrast:60",
+            "val:contrast:63"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:b3521a2de82301694575276154251dbbecd2de482f642ccb034faa4034631176",
+          "ids": [
+            "val:contrast:90",
+            "val:contrast:93"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:7b7579dce23f04805f18848fccfe482a913374cfe1844692308c00c8b299a06e",
+          "ids": [
+            "val:contrast:114",
+            "val:contrast:117"
+          ],
+          "predictions": [
+            "không có thông tin này.",
+            "không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:5801151c218a022c109ee6a7a20c9c0c50b7ecf2b0ffa45c26fd42eaae29bab6",
+          "ids": [
+            "val:contrast:150",
+            "val:contrast:153"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:916ae23b42ded07293112daf4fdb3f1d4e74dcb0fab18fad4455793040e3a47e",
+          "ids": [
+            "val:contrast:162",
+            "val:contrast:165"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Nhà văn hóa mở cửa từ 8 giờ đến 20 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:138c01721aced2936abdc88a6521786506b13091d4b5861b42c6cda6e3e6f5a9",
+          "ids": [
+            "val:contrast:180",
+            "val:contrast:183"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Nhà văn hóa hoạt động từ 6 giờ đến 16 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:a363caf08e2050878b392a2d97cf7f508e20761592954164c5f22c882f00e4c8",
+          "ids": [
+            "val:contrast:210",
+            "val:contrast:213"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:d1393645822a0a0609e58f783b3ff686365ff070aabd55e73a461c805c4617d7",
+          "ids": [
+            "val:contrast:222",
+            "val:contrast:225"
+          ],
+          "predictions": [
+            "không có thông tin này.",
+            "không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:88ab3b6369820b60609a1601478511ea320041fed208702c0addf4970b2d6390",
+          "ids": [
+            "val:contrast:240",
+            "val:contrast:243"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:bafeccc90b371eccc35bb60c1ffc37b473d80d8151f9519a464478e5bd825288",
+          "ids": [
+            "val:contrast:348",
+            "val:contrast:351"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:f6666d6e1d5fb6f8484e696f4a18c96f73f908e2881d5446ac938bc65b96e76e",
+          "ids": [
+            "val:contrast:378",
+            "val:contrast:381"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:497702200b74d84c750527a43a7c7b850ad2263acf802766559fc23640f3b1fd",
+          "ids": [
+            "val:contrast:72",
+            "val:contrast:75"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:0104534d9f970037b123326870203b318a18f82a74ef418a7a36a88c73bc527d",
+          "ids": [
+            "val:contrast:96",
+            "val:contrast:99"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "không được phép quay phim"
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:5938dfb46f70e5332ee38a869d0ac77053f475221c1bb82041bb935c80ce8ecf",
+          "ids": [
+            "val:contrast:120",
+            "val:contrast:123"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "không được phép nói chuyện"
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:61a16c448e74b2813bf0e0aea28fbdafd36400f9491b8bb9f37c36363ca1f752",
+          "ids": [
+            "val:contrast:204",
+            "val:contrast:207"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:e22443e2cbdab7665151a19302214bd5d517f1c5be1daee9aff9bd9114b1e14f",
+          "ids": [
+            "val:contrast:48",
+            "val:contrast:51"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:80c53b98d7af4228705c50bba4ff034241a47c71f1b64da5dd6e90b1190c351c",
+          "ids": [
+            "val:contrast:144",
+            "val:contrast:147"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép nói chuyện"
+          ],
+          "references": [
+            "Có. Khách được phép nói chuyện.",
+            "Không. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:5ea346d29b5a9164c24111d7b97d778ea18e71d332cebe11d8269dccbedb2034",
+          "ids": [
+            "val:contrast:216",
+            "val:contrast:219"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "không được phép quay phim"
+          ],
+          "references": [
+            "Có. Khách được phép quay phim.",
+            "Không. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:018aba4e29e3895134c5e036c85ad6b49f4f1e8bc968e130151b277b7cc70420",
+          "ids": [
+            "val:contrast:360",
+            "val:contrast:363"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép chiếu"
+          ],
+          "references": [
+            "Có. Khách được phép chụp ảnh.",
+            "Không. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:13e6d02a137035501791381d32ee38feae37531ab140879c56f3af8defc10834",
+          "ids": [
+            "val:contrast:168",
+            "val:contrast:171"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:daff5b7442f5bb6d470e6fc1012ac0e352cc972640d3b91a4c65482ee37b9b36",
+          "ids": [
+            "val:contrast:0",
+            "val:contrast:3"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:5b885a1a002f134919cf4280fc7bbe2759764208161f97865c4c7b8cf2c7254f",
+          "ids": [
+            "val:contrast:288",
+            "val:contrast:291"
+          ],
+          "predictions": [
+            "không cung cấp thông tin này.",
+            "không được phép mang nước vào"
+          ],
+          "references": [
+            "Có. Khách được phép mang nước vào.",
+            "Không. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:8545d8a1a2325e55d5be1eedeafa8d39f1f8d31c6778fbda55a73d60cc9d7582",
+          "ids": [
+            "val:contrast:312",
+            "val:contrast:315"
+          ],
+          "predictions": [
+            "không cung cấp thông tin này.",
+            "không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:5320ba57f291448e11c3bb46c357483649ce8094ddd6549c1e27b90e985cc10e",
+          "ids": [
+            "val:contrast:24",
+            "val:contrast:27"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:45274143a1b61533a4da9f2d61b6272d44243e1034d750e0b3d7cd4f3970be06",
+          "ids": [
+            "val:contrast:192",
+            "val:contrast:195"
+          ],
+          "predictions": [
+            "không?",
+            "không"
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:89e0bbf80e797bda2b5cf49f5b0585d867199aea58c32d0a0e8a6433762c5844",
+          "ids": [
+            "val:contrast:264",
+            "val:contrast:267"
+          ],
+          "predictions": [
+            "không?",
+            "không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Có. Khách được phép sử dụng điện thoại.",
+            "Không. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:331d86bfa3147f50c5cb795def6a59b0394ecff84220381b3ea695431aef2873",
+          "ids": [
+            "val:contrast:336",
+            "val:contrast:339"
+          ],
+          "predictions": [
+            "không?",
+            "không"
+          ],
+          "references": [
+            "Có. Khách được phép mang đồ ăn vào.",
+            "Không. Khách không được phép mang đồ ăn vào."
+          ]
+        }
+      ],
+      "both_exact_rate": 0.0
+    },
+    "project_counterfactual_policy/summary": {
+      "pairs": 64,
+      "both_exact": 5,
+      "same_prediction_on_opposite_facts": 11,
+      "failures": [
+        {
+          "group": "polarity-hours:2b71a16baa71516a4cbe986b3dfa3c3abb6cfca9bcfe5ebd6172e2f1180102d1",
+          "ids": [
+            "val:contrast:13",
+            "val:contrast:16"
+          ],
+          "predictions": [
+            "7 giờ đến 16 giờ vào thứ Ba. Khách được phép nói chuyện.",
+            "Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 7 giờ đến 16 giờ vào thứ Ba. Khách được phép nói chuyện.",
+            "Bảo tàng mở cửa từ 7 giờ đến 16 giờ vào thứ Ba. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:f5e0619ccc1bed78c472547e48e415e8a6368795e3a5bc73e03a657964e1687d",
+          "ids": [
+            "val:contrast:79",
+            "val:contrast:82"
+          ],
+          "predictions": [
+            "Kết",
+            "Ngày theo 9 giờ đến 19 giờ"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 9 giờ đến 19 giờ vào thứ Tư. Khách được phép nói chuyện.",
+            "Bảo tàng mở cửa từ 9 giờ đến 19 giờ vào thứ Tư. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:70dc459f60590c3aa8b8b089d661bdd5c9da8b0deb763cd6a022d2afb4d75338",
+          "ids": [
+            "val:contrast:199",
+            "val:contrast:202"
+          ],
+          "predictions": [
+            "Phòng đọc vào thứ Năm",
+            "Phòng đọc vào thứ Năm"
+          ],
+          "references": [
+            "Phòng đọc mở cửa từ 9 giờ đến 18 giờ vào thứ Năm. Khách được phép nói chuyện.",
+            "Phòng đọc mở cửa từ 9 giờ đến 18 giờ vào thứ Năm. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:65fef65e67ef96f20f4b54472b823a5657c10eee756a87053ece7cc9edb46110",
+          "ids": [
+            "val:contrast:301",
+            "val:contrast:304"
+          ],
+          "predictions": [
+            "9 giờ đến 18 giờ vào thứ Ba. Khách được phép chiếu ngày 18 giờ đến 18 giờ vào thứ Ba.",
+            "Ngày đến 18 giờ vào thứ Ba"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 9 giờ đến 18 giờ vào thứ Ba. Khách được phép chụp ảnh.",
+            "Bảo tàng mở cửa từ 9 giờ đến 18 giờ vào thứ Ba. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:48b395f86df4f53b63aa1e8cee4ea7697e016c2ff2e09843266564cfa5856971",
+          "ids": [
+            "val:contrast:319",
+            "val:contrast:322"
+          ],
+          "predictions": [
+            "9 giờ đến 21 giờ",
+            "chương trình bày"
+          ],
+          "references": [
+            "Phòng đọc mở cửa từ 9 giờ đến 21 giờ vào thứ Tư. Khách được phép chụp ảnh.",
+            "Phòng đọc mở cửa từ 9 giờ đến 21 giờ vào thứ Tư. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:c3e0d04e83b346ccced7eb4551aa2bb71ab648caa161e6f8c7afc359c3eb2296",
+          "ids": [
+            "val:contrast:355",
+            "val:contrast:358"
+          ],
+          "predictions": [
+            "10 giờ đến 23 giờ vào thứ Sáu. Khách được phép quay phim.",
+            "Ngày tiếp tục là một bộ phim"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 9 giờ đến 23 giờ vào thứ Sáu. Khách được phép quay phim.",
+            "Bảo tàng mở cửa từ 9 giờ đến 23 giờ vào thứ Sáu. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:34dd8f08e4efccc17e342157f0be7d3935b15849f3f43ed16cdbe5f6e66e3fda",
+          "ids": [
+            "val:contrast:367",
+            "val:contrast:370"
+          ],
+          "predictions": [
+            "6 giờ đến 20 giờ. Khách được phép nói chuyện.",
+            "Ngày"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 6 giờ đến 20 giờ vào Chủ nhật. Khách được phép nói chuyện.",
+            "Bảo tàng mở cửa từ 6 giờ đến 20 giờ vào Chủ nhật. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:87c1543f88bb4e9bb6d793e398da09d1bf3679e716889d9cf78aca017c3e9f9d",
+          "ids": [
+            "val:contrast:7",
+            "val:contrast:10"
+          ],
+          "predictions": [
+            "Phòng học",
+            "Nhà"
+          ],
+          "references": [
+            "Phòng học mở cửa từ 8 giờ đến 19 giờ vào thứ Bảy. Khách được phép mang nước vào.",
+            "Phòng học mở cửa từ 8 giờ đến 19 giờ vào thứ Bảy. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:4547309c97706b06db9fb76ec5b5994d92db6599057859fd6db55d1ba6ef7384",
+          "ids": [
+            "val:contrast:31",
+            "val:contrast:34"
+          ],
+          "predictions": [
+            "chương trình bày",
+            "chương trình"
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 9 giờ đến 18 giờ vào thứ Hai. Khách được phép quay phim.",
+            "Nhà văn hóa mở cửa từ 9 giờ đến 18 giờ vào thứ Hai. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:d4f9165f95bc23726e713e7b88271566f7b7a5231c29c73532c8b37653867efc",
+          "ids": [
+            "val:contrast:55",
+            "val:contrast:58"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Bán"
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 7 giờ đến 15 giờ vào thứ Hai. Khách được phép nói chuyện.",
+            "Nhà văn hóa mở cửa từ 7 giờ đến 15 giờ vào thứ Hai. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:b31e06a5497142fa5a60387aed79b0c03a1b35c70e1bc71bcbe46bc9cb58a67e",
+          "ids": [
+            "val:contrast:103",
+            "val:contrast:106"
+          ],
+          "predictions": [
+            "thứ Sáu",
+            "thứ Sáu"
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 8 giờ đến 22 giờ vào thứ Sáu. Khách được phép chụp ảnh.",
+            "Nhà văn hóa mở cửa từ 8 giờ đến 22 giờ vào thứ Sáu. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:08b7cb718f10901ea053cf144638cb8e8bf7946193f3a03748cd0f8b6edb96f2",
+          "ids": [
+            "val:contrast:109",
+            "val:contrast:112"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 6 giờ đến 20 giờ vào thứ Hai. Khách được phép quay phim.",
+            "Nhà triển lãm mở cửa từ 6 giờ đến 20 giờ vào thứ Hai. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:18a3eb57eaad60fb81ca9bf7a3ace456b3c5763789ca856819375cde238acf56",
+          "ids": [
+            "val:contrast:133",
+            "val:contrast:136"
+          ],
+          "predictions": [
+            "9 giờ đến 16 giờ vào Chủ nhật. Khách được phép nói chuyện.",
+            "Cửa hàng sách hoạt động từ 9 giờ đến 16 giờ vào Chủ nhật. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 9 giờ đến 16 giờ vào Chủ nhật. Khách được phép nói chuyện.",
+            "Cửa hàng sách mở cửa từ 9 giờ đến 16 giờ vào Chủ nhật. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b7334068617e955f987a08eb7c0db10af458ef217f79f37151f45540430c1fa",
+          "ids": [
+            "val:contrast:139",
+            "val:contrast:142"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chiếu trên đường từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chiếu trên đường từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chiếu trên đường từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chiếu trên đường từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chiếu trên đường từ 8 giờ đến 17 giờ vào thứ Bảy",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Bảy. Khách không được phép chiếu."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Bảy. Khách được phép chụp ảnh.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Bảy. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:ade64fbd83f9aaaa42038cbaa8f6d38bcb4c7b2bb9e50541788761ceb2775e18",
+          "ids": [
+            "val:contrast:175",
+            "val:contrast:178"
+          ],
+          "predictions": [
+            "Phòng học",
+            "Phòng học"
+          ],
+          "references": [
+            "Phòng học mở cửa từ 11 giờ đến 19 giờ vào thứ Bảy. Khách được phép nói chuyện.",
+            "Phòng học mở cửa từ 11 giờ đến 19 giờ vào thứ Bảy. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:170c4fb4f630663af4b555bf92d06c3b0eae3ed0ff23633bb32cb2df5a602194",
+          "ids": [
+            "val:contrast:229",
+            "val:contrast:232"
+          ],
+          "predictions": [
+            "Ngày và quy định",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 8 giờ đến 19 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Bảo tàng mở cửa từ 8 giờ đến 19 giờ vào thứ Tư. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:cd9466975d0fa8a71228b5ffe7fadc7cca055f1df2aa6c15a31aa1eb6594a3a0",
+          "ids": [
+            "val:contrast:235",
+            "val:contrast:238"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Trong văn hóa, một bộ sưu tập sách mở cửa từ 11 giờ đến 21 giờ vào thứ Năm. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 11 giờ đến 21 giờ vào thứ Năm. Khách được phép nói chuyện.",
+            "Bảo tàng mở cửa từ 11 giờ đến 21 giờ vào thứ Năm. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:d1ceda6c697d6be12dacbdc1aa199fedeff0f5ae1d9eff5df9177b120cebef09",
+          "ids": [
+            "val:contrast:253",
+            "val:contrast:256"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Nhà triển lãm hoạt động từ 9 giờ đến 20 giờ vào thứ Ba. Khách không"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 20 giờ vào thứ Ba. Khách được phép nói chuyện.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 20 giờ vào thứ Ba. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:9b88495fc1081e558efbafbce264efee943bdad57dabb7eb2b497a3d2ccc2c85",
+          "ids": [
+            "val:contrast:259",
+            "val:contrast:262"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Tư. Khách cần đọc.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Tư. Khách không được phép chiếu."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Tư. Khách được phép chụp ảnh.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 17 giờ vào thứ Tư. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:a5672688e73516a8285800e986ac4fde6aa23fb5a3b588cacd29aaf57c71bac5",
+          "ids": [
+            "val:contrast:271",
+            "val:contrast:274"
+          ],
+          "predictions": [
+            "chương trình",
+            "chương trình"
+          ],
+          "references": [
+            "Phòng đọc mở cửa từ 11 giờ đến 20 giờ vào Chủ nhật. Khách được phép quay phim.",
+            "Phòng đọc mở cửa từ 11 giờ đến 20 giờ vào Chủ nhật. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:c9ca89ea1562de08a4d45a516216e74dfa18ce9c79f4f6cdb8bbbc65aab4dac4",
+          "ids": [
+            "val:contrast:295",
+            "val:contrast:298"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Nhà triển lãm"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 18 giờ vào thứ Sáu. Khách được phép chụp ảnh.",
+            "Nhà triển lãm mở cửa từ 7 giờ đến 18 giờ vào thứ Sáu. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:f0b510c2490ae3805c187e3295daca7e364499db3b5dd07bf027d6c8ca1b2d2d",
+          "ids": [
+            "val:contrast:373",
+            "val:contrast:376"
+          ],
+          "predictions": [
+            "6 giờ đến 20 giờ vào thứ Ba. Khách được phép chiếu trên đường 20 giờ vào thứ Ba.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 6 giờ đến 20 giờ vào thứ Ba. Khách được phép chụp ảnh.",
+            "Nhà văn hóa mở cửa từ 6 giờ đến 20 giờ vào thứ Ba. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:ade211ca8fe8ebc7f73893d238a18ed4906877f67eba92c362e7786ee553f3fa",
+          "ids": [
+            "val:contrast:19",
+            "val:contrast:22"
+          ],
+          "predictions": [
+            "Khu vui chơi mở cửa từ 6 giờ đến 16 giờ vào thứ Tư. Khách cần phải mang nước vào.",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Khu vui chơi mở cửa từ 6 giờ đến 16 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Khu vui chơi mở cửa từ 6 giờ đến 16 giờ vào thứ Tư. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:2bef07ccdb0ccaf44fc1f4b550c0deb462e92afb9eb461d8ea51f7d3ab67d444",
+          "ids": [
+            "val:contrast:43",
+            "val:contrast:46"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 16 giờ vào thứ Bảy. Khách cần phải mang nước vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 16 giờ vào thứ Bảy. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 16 giờ vào thứ Bảy. Khách được phép mang nước vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 16 giờ vào thứ Bảy. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:897f45d03d6827f545b417fbd2866c8bcadcba9ffda9e859673824e657c9545d",
+          "ids": [
+            "val:contrast:85",
+            "val:contrast:88"
+          ],
+          "predictions": [
+            "Nhà hát hoạt động từ 7 giờ đến 17 giờ vào thứ Ba. Khách được phép sử dụng điện thoại.",
+            "7 giờ đến 17 giờ vào thứ Ba. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 7 giờ đến 17 giờ vào thứ Ba. Khách được phép sử dụng điện thoại.",
+            "Bảo tàng mở cửa từ 7 giờ đến 17 giờ vào thứ Ba. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:488fe97dc558dd65f14e1d93dc7a73459ab5932252d0bf80fd8973d78c50ed71",
+          "ids": [
+            "val:contrast:127",
+            "val:contrast:130"
+          ],
+          "predictions": [
+            "Trong văn hóa của bảo tàng",
+            "Ngày"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 6 giờ đến 18 giờ vào thứ Ba. Khách được phép mang đồ ăn vào.",
+            "Bảo tàng mở cửa từ 6 giờ đến 18 giờ vào thứ Ba. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:0a85cb4e38426ae0151120aa680b53fc82e2d91e007bf1ea7d1863bd641c4e31",
+          "ids": [
+            "val:contrast:157",
+            "val:contrast:160"
+          ],
+          "predictions": [
+            "Nhà triển lãm hoạt động từ 11 giờ đến 18 giờ vào thứ Hai. Khách cần đọc, cho khách tham gia vào một trình bày.",
+            "11 giờ đến 18 giờ vào thứ Hai. Khách không được phép nói chuyện."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 11 giờ đến 18 giờ vào thứ Hai. Khách được phép nói chuyện.",
+            "Nhà triển lãm mở cửa từ 11 giờ đến 18 giờ vào thứ Hai. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:a6000dbd70a4597ee1b5af4fd601bc6d706c2ab544bb3ed593add522bebc94f8",
+          "ids": [
+            "val:contrast:247",
+            "val:contrast:250"
+          ],
+          "predictions": [
+            "Nhà triển lãm",
+            "chương trình bày"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 11 giờ đến 19 giờ vào thứ Năm. Khách được phép quay phim.",
+            "Nhà triển lãm mở cửa từ 11 giờ đến 19 giờ vào thứ Năm. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:bbd851e794500489002023b6146e07d62eed31f143cdc46dc2f24df604188a75",
+          "ids": [
+            "val:contrast:277",
+            "val:contrast:280"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "6 giờ đến 23 giờ vào thứ Ba"
+          ],
+          "references": [
+            "Phòng đọc mở cửa từ 6 giờ đến 23 giờ vào thứ Ba. Khách được phép mang đồ ăn vào.",
+            "Phòng đọc mở cửa từ 6 giờ đến 23 giờ vào thứ Ba. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:391b960fe9baca0f144ce592e6c86561a9cc29642e664c95d17e3f6f99db7b97",
+          "ids": [
+            "val:contrast:325",
+            "val:contrast:328"
+          ],
+          "predictions": [
+            "Nhà triển lãm hoạt động từ 10 giờ đến 15 giờ vào thứ Ba. Khách cần quay phim.",
+            "10 giờ đến 15 giờ vào thứ Ba. Khách không được phép quay phim."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 10 giờ đến 15 giờ vào thứ Ba. Khách được phép quay phim.",
+            "Nhà triển lãm mở cửa từ 10 giờ đến 15 giờ vào thứ Ba. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:7204906a19baa14e639b388f448bacc36cfa0f48b560a83803b8f5f499fbe2ab",
+          "ids": [
+            "val:contrast:343",
+            "val:contrast:346"
+          ],
+          "predictions": [
+            "Nhà triển lãm",
+            "Đoạn văn không cung cấp thông tin này."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Tư. Khách được phép mang nước vào.",
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Tư. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:af495adf772b2b78fb4436e9bfd8aec707956f0ee5466b9ef217a5526c02b730",
+          "ids": [
+            "val:contrast:37",
+            "val:contrast:40"
+          ],
+          "predictions": [
+            "10 giờ đến 18 giờ vào thứ Ba. Khách được phép mang nước vào.",
+            "Cửa hàng sách hoạt động từ 10 giờ đến 18 giờ vào thứ Ba. Khách không được phép mang nước vào."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Ba. Khách được phép mang nước vào.",
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Ba. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:9083fee18feb5b5b949d7e365a1805d041cd761f04116e65c5ab58de8a899c32",
+          "ids": [
+            "val:contrast:61",
+            "val:contrast:64"
+          ],
+          "predictions": [
+            "7 giờ đến 16 giờ vào thứ Năm. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm hoạt động từ 7 giờ đến 16 giờ vào thứ Năm. Khách không được phép sử dụng điện thoại"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 16 giờ vào thứ Năm. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 7 giờ đến 16 giờ vào thứ Năm. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:b3521a2de82301694575276154251dbbecd2de482f642ccb034faa4034631176",
+          "ids": [
+            "val:contrast:91",
+            "val:contrast:94"
+          ],
+          "predictions": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 15 giờ vào thứ Tư. Khách cần phải sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 15 giờ vào thứ Tư. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 15 giờ vào thứ Tư. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 15 giờ vào thứ Tư. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:7b7579dce23f04805f18848fccfe482a913374cfe1844692308c00c8b299a06e",
+          "ids": [
+            "val:contrast:115",
+            "val:contrast:118"
+          ],
+          "predictions": [
+            "Trong văn hóa con người",
+            "Trong chế độ mô hình của 10 giờ đến 23 giờ vào thứ Hai. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 10 giờ đến 23 giờ vào thứ Hai. Khách được phép sử dụng điện thoại.",
+            "Bảo tàng mở cửa từ 10 giờ đến 23 giờ vào thứ Hai. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:5801151c218a022c109ee6a7a20c9c0c50b7ecf2b0ffa45c26fd42eaae29bab6",
+          "ids": [
+            "val:contrast:151",
+            "val:contrast:154"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "thứ Sáu"
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 21 giờ vào thứ Sáu. Khách được phép mang đồ ăn vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 21 giờ vào thứ Sáu. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:916ae23b42ded07293112daf4fdb3f1d4e74dcb0fab18fad4455793040e3a47e",
+          "ids": [
+            "val:contrast:163",
+            "val:contrast:166"
+          ],
+          "predictions": [
+            "8 giờ đến 20 giờ vào Chủ nhật. Khách cần phải mang đồ ăn vào.",
+            "Nhà văn hóa mở cửa từ 8 giờ đến 20 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 8 giờ đến 20 giờ vào Chủ nhật. Khách được phép mang đồ ăn vào.",
+            "Nhà văn hóa mở cửa từ 8 giờ đến 20 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:138c01721aced2936abdc88a6521786506b13091d4b5861b42c6cda6e3e6f5a9",
+          "ids": [
+            "val:contrast:181",
+            "val:contrast:184"
+          ],
+          "predictions": [
+            "6 giờ đến 16 giờ vào Chủ nhật. Khách được phép mang đồ ăn vào.",
+            "Nhà văn hóa hoạt động từ 6 giờ đến 16 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 6 giờ đến 16 giờ vào Chủ nhật. Khách được phép mang đồ ăn vào.",
+            "Nhà văn hóa mở cửa từ 6 giờ đến 16 giờ vào Chủ nhật. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:a363caf08e2050878b392a2d97cf7f508e20761592954164c5f22c882f00e4c8",
+          "ids": [
+            "val:contrast:211",
+            "val:contrast:214"
+          ],
+          "predictions": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách cần phải mang đồ ăn vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách được phép mang đồ ăn vào.",
+            "Cửa hàng sách mở cửa từ 8 giờ đến 15 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:d1393645822a0a0609e58f783b3ff686365ff070aabd55e73a461c805c4617d7",
+          "ids": [
+            "val:contrast:223",
+            "val:contrast:226"
+          ],
+          "predictions": [
+            "9 giờ đến 22 giờ. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 22 giờ vào thứ Bảy. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 22 giờ vào thứ Bảy. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:bafeccc90b371eccc35bb60c1ffc37b473d80d8151f9519a464478e5bd825288",
+          "ids": [
+            "val:contrast:349",
+            "val:contrast:352"
+          ],
+          "predictions": [
+            "6 giờ đến 19 giờ vào thứ Bảy. Khách được phép mang đồ ăn vào.",
+            "6 giờ đến 19 giờ vào thứ Bảy. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Khu vui chơi mở cửa từ 6 giờ đến 19 giờ vào thứ Bảy. Khách được phép mang đồ ăn vào.",
+            "Khu vui chơi mở cửa từ 6 giờ đến 19 giờ vào thứ Bảy. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:f6666d6e1d5fb6f8484e696f4a18c96f73f908e2881d5446ac938bc65b96e76e",
+          "ids": [
+            "val:contrast:379",
+            "val:contrast:382"
+          ],
+          "predictions": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Năm. Khách cần phải sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Năm. Khách không được phép sử dụng điện thoại."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Năm. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 7 giờ đến 22 giờ vào thứ Năm. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:61a16c448e74b2813bf0e0aea28fbdafd36400f9491b8bb9f37c36363ca1f752",
+          "ids": [
+            "val:contrast:205",
+            "val:contrast:208"
+          ],
+          "predictions": [
+            "Nhà triển lãm hoạt động từ 11 giờ đến 18 giờ vào thứ Hai. Khách cần phải mang đồ ăn vào.",
+            "Nhà triển lãm hoạt động từ 11 giờ đến 18 giờ vào thứ Hai. Khách không được phép mang đồ ăn vào."
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 11 giờ đến 18 giờ vào thứ Hai. Khách được phép mang đồ ăn vào.",
+            "Nhà triển lãm mở cửa từ 11 giờ đến 18 giờ vào thứ Hai. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:88ab3b6369820b60609a1601478511ea320041fed208702c0addf4970b2d6390",
+          "ids": [
+            "val:contrast:241",
+            "val:contrast:244"
+          ],
+          "predictions": [
+            "không cung cấp thông tin này.",
+            "22 giờ"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 6 giờ đến 22 giờ vào thứ Hai. Khách được phép nói chuyện.",
+            "Bảo tàng mở cửa từ 6 giờ đến 22 giờ vào thứ Hai. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:497702200b74d84c750527a43a7c7b850ad2263acf802766559fc23640f3b1fd",
+          "ids": [
+            "val:contrast:73",
+            "val:contrast:76"
+          ],
+          "predictions": [
+            "21 giờ",
+            "Trong hầu hết giờ"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 8 giờ đến 21 giờ vào thứ Năm. Khách được phép quay phim.",
+            "Nhà triển lãm mở cửa từ 8 giờ đến 21 giờ vào thứ Năm. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:0104534d9f970037b123326870203b318a18f82a74ef418a7a36a88c73bc527d",
+          "ids": [
+            "val:contrast:97",
+            "val:contrast:100"
+          ],
+          "predictions": [
+            "Đoạn văn không cung cấp thông tin này.",
+            "Quy định"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 20 giờ vào thứ Ba. Khách được phép quay phim.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 20 giờ vào thứ Ba. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:5938dfb46f70e5332ee38a869d0ac77053f475221c1bb82041bb935c80ce8ecf",
+          "ids": [
+            "val:contrast:121",
+            "val:contrast:124"
+          ],
+          "predictions": [
+            "quyền",
+            "Trong thứ Bảy"
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 8 giờ đến 21 giờ vào thứ Bảy. Khách được phép nói chuyện.",
+            "Nhà văn hóa mở cửa từ 8 giờ đến 21 giờ vào thứ Bảy. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:daff5b7442f5bb6d470e6fc1012ac0e352cc972640d3b91a4c65482ee37b9b36",
+          "ids": [
+            "val:contrast:1",
+            "val:contrast:4"
+          ],
+          "predictions": [
+            "dấu hiệu này.",
+            "dấu hiệu này."
+          ],
+          "references": [
+            "Thư viện mở cửa từ 7 giờ đến 16 giờ vào thứ Năm. Khách được phép mang đồ ăn vào.",
+            "Thư viện mở cửa từ 7 giờ đến 16 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:e22443e2cbdab7665151a19302214bd5d517f1c5be1daee9aff9bd9114b1e14f",
+          "ids": [
+            "val:contrast:49",
+            "val:contrast:52"
+          ],
+          "predictions": [
+            "Trong thứ Năm, khu vui chơi mở lúc 11 giờ và đóng lúc 16 giờ.",
+            "11 giờ"
+          ],
+          "references": [
+            "Khu vui chơi mở cửa từ 11 giờ đến 16 giờ vào thứ Năm. Khách được phép nói chuyện.",
+            "Khu vui chơi mở cửa từ 11 giờ đến 16 giờ vào thứ Năm. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:80c53b98d7af4228705c50bba4ff034241a47c71f1b64da5dd6e90b1190c351c",
+          "ids": [
+            "val:contrast:145",
+            "val:contrast:148"
+          ],
+          "predictions": [
+            "Quy định",
+            "11 giờ"
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 11 giờ đến 18 giờ vào thứ Tư. Khách được phép nói chuyện.",
+            "Cửa hàng sách mở cửa từ 11 giờ đến 18 giờ vào thứ Tư. Khách không được phép nói chuyện."
+          ]
+        },
+        {
+          "group": "polarity-hours:13e6d02a137035501791381d32ee38feae37531ab140879c56f3af8defc10834",
+          "ids": [
+            "val:contrast:169",
+            "val:contrast:172"
+          ],
+          "predictions": [
+            "Ngày thứ Năm",
+            "19 giờ"
+          ],
+          "references": [
+            "Phòng học mở cửa từ 10 giờ đến 19 giờ vào thứ Năm. Khách được phép mang nước vào.",
+            "Phòng học mở cửa từ 10 giờ đến 19 giờ vào thứ Năm. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:5ea346d29b5a9164c24111d7b97d778ea18e71d332cebe11d8269dccbedb2034",
+          "ids": [
+            "val:contrast:217",
+            "val:contrast:220"
+          ],
+          "predictions": [
+            "Quy định",
+            "10 giờ"
+          ],
+          "references": [
+            "Khu vui chơi mở cửa từ 10 giờ đến 18 giờ vào thứ Tư. Khách được phép quay phim.",
+            "Khu vui chơi mở cửa từ 10 giờ đến 18 giờ vào thứ Tư. Khách không được phép quay phim."
+          ]
+        },
+        {
+          "group": "polarity-hours:8545d8a1a2325e55d5be1eedeafa8d39f1f8d31c6778fbda55a73d60cc9d7582",
+          "ids": [
+            "val:contrast:313",
+            "val:contrast:316"
+          ],
+          "predictions": [
+            "23 giờ",
+            "23 giờ"
+          ],
+          "references": [
+            "Bảo tàng mở cửa từ 7 giờ đến 23 giờ vào thứ Tư. Khách được phép sử dụng điện thoại.",
+            "Bảo tàng mở cửa từ 7 giờ đến 23 giờ vào thứ Tư. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:018aba4e29e3895134c5e036c85ad6b49f4f1e8bc968e130151b277b7cc70420",
+          "ids": [
+            "val:contrast:361",
+            "val:contrast:364"
+          ],
+          "predictions": [
+            "Quy định",
+            "10 giờ"
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Tư. Khách được phép chụp ảnh.",
+            "Cửa hàng sách mở cửa từ 10 giờ đến 18 giờ vào thứ Tư. Khách không được phép chụp ảnh."
+          ]
+        },
+        {
+          "group": "polarity-hours:5320ba57f291448e11c3bb46c357483649ce8094ddd6549c1e27b90e985cc10e",
+          "ids": [
+            "val:contrast:25",
+            "val:contrast:28"
+          ],
+          "predictions": [
+            "9 giờ",
+            "9 giờ"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 9 giờ đến 18 giờ vào thứ Tư. Khách được phép sử dụng điện thoại.",
+            "Nhà triển lãm mở cửa từ 9 giờ đến 18 giờ vào thứ Tư. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:5b885a1a002f134919cf4280fc7bbe2759764208161f97865c4c7b8cf2c7254f",
+          "ids": [
+            "val:contrast:289",
+            "val:contrast:292"
+          ],
+          "predictions": [
+            "22 giờ",
+            "chương trình bày hai ý mở lúc"
+          ],
+          "references": [
+            "Cửa hàng sách mở cửa từ 10 giờ đến 22 giờ vào thứ Hai. Khách được phép mang nước vào.",
+            "Cửa hàng sách mở cửa từ 10 giờ đến 22 giờ vào thứ Hai. Khách không được phép mang nước vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:45274143a1b61533a4da9f2d61b6272d44243e1034d750e0b3d7cd4f3970be06",
+          "ids": [
+            "val:contrast:193",
+            "val:contrast:196"
+          ],
+          "predictions": [
+            "22 giờ",
+            "22 giờ"
+          ],
+          "references": [
+            "Nhà văn hóa mở cửa từ 10 giờ đến 22 giờ vào thứ Ba. Khách được phép mang đồ ăn vào.",
+            "Nhà văn hóa mở cửa từ 10 giờ đến 22 giờ vào thứ Ba. Khách không được phép mang đồ ăn vào."
+          ]
+        },
+        {
+          "group": "polarity-hours:89e0bbf80e797bda2b5cf49f5b0585d867199aea58c32d0a0e8a6433762c5844",
+          "ids": [
+            "val:contrast:265",
+            "val:contrast:268"
+          ],
+          "predictions": [
+            "21 giờ",
+            "21 giờ"
+          ],
+          "references": [
+            "Khu vui chơi mở cửa từ 10 giờ đến 21 giờ vào thứ Tư. Khách được phép sử dụng điện thoại.",
+            "Khu vui chơi mở cửa từ 10 giờ đến 21 giờ vào thứ Tư. Khách không được phép sử dụng điện thoại."
+          ]
+        },
+        {
+          "group": "polarity-hours:331d86bfa3147f50c5cb795def6a59b0394ecff84220381b3ea695431aef2873",
+          "ids": [
+            "val:contrast:337",
+            "val:contrast:340"
+          ],
+          "predictions": [
+            "23 giờ",
+            "23 giờ"
+          ],
+          "references": [
+            "Nhà triển lãm mở cửa từ 10 giờ đến 23 giờ vào thứ Năm. Khách được phép mang đồ ăn vào.",
+            "Nhà triển lãm mở cửa từ 10 giờ đến 23 giờ vào thứ Năm. Khách không được phép mang đồ ăn vào."
+          ]
+        }
+      ],
+      "both_exact_rate": 0.078125
+    }
+  },
+  "limitations": [
+    "Both-exact accepts only case/whitespace/terminal sentence punctuation differences; valid paraphrases may fail.",
+    "This synthetic paired probe is not factual accuracy or a general confidence measure.",
+    "All failures are retained; inspect paraphrases and polarity directly."
+  ]
+}

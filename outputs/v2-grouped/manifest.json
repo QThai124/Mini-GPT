@@ -1,0 +1,105 @@
+{
+  "version": "v2-grouped",
+  "source": {
+    "repository": "wikimedia/wikipedia",
+    "config": "20231101.vi",
+    "split": "train",
+    "revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "revision_url": "https://huggingface.co/datasets/wikimedia/wikipedia/commit/859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "dataset_card": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "dataset_card_license_tags": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "attribution": "Người đóng góp Wikipedia tiếng Việt. Trường url trong từng dòng trỏ tới bài nguồn."
+  },
+  "selection": {
+    "seed": 42,
+    "raw_sha256": "b1da48e88dec65a4942fcff4056b0dbfa177651c7977e4ce0103a41ae4c9c63e",
+    "details": "outputs/ngay-2/wiki-vi-tap-con-nguon.json"
+  },
+  "cleaning": {
+    "script": "data/clean_vi_wikipedia.py",
+    "report": "outputs/ngay-2/bao-cao-lam-sach.md",
+    "cleaned_sha256": "cec672c50bed3705b34ceb98a7ece7f372b45574eb77c0c27bf7d6e1c6c8b29d"
+  },
+  "split": {
+    "seed": 42,
+    "rule": "Whole short-template groups; greedy balance of relative article and UTF-8 byte target errors",
+    "manifest": "outputs/v2-grouped/splits/manifest-chia-tap.json",
+    "manifest_sha256": "60d8b644a32f340db41b9022ce819567edba4ac9e026e5e70b2f16d3062ce256",
+    "files": {
+      "train": {
+        "file": "outputs/v2-grouped/splits/train.jsonl",
+        "sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+        "ordered_article_ids_sha256": "824237ee88ab1ad266d7eae21174b9af2118c96b46e5d30400597fecbe6cacf1",
+        "articles": 2031,
+        "text_bytes_utf8": 10247374,
+        "content_tokens": 2144992,
+        "expected_targets_with_eos": 2147023
+      },
+      "val": {
+        "file": "outputs/v2-grouped/splits/val.jsonl",
+        "sha256": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+        "ordered_article_ids_sha256": "e72edd8c65825fe03d8c796f22656c86028bc45180e4783ea04c14933fd913ba",
+        "articles": 126,
+        "text_bytes_utf8": 604944,
+        "content_tokens": 119783,
+        "expected_targets_with_eos": 119909
+      },
+      "test": {
+        "file": "outputs/v2-grouped/splits/test.jsonl",
+        "sha256": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c",
+        "ordered_article_ids_sha256": "2f8d688a5f8ab558ba150a162f1fd223024f35a959d809283d9da99cd80ff437",
+        "articles": 124,
+        "text_bytes_utf8": 611844,
+        "content_tokens": 123284,
+        "expected_targets_with_eos": 123408
+      }
+    },
+    "exact_overlap_checks": {
+      "train/val": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0,
+        "shared_groups": 0
+      },
+      "train/test": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0,
+        "shared_groups": 0
+      },
+      "val/test": {
+        "shared_ids": 0,
+        "shared_text_hashes": 0,
+        "shared_groups": 0
+      }
+    }
+  },
+  "tokenizer": {
+    "file": "outputs/v2-grouped/tokenizer/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "train",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 128,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  },
+  "audit": {
+    "statistics": "outputs/v2-grouped/tokenizer/audit.json",
+    "statistics_sha256": "0f3df91017ddc470747af7d8c8c96c5fa2c6d91ef8ac1163c19fcd929d088ae9",
+    "round_trip_passed": 2281,
+    "templates_present_across_splits": 0
+  }
+}

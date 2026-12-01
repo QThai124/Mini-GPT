@@ -1,0 +1,155 @@
+"""Portable bundles preserve weights, detect tampering and bound requests."""
+
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+
+import torch
+
+from evaluate.generation import GenerationConfig
+from inference.engine import InferenceEngine
+from scripts.export_model import export_model
+from train.checkpoint import save_checkpoint
+from train.common import create_model, data_provenance, read_json, write_json
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = Path("outputs/v2-grouped/manifest.json")
+
+
+class InferenceTests(unittest.TestCase):
+    def test_multitask_export_keeps_model_task_and_limits(self):
+        manifest = read_json(ROOT/MANIFEST)
+        manifest.update(task='answer_only_instruction', inference_task='multitask_instruction', design={'limitations': ['Fixture only']})
+        path = self.root/'instruction-manifest.json'; write_json(path, manifest)
+        checkpoint = self.root/'instruction.pt'
+        save_checkpoint(checkpoint, {'model':self.original.state_dict(),
+            'model_config': {'model_type':'gpt', 'vocab_size':8192, 'context_length':128,
+                             'n_layer':1, 'n_head':2, 'n_embd':8, 'dropout':0., 'pad_token_id':2},
+            'provenance':data_provenance(ROOT, path), 'state':{'step':1}})
+        result = export_model(checkpoint, path, self.root/'instruction', root=ROOT)
+        engine = InferenceEngine(self.root/'instruction')
+        self.assertEqual(engine.info['task'], 'multitask_instruction')
+        self.assertIn('Fixture only', result['limitations'])
+        self.assertNotIn('Mechanically derived Wikipedia definition instructions, not general assistant training', result['limitations'])
+
+    def test_instruction_generation_never_evicts_supplied_evidence(self):
+        from inference.instruction import answer_question
+        # This instrumentation replaces the normal forward pass to force a
+        # non-EOS output; cached GPT math is covered separately.
+        engine = InferenceEngine(self.bundle, use_kv_cache=False)
+        engine.info['task'] = 'multitask_instruction'
+        prompt_prefixes = []
+        token = engine.tokenizer.encode('a', add_special_tokens=False).ids[0]
+        def recording_forward(inputs):
+            prompt_prefixes.append(inputs[0].tolist())
+            logits = torch.zeros(*inputs.shape, 8192)
+            logits[..., token] = 10
+            return logits
+        engine.model.forward = recording_forward
+        result = answer_question(engine, 'Ai có sách?', context='An có sách. Bình có bút.', max_new_tokens=256)
+        expected = [0, *engine.tokenizer.encode(result['prompt'], add_special_tokens=False).ids]
+        self.assertEqual(result['stop'], 'context_limit')
+        self.assertTrue(result['prompt_preserved'])
+        self.assertFalse(result['context_truncated'])
+        self.assertFalse(result['retrieval_used'])
+        for sequence in prompt_prefixes:
+            self.assertEqual(sequence[:len(expected)], expected)
+            self.assertLessEqual(len(sequence), 128)
+        self.assertEqual(len(result['new_token_ids']), 128-len(expected)+1)
+
+    def test_instruction_request_limit_cannot_be_bypassed_by_context_cap(self):
+        from inference.instruction import answer_question
+        engine = InferenceEngine(self.bundle); engine.info['task']='multitask_instruction'
+        for limit in (0,257,True):
+            with self.assertRaisesRegex(ValueError, '1 to 256'):
+                answer_question(engine, 'Xin chào', max_new_tokens=limit)
+
+    def setUp(self):
+        torch.set_num_threads(2)
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        config = {"model_type":"gpt", "vocab_size":8192, "context_length":128,
+                  "n_layer":1, "n_head":2, "n_embd":8, "dropout":0., "pad_token_id":2}
+        self.original = create_model(config).eval()
+        self.checkpoint = self.root / "original.pt"
+        save_checkpoint(self.checkpoint, {"model": self.original.state_dict(), "model_config":config,
+                        "provenance":data_provenance(ROOT, MANIFEST), "state":{"step":123}})
+        self.bundle = self.root / "bundle"
+        export_model(self.checkpoint, MANIFEST, self.bundle, root=ROOT)
+
+    def test_export_preserves_logits_without_training_corpus(self):
+        engine = InferenceEngine(self.bundle)
+        inputs = torch.tensor([[0, 300, 400, 500]])
+        with torch.no_grad():
+            torch.testing.assert_close(self.original(inputs), engine.model(inputs), rtol=0, atol=0)
+        result = engine.complete("Hà Nội là", GenerationConfig(max_new_tokens=4, greedy=True, valid_utf8=True))
+        self.assertTrue(result["text"].startswith("Hà Nội là"))
+        self.assertNotIn("\ufffd", result["continuation"])
+        self.assertEqual(result['model_checkpoint_sha256'],engine.info['checkpoint_sha256'])
+        self.assertEqual(result['weights_sha256'],engine.info['files']['model.pt'])
+        self.assertLessEqual(len(result["new_token_ids"]), 4)
+        self.assertFalse((self.bundle / "splits").exists())
+
+    def test_default_cache_is_explicit_and_can_be_disabled(self):
+        from inference.instruction import answer_question
+        engine=InferenceEngine(self.bundle)
+        self.assertTrue(engine.use_kv_cache)
+        result=engine.complete('Hà Nội là')
+        self.assertTrue(result['config']['use_kv_cache'])
+        engine.info['task']='multitask_instruction'
+        fast=answer_question(engine,'Ai có sách?',context='An có sách.',max_new_tokens=8)
+        engine.use_kv_cache=False
+        original=answer_question(engine,'Ai có sách?',context='An có sách.',max_new_tokens=8)
+        self.assertFalse(original['config']['use_kv_cache'])
+        self.assertEqual(fast['new_token_ids'],original['new_token_ids'])
+        self.assertEqual(fast['stop'],original['stop'])
+        self.assertFalse(InferenceEngine(self.bundle,use_kv_cache=False).use_kv_cache)
+        self.assertTrue(InferenceEngine(self.bundle,use_kv_cache=True).use_kv_cache)
+        with self.assertRaisesRegex(ValueError,'use_kv_cache'):
+            InferenceEngine(self.bundle,use_kv_cache=1)
+
+    @unittest.skipUnless(torch.cuda.is_available(), 'CUDA device default requires a GPU')
+    def test_cuda_default_and_explicit_cache_override_reach_instruction_generation(self):
+        from inference.instruction import answer_question
+        uncached=InferenceEngine(self.bundle,device='cuda')
+        cached=InferenceEngine(self.bundle,device='cuda',use_kv_cache=True)
+        self.assertFalse(uncached.use_kv_cache)
+        self.assertTrue(cached.use_kv_cache)
+        outputs=[]
+        for engine in (uncached,cached):
+            engine.info['task']='multitask_instruction'
+            outputs.append(answer_question(engine,'Ai có sách?',context='An có sách.',max_new_tokens=8))
+        self.assertFalse(outputs[0]['config']['use_kv_cache'])
+        self.assertTrue(outputs[1]['config']['use_kv_cache'])
+        self.assertEqual(outputs[0]['new_token_ids'],outputs[1]['new_token_ids'])
+        self.assertEqual(outputs[0]['stop'],outputs[1]['stop'])
+
+    def test_tampered_tokenizer_is_rejected(self):
+        path = self.bundle / "tokenizer.json"
+        path.write_bytes(path.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "checksum mismatch: tokenizer"):
+            InferenceEngine(self.bundle)
+
+    def test_export_never_overwrites_bundle(self):
+        original = (self.bundle / "model.pt").read_bytes()
+        with self.assertRaises(FileExistsError):
+            export_model(self.checkpoint, MANIFEST, self.bundle, root=ROOT)
+        self.assertEqual(original, (self.bundle / "model.pt").read_bytes())
+
+    def test_request_limits_and_cancellation(self):
+        engine = InferenceEngine(self.bundle)
+        with self.assertRaisesRegex(ValueError, "8000"):
+            engine.complete("x" * 8001)
+        with self.assertRaisesRegex(ValueError, "256"):
+            engine.complete("a", GenerationConfig(max_new_tokens=257))
+        cancel = threading.Event(); cancel.set()
+        result = engine.complete("Tiếng Việt", cancel_event=cancel)
+        self.assertEqual(result["stop"], "cancelled")
+        self.assertEqual(result["new_token_ids"], [])
+        self.assertEqual(result["text"], "Tiếng Việt")
+
+
+if __name__ == "__main__":
+    unittest.main()

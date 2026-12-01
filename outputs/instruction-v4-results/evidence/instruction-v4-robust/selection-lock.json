@@ -1,0 +1,66 @@
+{
+  "created": "2026-11-16T07:08:18.349687+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "87fcb7fd3b09523e14b25185e51ff3498a8eb9cde70fcf8c0f773b1bce248977"
+  },
+  "manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e",
+  "selected": {
+    "label": "phase-3-last",
+    "checkpoint": "runs/instruction-v4-robust/phase-3/last.pt",
+    "sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+    "score": 0.8007990755592,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.4895833333333333,
+        "token_f1": 0.7731660543519117,
+        "word_trigram_repeat": 0.016885826874928393,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.4270833333333333,
+        "token_f1": 0.8284320967664883,
+        "word_trigram_repeat": 0.028281570135365322,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9791666666666666
+      }
+    },
+    "evaluation": "runs/instruction-v4-robust/phase-3-last-val.json"
+  },
+  "baseline": {
+    "label": "baseline-diverse",
+    "checkpoint": "runs/instruction-v4-diverse/phase-6/last.pt",
+    "sha256": "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce",
+    "score": 0.6431641234007823,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.3854166666666667,
+        "token_f1": 0.6218250165365972,
+        "word_trigram_repeat": 0.02288595203383945,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.2604166666666667,
+        "token_f1": 0.6645032302649674,
+        "word_trigram_repeat": 0.04704656234086372,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.96875
+      }
+    },
+    "evaluation": "runs/instruction-v4-robust/baseline-diverse-val.json"
+  },
+  "test_checkpoint_sha256": [
+    "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+    "2703f4c7003fbafe0f165c9f7e3d5ae23526f4e6c01e96f17691f1ff1639a5ce"
+  ],
+  "stop_reason": "validation_score_gain_below_0.005",
+  "validation_promotion_passed": true,
+  "selection_without_test": true
+}

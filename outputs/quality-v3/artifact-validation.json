@@ -1,0 +1,33 @@
+{
+  "status": "verified",
+  "time": "16/11/2026 09:20 +0700",
+  "files": [
+    {
+      "file": "output/pdf/Mini-GPT-v3-report.pdf",
+      "bytes": 93045,
+      "sha256": "419245407925b63e0eeed142f607a3731fa33398db9a11a9b8252ca14497b8db"
+    },
+    {
+      "file": "output/presentation/Mini-GPT-results-v3.pptx",
+      "bytes": 57475,
+      "sha256": "91fd2f579735745aa504f2ccc2000fbec389f8da0f57bb56d2e4925cb06c757e"
+    },
+    {
+      "file": "output/figures/quality-v3.png",
+      "bytes": 123250,
+      "sha256": "97c6a5beec12f126d2f99d1d78936d18936d3ad607e636c0ff39c2d6c8e5fde3"
+    },
+    {
+      "file": "output/figures/quality-v3.svg",
+      "bytes": 99015,
+      "sha256": "136ae71ec261814f8032cfc702842e647423b2f45ad807fd7cad50511f2f2a49"
+    }
+  ],
+  "pdf_pages": 5,
+  "pdf_visual_review": "all 5 rendered pages",
+  "slides": 10,
+  "slide_visual_review": "all 10 final exported renders",
+  "slide_structural_validation": "tmp/slides-v3/validation.json",
+  "native_powerpoint_opened": false,
+  "figure_visual_review": "passed"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "lstm",
+  "model_config": {
+    "model_type": "lstm",
+    "vocab_size": 8192,
+    "embedding_dim": 256,
+    "hidden_size": 512,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "pad_token_id": 2
+  },
+  "parameters": 9977856,
+  "split": "test",
+  "checkpoint_sha256": "31274fd975edeea57d07f4311ed2008c2f83880d21c2c9251654216e571e5b41",
+  "step": 5600,
+  "seed": 44,
+  "data_version": "v2-grouped",
+  "manifest_path": "outputs/v2-grouped/manifest.json",
+  "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+  "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "split_sha256": {
+    "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+    "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+  },
+  "context_length": 128,
+  "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+  "dirty": true,
+  "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+  "purpose": "experiment",
+  "sum_nll": 572830.8931884766,
+  "n_scored_tokens": 123408,
+  "mean_nll": 4.641764660220379,
+  "perplexity": 103.72722948926037
+}

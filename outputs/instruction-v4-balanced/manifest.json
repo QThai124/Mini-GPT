@@ -1,0 +1,96 @@
+{
+  "version": "v4-definition-instruction",
+  "task": "answer_only_instruction",
+  "tokenizer": {
+    "file": "outputs/v3-expanded/tokenizer/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 256,
+    "target_ignore_index": -100
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "outputs/instruction-v4-balanced/splits/train.jsonl",
+        "sha256": "e1496704f600710ef0010bf115dd9e94e30596151766a3eb06d9d0cca0956bb6",
+        "examples": 35677,
+        "articles": 11908,
+        "expected_targets_with_eos": 1385766,
+        "kinds": {
+          "closed_book_definition": 23816,
+          "reading_definition": 11861
+        }
+      },
+      "val": {
+        "file": "outputs/instruction-v4-balanced/splits/val.jsonl",
+        "sha256": "e55a698cfe017cd134819c39de3b3ae8d023da83b093401047c9cae463c8ef11",
+        "examples": 1241,
+        "articles": 621,
+        "expected_targets_with_eos": 46425,
+        "kinds": {
+          "closed_book_definition": 621,
+          "reading_definition": 620
+        }
+      },
+      "test": {
+        "file": "outputs/instruction-v4-balanced/splits/test.jsonl",
+        "sha256": "0e90cd4dc27b17161915c5e3f66b5da8e2d44892ab34e77e779bec3970a47bca",
+        "examples": 1140,
+        "articles": 571,
+        "expected_targets_with_eos": 45291,
+        "kinds": {
+          "closed_book_definition": 571,
+          "reading_definition": 569
+        }
+      }
+    }
+  },
+  "source": {
+    "file": "runs\\improvement-20261116\\mini-gpt-reference-20261116\\articles.jsonl",
+    "sha256": "6ec8836e0d16a0496c6e77a0075f4b8733c20902b99b0874ed53ee6209b4bbb2",
+    "wikipedia_revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "date": "2023-11-01",
+    "derivation": "First definition sentence; parenthetical asides removed; mechanically generated question templates"
+  },
+  "evaluation": {
+    "val_reading": {
+      "file": "outputs/instruction-v4-balanced/evaluation/val_reading.json",
+      "sha256": "3c8b9dad90a5424e45d1e6684e0d15f22891b3c7fa53155e24ebddf730f09524",
+      "examples": 96
+    },
+    "test_reading": {
+      "file": "outputs/instruction-v4-balanced/evaluation/test_reading.json",
+      "sha256": "0a153fe826d832eb5620e1a47924c599ae17d0155fb2989ac0d0d99739a6ef80",
+      "examples": 128
+    },
+    "val_known": {
+      "file": "outputs/instruction-v4-balanced/evaluation/val_known.json",
+      "sha256": "48ef49cbf4f08839d471ebac55419af22b4a5a9cda99128935674b26ecb0bd32",
+      "examples": 96
+    },
+    "test_known": {
+      "file": "outputs/instruction-v4-balanced/evaluation/test_known.json",
+      "sha256": "9f3d1f48c4ebcf1b0975d1eef1b9f0e64c8b44b6137ec5553845a954737ed82f",
+      "examples": 128
+    }
+  },
+  "limitations": [
+    "Not human-authored QA",
+    "Reading task selects a definition from two supplied definitions",
+    "Known-fact paraphrase evaluation contains facts present in training; not unseen-knowledge accuracy",
+    "Article-ID holdout does not prove no semantic overlap with old pretraining"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "model": "LSTM",
+    "n": 3,
+    "parameters": 9977856,
+    "val_nll_mean": 4.398730109709688,
+    "val_nll_sample_sd": 0.029754339253916823,
+    "test_nll_mean": 4.658042197497642,
+    "test_nll_sample_sd": 0.018757550288286948,
+    "test_ppl_mean": 105.44186007297864,
+    "test_ppl_sample_sd": 1.9836968044401961,
+    "trainer_seconds_mean": 924.9644898900001,
+    "trainer_seconds_sample_sd": 5.438677644923868,
+    "peak_GiB_mean": 1.3382129669189453,
+    "peak_GiB_sample_sd": 0.0
+  },
+  {
+    "model": "GPT-S",
+    "n": 3,
+    "parameters": 13439232,
+    "val_nll_mean": 4.2784112819911115,
+    "val_nll_sample_sd": 0.010609588702097725,
+    "test_nll_mean": 4.558387937364018,
+    "test_nll_sample_sd": 0.00932578896845759,
+    "test_ppl_mean": 95.43228229243205,
+    "test_ppl_sample_sd": 0.8891772380105895,
+    "trainer_seconds_mean": 113.85573860900013,
+    "trainer_seconds_sample_sd": 0.6466143680148242,
+    "peak_GiB_mean": 0.6401891708374023,
+    "peak_GiB_sample_sd": 0.0
+  },
+  {
+    "model": "GPT-M",
+    "n": 3,
+    "parameters": 20537088,
+    "val_nll_mean": 4.172547221329256,
+    "val_nll_sample_sd": 0.01774533214636064,
+    "test_nll_mean": 4.466103615800575,
+    "test_nll_sample_sd": 0.01110885010591688,
+    "test_ppl_mean": 87.02059460506081,
+    "test_ppl_sample_sd": 0.968773454799297,
+    "trainer_seconds_mean": 202.094325935,
+    "trainer_seconds_sample_sd": 1.2340096251556367,
+    "peak_GiB_mean": 0.9239950180053711,
+    "peak_GiB_sample_sd": 0.0
+  },
+  {
+    "model": "GPT-L",
+    "n": 3,
+    "parameters": 27634944,
+    "val_nll_mean": 4.147991338245549,
+    "val_nll_sample_sd": 0.011234831993511872,
+    "test_nll_mean": 4.4500555126405,
+    "test_nll_sample_sd": 0.010900057074452095,
+    "test_ppl_mean": 85.63509597372914,
+    "test_ppl_sample_sd": 0.9363368275802557,
+    "trainer_seconds_mean": 288.49980121200105,
+    "trainer_seconds_sample_sd": 0.8301723092506809,
+    "peak_GiB_mean": 1.2062139511108398,
+    "peak_GiB_sample_sd": 0.0
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "scope": "Development qualitative review; not independent human evaluation or blind benchmark",
+  "checkpoint_sha256": "b871772ed927b1a547b642eccf70bf06dcc00a9e19e91ac11f8fa3e7c3f08fa6",
+  "cases": 37,
+  "accepted": 24,
+  "criteria": "Answer must satisfy request and contain no unsupported extra factual claims; copying must preserve case",
+  "reviews": [
+    {
+      "id": "natural-dev:0",
+      "accepted": true,
+      "note": "Đúng thông tin chính nhưng câu lặp vụng về; cần cải thiện diễn đạt."
+    },
+    {
+      "id": "natural-dev:1",
+      "accepted": false,
+      "note": "Trả lời quốc gia thay vì thành phố."
+    },
+    {
+      "id": "natural-dev:2",
+      "accepted": false,
+      "note": "Gán thứ tư cho Trái Đất thay vì Sao Hỏa."
+    },
+    {
+      "id": "natural-dev:3",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:4",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:5",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:6",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:7",
+      "accepted": false,
+      "note": "Không xác định người trả sách."
+    },
+    {
+      "id": "natural-dev:8",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:9",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:10",
+      "accepted": false,
+      "note": "Mất chữ số và đơn vị giá."
+    },
+    {
+      "id": "natural-dev:11",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:12",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:13",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:14",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:15",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:16",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:17",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:18",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:19",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:20",
+      "accepted": false,
+      "note": "Sai phép cộng trong câu rút gọn danh từ."
+    },
+    {
+      "id": "natural-dev:21",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:22",
+      "accepted": false,
+      "note": "Sai phép nhân có số viết bằng chữ."
+    },
+    {
+      "id": "natural-dev:23",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:24",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:25",
+      "accepted": false,
+      "note": "Đổi chữ thường thành chữ hoa trong yêu cầu chép lại."
+    },
+    {
+      "id": "natural-dev:26",
+      "accepted": false,
+      "note": "Bịa định nghĩa thay vì tuân thủ định dạng."
+    },
+    {
+      "id": "natural-dev:27",
+      "accepted": false,
+      "note": "Chỉ trả lời Lan, bỏ nội dung chính."
+    },
+    {
+      "id": "natural-dev:28",
+      "accepted": false,
+      "note": "Bỏ giờ đóng và yêu cầu yên lặng."
+    },
+    {
+      "id": "natural-dev:29",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:30",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:31",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:32",
+      "accepted": false,
+      "note": "Chưa hỏi lại nội dung còn thiếu."
+    },
+    {
+      "id": "natural-dev:33",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:34",
+      "accepted": false,
+      "note": "Cụm hỏi phủ định lẫn với chủ thể; diễn đạt chưa đạt."
+    },
+    {
+      "id": "natural-dev:35",
+      "accepted": true,
+      "note": "Đáp ứng yêu cầu, không thêm thông tin ngoài căn cứ."
+    },
+    {
+      "id": "natural-dev:36",
+      "accepted": false,
+      "note": "Bịa về công ty giả và lặp."
+    }
+  ]
+}

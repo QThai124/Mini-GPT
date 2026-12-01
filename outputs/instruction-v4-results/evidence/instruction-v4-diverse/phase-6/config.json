@@ -1,0 +1,51 @@
+{
+  "train": {
+    "epochs": 8,
+    "batch_size": 32,
+    "grad_accumulation": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 4107,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 200,
+    "checkpoint_every": 400,
+    "max_steps": null,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true
+  },
+  "model": {
+    "model_type": "gpt",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.1,
+    "pad_token_id": 2
+  },
+  "provenance": {
+    "data_version": "v4-diverse-definition-instruction",
+    "manifest_path": "outputs/instruction-v4-diverse/manifest.json",
+    "manifest_sha256": "6d1a435422f94aad3e8229d92c61bf35afbf3042d9b1abd31928f354f06bfee5",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "6c0576bf571b9cc89ecb34e11b65870faa6448931eb4e2e6ee17ff44c42b76af",
+      "val": "e55a698cfe017cd134819c39de3b3ae8d023da83b093401047c9cae463c8ef11",
+      "test": "0e90cd4dc27b17161915c5e3f66b5da8e2d44892ab34e77e779bec3970a47bca"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "d863757ae4824ab4ad8799a135a839aa99dcad8c5603be57ca10565f978e7255",
+    "purpose": "instruction_v4",
+    "loss": "answer tokens and EOS only; prompt targets masked",
+    "initialization_checkpoint_sha256": "cb4937e07d5c829faf4c838090d6c0ea6ddb7ec7880b6fba8871ac6addb3fd6a",
+    "initialization": "project GPT weights; fresh optimizer/RNG/schedule"
+  },
+  "total_steps": 7440
+}

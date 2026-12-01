@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-23T10:26:45.792036+00:00",
+  "cases_sha256": "8f3a14a55cf3106ec31827511f2a535676f9e6e50b64a1f46b130d3d492a78c9",
+  "manifest_sha256": "0430cfaf426c6cac010fd28e5f4dfce7276f4c82a66d4718cf9045c2223196f1",
+  "groups": 16,
+  "pairs": 144,
+  "exact_train_prompt_copies": 0,
+  "modes": {
+    "project_compositional_policy_e8/allowed": 64,
+    "project_compositional_policy_e8/violation": 64,
+    "project_compositional_policy_e8/permitted": 32,
+    "project_compositional_policy_e8/forbidden": 32,
+    "project_compositional_transfer_e8/giver": 32,
+    "project_compositional_transfer_e8/recipient": 32,
+    "project_compositional_transfer_e8/observer": 32
+  },
+  "test_opened": false
+}

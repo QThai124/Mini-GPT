@@ -1,0 +1,28 @@
+{
+  "baseline_checkpoint": "77fefcb0c673f92f9fc7ba7b4506b6f563857f5c7ffcbb3e4a59dbabd476fbc9",
+  "candidate_checkpoint": "cc7083a048d4091373cfa74f73dd3ba9283b212941dd46dd61bb2586f123a732",
+  "cases": 180,
+  "article_clusters": 8,
+  "delta_f1": 0.034298100150615074,
+  "cluster_bootstrap_95_percentile": [
+    -0.010609655685679405,
+    0.07292404533890602
+  ],
+  "draws": 10000,
+  "seed": 15601,
+  "article_deltas": {
+    "Force": 0.006279434850863421,
+    "Southern_California": 0.024444444444444446,
+    "Computational_complexity_theory": -0.0484968734968735,
+    "Chloroplast": -0.0693466818902764,
+    "Steam_engine": 0.07142857142857144,
+    "Rhine": 0.1112026862026862,
+    "Yuan_dynasty": 0.05166666666666667,
+    "Huguenot": 0.09126502582384936
+  },
+  "limitations": [
+    "Development validation, not independent final test.",
+    "Small number of article clusters; interval describes resampling this suite, not general-domain performance.",
+    "Lexical F1 is not factual accuracy."
+  ]
+}

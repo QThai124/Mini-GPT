@@ -36,8 +36,8 @@ def check_toy_model():
             "p_0_given_unseen_3": model.probability(3, 0), "probability_sums": "pass"}
 
 
-def read_counts(split, root):
-    dataset = NextTokenDataset(split, root)
+def read_counts(split, root, manifest_path="outputs/ngay-2/manifest-v1.json"):
+    dataset = NextTokenDataset(split, root, manifest_path=manifest_path)
     loader = build_dataloader(dataset, batch_size=BATCH_SIZE, seed=SEED)
     counts = count_pairs(loader, dataset.ignore_index)
     eos, pad = (dataset.special_token_ids[key] for key in ("<eos>", "<pad>"))
@@ -54,22 +54,28 @@ def write_json(path, payload):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, default=Path("."))
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/ngram-v1"))
+    parser.add_argument("--manifest", type=Path, default=Path("outputs/ngay-2/manifest-v1.json"))
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    root, out = args.project_root, args.output_dir
-    out.mkdir(parents=True, exist_ok=True)
-    manifest_bytes = (root / "outputs/ngay-2/manifest-v1.json").read_bytes()
+    root = args.project_root
+    manifest_bytes = (root / args.manifest).read_bytes()
     manifest = json.loads(manifest_bytes)
+    if args.output_dir is None:
+        if manifest["version"] != "v1":
+            parser.error("Use --output-dir for a new data version to preserve the v1 baseline")
+        args.output_dir = Path("outputs/ngram-v1")
+    out = args.output_dir
+    out.mkdir(parents=True, exist_ok=True)
     config = manifest["tokenizer"]
     provenance = {"data_version": manifest["version"], "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
                   "tokenizer_sha256": config["sha256"], "split_sha256": {name: entry["sha256"] for name, entry in manifest["split"]["files"].items()},
                   "seed": SEED, "batch_size": BATCH_SIZE, "context_length": manifest["batch_contract"]["context_length"]}
     toy = check_toy_model()
     start = perf_counter()
-    train = read_counts("train", root)
+    train = read_counts("train", root, args.manifest)
     train_seconds = perf_counter() - start
     print(f"Train: {train.total():,} targets, {len(train):,} distinct pairs", flush=True)
-    val = read_counts("val", root)
+    val = read_counts("val", root, args.manifest)
     candidates = []
     for k in K_VALUES:
         model = NGram(config["vocab_size"], ALPHA, k, train)
@@ -87,7 +93,7 @@ def main():
     print(f"Selected k={chosen} on validation and saved model", flush=True)
 
     start = perf_counter()
-    test = read_counts("test", root)
+    test = read_counts("test", root, args.manifest)
     metrics = reloaded.score(test)
     result = {"model": "interpolated bigram", "order": 2, "split": "test", "alpha": ALPHA, "k": chosen,
               **provenance, **metrics, "train_scored_targets": train.total(), "distinct_train_pairs": len(train),

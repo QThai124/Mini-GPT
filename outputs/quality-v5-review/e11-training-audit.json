@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "arms": [
+    {
+      "arm": "mle-control",
+      "mle_targets": 12138477,
+      "steps": 800,
+      "auxiliary_events": 0,
+      "generated_tokens": 0,
+      "negative_tokens": 0
+    },
+    {
+      "arm": "sequence-ul",
+      "mle_targets": 12138477,
+      "steps": 800,
+      "auxiliary_events": 400,
+      "generated_tokens": 306789,
+      "negative_tokens": 147568
+    }
+  ],
+  "source_sha256": "e6bac881777c350675970a226ac70de82a9f135c09a015c916ba623902f94426",
+  "pilot_separate": true,
+  "test_opened": false
+}

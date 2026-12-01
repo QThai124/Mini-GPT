@@ -1,0 +1,29 @@
+{
+  "status": "verified",
+  "checkpoint_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+  "bundle_files": {
+    "model.pt": "73b5d3a2d8acf50028d46882a280de87376932b8a19254a0f219a68d4aacab45",
+    "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "manifest.json": "35e753aef59762bcefb06c7a1f1674a330c1d5fea09cfdff2ca73c6a6518d8db"
+  },
+  "context_length": 256,
+  "parameters": 27684096,
+  "full_checkpoint_export_logit_cases": [
+    {
+      "tokens": 8,
+      "bitwise_equal_logits": true
+    },
+    {
+      "tokens": 128,
+      "bitwise_equal_logits": true
+    },
+    {
+      "tokens": 256,
+      "bitwise_equal_logits": true
+    }
+  ],
+  "cancel_before_generation": "passed",
+  "long_prompt_truncation": "passed",
+  "repeat_seed_same_result": "passed",
+  "cpu_bundle_load_seconds": 0.21967859999858774
+}

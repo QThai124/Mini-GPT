@@ -1,0 +1,32 @@
+{
+  "raw": "runs/quality-v5e7-sft-review/extra/phase2-last-probe11.json",
+  "raw_sha256": "778618381d5790eef7bfb57062a3cc12b42d2de9a6a631348b2a744b2db7d109",
+  "checkpoint_sha256": "ca7ed202c27ea35939238f267c2fa7d39c3e7a595300770378656bd22a683b84",
+  "accepted": 10,
+  "total": 32,
+  "accepted_ids": [
+    "natural11:1",
+    "natural11:4",
+    "natural11:9",
+    "natural11:13",
+    "natural11:14",
+    "natural11:16",
+    "natural11:20",
+    "natural11:25",
+    "natural11:26",
+    "natural11:29"
+  ],
+  "paired_both_accepted": 3,
+  "total_pairs": 16,
+  "all_four_in_scenario_accepted": 0,
+  "total_scenarios": 8,
+  "notes": {
+    "natural11:7": "Phase2 starts with correct no for coffee but falsely says eating is prohibited; reject contradiction to context.",
+    "natural11:23": "Phase1last starts with yes for coffee but says eating is permitted although context prohibits it; reject."
+  },
+  "limitations": [
+    "Internal qualitative development review, not independent blind test.",
+    "Case0/16 accepts plain yes/no if correct; coherent-looking but contradictory explanations rejected.",
+    "Eight correlated authored scenarios, not general accuracy."
+  ]
+}

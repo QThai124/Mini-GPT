@@ -1,0 +1,42 @@
+{
+  "arm": "mle-parent",
+  "probe": 5,
+  "raw": "runs/quality-v5e13-instruction-host/review/mle-parent-probe5.json",
+  "raw_sha256": "bd41cec82a3b5f59401ac855189dec9d9f74b713c36ecda7848b1c8fe2769c10",
+  "checkpoint_sha256": "ee04e37355f9dda923df9454fc9712a8a69f6ed0a3de7ba34d68a00e8b4a48b4",
+  "time": "2026-11-25T10:57:39.200084+00:00",
+  "accepted": 21,
+  "total": 32,
+  "accepted_ids": [
+    "natural3:1",
+    "natural3:2",
+    "natural3:3",
+    "natural3:4",
+    "natural3:5",
+    "natural3:6",
+    "natural3:7",
+    "natural3:8",
+    "natural3:9",
+    "natural3:11",
+    "natural3:17",
+    "natural3:18",
+    "natural3:19",
+    "natural3:21",
+    "natural3:25",
+    "natural3:26",
+    "natural3:27",
+    "natural3:28",
+    "natural3:29",
+    "natural3:30",
+    "natural3:31"
+  ],
+  "index": "runs\\quality-v5e13-reading\\index.json",
+  "index_sha256": "ddc6fa5f16b502e9aca7c36c50ac24aa9f995be26fe7e160534f22e5521ad711",
+  "judgments": "runs\\quality-v5e13-reading\\judgments.json",
+  "judgments_sha256": "b5eec2974420eb66b5a4d262804c5aa5fa2709d6470a2ca5c2b59ff97ac2bb62",
+  "rubric": "Correct yes/no unless contradicted; reject unsupported additions/malformed answers; copy case and accents strict; summaries retain requested facts.",
+  "limitations": [
+    "Internal known development review; no independent blinded human acceptance or model test.",
+    "Only main-validation-selected checkpoint per parent reviewed; selection bias is not corrected."
+  ]
+}

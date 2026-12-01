@@ -1,0 +1,1538 @@
+[
+  {
+    "article_id": "19475593",
+    "title": "GamesRadar+",
+    "url": "https://vi.wikipedia.org/wiki/GamesRadar%2B",
+    "group": "184c5da863a06414bbbdf818f7191dba0e44247193196816a7841d3839774f70",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: GamesRadar+ là một trang web giải trí cung cấp tin tức, bài giới thiệu và bài đánh giá các trò chơi điện tử thuộc sở hữu của Future Mỹ. Femme fatale là một nguyên mẫu về phụ nữ trong giới văn học và nghệ thuật ở phương Tây.\nCâu hỏi: Bạn giải nghĩa GamesRadar+ cho tôi nhé.\nTrả lời:",
+    "response": " GamesRadar+ là một trang web giải trí cung cấp tin tức, bài giới thiệu và bài đánh giá các trò chơi điện tử thuộc sở hữu của Future Mỹ.",
+    "context_article_ids": [
+      "19475593",
+      "15373173"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "765539",
+    "title": "Misamis Oriental",
+    "url": "https://vi.wikipedia.org/wiki/Misamis%20Oriental",
+    "group": "2aa0f65e70a79775c96af2ea895bcc79772a474abbcaf632ebd9cf02a344988c",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao. Danh nghĩa nhân dân là một loạt phim truyền hình Trung Quốc phát sóng năm 2017 với chủ đề chính trị và chống tham nhũng.\nCâu hỏi: Xin hãy nói ngắn gọn Misamis Oriental là gì.\nTrả lời:",
+    "response": " Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao.",
+    "context_article_ids": [
+      "765539",
+      "18000174"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "10393317",
+    "title": "Maximos V Hakim",
+    "url": "https://vi.wikipedia.org/wiki/Maximos%20V%20Hakim",
+    "group": "1eb83f5532f7afad4e84459abe60d7a21b33d8118cead5deccdef4c5fdf11f1e",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Nhật ký Nancy là một câu chuyện có thật của một thiếu nữ 14 tuổi bị nhiễm HIV và qua đời sau đó 2 năm. Maximos V Hakim là một Thượng phụ người Ai Cập của Giáo hội Công giáo nghi lễ Greek-Melkite, trực thuộc Giáo hội Công giáo Rôma.\nCâu hỏi: Tôi chưa hiểu Maximos V Hakim; hãy giải thích.\nTrả lời:",
+    "response": " Maximos V Hakim là một Thượng phụ người Ai Cập của Giáo hội Công giáo nghi lễ Greek-Melkite, trực thuộc Giáo hội Công giáo Rôma.",
+    "context_article_ids": [
+      "10393317",
+      "441299"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "1337833",
+    "title": "Valeria Golino",
+    "url": "https://vi.wikipedia.org/wiki/Valeria%20Golino",
+    "group": "99c05641cf7bb4780f6d10a5a72e83ed0e5661a56e5a28f8f585a328cec977d6",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Valeria Golino là nữ diễn viên điện ảnh và truyền hình Ý - Hy Lạp. Peter Ebere Okpaleke là một giám mục của Giáo hội Công giáo Rôma.\nCâu hỏi: Nêu định nghĩa của Valeria Golino.\nTrả lời:",
+    "response": " Valeria Golino là nữ diễn viên điện ảnh và truyền hình Ý - Hy Lạp.",
+    "context_article_ids": [
+      "1337833",
+      "3710044"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "840916",
+    "title": "Đại học sĩ",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20s%C4%A9",
+    "group": "ecd337bcaa0a5f73da04e3fb9b9c276b9723829bf0554e1eba539db6f115cbe2",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Khởi nguồn là do Minh Thái Tổ phế bỏ chế độ Tể tướng và sau đó 2 năm lập ra Điện các Đại học sĩ, ban đầu chỉ là cố vấn không thực quyền bên cạnh Hoàng đế, phụ giúp Thái tử, hàm quan là chính ngũ phẩm. Chủ nghĩa công xã hay chủ nghĩa duy xã là một thuật ngữ hiện đại dùng để mô tả một loạt các học thuyết và phong trào xã hội trong đó đều có điểm chung là bằng cách này hay cách khác tất cả đều đặt trọng tâm vào cộng đồng.\nCâu hỏi: Mô tả ngắn về khái niệm Đại học sĩ.\nTrả lời:",
+    "response": " Khởi nguồn là do Minh Thái Tổ phế bỏ chế độ Tể tướng và sau đó 2 năm lập ra Điện các Đại học sĩ, ban đầu chỉ là cố vấn không thực quyền bên cạnh Hoàng đế, phụ giúp Thái tử, hàm quan là chính ngũ phẩm.",
+    "context_article_ids": [
+      "840916",
+      "102124"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "234423",
+    "title": "Hệ thống thủy lợi Bắc Hưng Hải",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87%20th%E1%BB%91ng%20th%E1%BB%A7y%20l%E1%BB%A3i%20B%E1%BA%AFc%20H%C6%B0ng%20H%E1%BA%A3i",
+    "group": "e585952a038383dc70109a14c8c1b1ab86ef1c2e7095cda92dd6da34e474ddb1",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hệ thống thủy lợi Bắc Hưng Hải là một hệ thống kênh, đập, trạm bơm, đê điều nhằm phục vụ việc tưới tiêu và thoát ứng cho một vùng tứ giác nước được giới hạn bởi sông Hồng ở phía Tây, sông Đuống ở phía Bắc, sông Thái Bình ở phía Đông, và sông Luộc ở phía Nam. Vũ Tụ là quan thời Lê sơ, đậu Hoàng Giáp và làm đến Tả Thị Lang bộ Hình.\nCâu hỏi: Hệ thống thủy lợi Bắc Hưng Hải có ý nghĩa gì?\nTrả lời:",
+    "response": " Hệ thống thủy lợi Bắc Hưng Hải là một hệ thống kênh, đập, trạm bơm, đê điều nhằm phục vụ việc tưới tiêu và thoát ứng cho một vùng tứ giác nước được giới hạn bởi sông Hồng ở phía Tây, sông Đuống ở phía Bắc, sông Thái Bình ở phía Đông, và sông Luộc ở phía Nam.",
+    "context_article_ids": [
+      "234423",
+      "3691206"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "366675",
+    "title": "Sân bay Berlin-Schönefeld",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20Berlin-Sch%C3%B6nefeld",
+    "group": "8830ec6cf978833aec3a6e6f04441351b064ae353c45069c9604b491710db609",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: KB Mashinostroyeniya hay KBM là một trung tâm nghiên cứu phát triển các loại vũ khí của Nga có trụ sở tại Kolomna, tỉnh Moskva, Nga. Sân bay Berlin-Schönefeld là một sân bay quốc tế toạ lạc gần thị xã Schönefeld ở Brandenburg, ngay biên giới phía nam với Berlin.\nCâu hỏi: Tôi cần biết về Sân bay Berlin-Schönefeld.\nTrả lời:",
+    "response": " Sân bay Berlin-Schönefeld là một sân bay quốc tế toạ lạc gần thị xã Schönefeld ở Brandenburg, ngay biên giới phía nam với Berlin.",
+    "context_article_ids": [
+      "366675",
+      "19773517"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "781643",
+    "title": "Tiếng Isan",
+    "url": "https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng%20Isan",
+    "group": "fd450ca3377fb886d159e7a2899a2901c95d99fbfffc6b71acb7dbe055813ef5",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tiếng Isan là tên gọi chung cho các phương ngữ của tiếng Lào được sử dụng tại Thái Lan. Trong mật mã học, Advanced Encryption Standard là một thuật toán mã hóa khối được chính phủ Hoa Kỳ áp dụng làm tiêu chuẩn mã hóa.\nCâu hỏi: Giúp tôi hiểu Tiếng Isan.\nTrả lời:",
+    "response": " Tiếng Isan là tên gọi chung cho các phương ngữ của tiếng Lào được sử dụng tại Thái Lan.",
+    "context_article_ids": [
+      "781643",
+      "43912"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "22525",
+    "title": "Khối Thịnh vượng chung",
+    "url": "https://vi.wikipedia.org/wiki/Kh%E1%BB%91i%20Th%E1%BB%8Bnh%20v%C6%B0%E1%BB%A3ng%20chung",
+    "group": "88e189bc1c75d7b440a738a78e17a397637767b0a5e32fa575877fb3cf79208f",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Bình phương hay mũ 2 là phép toán áp dụng cho mọi số thực hoặc số phức. Khối Thịnh vượng chung Các Quốc gia, là một tổ chức liên chính phủ của 54 quốc gia thành viên hầu hết từng là lãnh thổ của cựu Đế quốc Anh.\nCâu hỏi: Bạn giải nghĩa Khối Thịnh vượng chung cho tôi nhé.\nTrả lời:",
+    "response": " Khối Thịnh vượng chung Các Quốc gia, là một tổ chức liên chính phủ của 54 quốc gia thành viên hầu hết từng là lãnh thổ của cựu Đế quốc Anh.",
+    "context_article_ids": [
+      "22525",
+      "55945"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "15064875",
+    "title": "Tương tác thuốc",
+    "url": "https://vi.wikipedia.org/wiki/T%C6%B0%C6%A1ng%20t%C3%A1c%20thu%E1%BB%91c",
+    "group": "c714163b25c0fde6a0e0c336cb9fde3204fa06c3349a5fa082aa71a6035b05e2",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tương tác thuốc là sự thay đổi tác dụng hoặc tác dụng phụ của thuốc do việc sử dụng thuốc đồng thời với thực phẩm, đồ uống, thực phẩm bổ sung hoặc các thuốc khác. Nữ thần mẹ là nữ thần đại diện hoặc là một bản chất nhân cách hóa, làm mẹ, sinh sản, sáng tạo, hủy diệt hoặc là hiện thân của sự phong phú đa dạng của Trái Đất.\nCâu hỏi: Xin hãy nói ngắn gọn Tương tác thuốc là gì.\nTrả lời:",
+    "response": " Tương tác thuốc là sự thay đổi tác dụng hoặc tác dụng phụ của thuốc do việc sử dụng thuốc đồng thời với thực phẩm, đồ uống, thực phẩm bổ sung hoặc các thuốc khác.",
+    "context_article_ids": [
+      "15064875",
+      "19527101"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "19508365",
+    "title": "Tượng chú lùn ở Wrocław",
+    "url": "https://vi.wikipedia.org/wiki/T%C6%B0%E1%BB%A3ng%20ch%C3%BA%20l%C3%B9n%20%E1%BB%9F%20Wroc%C5%82aw",
+    "group": "a35452631359756341970004d43f734d3bdbf1f712f09f9764581eeb004295f4",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tượng chú lùn ở Wrocław là những bức tượng nhỏ chừng 20–30 cm, lần đầu xuất hiện trên đường phố Wrocław, Ba Lan vào năm 2001. Chiến dịch Niagara là chiến dịch không kích yểm trợ của Tập đoàn không quân số 7 Hoa Kỳ diễn ra từ tháng 1 - tháng 3 năm 1968 trong Chiến tranh Việt Nam.\nCâu hỏi: Tôi chưa hiểu Tượng chú lùn ở Wrocław; hãy giải thích.\nTrả lời:",
+    "response": " Tượng chú lùn ở Wrocław là những bức tượng nhỏ chừng 20–30 cm, lần đầu xuất hiện trên đường phố Wrocław, Ba Lan vào năm 2001.",
+    "context_article_ids": [
+      "19508365",
+      "1437409"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "15526670",
+    "title": "Tổng sản phẩm trên địa bàn",
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BB%95ng%20s%E1%BA%A3n%20ph%E1%BA%A9m%20tr%C3%AAn%20%C4%91%E1%BB%8Ba%20b%C3%A0n",
+    "group": "417722d41e7270e1e7aaa0b03390020040c58308deb3929f86ea2cb9cce30375",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tổng sản phẩm trên địa bàn là kết quả cuối cùng của hoạt động sản xuất thực hiện bởi các đơn vị sản xuất thường trú trên địa bàn nhất định, thường được xem là một vùng, hay Tỉnh, Thành phố trực thuộc trung ương, thành phố, huyện hoặc xã...cũng có thể là tổng của GRDP mỗi địa bàn cộng lại. Đảo Bình Hưng còn gọi là Hòn Chút, Hòn Tý là một đảo nhỏ diện tích dưới 2 km2 thuộc xã Cam Bình, thành phố Cam Ranh, tỉnh Khánh Hòa, Việt Nam.\nCâu hỏi: Nêu định nghĩa của Tổng sản phẩm trên địa bàn.\nTrả lời:",
+    "response": " Tổng sản phẩm trên địa bàn là kết quả cuối cùng của hoạt động sản xuất thực hiện bởi các đơn vị sản xuất thường trú trên địa bàn nhất định, thường được xem là một vùng, hay Tỉnh, Thành phố trực thuộc trung ương, thành phố, huyện hoặc xã...cũng có thể là tổng của GRDP mỗi địa bàn cộng lại.",
+    "context_article_ids": [
+      "15526670",
+      "3680730"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "13582880",
+    "title": "Ha Jung-heon",
+    "url": "https://vi.wikipedia.org/wiki/Ha%20Jung-heon",
+    "group": "28c11fcf204fbaeb7eac0b9e209bcd4530ca39a478624f24fd853eda99d7e2f4",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cristina Possas de Albuquerque là một nhà khoa học sức khỏe cộng đồng người Brazin về các bệnh truyền nhiễm và các bệnh truyền nhiễm mới nổi trong cộng đồng. Ha Jung-Heon là một cầu thủ bóng đá Hàn Quốc thi đấu ở vị trí tiền đạo cho Ansan Mugunghwa.\nCâu hỏi: Mô tả ngắn về khái niệm Ha Jung-heon.\nTrả lời:",
+    "response": " Ha Jung-Heon là một cầu thủ bóng đá Hàn Quốc thi đấu ở vị trí tiền đạo cho Ansan Mugunghwa.",
+    "context_article_ids": [
+      "13582880",
+      "13843036"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "19496821",
+    "title": "Michalina Olszańska",
+    "url": "https://vi.wikipedia.org/wiki/Michalina%20Olsza%C5%84ska",
+    "group": "b908adeffc9de76ba8725f74209b727bc8e42eca9bdc62dec4400c859dc27b9b",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Michalina Olszańska là một diễn viên và nhà văn người Ba Lan. Eurofighter Typhoon là một máy bay chiến đấu tấn công đa nhiệm vụ, có cánh tam giác và cánh mũi do liên doanh Eurofighter GmbH thiết kế và chế tạo.\nCâu hỏi: Michalina Olszańska có ý nghĩa gì?\nTrả lời:",
+    "response": " Michalina Olszańska là một diễn viên và nhà văn người Ba Lan.",
+    "context_article_ids": [
+      "19496821",
+      "85068"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "3297918",
+    "title": "Bolghar",
+    "url": "https://vi.wikipedia.org/wiki/Bolghar",
+    "group": "50ad20cb2794db2f24c1cf1735841e1a50b5f05ef5f76dfc5d059910131db106",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cơ quan Năng lượng Nguyên tử Quốc tế là tổ chức quốc tế thành lập ngày 29 tháng 7 năm 1957 với mục đích đẩy mạnh việc sử dụng năng lượng nguyên tử vì mục đích hòa bình và ngăn chặn việc sử dụng năng lượng nguyên tử trong mục đích quân sự. Bolghar là thủ đô liên tục của nhà nước Volga Bulgaria từ thế kỷ 8 đến thế kỷ 15.\nCâu hỏi: Tôi cần biết về Bolghar.\nTrả lời:",
+    "response": " Bolghar là thủ đô liên tục của nhà nước Volga Bulgaria từ thế kỷ 8 đến thế kỷ 15.",
+    "context_article_ids": [
+      "3297918",
+      "16391"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "7556003",
+    "title": "Tập đoàn điện ảnh Trung Quốc",
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp%20%C4%91o%C3%A0n%20%C4%91i%E1%BB%87n%20%E1%BA%A3nh%20Trung%20Qu%E1%BB%91c",
+    "group": "d5cb5ecdcbc7aba6f6da7028cf1412110b33310cca0ded0dafc557f1a264bffb",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tập đoàn điện ảnh Trung Quốc viết tắt là CFGC, là công ty điện ảnh quyền lực nhất Trung Quốc đại lục, thành lập vào tháng 2 năm 1999. Xuất bản phẩm định kỳ hay tài liệu xuất bản định kỳ là loại xuất bản phẩm có các bản mới được phát hành theo lịch trình đều đặn.\nCâu hỏi: Giúp tôi hiểu Tập đoàn điện ảnh Trung Quốc.\nTrả lời:",
+    "response": " Tập đoàn điện ảnh Trung Quốc viết tắt là CFGC, là công ty điện ảnh quyền lực nhất Trung Quốc đại lục, thành lập vào tháng 2 năm 1999.",
+    "context_article_ids": [
+      "7556003",
+      "2261015"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "3346749",
+    "title": "Sao Cang",
+    "url": "https://vi.wikipedia.org/wiki/Sao%20Cang",
+    "group": "fe9becbadfe3bd6d7bb450955c0f9b5f7255042b04031f30e5da32ac811a166a",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Sao Cang hay Cang Tú hay Cang Kim Long là một trong 28 chòm sao theo thiên văn học Trung Quốc. Doanh nghiệp liên doanh là doanh nghiệp do hai bên hoặc nhiều bên hợp tác thành lập tại Việt Nam trên cơ sở hợp đồng liên doanh hoặc hiệp định ký giữa Chính phủ nước Cộng hoà xã hội chủ nghĩa Việt Nam và Chính phủ hoặc là doanh nghiệp do doanh nghiệp có vốn đầu tư hợp tác với doanh nghiệp Việt Nam hoặc do doanh nghiệp liên doanh hợp tác với nhà đầu tư nước ngoài trên cơ sở hợp đồng liên doanh.\nCâu hỏi: Bạn giải nghĩa Sao Cang cho tôi nhé.\nTrả lời:",
+    "response": " Sao Cang hay Cang Tú hay Cang Kim Long là một trong 28 chòm sao theo thiên văn học Trung Quốc.",
+    "context_article_ids": [
+      "3346749",
+      "646143"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "813336",
+    "title": "Nhạc viện Hy Lạp",
+    "url": "https://vi.wikipedia.org/wiki/Nh%E1%BA%A1c%20vi%E1%BB%87n%20Hy%20L%E1%BA%A1p",
+    "group": "d1cf4b5820458f324390759d0916b762f0d56548bbaeb25464e46cd63901c269",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Người treo cổ là một trò chơi với bút và giấy theo kiểu đoán từ dựa vào số ký tự của từ đó. Nhạc viện Hy Lạp là một nhạc viện được thành lập ở Athena vào năm 1919 bởi nhà soạn nhạc Manṓlīs Kalomoírīs.\nCâu hỏi: Xin hãy nói ngắn gọn Nhạc viện Hy Lạp là gì.\nTrả lời:",
+    "response": " Nhạc viện Hy Lạp là một nhạc viện được thành lập ở Athena vào năm 1919 bởi nhà soạn nhạc Manṓlīs Kalomoírīs.",
+    "context_article_ids": [
+      "813336",
+      "296764"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "3710044",
+    "title": "Peter Ebere Okpaleke",
+    "url": "https://vi.wikipedia.org/wiki/Peter%20Ebere%20Okpaleke",
+    "group": "2273727458a2d819c8d2b962fec9d1d6e487b71a93c6cd938fd131b1649cf902",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Peter Ebere Okpaleke là một giám mục của Giáo hội Công giáo Rôma. Mortsel là một thành phố và đô thị gần thành phố Antwerpen ở tỉnh Antwerpen.\nCâu hỏi: Tôi chưa hiểu Peter Ebere Okpaleke; hãy giải thích.\nTrả lời:",
+    "response": " Peter Ebere Okpaleke là một giám mục của Giáo hội Công giáo Rôma.",
+    "context_article_ids": [
+      "3710044",
+      "369786"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "124967",
+    "title": "Haeinsa",
+    "url": "https://vi.wikipedia.org/wiki/Haeinsa",
+    "group": "4a245bc7b5ff0e0b6b784e4dcb9980a5d833319c27120f6900834b1fdf420713",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Haeinsa là một trong những chùa Phật giáo hàng đầu ở Hàn Quốc. Tâm lý học tiến hóa là một cách tiếp cận lý thuyết trong khoa học xã hội và tự nhiên, xem xét cấu trúc tâm lý từ quan điểm tiến hóa hiện đại.\nCâu hỏi: Nêu định nghĩa của Haeinsa.\nTrả lời:",
+    "response": " Haeinsa là một trong những chùa Phật giáo hàng đầu ở Hàn Quốc.",
+    "context_article_ids": [
+      "124967",
+      "14751614"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "19694670",
+    "title": "Triệu Anh Tử",
+    "url": "https://vi.wikipedia.org/wiki/Tri%E1%BB%87u%20Anh%20T%E1%BB%AD",
+    "group": "e55e637aa2754420321392ebfb0f9c9e434af023a4517fd2bdcfb3e9764138e3",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Triệu Anh Tử, trước đây được gọi là Triệu Hàn Anh Tử là một nữ diễn viên Trung Quốc. Misamis Oriental là một tỉnh của Philippines thuộc vùng Bắc Mindanao.\nCâu hỏi: Mô tả ngắn về khái niệm Triệu Anh Tử.\nTrả lời:",
+    "response": " Triệu Anh Tử, trước đây được gọi là Triệu Hàn Anh Tử là một nữ diễn viên Trung Quốc.",
+    "context_article_ids": [
+      "19694670",
+      "765539"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "102124",
+    "title": "Chủ nghĩa công xã",
+    "url": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A7%20ngh%C4%A9a%20c%C3%B4ng%20x%C3%A3",
+    "group": "5072666aae459680f5dc4ad53c3e7b038a873098eace5a839ae5cd1e4816315e",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Chủ nghĩa công xã hay chủ nghĩa duy xã là một thuật ngữ hiện đại dùng để mô tả một loạt các học thuyết và phong trào xã hội trong đó đều có điểm chung là bằng cách này hay cách khác tất cả đều đặt trọng tâm vào cộng đồng. Sân vận động Molineux là một sân vận động toàn chỗ ngồi ở Wolverhampton, West Midlands, Anh.\nCâu hỏi: Chủ nghĩa công xã có ý nghĩa gì?\nTrả lời:",
+    "response": " Chủ nghĩa công xã hay chủ nghĩa duy xã là một thuật ngữ hiện đại dùng để mô tả một loạt các học thuyết và phong trào xã hội trong đó đều có điểm chung là bằng cách này hay cách khác tất cả đều đặt trọng tâm vào cộng đồng.",
+    "context_article_ids": [
+      "102124",
+      "19333406"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "794850",
+    "title": "Nhân khẩu học",
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A2n%20kh%E1%BA%A9u%20h%E1%BB%8Dc",
+    "group": "b9eb178e6d50f4f5b81d795d054d9e61a5e06d1a3623515e7892a742937386cb",
+    "category": "species",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Candy Crush Saga là trò chơi điện tử được phát triển bởi hãng King Mobile. Nhân khẩu học là khoa học nghiên cứu thống kê về số cá thể một loài, đặc biệt là dân số loài người.\nCâu hỏi: Tôi cần biết về Nhân khẩu học.\nTrả lời:",
+    "response": " Nhân khẩu học là khoa học nghiên cứu thống kê về số cá thể một loài, đặc biệt là dân số loài người.",
+    "context_article_ids": [
+      "794850",
+      "3114103"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "15116665",
+    "title": "Sylvie Baïpo-Temon",
+    "url": "https://vi.wikipedia.org/wiki/Sylvie%20Ba%C3%AFpo-Temon",
+    "group": "12c5fa6b2a39e42129b9365228881d053d3f926ea3bc3ad3912948941d35b47f",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Sylvie Baïpo-Temon là một chính trị gia người Cộng hòa Trung Phi, từng giữ chức Bộ trưởng Bộ Ngoại giao của Cộng hòa Trung Phi kể từ ngày 14 tháng 12 năm 2018. Chó cắn hay bị chó cắn là thuật ngữ chỉ về những cuộc tấn công của loài chó gây ra cho con người.\nCâu hỏi: Giúp tôi hiểu Sylvie Baïpo-Temon.\nTrả lời:",
+    "response": " Sylvie Baïpo-Temon là một chính trị gia người Cộng hòa Trung Phi, từng giữ chức Bộ trưởng Bộ Ngoại giao của Cộng hòa Trung Phi kể từ ngày 14 tháng 12 năm 2018.",
+    "context_article_ids": [
+      "15116665",
+      "1742335"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "212768",
+    "title": "Hồ Đankia – Suối Vàng",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%93%20%C4%90ankia%20%E2%80%93%20Su%E1%BB%91i%20V%C3%A0ng",
+    "group": "1d2cd47a38319e75c07ccb550116996581c2209d5db606e0c9dc6a7b2ae86b9a",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hồ Đankia – Suối Vàng là cụm hồ ở vùng đất thôn Đan Kia, thị trấn Lạc Dương, huyện Lạc Dương, tỉnh Lâm Đồng. Sam hạt đỏ lá dài hay còn gọi sam đỏ lá dài, thanh tùng, thông đỏ lá dài, thông đỏ, thông đỏ nam, thông đỏ Hymalaia, là loài thực vật phân bổ từ đông Afghanistan đến phía tây tỉnh Vân Nam thuộc tây nam Trung Quốc, kéo dài xuống phía nam tới Việt Nam, ở độ cao 100–3.500 m.\nCâu hỏi: Bạn giải nghĩa Hồ Đankia – Suối Vàng cho tôi nhé.\nTrả lời:",
+    "response": " Hồ Đankia – Suối Vàng là cụm hồ ở vùng đất thôn Đan Kia, thị trấn Lạc Dương, huyện Lạc Dương, tỉnh Lâm Đồng.",
+    "context_article_ids": [
+      "212768",
+      "778889"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "19488831",
+    "title": "Lỗi cú pháp",
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%97i%20c%C3%BA%20ph%C3%A1p",
+    "group": "d42549b50f01f4731048a1574c2e78641a825cf0406eb75c1e38cb07034fd314",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trick 'r Treat là một bộ phim kinh dị Mỹ năm 2007 do Michael Dougherty viết kịch bản và đạo diễn. Trong khoa học máy tính, một lỗi cú pháp là một lỗi về cú pháp của một chuỗi các ký tự hoặc dấu hiệu được dự định viết trong thời gian biên dịch.\nCâu hỏi: Xin hãy nói ngắn gọn Lỗi cú pháp là gì.\nTrả lời:",
+    "response": " Trong khoa học máy tính, một lỗi cú pháp là một lỗi về cú pháp của một chuỗi các ký tự hoặc dấu hiệu được dự định viết trong thời gian biên dịch.",
+    "context_article_ids": [
+      "19488831",
+      "2435186"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "94988",
+    "title": "Lạp thể",
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BA%A1p%20th%E1%BB%83",
+    "group": "3bbb6fbd2d39f15ce161379191a4b8e4595d64f6f318e99f54faf09005fc2855",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Lạp thể là nhóm bào quan chuyên hóa bao bởi màng kép tìm thấy trong tế bào thực vật và tảo. Homo gautengensis là một chủng người Hominin được nhà nhân sinh học Darren Curnoe đề xuất năm 2010.\nCâu hỏi: Tôi chưa hiểu Lạp thể; hãy giải thích.\nTrả lời:",
+    "response": " Lạp thể là nhóm bào quan chuyên hóa bao bởi màng kép tìm thấy trong tế bào thực vật và tảo.",
+    "context_article_ids": [
+      "94988",
+      "3253335"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "19789459",
+    "title": "General Ice Cream Corporation Building",
+    "url": "https://vi.wikipedia.org/wiki/General%20Ice%20Cream%20Corporation%20Building",
+    "group": "3a6a987c18b29402f642e8e600e9e3e8bcee96703322f7ba9f0616c582c9d15b",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: General Ice Cream Corporation Building là tòa nhà công nghiệp lịch sử tọa lạc tại số 485 Đường Plainfield trong khu phố Silver Lake ở Providence, Rhode Island, Mỹ. Ngọc bội là một thuật ngữ chỉ chung về mặt dây chuyền ngọc bích mà cụ thể thì nó là một miếng ngọc thường được treo trên dải thắt lưng của công tôn, quý tộc thời xưa ở Trung Quốc.\nCâu hỏi: Nêu định nghĩa của General Ice Cream Corporation Building.\nTrả lời:",
+    "response": " General Ice Cream Corporation Building là tòa nhà công nghiệp lịch sử tọa lạc tại số 485 Đường Plainfield trong khu phố Silver Lake ở Providence, Rhode Island, Mỹ.",
+    "context_article_ids": [
+      "19789459",
+      "19732389"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "369786",
+    "title": "Mortsel",
+    "url": "https://vi.wikipedia.org/wiki/Mortsel",
+    "group": "d7da74272329e9e385b9c21b69819f7fc5b13d813d5090002e66e6e629b1fdbd",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Mortsel là một thành phố và đô thị gần thành phố Antwerpen ở tỉnh Antwerpen. Vương tử Anh, Vương tôn Anh, Vương công Anh hoặc Công thân Anh, đôi khi cũng gọi Hoàng tử Anh vì cách dịch sai thông dụng tại Việt Nam, nếu xét theo một định nghĩa khái quát, thì đây là các cách gọi của Việt Nam về danh xưng của [Prince of the United Kingdom of Great Britain and Northern Ireland], hoặc [British prince].\nCâu hỏi: Mô tả ngắn về khái niệm Mortsel.\nTrả lời:",
+    "response": " Mortsel là một thành phố và đô thị gần thành phố Antwerpen ở tỉnh Antwerpen.",
+    "context_article_ids": [
+      "369786",
+      "16027385"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "831708",
+    "title": "Chiền chiện trên một chủ đề",
+    "url": "https://vi.wikipedia.org/wiki/Chi%E1%BB%81n%20chi%E1%BB%87n%20tr%C3%AAn%20m%E1%BB%99t%20ch%E1%BB%A7%20%C4%91%E1%BB%81",
+    "group": "ef445cf12212eb5816669187f73a522210baf0a6ad9c7914f96b5b256d76de0a",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Chiền chiện trên một chủ đề là bộ phim điện ảnh Tiệp Khắc sản xuất năm 1969, nhưng do chế độ kiểm duyệt khắt khe khi đó, nên không được công chiếu. Newcastle upon Tyne là một thành phố và đô thị tự quản của Tyne và Wear, ở Đông Bắc nước Anh.\nCâu hỏi: Chiền chiện trên một chủ đề có ý nghĩa gì?\nTrả lời:",
+    "response": " Chiền chiện trên một chủ đề là bộ phim điện ảnh Tiệp Khắc sản xuất năm 1969, nhưng do chế độ kiểm duyệt khắt khe khi đó, nên không được công chiếu.",
+    "context_article_ids": [
+      "831708",
+      "787680"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "15385058",
+    "title": "Vùng đô thị Barcelona",
+    "url": "https://vi.wikipedia.org/wiki/V%C3%B9ng%20%C4%91%C3%B4%20th%E1%BB%8B%20Barcelona",
+    "group": "522f360b5591de104ed91b83df45a28b358a83de0755d15dad756294669cd8c9",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Vùng đô thị Barcelona là một vùng đô thị ở Catalunya, phía bắc Tây Ban Nha, tập trung vào thành phố Barcelona. Cung điện München trong nội thành München đã là nơi ngự trị của các công tước, tuyển hầu và vua của Bayern.\nCâu hỏi: Tôi cần biết về Vùng đô thị Barcelona.\nTrả lời:",
+    "response": " Vùng đô thị Barcelona là một vùng đô thị ở Catalunya, phía bắc Tây Ban Nha, tập trung vào thành phố Barcelona.",
+    "context_article_ids": [
+      "15385058",
+      "102253"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "243798",
+    "title": "Sân bay Campo de Marte",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20Campo%20de%20Marte",
+    "group": "b826336c3f3eab31ab36cd313376bc1c9facb11427a2e6c0891c6dd25854231e",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Sân bay Campo de Marte là sân bay đầu tiên của São Paulo, nằm cách thành phố 6 km về phía bắc. TNA King of the Mountain Championship là đai đơn thuộc tập đoàn đấu vật chuyên nghiệp Total Nonstop Action Wrestling.\nCâu hỏi: Giúp tôi hiểu Sân bay Campo de Marte.\nTrả lời:",
+    "response": " Sân bay Campo de Marte là sân bay đầu tiên của São Paulo, nằm cách thành phố 6 km về phía bắc.",
+    "context_article_ids": [
+      "243798",
+      "3351411"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "470070",
+    "title": "Đại mạch",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i%20m%E1%BA%A1ch",
+    "group": "faa694d1429d5df5d91a5c2a00698c2bf6d2a23885f62f6aca3ba20177c8a422",
+    "category": "species",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Đại mạch, tên khoa học Hordeum vulgare, là một loài thực vật thân cỏ một năm thuộc họ lúa mạch. Argenta là một đô thịthuộc tỉnh Ferrara trong vùng Émilie-Romagne nước Ý.\nCâu hỏi: Bạn giải nghĩa Đại mạch cho tôi nhé.\nTrả lời:",
+    "response": " Đại mạch, tên khoa học Hordeum vulgare, là một loài thực vật thân cỏ một năm thuộc họ lúa mạch.",
+    "context_article_ids": [
+      "470070",
+      "313492"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "1488996",
+    "title": "Đảng Nhân dân Cách mạng Việt Nam",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A3ng%20Nh%C3%A2n%20d%C3%A2n%20C%C3%A1ch%20m%E1%BA%A1ng%20Vi%E1%BB%87t%20Nam",
+    "group": "c9a32dd275eb2a8e8285074252b959e6d6ced50903f0b4ab7c2f9e706a8f120c",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Chó dại hay là những con chó nhà bị mắc bệnh dại, có biểu hiện các triệu chứng phát bệnh dại và thường tấn công và gây ra tử vong cho con người vì đã trực tiếp truyền virus dại. Đảng Nhân dân Cách mạng Việt Nam - sau đổi tên là Đảng Nhân dân Cách mạng Miền Nam Việt Nam - là một tổ chức chính trị hình thức do Trung ương Cục miền Nam thành lập tại chiến khu Tây Ninh vào ngày 1 tháng 1 năm 1962 dựa trên chủ trương của Trung ương Đảng Lao động Việt Nam.\nCâu hỏi: Xin hãy nói ngắn gọn Đảng Nhân dân Cách mạng Việt Nam là gì.\nTrả lời:",
+    "response": " Đảng Nhân dân Cách mạng Việt Nam - sau đổi tên là Đảng Nhân dân Cách mạng Miền Nam Việt Nam - là một tổ chức chính trị hình thức do Trung ương Cục miền Nam thành lập tại chiến khu Tây Ninh vào ngày 1 tháng 1 năm 1962 dựa trên chủ trương của Trung ương Đảng Lao động Việt Nam.",
+    "context_article_ids": [
+      "1488996",
+      "778391"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "98950",
+    "title": "Amatol",
+    "url": "https://vi.wikipedia.org/wiki/Amatol",
+    "group": "08a43222be8c5e71127b04ab29b80698918f0f550f8dc9471c84d919daacd4ac",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Amatol là một loại vật liệu nổ mạnh, được làm từ hỗn hợp của TNT và nitrat amoni. Âm thanh vòm là một kỹ thuật để làm phong phú độ trung thực và độ sâu của tái tạo âm thanh bằng cách sử dụng nhiều kênh âm thanh từ các loa bao quanh người nghe.\nCâu hỏi: Tôi chưa hiểu Amatol; hãy giải thích.\nTrả lời:",
+    "response": " Amatol là một loại vật liệu nổ mạnh, được làm từ hỗn hợp của TNT và nitrat amoni.",
+    "context_article_ids": [
+      "98950",
+      "18068747"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "74988",
+    "title": "Kinh tế học phát triển",
+    "url": "https://vi.wikipedia.org/wiki/Kinh%20t%E1%BA%BF%20h%E1%BB%8Dc%20ph%C3%A1t%20tri%E1%BB%83n",
+    "group": "11c6d8dcf8eeef961a390d20b7fe8888f2d2f3f1bcabe899c096f8d63cfc6a50",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cung điện Thịnh Kinh hay còn được biết đến là Cố cung Thẩm Dương là một cung điện hoàng gia cũ nằm ở Thẩm Dương, tỉnh Liêu Ninh, đông bắc Trung Quốc. Kinh tế học phát triển là một chuyên ngành của kinh tế học ứng dụng đi tìm các phương thức để đưa một nền kinh tế kém phát triển thành một nền kinh tế thịnh vượng, nghiên cứu các đặc trưng kinh tế xã hội điển hình của một nền kinh tế kém phát triển từ quan điểm về nỗ lực của các hộ gia đình cũng như doanh nghiệp.\nCâu hỏi: Nêu định nghĩa của Kinh tế học phát triển.\nTrả lời:",
+    "response": " Kinh tế học phát triển là một chuyên ngành của kinh tế học ứng dụng đi tìm các phương thức để đưa một nền kinh tế kém phát triển thành một nền kinh tế thịnh vượng, nghiên cứu các đặc trưng kinh tế xã hội điển hình của một nền kinh tế kém phát triển từ quan điểm về nỗ lực của các hộ gia đình cũng như doanh nghiệp.",
+    "context_article_ids": [
+      "74988",
+      "577370"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "1678924",
+    "title": "Tội nói dối với Quốc hội",
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BB%99i%20n%C3%B3i%20d%E1%BB%91i%20v%E1%BB%9Bi%20Qu%E1%BB%91c%20h%E1%BB%99i",
+    "group": "3df07b4d80278ac04fd52edaa9071aada1c848d7e40cad1c26e4c958ba642f1c",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hồ Thị Hạnh là nhân vật có vai trò đặc biệt quan trọng trong nền Phật giáo Việt Nam thế kỷ XX. Tội nói dối với Quốc hội hay tội đánh lừa Quốc hội/Nghị viện, nói chung là \"khai không đúng sự thật trước cơ quan đại diện của người dân\" là một hành vi cố ý trình bày thông tin sai lệch cho các đại biểu Quốc hội, đây là một tội rất nghiêm trọng đã được quy định rõ trong các thể chế Đại nghị theo Hệ thống Westminster.\nCâu hỏi: Mô tả ngắn về khái niệm Tội nói dối với Quốc hội.\nTrả lời:",
+    "response": " Tội nói dối với Quốc hội hay tội đánh lừa Quốc hội/Nghị viện, nói chung là \"khai không đúng sự thật trước cơ quan đại diện của người dân\" là một hành vi cố ý trình bày thông tin sai lệch cho các đại biểu Quốc hội, đây là một tội rất nghiêm trọng đã được quy định rõ trong các thể chế Đại nghị theo Hệ thống Westminster.",
+    "context_article_ids": [
+      "1678924",
+      "14872497"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "798009",
+    "title": "Vườn quốc gia Girraween",
+    "url": "https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn%20qu%E1%BB%91c%20gia%20Girraween",
+    "group": "26f5358ec735ead14c921c01dd6c12c63352f1de2b9c68557be12508416ae92a",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hồ Bakhtegan là một hồ nước mặn nằm ở tỉnh Fars, miền nam Iran, khoảng 160 km về phía đông Shiraz và 15 km về phía tây thị trấn Neyriz. Vườn quốc gia Girraween là một khu vực của dãy đá Granite ở vùng Darling Downs của Queensland, Australia được bảo vệ như một công viên quốc gia.\nCâu hỏi: Vườn quốc gia Girraween có ý nghĩa gì?\nTrả lời:",
+    "response": " Vườn quốc gia Girraween là một khu vực của dãy đá Granite ở vùng Darling Downs của Queensland, Australia được bảo vệ như một công viên quốc gia.",
+    "context_article_ids": [
+      "798009",
+      "2415578"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "14832261",
+    "title": "Cà chua đào vườn",
+    "url": "https://vi.wikipedia.org/wiki/C%C3%A0%20chua%20%C4%91%C3%A0o%20v%C6%B0%E1%BB%9Dn",
+    "group": "356d483cd78c56c68f680f6951204bbbaba757f866edd502530bc21ba3378c32",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Văn học Việt Nam thời Tiền Lê được nhiều nhà nghiên cứu xem là giai đoạn sơ khởi của nền văn học viết Việt Nam, với tư cách là một nền văn học chính thống của một quốc gia đã giành được độc lập tự chủ. Vườn cà chua đào vườn là một giống cà chua, trái cây Nam Mỹ bản địa chủ yếu từ Peru, nơi chúng được gọi là Coconas.\nCâu hỏi: Tôi cần biết về Cà chua đào vườn.\nTrả lời:",
+    "response": " Vườn cà chua đào vườn là một giống cà chua, trái cây Nam Mỹ bản địa chủ yếu từ Peru, nơi chúng được gọi là Coconas.",
+    "context_article_ids": [
+      "14832261",
+      "821089"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "14825785",
+    "title": "Di chuyển sông",
+    "url": "https://vi.wikipedia.org/wiki/Di%20chuy%E1%BB%83n%20s%C3%B4ng",
+    "group": "35c4d0bd89e44ac4ad0ff780f4feefa07c5e7fe54d49abc6cc654529f99c57b9",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Di chuyển sông là quá trình địa mạo liên quan đến việc di chuyển bên của một sông phù sa qua bãi bồi của nó. Sân bay quốc tế Indira Gandhi, tọa lạc tại thành phố Delhi, Ấn Độ là một trong những sân bay cửa ngõ quốc tế và quốc nội chính của Ấn Độ.\nCâu hỏi: Giúp tôi hiểu Di chuyển sông.\nTrả lời:",
+    "response": " Di chuyển sông là quá trình địa mạo liên quan đến việc di chuyển bên của một sông phù sa qua bãi bồi của nó.",
+    "context_article_ids": [
+      "14825785",
+      "68740"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "8607",
+    "title": "Truyện cổ tích Việt Nam",
+    "url": "https://vi.wikipedia.org/wiki/Truy%E1%BB%87n%20c%E1%BB%95%20t%C3%ADch%20Vi%E1%BB%87t%20Nam",
+    "group": "bd13a9dc7950341ff34fe59fa330d1712d64abdf8a08b3517b339d357d5f0168",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Truyện cổ tích Việt Nam là những truyện cổ tích được người Việt truyền miệng trong dân gian để kể lại những câu chuyện tưởng tượng xoay quanh một số nhân vật và sự kiện khác nhau. Cá nóc hòm trán dô là một loài cá biển thuộc chi Ostracion trong họ Cá nóc hòm.\nCâu hỏi: Bạn giải nghĩa Truyện cổ tích Việt Nam cho tôi nhé.\nTrả lời:",
+    "response": " Truyện cổ tích Việt Nam là những truyện cổ tích được người Việt truyền miệng trong dân gian để kể lại những câu chuyện tưởng tượng xoay quanh một số nhân vật và sự kiện khác nhau.",
+    "context_article_ids": [
+      "8607",
+      "19687315"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "795991",
+    "title": "Dịch bệnh",
+    "url": "https://vi.wikipedia.org/wiki/D%E1%BB%8Bch%20b%E1%BB%87nh",
+    "group": "313c14054df9660dfb0fcd27e8db36eb89b49d3d46dcd0c171ba5f0c3c27e8f5",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Dịch bệnh là sự lây lan nhanh chóng của một bệnh truyền nhiễm với số lượng lớn những người bị nhiễm trong một cộng đồng hoặc một khu vực trong vòng một thời gian ngắn, thường là hai tuần hoặc ít hơn. Monster Strike là một trò chơi vật lý di động với các yếu tố RPG, game chiến thuật và nhiều người chơi hợp tác.\nCâu hỏi: Xin hãy nói ngắn gọn Dịch bệnh là gì.\nTrả lời:",
+    "response": " Dịch bệnh là sự lây lan nhanh chóng của một bệnh truyền nhiễm với số lượng lớn những người bị nhiễm trong một cộng đồng hoặc một khu vực trong vòng một thời gian ngắn, thường là hai tuần hoặc ít hơn.",
+    "context_article_ids": [
+      "795991",
+      "13948798"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "518694",
+    "title": "Làng dân gian Hahoe",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%A0ng%20d%C3%A2n%20gian%20Hahoe",
+    "group": "47fd59f69ffa7e47d16f05a3a9595226c7cf3876a0fc0e5f76df2e25b786478e",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Làng dân gian Hahoe là một làng truyền thống từ triều đại nhà Triều Tiên. Kha Văn Triết là bác sĩ phẫu thuật và chính trị gia Đài Loan.\nCâu hỏi: Tôi chưa hiểu Làng dân gian Hahoe; hãy giải thích.\nTrả lời:",
+    "response": " Làng dân gian Hahoe là một làng truyền thống từ triều đại nhà Triều Tiên.",
+    "context_article_ids": [
+      "518694",
+      "19814224"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "247578",
+    "title": "Hồ Huân Nghiệp",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%93%20Hu%C3%A2n%20Nghi%E1%BB%87p",
+    "group": "8689524fcd7e3154b00ad735ace52405b1ccd1cda308599a3c0fee9a65260c20",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hồ Huân Nghiệp, tự Thiệu Tiên, là một nhà giáo tận tụy, một gương mặt tiêu biểu, thuộc thế hệ tham gia chiến đấu chống Pháp đầu tiên trên đất Gia Định xưa. Đường Tông Hải, tên tự Dung Xuyên, là một y sĩ và học giả y học Trung Quốc vào cuối triều đại nhà Thanh.\nCâu hỏi: Nêu định nghĩa của Hồ Huân Nghiệp.\nTrả lời:",
+    "response": " Hồ Huân Nghiệp, tự Thiệu Tiên, là một nhà giáo tận tụy, một gương mặt tiêu biểu, thuộc thế hệ tham gia chiến đấu chống Pháp đầu tiên trên đất Gia Định xưa.",
+    "context_article_ids": [
+      "247578",
+      "19774970"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "19731982",
+    "title": "Liên Hoa Than",
+    "url": "https://vi.wikipedia.org/wiki/Li%C3%AAn%20Hoa%20Than",
+    "group": "a7acf2b4f51ea8e484f72a4b6289591152609a2a8995b8b04567970eeb3a5a05",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Liên Hoa Than,, dịch nghĩa tiếng Việt là ghềnh/thác hoa sen hay ghềnh Liên Hoa, là một hương của huyện Hà Khẩu châu Hồng Hà tỉnh Vân Nam Trung Quốc. Các tổ chức tài chính trung gian là các tổ chức tài chính thực hiện chức năng dẫn vốn từ người có vốn tới người cần vốn.\nCâu hỏi: Mô tả ngắn về khái niệm Liên Hoa Than.\nTrả lời:",
+    "response": " Liên Hoa Than,, dịch nghĩa tiếng Việt là ghềnh/thác hoa sen hay ghềnh Liên Hoa, là một hương của huyện Hà Khẩu châu Hồng Hà tỉnh Vân Nam Trung Quốc.",
+    "context_article_ids": [
+      "19731982",
+      "152857"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "19729291",
+    "title": "Bầu cử tự do và công bằng",
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A7u%20c%E1%BB%AD%20t%E1%BB%B1%20do%20v%C3%A0%20c%C3%B4ng%20b%E1%BA%B1ng",
+    "group": "c1c24e80201d4adf33909cc931d7ad2f190ce32e6890e3ff65daca7376ebfd33",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Một cuộc bầu cử tự do và công bằng được nhà khoa học chính trị Robert Dahl định nghĩa là một cuộc bầu cử trong đó \"sự cưỡng chế là tương đối không phổ biến\". Tadeusz Iwiński là một giáo sư, nhà ngoại giao, chính trị gia, nhà khoa học chính trị và thành viên Quốc hội Ba Lan các nhiệm kỳ I, II, III, IV, V, VI và VII.\nCâu hỏi: Bầu cử tự do và công bằng có ý nghĩa gì?\nTrả lời:",
+    "response": " Một cuộc bầu cử tự do và công bằng được nhà khoa học chính trị Robert Dahl định nghĩa là một cuộc bầu cử trong đó \"sự cưỡng chế là tương đối không phổ biến\".",
+    "context_article_ids": [
+      "19729291",
+      "19760554"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "15083093",
+    "title": "Kính viễn vọng Schmidt-Cassegrain",
+    "url": "https://vi.wikipedia.org/wiki/K%C3%ADnh%20vi%E1%BB%85n%20v%E1%BB%8Dng%20Schmidt-Cassegrain",
+    "group": "6097745cc455889375f25e0d8e47cd3fea5ee3632e0df08c846f273da8b7b1e1",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Kính viễn vọng Schmidt-Cassegrain là một kính viễn vọng catadioptric kết hợp đường quang của gương phản xạ Cassegrain với tấm chỉnh sửa Schmidt để tạo ra một thiết bị thiên văn nhỏ gọn sử dụng các bề mặt hình cầu đơn giản. Calzone là một loại pizza gập nướng của Ý có nguồn gốc từ Napoli.\nCâu hỏi: Tôi cần biết về Kính viễn vọng Schmidt-Cassegrain.\nTrả lời:",
+    "response": " Kính viễn vọng Schmidt-Cassegrain là một kính viễn vọng catadioptric kết hợp đường quang của gương phản xạ Cassegrain với tấm chỉnh sửa Schmidt để tạo ra một thiết bị thiên văn nhỏ gọn sử dụng các bề mặt hình cầu đơn giản.",
+    "context_article_ids": [
+      "15083093",
+      "3658522"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "59097",
+    "title": "Thích Nhất Hạnh",
+    "url": "https://vi.wikipedia.org/wiki/Th%C3%ADch%20Nh%E1%BA%A5t%20H%E1%BA%A1nh",
+    "group": "8b640414d217270c8f6d03a787b047f7c2c5db1bed118234234118bfcdfbe8a5",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Condor Flugdienst GmbH, thường rút ngắn thành Condor, là một hãng hàng không giải trí Đức có trụ sở tại Frankfurt. Thích Nhất Hạnh là một thiền sư, giảng viên, nhà văn, nhà thơ, nhà khảo cứu, nhà hoạt động xã hội và nhà hoạt động hòa bình người Việt Nam.\nCâu hỏi: Giúp tôi hiểu Thích Nhất Hạnh.\nTrả lời:",
+    "response": " Thích Nhất Hạnh là một thiền sư, giảng viên, nhà văn, nhà thơ, nhà khảo cứu, nhà hoạt động xã hội và nhà hoạt động hòa bình người Việt Nam.",
+    "context_article_ids": [
+      "59097",
+      "3198629"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "14591096",
+    "title": "Ventotene",
+    "url": "https://vi.wikipedia.org/wiki/Ventotene",
+    "group": "cec75c940ca7686bd3812e84b600858a48719b1b3d0be4787ff4b5b63d537e2f",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Icaria, cũng viết là Ikaria, là một hòn đảo của Hy Lạp tại biển Aegea, 10 hải lý về phía tây nam của Samos. Ventotene, là một đảo của quần đảo Pontine trong biển Tyrrhenus, cách bờ biển Gaeta.\nCâu hỏi: Bạn giải nghĩa Ventotene cho tôi nhé.\nTrả lời:",
+    "response": " Ventotene, là một đảo của quần đảo Pontine trong biển Tyrrhenus, cách bờ biển Gaeta.",
+    "context_article_ids": [
+      "14591096",
+      "1288339"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "71196",
+    "title": "Họ Anh thảo",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%8D%20Anh%20th%E1%BA%A3o",
+    "group": "74bd7554b910c8e4ece8a80826cc4cc52055f8f7113c998f0f5afcd18a186772",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Họ Anh thảo hay họ Báo xuân là một họ trong thực vật có hoa. Khnumhotep I là một nomarch cai quản nome Oryx, sống vào thời trị vì của pharaon Amenemhat I thuộc Vương triều thứ 12 trong lịch sử Ai Cập cổ đại.\nCâu hỏi: Xin hãy nói ngắn gọn Họ Anh thảo là gì.\nTrả lời:",
+    "response": " Họ Anh thảo hay họ Báo xuân là một họ trong thực vật có hoa.",
+    "context_article_ids": [
+      "71196",
+      "16455325"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "13488001",
+    "title": "Giuseppe Conte",
+    "url": "https://vi.wikipedia.org/wiki/Giuseppe%20Conte",
+    "group": "91e5758691b3374a4268270d885c377cdadeb373a8883d1058003033cd6138cd",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Giuseppe Conte là một luật gia, giáo sư và chính trị gia người Ý. Antimon kali tartrat có công thức là K2Sb22 hoặc C8H10K2O15Sb2.\nCâu hỏi: Tôi chưa hiểu Giuseppe Conte; hãy giải thích.\nTrả lời:",
+    "response": " Giuseppe Conte là một luật gia, giáo sư và chính trị gia người Ý.",
+    "context_article_ids": [
+      "13488001",
+      "7547608"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "16932",
+    "title": "Siêu âm tim",
+    "url": "https://vi.wikipedia.org/wiki/Si%C3%AAu%20%C3%A2m%20tim",
+    "group": "96aad0c1adc8dbf981e75a238c6e260138604bfe0adec47ae948302ffaf2146f",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Jakob kẻ nói dối là bộ phim Cộng hòa dân chủ Đức, công chiếu năm 1973. Siêu âm tim là kỹ thuật dùng sóng siêu âm để chụp và nghiên cứu các cấu trúc của tim trong khi tim đang hoạt động.\nCâu hỏi: Nêu định nghĩa của Siêu âm tim.\nTrả lời:",
+    "response": " Siêu âm tim là kỹ thuật dùng sóng siêu âm để chụp và nghiên cứu các cấu trúc của tim trong khi tim đang hoạt động.",
+    "context_article_ids": [
+      "16932",
+      "831352"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "19563662",
+    "title": "Thủy điện Kà Tinh",
+    "url": "https://vi.wikipedia.org/wiki/Th%E1%BB%A7y%20%C4%91i%E1%BB%87n%20K%C3%A0%20Tinh",
+    "group": "7f8ef726977a2b3c841abd9b58ab34ae99c503ac19320eaeecafc3aabd1079ff",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trần Hiểu Đông là nam diễn viên, ca sĩ, nhạc sĩ nổi tiếng Hồng Kông. Thủy điện Kà Tinh là nhóm các thủy điện xây dựng trên dòng sông Hà Doi tại vùng đất các xã Trà Lâm và Trà Xuân huyện Trà Bồng, tỉnh Quảng Ngãi, Việt Nam.Bản đồ tỷ lệ 1:50.000 tờ D-49-13- B&D.\nCâu hỏi: Mô tả ngắn về khái niệm Thủy điện Kà Tinh.\nTrả lời:",
+    "response": " Thủy điện Kà Tinh là nhóm các thủy điện xây dựng trên dòng sông Hà Doi tại vùng đất các xã Trà Lâm và Trà Xuân huyện Trà Bồng, tỉnh Quảng Ngãi, Việt Nam.Bản đồ tỷ lệ 1:50.000 tờ D-49-13- B&D.",
+    "context_article_ids": [
+      "19563662",
+      "2296689"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "128988",
+    "title": "Phim mì ăn liền",
+    "url": "https://vi.wikipedia.org/wiki/Phim%20m%C3%AC%20%C4%83n%20li%E1%BB%81n",
+    "group": "19fa218cc391be9abf65a5dcdf96975fc07c6efbb00bfe068c610ae20ca5c256",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Quyền nuôi con là một thuật ngữ pháp lý liên quan đến quyền giám hộ được sử dụng để mô tả mối quan hệ pháp lý và thực tế giữa cha mẹ hoặc người giám hộ và đứa trẻ cần sự chăm sóc của người đó. Phim mì ăn liền là một khẩu ngữ thông dụng để mô tả dòng phim thương mại ở Việt Nam giai đoạn đầu thập niên 1990.\nCâu hỏi: Phim mì ăn liền có ý nghĩa gì?\nTrả lời:",
+    "response": " Phim mì ăn liền là một khẩu ngữ thông dụng để mô tả dòng phim thương mại ở Việt Nam giai đoạn đầu thập niên 1990.",
+    "context_article_ids": [
+      "128988",
+      "19153833"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "1294689",
+    "title": "Họ Cá mù làn",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%8D%20C%C3%A1%20m%C3%B9%20l%C3%A0n",
+    "group": "ebd2f1885db4a88d63f098da92823b2566328bfa2c2a18c2c239e43bd8eb7db6",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Lục Tây Tinh, tự Trường Canh, hiệu Tiềm Hư, có hiệu khác là Phương Hồ Ngoại Sử, người huyện Hưng Hóa, Trực Lệ. Họ Cá mù làn là một họ cá theo truyền thống xếp trong bộ Cá mù làn nhưng những kết quả nghiên cứu phát sinh chủng loài gần đây hạ cấp bộ này thành phân bộ Scorpaenoidei trong bộ Perciformes nghĩa mới.\nCâu hỏi: Tôi cần biết về Họ Cá mù làn.\nTrả lời:",
+    "response": " Họ Cá mù làn là một họ cá theo truyền thống xếp trong bộ Cá mù làn nhưng những kết quả nghiên cứu phát sinh chủng loài gần đây hạ cấp bộ này thành phân bộ Scorpaenoidei trong bộ Perciformes nghĩa mới.",
+    "context_article_ids": [
+      "1294689",
+      "7464753"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "365818",
+    "title": "Chí Thiện Thiền sư",
+    "url": "https://vi.wikipedia.org/wiki/Ch%C3%AD%20Thi%E1%BB%87n%20Thi%E1%BB%81n%20s%C6%B0",
+    "group": "dc98c6a329dde40588ac34fdb20b75dac6ff254e949aa74aab545df2b4921d8c",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Chí Thiện Thiền Sư theo truyền thuyết được coi là một trong năm cao đồ của Thiếu Lâm còn sống sót sau vụ hỏa thiêu của triều đình Mãn Thanh. Xương trắng là một phim điện ảnh chính kịch bí ẩn của Mỹ năm 2010 do Debra Granik đạo diễn với kịch bản của Debra Granik và Anne Rosellini.\nCâu hỏi: Giúp tôi hiểu Chí Thiện Thiền sư.\nTrả lời:",
+    "response": " Chí Thiện Thiền Sư theo truyền thuyết được coi là một trong năm cao đồ của Thiếu Lâm còn sống sót sau vụ hỏa thiêu của triều đình Mãn Thanh.",
+    "context_article_ids": [
+      "365818",
+      "13963460"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "519652",
+    "title": "Burnin' Up",
+    "url": "https://vi.wikipedia.org/wiki/Burnin%27%20Up",
+    "group": "dac2dcd3e7a9c8f82b77e8208c4c9aa6bfb59c9c36b462acb42f147c02964d93",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: \"Burnin' Up\" là đĩa đơn mở đầu từ album A Little Bit Longer của ban nhạc pop nước Mỹ Jonas Brothers, đã được phát hành không chính thức trên Radio Disney ngày 19 tháng 6 năm 2008 và trên iTunes ngày 20 tháng 6 năm 2008. Thủy điện Chiêm Hóa là thủy điện xây dựng trên dòng sông Gâm tại xã Ngọc Hội, huyện Chiêm Hóa, tỉnh Tuyên Quang, Việt Nam.\nCâu hỏi: Bạn giải nghĩa Burnin' Up cho tôi nhé.\nTrả lời:",
+    "response": " \"Burnin' Up\" là đĩa đơn mở đầu từ album A Little Bit Longer của ban nhạc pop nước Mỹ Jonas Brothers, đã được phát hành không chính thức trên Radio Disney ngày 19 tháng 6 năm 2008 và trên iTunes ngày 20 tháng 6 năm 2008.",
+    "context_article_ids": [
+      "519652",
+      "3526166"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "1011461",
+    "title": "Cú lợn mặt nạ Taliabu",
+    "url": "https://vi.wikipedia.org/wiki/C%C3%BA%20l%E1%BB%A3n%20m%E1%BA%B7t%20n%E1%BA%A1%20Taliabu",
+    "group": "dbf832344ea923917c051ef95430eb593e5911a6813a8105c5c246c061e144b7",
+    "category": "species",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cú lợn mặt nạ Taliabu là một loài chim thuộc Chi Cú lợn, Họ Cú lợn.. Cleveland Indians là đội bóng chày chuyên nghiệp Mỹ nằm ở Cleveland, Ohio.\nCâu hỏi: Xin hãy nói ngắn gọn Cú lợn mặt nạ Taliabu là gì.\nTrả lời:",
+    "response": " Cú lợn mặt nạ Taliabu là một loài chim thuộc Chi Cú lợn, Họ Cú lợn..",
+    "context_article_ids": [
+      "1011461",
+      "3526534"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "15373173",
+    "title": "Femme fatale",
+    "url": "https://vi.wikipedia.org/wiki/Femme%20fatale",
+    "group": "6c3fa6f72a16ca7de91bd418f2f350cc67279c0cf8c5cd100a9a63fad09526cb",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tuyến Duvernoy là một loại tuyến được phát hiện ở họ Rắn nước. Femme fatale là một nguyên mẫu về phụ nữ trong giới văn học và nghệ thuật ở phương Tây.\nCâu hỏi: Tôi chưa hiểu Femme fatale; hãy giải thích.\nTrả lời:",
+    "response": " Femme fatale là một nguyên mẫu về phụ nữ trong giới văn học và nghệ thuật ở phương Tây.",
+    "context_article_ids": [
+      "15373173",
+      "19575562"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "3508772",
+    "title": "Trần Thị Diệu",
+    "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n%20Th%E1%BB%8B%20Di%E1%BB%87u",
+    "group": "9bdab706881d208f707e568b309794f55a7d4af8b6a43598016eda5964a5a1a7",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trần Thị Diệu, nghệ danh Huyền Diệu là một nghệ sĩ ưu tú tiêu biểu trong làng chèo Việt Nam. Kiến trúc phần mềm của một chương trình máy tính hay một hệ thống tính toán là cấu trúc của các thành phần trong hệ thống đó.\nCâu hỏi: Nêu định nghĩa của Trần Thị Diệu.\nTrả lời:",
+    "response": " Trần Thị Diệu, nghệ danh Huyền Diệu là một nghệ sĩ ưu tú tiêu biểu trong làng chèo Việt Nam.",
+    "context_article_ids": [
+      "3508772",
+      "231873"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "16538454",
+    "title": "Trạch Thiên Ký",
+    "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%A1ch%20Thi%C3%AAn%20K%C3%BD",
+    "group": "4697ac6c2d52c8e04e92390bc14ea05eea5f0dbfd2aadfa6b95fc328cb89fa04",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Thích Nhất Hạnh là một thiền sư, giảng viên, nhà văn, nhà thơ, nhà khảo cứu, nhà hoạt động xã hội và nhà hoạt động hòa bình người Việt Nam. Trạch Thiên Ký là một bộ phim truyền hình tiên hiệp của Trung Quốc được chuyển thể từ bộ tiểu thuyết cùng tên của tác giả Miêu Nị và sản xuất vào năm 2017.\nCâu hỏi: Mô tả ngắn về khái niệm Trạch Thiên Ký.\nTrả lời:",
+    "response": " Trạch Thiên Ký là một bộ phim truyền hình tiên hiệp của Trung Quốc được chuyển thể từ bộ tiểu thuyết cùng tên của tác giả Miêu Nị và sản xuất vào năm 2017.",
+    "context_article_ids": [
+      "16538454",
+      "59097"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "19600026",
+    "title": "Art Film Fest",
+    "url": "https://vi.wikipedia.org/wiki/Art%20Film%20Fest",
+    "group": "8dd5f023e639e888e1d82e045043c0ef896d021c6524658ccad68a7823b29c59",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Clostebol thường gọi ester clostebol acetate, là một anabolic-androgenic steroid đường tiêm. Art Film Fest là Liên hoan phim quốc tế khởi xướng từ năm 1993 tại Trenčianske Teplice, Slovakia, ngay sau khi Tiệp Khắc giải thể.\nCâu hỏi: Art Film Fest có ý nghĩa gì?\nTrả lời:",
+    "response": " Art Film Fest là Liên hoan phim quốc tế khởi xướng từ năm 1993 tại Trenčianske Teplice, Slovakia, ngay sau khi Tiệp Khắc giải thể.",
+    "context_article_ids": [
+      "19600026",
+      "15112235"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "3374271",
+    "title": "Cuộc vây hãm Fredriksten",
+    "url": "https://vi.wikipedia.org/wiki/Cu%E1%BB%99c%20v%C3%A2y%20h%C3%A3m%20Fredriksten",
+    "group": "59a52f0b7e1ca8182d01ee874aac59147d6965e8c1474082d1faa3ace92e87e3",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cuộc vây hãm Fredriksten là bước ngoặt trong cuộc Đại chiến Bắc Âu. Xô viết hóa là sự tiếp nhận một hệ thống chính trị dựa trên mô hình của các Xô viết hoặc tiếp nhận lối sống và kiểu mẫu tinh thần dựa theo Liên Xô.\nCâu hỏi: Tôi cần biết về Cuộc vây hãm Fredriksten.\nTrả lời:",
+    "response": " Cuộc vây hãm Fredriksten là bước ngoặt trong cuộc Đại chiến Bắc Âu.",
+    "context_article_ids": [
+      "3374271",
+      "3229303"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "43912",
+    "title": "Advanced Encryption Standard",
+    "url": "https://vi.wikipedia.org/wiki/Advanced%20Encryption%20Standard",
+    "group": "aa1d84480f64a39b30f01cd20569acb54bd77a8a9441ee7353aea6cb8c220a51",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trong mật mã học, Advanced Encryption Standard là một thuật toán mã hóa khối được chính phủ Hoa Kỳ áp dụng làm tiêu chuẩn mã hóa. Hoắc Sơn là một huyện thuộc địa cấp thị Lục An, tỉnh An Huy, Cộng hòa Nhân dân Trung Hoa.\nCâu hỏi: Giúp tôi hiểu Advanced Encryption Standard.\nTrả lời:",
+    "response": " Trong mật mã học, Advanced Encryption Standard là một thuật toán mã hóa khối được chính phủ Hoa Kỳ áp dụng làm tiêu chuẩn mã hóa.",
+    "context_article_ids": [
+      "43912",
+      "202099"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "17510166",
+    "title": "Pennines",
+    "url": "https://vi.wikipedia.org/wiki/Pennines",
+    "group": "986ec51607eea448d74f4fb5a074dd37c2d2773df6efcf8216ed99b133b96347",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: The Pennines, còn gọi là Pennine Chain hay Pennine Hills, là một dãy đồi núi nằm chắn giữa North West England và Yorkshire-North East England. Vibrio cholerae là một loài vi trùng gram âm gây bệnh tả ở người.\nCâu hỏi: Bạn giải nghĩa Pennines cho tôi nhé.\nTrả lời:",
+    "response": " The Pennines, còn gọi là Pennine Chain hay Pennine Hills, là một dãy đồi núi nằm chắn giữa North West England và Yorkshire-North East England.",
+    "context_article_ids": [
+      "17510166",
+      "135001"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "3264530",
+    "title": "Chi ngôn ngữ German phía Tây",
+    "url": "https://vi.wikipedia.org/wiki/Chi%20ng%C3%B4n%20ng%E1%BB%AF%20German%20ph%C3%ADa%20T%C3%A2y",
+    "group": "61fa3bba5f1ab2ee29bd7f7ec3a49cf6d587efbb4342f0fcebd8b0574dfd27fd",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Chi ngôn ngữ German phía Tây là nhóm đa dạng và phổ biến nhất trong ngữ tộc German, hai nhóm còn lại là Chi ngôn ngữ German phía Bắc và Chi ngôn ngữ German phía Đông. Nhép môi hay còn gọi là nhép nhạc là một dạng giả vờ hát hoặc nói với phần đã thu âm trước.\nCâu hỏi: Xin hãy nói ngắn gọn Chi ngôn ngữ German phía Tây là gì.\nTrả lời:",
+    "response": " Chi ngôn ngữ German phía Tây là nhóm đa dạng và phổ biến nhất trong ngữ tộc German, hai nhóm còn lại là Chi ngôn ngữ German phía Bắc và Chi ngôn ngữ German phía Đông.",
+    "context_article_ids": [
+      "3264530",
+      "1738908"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "2411826",
+    "title": "Nhiệt Ái",
+    "url": "https://vi.wikipedia.org/wiki/Nhi%E1%BB%87t%20%C3%81i",
+    "group": "df72da0362ab353c652f34dc3dcf6fe9e06a95916379ace166ad448674ead5d6",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Cavallermaggiore là một đô thị tại tỉnh Cuneo trong vùng Piedmont của Italia, vị trí cách khoảng 40 km về phía nam của Torino và khoảng 40 km về phía đông bắc của Cuneo. Nhiệt Ái hay Passionate Love là bộ phim truyền hình Hàn Quốc sản xuất năm 2013 được chiếu trên kênh SBS từ ngày 28 tháng 9 năm 2013 với sự tham gia của Sung Hoon, Choi Yun-yeong, Sim Ji-hyo, Jeon Gwang-ryeol...\nCâu hỏi: Tôi chưa hiểu Nhiệt Ái; hãy giải thích.\nTrả lời:",
+    "response": " Nhiệt Ái hay Passionate Love là bộ phim truyền hình Hàn Quốc sản xuất năm 2013 được chiếu trên kênh SBS từ ngày 28 tháng 9 năm 2013 với sự tham gia của Sung Hoon, Choi Yun-yeong, Sim Ji-hyo, Jeon Gwang-ryeol...",
+    "context_article_ids": [
+      "2411826",
+      "263560"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "15676297",
+    "title": "Quang dẫn",
+    "url": "https://vi.wikipedia.org/wiki/Quang%20d%E1%BA%ABn",
+    "group": "fe0185eba5c8ee4968f1215695948aa6780388b8e31dd016c823f91f92bd5cd0",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Quang dẫn là một hiện tượng quang - điện trong đó vật liệu trở nên dẫn điện hơn do sự hấp thụ bức xạ điện từ như ánh sáng nhìn thấy, tia hồng ngoại, tia cực tím hoặc bức xạ gamma. Cừu Thones Marthod là một giống cừu của Pháp có nguồn gốc từ cừu mẹ đẻ là cừu Savoi.\nCâu hỏi: Nêu định nghĩa của Quang dẫn.\nTrả lời:",
+    "response": " Quang dẫn là một hiện tượng quang - điện trong đó vật liệu trở nên dẫn điện hơn do sự hấp thụ bức xạ điện từ như ánh sáng nhìn thấy, tia hồng ngoại, tia cực tím hoặc bức xạ gamma.",
+    "context_article_ids": [
+      "15676297",
+      "3286028"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "202099",
+    "title": "Hoắc Sơn",
+    "url": "https://vi.wikipedia.org/wiki/Ho%E1%BA%AFc%20S%C6%A1n",
+    "group": "0838ed748771488561034e62016c9a0ba6ab106f7b5040b100466bb32d73a851",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hoắc Sơn là một huyện thuộc địa cấp thị Lục An, tỉnh An Huy, Cộng hòa Nhân dân Trung Hoa. Hoa lục đậu là một bộ phim truyền hình Hàn Quốc đã được phát sóng với sự tham gia của Jo Jung-suk, Yoon Shi-yoon và Han Ye-ri.\nCâu hỏi: Mô tả ngắn về khái niệm Hoắc Sơn.\nTrả lời:",
+    "response": " Hoắc Sơn là một huyện thuộc địa cấp thị Lục An, tỉnh An Huy, Cộng hòa Nhân dân Trung Hoa.",
+    "context_article_ids": [
+      "202099",
+      "14794818"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "68740",
+    "title": "Sân bay quốc tế Indira Gandhi",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20qu%E1%BB%91c%20t%E1%BA%BF%20Indira%20Gandhi",
+    "group": "ed984aba59a3a6601349e976a60d58ffaab4eeaf6ea0c6459fa120d04cba7c62",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Sân bay quốc tế Indira Gandhi, tọa lạc tại thành phố Delhi, Ấn Độ là một trong những sân bay cửa ngõ quốc tế và quốc nội chính của Ấn Độ. Họ Cá mù làn là một họ cá theo truyền thống xếp trong bộ Cá mù làn nhưng những kết quả nghiên cứu phát sinh chủng loài gần đây hạ cấp bộ này thành phân bộ Scorpaenoidei trong bộ Perciformes nghĩa mới.\nCâu hỏi: Sân bay quốc tế Indira Gandhi có ý nghĩa gì?\nTrả lời:",
+    "response": " Sân bay quốc tế Indira Gandhi, tọa lạc tại thành phố Delhi, Ấn Độ là một trong những sân bay cửa ngõ quốc tế và quốc nội chính của Ấn Độ.",
+    "context_article_ids": [
+      "68740",
+      "1294689"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "15090458",
+    "title": "Bắt giữ electron kép",
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%AFt%20gi%E1%BB%AF%20electron%20k%C3%A9p",
+    "group": "3dbb3f73d1cb5886f162ebf8572ca6bfa982d6b93a223543f48143c0a8f67642",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Bắt giữ electron kép là một phương thức phân rã của hạt nhân nguyên tử. Bồ nông Dalmatian là một thành viên khổng lồ của họ Bồ nông.\nCâu hỏi: Tôi cần biết về Bắt giữ electron kép.\nTrả lời:",
+    "response": " Bắt giữ electron kép là một phương thức phân rã của hạt nhân nguyên tử.",
+    "context_article_ids": [
+      "15090458",
+      "1645337"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "2434317",
+    "title": "Quang Thập",
+    "url": "https://vi.wikipedia.org/wiki/Quang%20Th%E1%BA%ADp",
+    "group": "73af8304de857fee55309dbc8ca294e964e007e1fdc6d003e1c36fb1493ee7d1",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: NSND Quang Thập tên đầy đủ là Nguyễn Văn Thập là một đạo diễn tài năng, nghệ sĩ sân khấu chèo, một nhà quản lý nổi tiếng trong làng chèo Việt Nam. Sijo là một trong những hình thức thi ca Triều Tiên thời Trung thế kỷ.\nCâu hỏi: Giúp tôi hiểu Quang Thập.\nTrả lời:",
+    "response": " NSND Quang Thập tên đầy đủ là Nguyễn Văn Thập là một đạo diễn tài năng, nghệ sĩ sân khấu chèo, một nhà quản lý nổi tiếng trong làng chèo Việt Nam.",
+    "context_article_ids": [
+      "2434317",
+      "2425047"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "399651",
+    "title": "Teyona Anderson",
+    "url": "https://vi.wikipedia.org/wiki/Teyona%20Anderson",
+    "group": "ea0f738b479a0302cea3921f8d20d6fe1a141e8d335bf8958f70bfe6e0224585",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trước Cách mạng Tháng Tám năm 1945, Đông Ngạc là một xã thuộc tổng Xuân Tảo, huyện Từ Liêm, phủ Hoài Đức, tỉnh Hà Đông. Teyona Anderson là một người mẫu Mỹ gốc Phi nổi bật với vai trò người chiến thắng mùa thi thứ 12 của loạt chương trình America's Next Top Model.\nCâu hỏi: Bạn giải nghĩa Teyona Anderson cho tôi nhé.\nTrả lời:",
+    "response": " Teyona Anderson là một người mẫu Mỹ gốc Phi nổi bật với vai trò người chiến thắng mùa thi thứ 12 của loạt chương trình America's Next Top Model.",
+    "context_article_ids": [
+      "399651",
+      "83997"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "19533991",
+    "title": "Sân vận động Gillette",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20v%E1%BA%ADn%20%C4%91%E1%BB%99ng%20Gillette",
+    "group": "a17c5a379d8c38dc4b851fc1b831d8272bc39039e140bb9ca1b2eda4f1787d65",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Sân vận động Gillette là một sân vận động ở Đông Bắc Hoa Kỳ, nằm ở Foxborough, Massachusetts, cách 28 dặm về phía tây nam của trung tâm thành phố Boston và 20 dặm về phía đông bắc của trung tâm thành phố Providence, Rhode Island. Uraraneida là một bộ thuộc lớp Hình nhện đã tuyệt chủng, với hóa thạch có niên đại từ thời Devon giữa, Permi và có thể cả Creta.\nCâu hỏi: Xin hãy nói ngắn gọn Sân vận động Gillette là gì.\nTrả lời:",
+    "response": " Sân vận động Gillette là một sân vận động ở Đông Bắc Hoa Kỳ, nằm ở Foxborough, Massachusetts, cách 28 dặm về phía tây nam của trung tâm thành phố Boston và 20 dặm về phía đông bắc của trung tâm thành phố Providence, Rhode Island.",
+    "context_article_ids": [
+      "19533991",
+      "13464504"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "2097912",
+    "title": "Remus von Woyrsch",
+    "url": "https://vi.wikipedia.org/wiki/Remus%20von%20Woyrsch",
+    "group": "643fd53e113a52019aa181e270bf689b74619c6fa69032d16ae12a9f1fd9da58",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Wikipedia trở thành Di sản Thế giới đề cập đến việc tiến hành những nỗ lực để Wikipedia được liệt kê là Di sản Thế giới của UNESCO. Martin Wilhelm Remus von Woyrsch là một Thống chế của Phổ đã từng tham chiến trong các cuộc Chiến tranh Áo-Phổ, Chiến tranh Pháp-Đức và Chiến tranh thế giới thứ nhất.\nCâu hỏi: Tôi chưa hiểu Remus von Woyrsch; hãy giải thích.\nTrả lời:",
+    "response": " Martin Wilhelm Remus von Woyrsch là một Thống chế của Phổ đã từng tham chiến trong các cuộc Chiến tranh Áo-Phổ, Chiến tranh Pháp-Đức và Chiến tranh thế giới thứ nhất.",
+    "context_article_ids": [
+      "2097912",
+      "19690992"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "18000174",
+    "title": "Danh nghĩa nhân dân",
+    "url": "https://vi.wikipedia.org/wiki/Danh%20ngh%C4%A9a%20nh%C3%A2n%20d%C3%A2n",
+    "group": "eba1f5523b2ff37f10b32ea7854ec991afc20a0df98f456a75b6969bd0f85906",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Tháng ánh sáng là đơn vị dùng trong thiên văn học và cách ngành liên quan, diễn tả khoảng cách không gian mà quang tử di chuyển được trong một tháng trong chân không. Danh nghĩa nhân dân là một loạt phim truyền hình Trung Quốc phát sóng năm 2017 với chủ đề chính trị và chống tham nhũng.\nCâu hỏi: Nêu định nghĩa của Danh nghĩa nhân dân.\nTrả lời:",
+    "response": " Danh nghĩa nhân dân là một loạt phim truyền hình Trung Quốc phát sóng năm 2017 với chủ đề chính trị và chống tham nhũng.",
+    "context_article_ids": [
+      "18000174",
+      "104487"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "3712102",
+    "title": "Kai Đinh",
+    "url": "https://vi.wikipedia.org/wiki/Kai%20%C4%90inh",
+    "group": "14e8fdc755086d76749564b8a654652405f996f81f7918005d1b6ae4ce9b6b63",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Ectoedemia subbimaculella là một loài bướm đêm thuộc họ Nepticulidae. Kai Đinh là một nhạc sĩ, nhà sản xuất âm nhạc và ca sĩ Việt Nam.\nCâu hỏi: Mô tả ngắn về khái niệm Kai Đinh.\nTrả lời:",
+    "response": " Kai Đinh là một nhạc sĩ, nhà sản xuất âm nhạc và ca sĩ Việt Nam.",
+    "context_article_ids": [
+      "3712102",
+      "600898"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "19469708",
+    "title": "Birgit Nilsson",
+    "url": "https://vi.wikipedia.org/wiki/Birgit%20Nilsson",
+    "group": "373a862f91cc1018017dc836032d57eb0370aa3f0eaa9046b8a9ff6068064ba1",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Art Film Fest là Liên hoan phim quốc tế khởi xướng từ năm 1993 tại Trenčianske Teplice, Slovakia, ngay sau khi Tiệp Khắc giải thể. Märta Birgit Nilsson là một giọng nữ cao nổi tiếng của Thụy Điển.\nCâu hỏi: Birgit Nilsson có ý nghĩa gì?\nTrả lời:",
+    "response": " Märta Birgit Nilsson là một giọng nữ cao nổi tiếng của Thụy Điển.",
+    "context_article_ids": [
+      "19469708",
+      "19600026"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "374441",
+    "title": "Hoàng Khánh Ngọc",
+    "url": "https://vi.wikipedia.org/wiki/Ho%C3%A0ng%20Kh%C3%A1nh%20Ng%E1%BB%8Dc",
+    "group": "a55e1c410ea4836ae26165a94414fef2b5a1731f9c15363b9dced739621d1081",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: SM Remastering Project là dự án thực hiện làm lại, cải tiến, chỉnh sửa và nâng cấp các MV do hãng thu âm SM Entertainment và trang mạng YouTube phối hợp thành lập và bắt đầu thực hiện từ ngày 4 tháng 11 năm 2021. Hoàng Khánh Ngọc sinh ngày 17 tháng 3 năm 1985 tại Hải Dương, là một siêu mẫu Việt Nam.\nCâu hỏi: Tôi cần biết về Hoàng Khánh Ngọc.\nTrả lời:",
+    "response": " Hoàng Khánh Ngọc sinh ngày 17 tháng 3 năm 1985 tại Hải Dương, là một siêu mẫu Việt Nam.",
+    "context_article_ids": [
+      "374441",
+      "19711036"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "110942",
+    "title": "Ne me quitte pas",
+    "url": "https://vi.wikipedia.org/wiki/Ne%20me%20quitte%20pas",
+    "group": "c73a7d95965d312fd9899c100bbca3ccce1710a1dec09c681333a27b18babc2d",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trang phục truyền thống là quần áo và trang phục truyền thống của một quốc gia, một địa phương, một dân tộc, hoặc có khi là một thời kỳ lịch sử nào đó của một nhóm người. Ne me quitte pas là tên một bài hát trữ tình do tác giả Jacques Brel sáng tác năm 1959 khi ông chủ động chia tay với Suzzane Gabriello.\nCâu hỏi: Giúp tôi hiểu Ne me quitte pas.\nTrả lời:",
+    "response": " Ne me quitte pas là tên một bài hát trữ tình do tác giả Jacques Brel sáng tác năm 1959 khi ông chủ động chia tay với Suzzane Gabriello.",
+    "context_article_ids": [
+      "110942",
+      "398023"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "19751384",
+    "title": "Con gái của mẹ",
+    "url": "https://vi.wikipedia.org/wiki/Con%20g%C3%A1i%20c%E1%BB%A7a%20m%E1%BA%B9",
+    "group": "adc0b35103488244bd906a6e1fc218d7caae5ba3521586c497838a819f7a82ae",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Quang dẫn là một hiện tượng quang - điện trong đó vật liệu trở nên dẫn điện hơn do sự hấp thụ bức xạ điện từ như ánh sáng nhìn thấy, tia hồng ngoại, tia cực tím hoặc bức xạ gamma. Con gái của mẹ là một bộ phim truyền hình Hàn Quốc năm 2019 với sự tham gia của Kim Hae-sook, Kim So-yeon, Yoo Sun, Kim Ha-kyung, Park Geun-soo, Nam Tae-boo và Choi Myung-gil.\nCâu hỏi: Bạn giải nghĩa Con gái của mẹ cho tôi nhé.\nTrả lời:",
+    "response": " Con gái của mẹ là một bộ phim truyền hình Hàn Quốc năm 2019 với sự tham gia của Kim Hae-sook, Kim So-yeon, Yoo Sun, Kim Ha-kyung, Park Geun-soo, Nam Tae-boo và Choi Myung-gil.",
+    "context_article_ids": [
+      "19751384",
+      "15676297"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "19486540",
+    "title": "Thượng Quan Kiệt",
+    "url": "https://vi.wikipedia.org/wiki/Th%C6%B0%E1%BB%A3ng%20Quan%20Ki%E1%BB%87t",
+    "group": "5da17e9751e97b14d16cc31d6e8aed49699e5e1cc5ddc3d4c569270fb5e3255c",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Quetzalcoatl là một vị thần trong văn hóa và văn học Trung Bộ châu Mỹ có tên xuất phát từ ngôn ngữ Nahuatl và có nghĩa là \"con rắn có lông\" hoặc \"Xà Điểu Nuốc\". Thượng Quan Kiệt là một quan chức nhà Tây Hán và Ngoại thích từng phục vụ dưới thời các Hoàng đế Vũ và Chiêu.\nCâu hỏi: Xin hãy nói ngắn gọn Thượng Quan Kiệt là gì.\nTrả lời:",
+    "response": " Thượng Quan Kiệt là một quan chức nhà Tây Hán và Ngoại thích từng phục vụ dưới thời các Hoàng đế Vũ và Chiêu.",
+    "context_article_ids": [
+      "19486540",
+      "16998542"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "19730578",
+    "title": "The Miracle of Teddy Bear",
+    "url": "https://vi.wikipedia.org/wiki/The%20Miracle%20of%20Teddy%20Bear",
+    "group": "c0e7bda7a627ddc9b932491da06b5e3f47766a21e83504be89c4127bf3ccc53a",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: The Miracle of Teddy Bear là một bộ phim truyền hình Thái Lan phát sóng năm 2022 với sự tham gia của Sarin Ronnakiat và Thuchapon Koowongbundit. Cuộc vây hãm Fredriksten là bước ngoặt trong cuộc Đại chiến Bắc Âu.\nCâu hỏi: Tôi chưa hiểu The Miracle of Teddy Bear; hãy giải thích.\nTrả lời:",
+    "response": " The Miracle of Teddy Bear là một bộ phim truyền hình Thái Lan phát sóng năm 2022 với sự tham gia của Sarin Ronnakiat và Thuchapon Koowongbundit.",
+    "context_article_ids": [
+      "19730578",
+      "3374271"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "2457516",
+    "title": "Jean-François Pilâtre de Rozier",
+    "url": "https://vi.wikipedia.org/wiki/Jean-Fran%C3%A7ois%20Pil%C3%A2tre%20de%20Rozier",
+    "group": "5c7a9d7ed3f195317e701daad275baf144ea137949ad67443155569be09750b0",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Judith Babirye là một Uganda nhạc sĩ phúc âm và chính trị gia. Jean-François Pilâtre de Rozier là nhà vật lý, nhà hóa học người Pháp.\nCâu hỏi: Nêu định nghĩa của Jean-François Pilâtre de Rozier.\nTrả lời:",
+    "response": " Jean-François Pilâtre de Rozier là nhà vật lý, nhà hóa học người Pháp.",
+    "context_article_ids": [
+      "2457516",
+      "15151001"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "15439387",
+    "title": "Giả chết",
+    "url": "https://vi.wikipedia.org/wiki/Gi%E1%BA%A3%20ch%E1%BA%BFt",
+    "group": "c9d67f39f10930eed00287522618b149674f0213c7906d4a27b314e192e55fdf",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Algarve là khu vực cực nam của Bồ Đào Nha lục địa, giáp biên giới với vùng Andalucía của Tây Ban Nha. Giả chết hay còn gọi là chết giả gọi là hiện tượng chết cứng là hành vi của động vật trong đó con vật cố tình làm ra vẻ như đã chết.\nCâu hỏi: Mô tả ngắn về khái niệm Giả chết.\nTrả lời:",
+    "response": " Giả chết hay còn gọi là chết giả gọi là hiện tượng chết cứng là hành vi của động vật trong đó con vật cố tình làm ra vẻ như đã chết.",
+    "context_article_ids": [
+      "15439387",
+      "3581275"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "19687016",
+    "title": "Sản phẩm giáng hóa fibrin",
+    "url": "https://vi.wikipedia.org/wiki/S%E1%BA%A3n%20ph%E1%BA%A9m%20gi%C3%A1ng%20h%C3%B3a%20fibrin",
+    "group": "dd61af62a6b707fb15983c3b4b91c4ada6cbc7c0882a35c1e28ceaa5e4fab8e8",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trong vật lý hạt và vũ trụ học vật lý, hệ thống đo lường Planck là một tập các đơn vị đo lường định nghĩa hoàn toàn dựa trên năm hằng số vật lý phổ quát, sao cho những hằng số vật lý này có giá trị là 1 khi được biểu diễn trong hệ đơn vị Planck. Sản phẩm giáng hóa fibrin là các thành phần của máu được tạo ra khi ly giải cục máu đông.\nCâu hỏi: Sản phẩm giáng hóa fibrin có ý nghĩa gì?\nTrả lời:",
+    "response": " Sản phẩm giáng hóa fibrin là các thành phần của máu được tạo ra khi ly giải cục máu đông.",
+    "context_article_ids": [
+      "19687016",
+      "19146"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "3197144",
+    "title": "Thăm dò trọng lực",
+    "url": "https://vi.wikipedia.org/wiki/Th%C4%83m%20d%C3%B2%20tr%E1%BB%8Dng%20l%E1%BB%B1c",
+    "group": "612792aaef77dc0e71746924dfeea8bb5f89b6b1d9f946bf53d777489913c1eb",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trần Thị Diệu, nghệ danh Huyền Diệu là một nghệ sĩ ưu tú tiêu biểu trong làng chèo Việt Nam. Thăm dò trọng lực là một phương pháp của Địa vật lý, thực hiện đo Trọng trường Trái Đất để xác định ra phần dị thường trọng lực, từ đó xác định phân bố mật độ dư của các khối đất đá, giải đoán ra cấu trúc địa chất và tính chất, trạng thái của đất đá.\nCâu hỏi: Tôi cần biết về Thăm dò trọng lực.\nTrả lời:",
+    "response": " Thăm dò trọng lực là một phương pháp của Địa vật lý, thực hiện đo Trọng trường Trái Đất để xác định ra phần dị thường trọng lực, từ đó xác định phân bố mật độ dư của các khối đất đá, giải đoán ra cấu trúc địa chất và tính chất, trạng thái của đất đá.",
+    "context_article_ids": [
+      "3197144",
+      "3508772"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "12486452",
+    "title": "Nhà hát lớn Đông Bình Nhưỡng",
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A0%20h%C3%A1t%20l%E1%BB%9Bn%20%C4%90%C3%B4ng%20B%C3%ACnh%20Nh%C6%B0%E1%BB%A1ng",
+    "group": "d5dbe7f0768b23b81afc937c43f82023966cda06e5b6735ee2d1d35a05015ebb",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Căn cứ không quân Shayrat là căn cứ không quân số 50 của Không lực Syria nằm ở Homs. Nhà hát lớn Đông Bình Nhưỡng là một nhà hát 2.500 chỗ ngồi nằm ở thủ đô Bắc Triều Tiên, Bình Nhưỡng.\nCâu hỏi: Giúp tôi hiểu Nhà hát lớn Đông Bình Nhưỡng.\nTrả lời:",
+    "response": " Nhà hát lớn Đông Bình Nhưỡng là một nhà hát 2.500 chỗ ngồi nằm ở thủ đô Bắc Triều Tiên, Bình Nhưỡng.",
+    "context_article_ids": [
+      "12486452",
+      "3674984"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  },
+  {
+    "article_id": "1244616",
+    "title": "Hoằng Thái",
+    "url": "https://vi.wikipedia.org/wiki/Ho%E1%BA%B1ng%20Th%C3%A1i",
+    "group": "22656538431cf7b24f550a3b5e02da0ee1cbb4a90eeb738861cbe60e0b1a95fa",
+    "category": "places",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Hoằng Thái là một xã thuộc huyện Hoằng Hóa, tỉnh Thanh Hóa, Việt Nam. Đội tuyển bóng chuyền nam quốc gia Brasil là đội bóng đại diện cho Brasil tại các cuộc thi tranh giải và trận đấu giao hữu bóng chuyền nam ở phạm vi quốc tế.\nCâu hỏi: Bạn giải nghĩa Hoằng Thái cho tôi nhé.\nTrả lời:",
+    "response": " Hoằng Thái là một xã thuộc huyện Hoằng Hóa, tỉnh Thanh Hóa, Việt Nam.",
+    "context_article_ids": [
+      "1244616",
+      "4209130"
+    ],
+    "question_template": "Bạn giải nghĩa {title} cho tôi nhé."
+  },
+  {
+    "article_id": "3686432",
+    "title": "Ôi thiu",
+    "url": "https://vi.wikipedia.org/wiki/%C3%94i%20thiu",
+    "group": "4dcb5b302859c96e13bc8516cfac2edbacc579e37e3ade0a9b2ccc2c4fdb79a3",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Ha Jung-Heon là một cầu thủ bóng đá Hàn Quốc thi đấu ở vị trí tiền đạo cho Ansan Mugunghwa. Hiện tượng thức ăn bị ôi thiu là do thức ăn không được bảo quản tốt, bảo quản thức ăn không đúng cách dẫn đến các vi khuẩn hoại sinh sinh sôi, phát triển gây thối rữa, làm cho thức ăn có mùi chua, khó chịu và không ăn được nữa.\nCâu hỏi: Xin hãy nói ngắn gọn Ôi thiu là gì.\nTrả lời:",
+    "response": " Hiện tượng thức ăn bị ôi thiu là do thức ăn không được bảo quản tốt, bảo quản thức ăn không đúng cách dẫn đến các vi khuẩn hoại sinh sinh sôi, phát triển gây thối rữa, làm cho thức ăn có mùi chua, khó chịu và không ăn được nữa.",
+    "context_article_ids": [
+      "3686432",
+      "13582880"
+    ],
+    "question_template": "Xin hãy nói ngắn gọn {title} là gì."
+  },
+  {
+    "article_id": "13948798",
+    "title": "Monster Strike",
+    "url": "https://vi.wikipedia.org/wiki/Monster%20Strike",
+    "group": "5973366259c2d44ba3855859a31781fc8fb5d2d43a5607dc2e289b24d2ffd8e8",
+    "category": "media",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Exopterygota hay Hemipterodea là một liên bộ côn trùng thuộc phân lớp Pterygota trong cận lớp Neoptera, chúng có đặc điểm là các con non giống con trưởng thành nhưng đã phát triển cánh ngoài. Monster Strike là một trò chơi vật lý di động với các yếu tố RPG, game chiến thuật và nhiều người chơi hợp tác.\nCâu hỏi: Tôi chưa hiểu Monster Strike; hãy giải thích.\nTrả lời:",
+    "response": " Monster Strike là một trò chơi vật lý di động với các yếu tố RPG, game chiến thuật và nhiều người chơi hợp tác.",
+    "context_article_ids": [
+      "13948798",
+      "2463037"
+    ],
+    "question_template": "Tôi chưa hiểu {title}; hãy giải thích."
+  },
+  {
+    "article_id": "19358454",
+    "title": "Ngân hàng Eritrea",
+    "url": "https://vi.wikipedia.org/wiki/Ng%C3%A2n%20h%C3%A0ng%20Eritrea",
+    "group": "5d2577f477e992dc3397b3de7519d47afa7be453699f023258e6b4986a4ae811",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Quyền riêng tư trên Internet là quyền riêng tư cá nhân liên quan đến việc lưu trữ, hiển thị và cung cấp cho bên thứ ba thông tin liên quan đến bản thân thông qua Internet. Ngân hàng Eritrea là ngân hàng trung ương của nhà nước Eritrea.\nCâu hỏi: Nêu định nghĩa của Ngân hàng Eritrea.\nTrả lời:",
+    "response": " Ngân hàng Eritrea là ngân hàng trung ương của nhà nước Eritrea.",
+    "context_article_ids": [
+      "19358454",
+      "19333933"
+    ],
+    "question_template": "Nêu định nghĩa của {title}."
+  },
+  {
+    "article_id": "13825096",
+    "title": "Dị ứng côn trùng đốt",
+    "url": "https://vi.wikipedia.org/wiki/D%E1%BB%8B%20%E1%BB%A9ng%20c%C3%B4n%20tr%C3%B9ng%20%C4%91%E1%BB%91t",
+    "group": "614a496e20961070c0dc78fe08b0e6af9fb6e35d6e5795a8439680b494692668",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Semerkhet là tên Horus của một vị vua Ai Cập thuộc Vương triều thứ nhất. Dị ứng côn trùng đốt là thuật ngữ thường chỉ sự phản ứng dị ứng của một con vật để đáp ứng với vết cắn hoặc vết đốt của côn trùng.\nCâu hỏi: Mô tả ngắn về khái niệm Dị ứng côn trùng đốt.\nTrả lời:",
+    "response": " Dị ứng côn trùng đốt là thuật ngữ thường chỉ sự phản ứng dị ứng của một con vật để đáp ứng với vết cắn hoặc vết đốt của côn trùng.",
+    "context_article_ids": [
+      "13825096",
+      "184471"
+    ],
+    "question_template": "Mô tả ngắn về khái niệm {title}."
+  },
+  {
+    "article_id": "79057",
+    "title": "Bảo Lộc",
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A3o%20L%E1%BB%99c",
+    "group": "53e018a7193f58fc0974ee4aeca7f3960838cca7eeb8b3c6e2672de983fe59f4",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Di chuyển sông là quá trình địa mạo liên quan đến việc di chuyển bên của một sông phù sa qua bãi bồi của nó. Bảo Lộc là một thành phố trực thuộc tỉnh Lâm Đồng, vùng Tây Nguyên, Việt Nam.\nCâu hỏi: Bảo Lộc có ý nghĩa gì?\nTrả lời:",
+    "response": " Bảo Lộc là một thành phố trực thuộc tỉnh Lâm Đồng, vùng Tây Nguyên, Việt Nam.",
+    "context_article_ids": [
+      "79057",
+      "14825785"
+    ],
+    "question_template": "{title} có ý nghĩa gì?"
+  },
+  {
+    "article_id": "19781577",
+    "title": "Trần Huy Quang",
+    "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n%20Huy%20Quang",
+    "group": "a91022798274f506408350e8384056b804166a456118e12a60a67b96b45e6332",
+    "category": "people",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Trần Huy Quang là một cựu quân nhân, phóng viên, biên tập viên, nhà văn Việt Nam. \"The Great Pretender\" là một bài hát phổ biến của ban nhạc The Platters, do Buck Ram sáng tác nhạc và viết lời, anh cũng là người quản lý của The Platters.\nCâu hỏi: Tôi cần biết về Trần Huy Quang.\nTrả lời:",
+    "response": " Trần Huy Quang là một cựu quân nhân, phóng viên, biên tập viên, nhà văn Việt Nam.",
+    "context_article_ids": [
+      "19781577",
+      "50728"
+    ],
+    "question_template": "Tôi cần biết về {title}."
+  },
+  {
+    "article_id": "417919",
+    "title": "Thuộc địa Plymouth",
+    "url": "https://vi.wikipedia.org/wiki/Thu%E1%BB%99c%20%C4%91%E1%BB%8Ba%20Plymouth",
+    "group": "4ca5bf0197885b1ec67910517ef92774d291db242cec9f895e8836d564c49a1a",
+    "category": "general",
+    "previous_train_id": false,
+    "kind": "reading_definition",
+    "prompt": "Đoạn văn: Bánh quy Marie là một loại bánh bích quy tương tự như bánh quy rich tea. Thuộc địa Plymouth là một địa điểm thuộc địa ở Bắc Mỹ từ năm 1620 đến năm 1691.\nCâu hỏi: Giúp tôi hiểu Thuộc địa Plymouth.\nTrả lời:",
+    "response": " Thuộc địa Plymouth là một địa điểm thuộc địa ở Bắc Mỹ từ năm 1620 đến năm 1691.",
+    "context_article_ids": [
+      "417919",
+      "19828568"
+    ],
+    "question_template": "Giúp tôi hiểu {title}."
+  }
+]

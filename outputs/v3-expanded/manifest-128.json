@@ -1,0 +1,114 @@
+{
+  "version": "v3-expanded-c128",
+  "source": {
+    "repository": "wikimedia/wikipedia",
+    "config": "20231101.vi",
+    "split": "train",
+    "revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "revision_url": "https://huggingface.co/datasets/wikimedia/wikipedia/commit/859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+    "dataset_card": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "dataset_card_license_tags": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "attribution": "Người đóng góp Wikipedia tiếng Việt. Trường url trong từng dòng trỏ tới bài nguồn."
+  },
+  "selection": {
+    "source": {
+      "repository": "wikimedia/wikipedia",
+      "revision": "859a94672c6c0a0cfd1c19c5506d02e0e4604cda",
+      "config": "20231101.vi",
+      "files": [
+        {
+          "name": "train-00000-of-00004.parquet",
+          "bytes": 291484901,
+          "sha256": "ec53cc9899be9287b10785c794745eeef94b2df52970ba2ebd1808bfa8d1599a"
+        },
+        {
+          "name": "train-00001-of-00004.parquet",
+          "bytes": 70991827,
+          "sha256": "d1e724ebca841a6ca38d7b32a62cb99e81c32368ae05f48c779f5f11d0122b35"
+        },
+        {
+          "name": "train-00002-of-00004.parquet",
+          "bytes": 50874653,
+          "sha256": "f364415cd7ccffc02651843ef2a12a80c5e217a08274b930bc1a1746b544622f"
+        },
+        {
+          "name": "train-00003-of-00004.parquet",
+          "bytes": 316206207,
+          "sha256": "0f5c15b2c8836c02547c796a817dd85b980897916259ed9e8f76580482f0cb77"
+        }
+      ]
+    },
+    "seed": 1729,
+    "candidate_pool": "30,000 lowest SHA256(id) eligible articles across all four complete shards",
+    "text_byte_budget": 160000000,
+    "split_rule": "paragraph-connected groups, SHA256 group key;96/2/2 target",
+    "excluded_v2_ids": 2281,
+    "excluded_v2_paragraph_hashes": 14279,
+    "filters": {
+      "min_chars": 1200,
+      "max_chars": 50000,
+      "min_long_paragraphs": 3,
+      "long_paragraph_chars": 100,
+      "min_alpha_ratio": 0.55,
+      "max_digit_ratio": 0.2,
+      "reference_tail_removed": true
+    },
+    "tokenizer": "frozen v2 train tokenizer; all v2 article IDs excluded from v3",
+    "contexts": [
+      128,
+      256
+    ],
+    "test_policy": "Do not evaluate test before model/config selection lock"
+  },
+  "split": {
+    "seed": 1729,
+    "files": {
+      "train": {
+        "file": "outputs/v3-expanded/splits/train.jsonl",
+        "sha256": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+        "articles": 22043,
+        "text_bytes_utf8": 153726814,
+        "expected_targets_with_eos": 34640415
+      },
+      "val": {
+        "file": "outputs/v3-expanded/splits/val.jsonl",
+        "sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+        "articles": 458,
+        "text_bytes_utf8": 2886097,
+        "expected_targets_with_eos": 644994
+      },
+      "test": {
+        "file": "outputs/v3-expanded/splits/test.jsonl",
+        "sha256": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+        "articles": 489,
+        "text_bytes_utf8": 3303393,
+        "expected_targets_with_eos": 749144
+      }
+    },
+    "audit": "audit.json"
+  },
+  "tokenizer": {
+    "file": "outputs/v3-expanded/tokenizer/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 128,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  }
+}

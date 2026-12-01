@@ -1,0 +1,25 @@
+{
+  "purpose": "quality_v5_multitask",
+  "manifest": "outputs/quality-v5a/manifest.json",
+  "model_config": "configs/experiments/quality_v5_model.json",
+  "train": {
+    "epochs": 3,
+    "batch_size": 32,
+    "grad_accumulation": 2,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_steps": 60,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 8101,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 300,
+    "checkpoint_every": 600,
+    "max_steps": null,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true,
+    "dynamic_padding": true
+  }
+}

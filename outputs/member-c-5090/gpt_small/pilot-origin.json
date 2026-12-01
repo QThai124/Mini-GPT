@@ -1,0 +1,6 @@
+{
+  "checkpoint": "runs/pilot-gpt_small-resumed/last.pt",
+  "sha256": "de668fefce3e57e6291a3097319657ac1243610f114c8989f8385af21d6ed0d7",
+  "step": 20,
+  "cudnn_enabled": true
+}

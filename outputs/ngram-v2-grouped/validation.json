@@ -1,0 +1,34 @@
+{
+  "selection_split": "val",
+  "alpha": 0.1,
+  "k_selected": 20,
+  "unigram": {
+    "sum_nll": 853731.4704920778,
+    "n_scored_tokens": 119909,
+    "mean_nll": 7.119828123761167,
+    "perplexity": 1236.2379352778437
+  },
+  "bigram_candidates": [
+    {
+      "k": 1,
+      "sum_nll": 637527.225893741,
+      "n_scored_tokens": 119909,
+      "mean_nll": 5.316758757839203,
+      "perplexity": 203.7224967715206
+    },
+    {
+      "k": 5,
+      "sum_nll": 615246.9998576455,
+      "n_scored_tokens": 119909,
+      "mean_nll": 5.130949302034422,
+      "perplexity": 169.17764251994961
+    },
+    {
+      "k": 20,
+      "sum_nll": 598869.1703391251,
+      "n_scored_tokens": 119909,
+      "mean_nll": 4.994363812050181,
+      "perplexity": 147.57902751298187
+    }
+  ]
+}

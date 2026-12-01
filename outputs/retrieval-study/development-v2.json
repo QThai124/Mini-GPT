@@ -1,0 +1,280 @@
+[
+  {
+    "mode": "quoted_reference_search",
+    "query": "Hà Nội",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "80",
+        "title": "Hà Nội",
+        "url": "https://vi.wikipedia.org/wiki/H%C3%A0%20N%E1%BB%99i",
+        "excerpt": "Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam. Đây là thành phố lớn thứ hai, có vị trí là trung tâm chính trị, văn hóa, giáo dục, một trong hai trung tâm kinh tế quan trọng tại Việt Nam. Hà Nội nằm về phía tây bắc của trung tâm vùng đồng bằng châu thổ sông Hồng, với địa hình bao gồm vùng đồng bằng trung tâm và vùng đồi núi ở phía bắc và phía tây thành phố. Với diện tích 3.359,82 km², và dân số 8,4 triệu người, Hà Nội là thành phố trực thuộc trung ương có diện tích lớn nhất Việt Nam, đồng thời cũng là thành phố đông dân thứ hai và có mật độ dân số cao thứ hai trong 63 đơn vị hành chính cấp tỉnh của Việt Nam, nhưng phân bố dân số không đồng đều. Hà Nội có 30 đơn vị hành chính cấp huyện, gồm 12 quận, 17 huyện và 1 thị xã.",
+        "matched_terms": [
+          "ha",
+          "noi"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Hà Nội\nHà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam. Đây là thành phố lớn thứ hai, có vị trí là trung tâm chính trị, văn hóa, giáo dục, một trong hai trung tâm kinh tế quan trọng tại Việt Nam. Hà Nội nằm về phía tây bắc của trung tâm vùng đồng bằng châu thổ sông Hồng, với địa hình bao gồm vùng đồng bằng trung tâm và vùng đồi núi ở phía bắc và phía tây thành phố. Với diện tích 3.359,82 km², và dân số 8,4 triệu người, Hà Nội là thành phố trực thuộc trung ương có diện tích lớn nhất Việt Nam, đồng thời cũng là thành phố đông dân thứ hai và có mật độ dân số cao thứ hai trong 63 đơn vị hành chính cấp tỉnh của Việt Nam, nhưng phân bố dân số không đồng đều. Hà Nội có 30 đơn vị hành chính cấp huyện, gồm 12 quận, 17 huyện và 1 thị xã.\nhttps://vi.wikipedia.org/wiki/H%C3%A0%20N%E1%BB%99i",
+    "latency_seconds": 0.0013352000023587607
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Hà Nội là gì",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "80",
+        "title": "Hà Nội",
+        "url": "https://vi.wikipedia.org/wiki/H%C3%A0%20N%E1%BB%99i",
+        "excerpt": "Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam. Đây là thành phố lớn thứ hai, có vị trí là trung tâm chính trị, văn hóa, giáo dục, một trong hai trung tâm kinh tế quan trọng tại Việt Nam. Hà Nội nằm về phía tây bắc của trung tâm vùng đồng bằng châu thổ sông Hồng, với địa hình bao gồm vùng đồng bằng trung tâm và vùng đồi núi ở phía bắc và phía tây thành phố. Với diện tích 3.359,82 km², và dân số 8,4 triệu người, Hà Nội là thành phố trực thuộc trung ương có diện tích lớn nhất Việt Nam, đồng thời cũng là thành phố đông dân thứ hai và có mật độ dân số cao thứ hai trong 63 đơn vị hành chính cấp tỉnh của Việt Nam, nhưng phân bố dân số không đồng đều. Hà Nội có 30 đơn vị hành chính cấp huyện, gồm 12 quận, 17 huyện và 1 thị xã.",
+        "matched_terms": [
+          "ha",
+          "noi"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Hà Nội\nHà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam. Đây là thành phố lớn thứ hai, có vị trí là trung tâm chính trị, văn hóa, giáo dục, một trong hai trung tâm kinh tế quan trọng tại Việt Nam. Hà Nội nằm về phía tây bắc của trung tâm vùng đồng bằng châu thổ sông Hồng, với địa hình bao gồm vùng đồng bằng trung tâm và vùng đồi núi ở phía bắc và phía tây thành phố. Với diện tích 3.359,82 km², và dân số 8,4 triệu người, Hà Nội là thành phố trực thuộc trung ương có diện tích lớn nhất Việt Nam, đồng thời cũng là thành phố đông dân thứ hai và có mật độ dân số cao thứ hai trong 63 đơn vị hành chính cấp tỉnh của Việt Nam, nhưng phân bố dân số không đồng đều. Hà Nội có 30 đơn vị hành chính cấp huyện, gồm 12 quận, 17 huyện và 1 thị xã.\nhttps://vi.wikipedia.org/wiki/H%C3%A0%20N%E1%BB%99i",
+    "latency_seconds": 0.0007643999997526407
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Thủ đô Việt Nam",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "37624",
+        "title": "Thủ đô Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/Th%E1%BB%A7%20%C4%91%C3%B4%20Vi%E1%BB%87t%20Nam",
+        "excerpt": "Thủ đô Việt Nam hiện nay là thành phố Hà Nội. Sau đây là danh sách các kinh đô/thủ đô – hiểu theo nghĩa rộng – là các trung tâm chính trị của chính thể nhà nước trong lịch sử Việt Nam, và cả của các vương quốc cổ/cựu quốc gia từng tồn tại trên lãnh thổ Việt Nam ngày nay.",
+        "matched_terms": [
+          "thu",
+          "viet",
+          "nam"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Thủ đô Việt Nam\nThủ đô Việt Nam hiện nay là thành phố Hà Nội. Sau đây là danh sách các kinh đô/thủ đô – hiểu theo nghĩa rộng – là các trung tâm chính trị của chính thể nhà nước trong lịch sử Việt Nam, và cả của các vương quốc cổ/cựu quốc gia từng tồn tại trên lãnh thổ Việt Nam ngày nay.\nhttps://vi.wikipedia.org/wiki/Th%E1%BB%A7%20%C4%91%C3%B4%20Vi%E1%BB%87t%20Nam",
+    "latency_seconds": 0.0006387000030372292
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Trí tuệ nhân tạo",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "8570",
+        "title": "Trí tuệ nhân tạo",
+        "url": "https://vi.wikipedia.org/wiki/Tr%C3%AD%20tu%E1%BB%87%20nh%C3%A2n%20t%E1%BA%A1o",
+        "excerpt": "Trong khoa học máy tính, trí tuệ nhân tạo hay AI (), đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người. Thông thường, thuật ngữ \"trí tuệ nhân tạo\" thường được sử dụng để mô tả các máy chủ móc (hoặc máy tính) có khả năng bắt chước các chức năng \"nhận thức\" mà con người thường phải liên kết với tâm trí, như \"học tập\" và \"giải quyết vấn đề\".",
+        "matched_terms": [
+          "tri",
+          "tue",
+          "nhan",
+          "tao"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Trí tuệ nhân tạo\nTrong khoa học máy tính, trí tuệ nhân tạo hay AI (), đôi khi được gọi là trí thông minh nhân tạo, là trí thông minh được thể hiện bằng máy móc, trái ngược với trí thông minh tự nhiên của con người. Thông thường, thuật ngữ \"trí tuệ nhân tạo\" thường được sử dụng để mô tả các máy chủ móc (hoặc máy tính) có khả năng bắt chước các chức năng \"nhận thức\" mà con người thường phải liên kết với tâm trí, như \"học tập\" và \"giải quyết vấn đề\".\nhttps://vi.wikipedia.org/wiki/Tr%C3%AD%20tu%E1%BB%87%20nh%C3%A2n%20t%E1%BA%A1o",
+    "latency_seconds": 0.0006513999978778884
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Mặt Trời",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "3729",
+        "title": "Mặt Trời",
+        "url": "https://vi.wikipedia.org/wiki/M%E1%BA%B7t%20Tr%E1%BB%9Di",
+        "excerpt": "Mặt Trời hay Thái Dương (chữ Hán: 太陽), hay Nhật (chữ Hán: 日), là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời. Trái Đất và các thiên thể khác như các hành tinh, tiểu hành tinh, thiên thạch, sao chổi, và bụi quay quanh Mặt Trời. Khoảng cách trung bình giữa Mặt Trời và Trái Đất xấp xỉ 149,6 triệu kilômét (1 Đơn vị thiên văn AU) nên ánh sáng Mặt Trời cần 8 phút 20 giây mới đến được Trái Đất. Trong một năm, khoảng cách này thay đổi từ 147,1 triệu kilômét (0,9833 AU) ở điểm cận nhật (khoảng ngày 3 tháng 1), tới xa nhất là 152,1 triệu kilômét (1,017 AU) ở điểm viễn nhật (khoảng ngày 4 tháng 7). Năng lượng Mặt Trời ở dạng ánh sáng hỗ trợ cho hầu hết sự sống trên Trái Đất thông qua quá trình quang hợp, và điều khiển khí hậu cũng như thời tiết trên Trái Đất. Thành phần của Mặt Trời gồm hydro (khoảng 74% khối lượng, hay 92% thể tích), heli (khoảng 24% khối lượng, 7% thể tích), và một lượng nhỏ các nguyên tố khác, gồm sắt, nickel, oxy, silic, lưu huỳnh, magiê, carbon, neon, calci, và crom.",
+        "matched_terms": [
+          "mat",
+          "troi"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Mặt Trời\nMặt Trời hay Thái Dương (chữ Hán: 太陽), hay Nhật (chữ Hán: 日), là hằng tinh ở trung tâm Hệ Mặt Trời, chiếm khoảng 99,8% khối lượng của Hệ Mặt Trời. Trái Đất và các thiên thể khác như các hành tinh, tiểu hành tinh, thiên thạch, sao chổi, và bụi quay quanh Mặt Trời. Khoảng cách trung bình giữa Mặt Trời và Trái Đất xấp xỉ 149,6 triệu kilômét (1 Đơn vị thiên văn AU) nên ánh sáng Mặt Trời cần 8 phút 20 giây mới đến được Trái Đất. Trong một năm, khoảng cách này thay đổi từ 147,1 triệu kilômét (0,9833 AU) ở điểm cận nhật (khoảng ngày 3 tháng 1), tới xa nhất là 152,1 triệu kilômét (1,017 AU) ở điểm viễn nhật (khoảng ngày 4 tháng 7). Năng lượng Mặt Trời ở dạng ánh sáng hỗ trợ cho hầu hết sự sống trên Trái Đất thông qua quá trình quang hợp, và điều khiển khí hậu cũng như thời tiết trên Trái Đất. Thành phần của Mặt Trời gồm hydro (khoảng 74% khối lượng, hay 92% thể tích), heli (khoảng 24% khối lượng, 7% thể tích), và một lượng nhỏ các nguyên tố khác, gồm sắt, nickel, oxy, silic, lưu huỳnh, magiê, carbon, neon, calci, và crom.\nhttps://vi.wikipedia.org/wiki/M%E1%BA%B7t%20Tr%E1%BB%9Di",
+    "latency_seconds": 0.0007976999986567535
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Máy tính",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "993",
+        "title": "Máy tính",
+        "url": "https://vi.wikipedia.org/wiki/M%C3%A1y%20t%C3%ADnh",
+        "excerpt": "Máy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính. Máy tính hiện đại có khả năng tuân theo các tập hợp lệnh tổng quát, được gọi là chương trình. Các chương trình này cho phép máy tính thực hiện một loạt các tác vụ. Một máy tính \"hoàn chỉnh\" bao gồm phần cứng, hệ điều hành (phần mềm chính) và thiết bị ngoại vi cần thiết và sử dụng cho hoạt động \"hoàn chỉnh\" có thể được gọi là hệ thống máy tính.",
+        "matched_terms": [
+          "may",
+          "tinh"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Máy tính\nMáy tính hay máy điện toán là một máy có thể được hướng dẫn để thực hiện các các chuỗi các phép toán số học hoặc logic một cách tự động thông qua lập trình máy tính. Máy tính hiện đại có khả năng tuân theo các tập hợp lệnh tổng quát, được gọi là chương trình. Các chương trình này cho phép máy tính thực hiện một loạt các tác vụ. Một máy tính \"hoàn chỉnh\" bao gồm phần cứng, hệ điều hành (phần mềm chính) và thiết bị ngoại vi cần thiết và sử dụng cho hoạt động \"hoàn chỉnh\" có thể được gọi là hệ thống máy tính.\nhttps://vi.wikipedia.org/wiki/M%C3%A1y%20t%C3%ADnh",
+    "latency_seconds": 0.0006298000007518567
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Đà Nẵng",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "999",
+        "title": "Đà Nẵng",
+        "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0%20N%E1%BA%B5ng",
+        "excerpt": "Đà Nẵng là một trong năm thành phố trực thuộc trung ương của Việt Nam, nằm tại vùng Duyên hải Nam Trung Bộ. Đây là thành phố trung tâm và lớn nhất miền Trung Việt Nam, đóng vai trò là hạt nhân quan trọng của Vùng kinh tế trọng điểm miền Trung. Đà Nẵng hiện là đô thị loại I, là thành phố trung tâm cấp vùng và cấp quốc gia.",
+        "matched_terms": [
+          "da",
+          "nang"
+        ],
+        "coverage": 1.0
+      },
+      {
+        "article_id": "1765372",
+        "title": "Dã Năng",
+        "url": "https://vi.wikipedia.org/wiki/D%C3%A3%20N%C4%83ng",
+        "excerpt": "Dã Năng (chữ Hán: 野能) (tồn tại 548 - 571, sau năm 571 tới năm 602 gộp vào nước Vạn Xuân) là một quốc gia tồn tại đồng thời với nước Vạn Xuân của nhà Tiền Lý trong lịch sử Việt Nam.",
+        "matched_terms": [
+          "da",
+          "nang"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Đà Nẵng\nĐà Nẵng là một trong năm thành phố trực thuộc trung ương của Việt Nam, nằm tại vùng Duyên hải Nam Trung Bộ. Đây là thành phố trung tâm và lớn nhất miền Trung Việt Nam, đóng vai trò là hạt nhân quan trọng của Vùng kinh tế trọng điểm miền Trung. Đà Nẵng hiện là đô thị loại I, là thành phố trung tâm cấp vùng và cấp quốc gia.\nhttps://vi.wikipedia.org/wiki/%C4%90%C3%A0%20N%E1%BA%B5ng\n\n[2] Dã Năng\nDã Năng (chữ Hán: 野能) (tồn tại 548 - 571, sau năm 571 tới năm 602 gộp vào nước Vạn Xuân) là một quốc gia tồn tại đồng thời với nước Vạn Xuân của nhà Tiền Lý trong lịch sử Việt Nam.\nhttps://vi.wikipedia.org/wiki/D%C3%A3%20N%C4%83ng",
+    "latency_seconds": 0.000640199999907054
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Vịnh Hạ Long",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "4483",
+        "title": "Vịnh Hạ Long",
+        "url": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh%20H%E1%BA%A1%20Long",
+        "excerpt": "Vịnh Hạ Long là một vịnh nhỏ thuộc phần bờ tây vịnh Bắc Bộ tại khu vực biển Đông Bắc Việt Nam, bao gồm vùng biển đảo của thành phố Hạ Long thuộc tỉnh Quảng Ninh.",
+        "matched_terms": [
+          "vinh",
+          "ha",
+          "long"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Vịnh Hạ Long\nVịnh Hạ Long là một vịnh nhỏ thuộc phần bờ tây vịnh Bắc Bộ tại khu vực biển Đông Bắc Việt Nam, bao gồm vùng biển đảo của thành phố Hạ Long thuộc tỉnh Quảng Ninh.\nhttps://vi.wikipedia.org/wiki/V%E1%BB%8Bnh%20H%E1%BA%A1%20Long",
+    "latency_seconds": 0.000586200003453996
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Ai viết Truyện Kiều",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "2107",
+        "title": "Truyện Kiều",
+        "url": "https://vi.wikipedia.org/wiki/Truy%E1%BB%87n%20Ki%E1%BB%81u",
+        "excerpt": "Có thuyết nói Nguyễn Du viết Truyện Kiều sau khi đi sứ Trung Quốc (1814–1820). Lại có thuyết nói ông viết trước khi đi sứ, có thể vào khoảng cuối thời Lê đầu thời Tây Sơn. Thuyết sau được nhiều người chấp nhận hơn. Ngay sau khi ra đời, Truyện Kiều được nhiều nơi khắc in và lưu hành rộng rãi. Hai bản in xưa nhất hiện còn là bản của Liễu Văn Đường (1871) và bản của Duy Minh Thị (1872), đều ở thời vua Tự Đức.",
+        "matched_terms": [
+          "viet",
+          "truyen",
+          "kieu"
+        ],
+        "coverage": 1.0
+      },
+      {
+        "article_id": "2140",
+        "title": "Kim Vân Kiều",
+        "url": "https://vi.wikipedia.org/wiki/Kim%20V%C3%A2n%20Ki%E1%BB%81u",
+        "excerpt": "Kim Vân Kiều () là một tác phẩm tiểu thuyết chương hồi của Thanh Tâm Tài Nhân, tác giả đời nhà Minh, Trung Quốc biên soạn vào cuối thế kỷ 16 và đầu thế kỷ 17. Nguyễn Du nhân đọc quyển tiểu thuyết này đã cảm hứng viết Truyện Kiều – một tác phẩm được xem là áng văn chương bất hủ của Văn học Việt Nam.",
+        "matched_terms": [
+          "viet",
+          "truyen",
+          "kieu"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Truyện Kiều\nCó thuyết nói Nguyễn Du viết Truyện Kiều sau khi đi sứ Trung Quốc (1814–1820). Lại có thuyết nói ông viết trước khi đi sứ, có thể vào khoảng cuối thời Lê đầu thời Tây Sơn. Thuyết sau được nhiều người chấp nhận hơn. Ngay sau khi ra đời, Truyện Kiều được nhiều nơi khắc in và lưu hành rộng rãi. Hai bản in xưa nhất hiện còn là bản của Liễu Văn Đường (1871) và bản của Duy Minh Thị (1872), đều ở thời vua Tự Đức.\nhttps://vi.wikipedia.org/wiki/Truy%E1%BB%87n%20Ki%E1%BB%81u\n\n[2] Kim Vân Kiều\nKim Vân Kiều () là một tác phẩm tiểu thuyết chương hồi của Thanh Tâm Tài Nhân, tác giả đời nhà Minh, Trung Quốc biên soạn vào cuối thế kỷ 16 và đầu thế kỷ 17. Nguyễn Du nhân đọc quyển tiểu thuyết này đã cảm hứng viết Truyện Kiều – một tác phẩm được xem là áng văn chương bất hủ của Văn học Việt Nam.\nhttps://vi.wikipedia.org/wiki/Kim%20V%C3%A2n%20Ki%E1%BB%81u",
+    "latency_seconds": 0.0780492999983835
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Quang hợp là gì",
+    "corpus_date": "2023-11-01",
+    "sources": [
+      {
+        "article_id": "13023",
+        "title": "Quang hợp",
+        "url": "https://vi.wikipedia.org/wiki/Quang%20h%E1%BB%A3p",
+        "excerpt": "Quang tổng hợp hay gọi tắt là quang hợp (Tiếng Anh: photosynthesis) là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất. Quang hợp trong thực vật thường liên quan đến chất tố diệp lục màu xanh lá cây và tạo ra oxy như một sản phẩm phụ.",
+        "matched_terms": [
+          "quang",
+          "hop"
+        ],
+        "coverage": 1.0
+      }
+    ],
+    "model_generated": false,
+    "status": "found",
+    "text": "Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):\n\n[1] Quang hợp\nQuang tổng hợp hay gọi tắt là quang hợp (Tiếng Anh: photosynthesis) là quá trình thu nhận và chuyển hóa năng lượng ánh sáng Mặt trời của thực vật, tảo và một số vi khuẩn để tạo ra hợp chất hữu cơ phục vụ bản thân cũng như làm nguồn thức ăn cho hầu hết các sinh vật trên Trái Đất. Quang hợp trong thực vật thường liên quan đến chất tố diệp lục màu xanh lá cây và tạo ra oxy như một sản phẩm phụ.\nhttps://vi.wikipedia.org/wiki/Quang%20h%E1%BB%A3p",
+    "latency_seconds": 0.0009294000046793371
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Chủ tịch nước hiện nay",
+    "corpus_date": "2023-11-01",
+    "sources": [],
+    "model_generated": false,
+    "status": "needs_current_source",
+    "text": "Kho tài liệu này chốt năm 2023, không đủ để xác nhận thông tin hiện tại. Hãy tra nguồn cập nhật cho câu hỏi này.",
+    "latency_seconds": 6.800000846851617e-06
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Thời tiết hôm nay",
+    "corpus_date": "2023-11-01",
+    "sources": [],
+    "model_generated": false,
+    "status": "needs_current_source",
+    "text": "Kho tài liệu này chốt năm 2023, không đủ để xác nhận thông tin hiện tại. Hãy tra nguồn cập nhật cho câu hỏi này.",
+    "latency_seconds": 3.9000005926936865e-06
+  },
+  {
+    "mode": "quoted_reference_search",
+    "query": "Zzxqvprl 87291",
+    "corpus_date": "2023-11-01",
+    "sources": [],
+    "model_generated": false,
+    "status": "not_found",
+    "text": "Chưa tìm thấy đoạn tài liệu đủ phù hợp trong kho cục bộ. Tôi không có căn cứ để tự tạo câu trả lời; hãy thử tên chủ đề cụ thể hơn.",
+    "latency_seconds": 0.0006719000011798926
+  }
+]

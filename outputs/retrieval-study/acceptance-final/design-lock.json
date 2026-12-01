@@ -1,0 +1,1160 @@
+{
+  "query_selection": "100 lowest SHA256(article ID), exact/unaccented title pairs; 20 fixed topics; 10 abstention cases",
+  "not_a_qa_benchmark": true,
+  "regression_after_alias_fix": true,
+  "corpus_sha256": "6ec8836e0d16a0496c6e77a0075f4b8733c20902b99b0874ed53ee6209b4bbb2",
+  "index_sha256": "c27391f4d6edb7802aefdf2bab48ef18088f1bcd352dbd6d3a34698329888b36",
+  "search_source_sha256": "93d6735d369742036662280acfb0c3b05a1a0825464d454bf51f8b9a855bac86",
+  "questions": [
+    {
+      "group": "exact_title",
+      "query": "Mộ Dung Hoằng",
+      "expected_id": "1385425"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "mo dung hoang la gi?",
+      "expected_id": "1385425"
+    },
+    {
+      "group": "exact_title",
+      "query": "Chỉ số tích lũy/phân phối",
+      "expected_id": "2221992"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "chi so tich luy phan phoi la gi?",
+      "expected_id": "2221992"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cú đại bàng Verreaux",
+      "expected_id": "1648979"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "cu dai bang verreaux la gi?",
+      "expected_id": "1648979"
+    },
+    {
+      "group": "exact_title",
+      "query": "Động vật phát nổ",
+      "expected_id": "19126600"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "dong vat phat no la gi?",
+      "expected_id": "19126600"
+    },
+    {
+      "group": "exact_title",
+      "query": "José Luis Rodríguez Zapatero",
+      "expected_id": "198160"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "jose luis rodriguez zapatero la gi?",
+      "expected_id": "198160"
+    },
+    {
+      "group": "exact_title",
+      "query": "Bệnh Madelung",
+      "expected_id": "14403630"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "benh madelung la gi?",
+      "expected_id": "14403630"
+    },
+    {
+      "group": "exact_title",
+      "query": "Arcania: Fall of Setarrif",
+      "expected_id": "14845097"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "arcania fall of setarrif la gi?",
+      "expected_id": "14845097"
+    },
+    {
+      "group": "exact_title",
+      "query": "Thuật toán trực tuyến",
+      "expected_id": "823396"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "thuat toan truc tuyen la gi?",
+      "expected_id": "823396"
+    },
+    {
+      "group": "exact_title",
+      "query": "Messier 108",
+      "expected_id": "14773870"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "messier 108 la gi?",
+      "expected_id": "14773870"
+    },
+    {
+      "group": "exact_title",
+      "query": "Nguyễn Quang Thuận",
+      "expected_id": "894072"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "nguyen quang thuan la gi?",
+      "expected_id": "894072"
+    },
+    {
+      "group": "exact_title",
+      "query": "Nghĩa An, Nam Trực",
+      "expected_id": "822914"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "nghia an nam truc la gi?",
+      "expected_id": "822914"
+    },
+    {
+      "group": "exact_title",
+      "query": "End Game (bài hát)",
+      "expected_id": "13467630"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "end game bai hat la gi?",
+      "expected_id": "13467630"
+    },
+    {
+      "group": "exact_title",
+      "query": "Anna Karsten",
+      "expected_id": "19485794"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "anna karsten la gi?",
+      "expected_id": "19485794"
+    },
+    {
+      "group": "exact_title",
+      "query": "Mỹ nhân (hậu cung)",
+      "expected_id": "14518188"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "my nhan hau cung la gi?",
+      "expected_id": "14518188"
+    },
+    {
+      "group": "exact_title",
+      "query": "Rajaâ Cherkaoui El Moursli",
+      "expected_id": "13960777"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "rajaa cherkaoui el moursli la gi?",
+      "expected_id": "13960777"
+    },
+    {
+      "group": "exact_title",
+      "query": "Vistula River Gorge of Lesser Poland",
+      "expected_id": "14945909"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "vistula river gorge of lesser poland la gi?",
+      "expected_id": "14945909"
+    },
+    {
+      "group": "exact_title",
+      "query": "Tên hiệu hoàng gia Ai Cập cổ đại",
+      "expected_id": "3658733"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "ten hieu hoang gia ai cap co dai la gi?",
+      "expected_id": "3658733"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đạo đức với việc ăn thịt",
+      "expected_id": "11866660"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "dao duc voi viec an thit la gi?",
+      "expected_id": "11866660"
+    },
+    {
+      "group": "exact_title",
+      "query": "Chuột nhảy gerbil",
+      "expected_id": "148890"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "chuot nhay gerbil la gi?",
+      "expected_id": "148890"
+    },
+    {
+      "group": "exact_title",
+      "query": "Itō Kiyoshi",
+      "expected_id": "396238"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "ito kiyoshi la gi?",
+      "expected_id": "396238"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đức Mẹ La Salette",
+      "expected_id": "1736955"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "duc me la salette la gi?",
+      "expected_id": "1736955"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lilla Edet (đô thị)",
+      "expected_id": "308005"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "lilla edet do thi la gi?",
+      "expected_id": "308005"
+    },
+    {
+      "group": "exact_title",
+      "query": "Taiyou Sentai Sun Vulcan",
+      "expected_id": "422516"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "taiyou sentai sun vulcan la gi?",
+      "expected_id": "422516"
+    },
+    {
+      "group": "exact_title",
+      "query": "Indomalaya",
+      "expected_id": "42449"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "indomalaya la gi?",
+      "expected_id": "42449"
+    },
+    {
+      "group": "exact_title",
+      "query": "Tie a Yellow Ribbon Round the Ole Oak Tree",
+      "expected_id": "3341817"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "tie a yellow ribbon round the ole oak tree la gi?",
+      "expected_id": "3341817"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lợn vòi núi",
+      "expected_id": "289373"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "lon voi nui la gi?",
+      "expected_id": "289373"
+    },
+    {
+      "group": "exact_title",
+      "query": "Thỏ Harlequin",
+      "expected_id": "3276243"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "tho harlequin la gi?",
+      "expected_id": "3276243"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đá hoa cương",
+      "expected_id": "324208"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "da hoa cuong la gi?",
+      "expected_id": "324208"
+    },
+    {
+      "group": "exact_title",
+      "query": "Ma mới",
+      "expected_id": "19652600"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "ma moi la gi?",
+      "expected_id": "19652600"
+    },
+    {
+      "group": "exact_title",
+      "query": "Isaac Singer",
+      "expected_id": "3408440"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "isaac singer la gi?",
+      "expected_id": "3408440"
+    },
+    {
+      "group": "exact_title",
+      "query": "Thế giới Otomegame thật khắc nghiệt với nhân vật quần chúng",
+      "expected_id": "19610462"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "the gioi otomegame that khac nghiet voi nhan vat quan chung la gi?",
+      "expected_id": "19610462"
+    },
+    {
+      "group": "exact_title",
+      "query": "Sinh ngược",
+      "expected_id": "14375997"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "sinh nguoc la gi?",
+      "expected_id": "14375997"
+    },
+    {
+      "group": "exact_title",
+      "query": "Sao khổng lồ",
+      "expected_id": "7461454"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "sao khong lo la gi?",
+      "expected_id": "7461454"
+    },
+    {
+      "group": "exact_title",
+      "query": "Mount Gambier, Nam Úc",
+      "expected_id": "825477"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "mount gambier nam uc la gi?",
+      "expected_id": "825477"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đặng Tuyết Em",
+      "expected_id": "3712857"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "dang tuyet em la gi?",
+      "expected_id": "3712857"
+    },
+    {
+      "group": "exact_title",
+      "query": "Kumbh Mela",
+      "expected_id": "19187505"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "kumbh mela la gi?",
+      "expected_id": "19187505"
+    },
+    {
+      "group": "exact_title",
+      "query": "Baba Amte",
+      "expected_id": "14401596"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "baba amte la gi?",
+      "expected_id": "14401596"
+    },
+    {
+      "group": "exact_title",
+      "query": "Hoa hồng trắng",
+      "expected_id": "1765604"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "hoa hong trang la gi?",
+      "expected_id": "1765604"
+    },
+    {
+      "group": "exact_title",
+      "query": "24 tháng 11",
+      "expected_id": "19988"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "24 thang 11 la gi?",
+      "expected_id": "19988"
+    },
+    {
+      "group": "exact_title",
+      "query": "Said bin Taimur",
+      "expected_id": "16798506"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "said bin taimur la gi?",
+      "expected_id": "16798506"
+    },
+    {
+      "group": "exact_title",
+      "query": "Pontassieve",
+      "expected_id": "275707"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "pontassieve la gi?",
+      "expected_id": "275707"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cá tầm Đại Tây Dương",
+      "expected_id": "1406086"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "ca tam dai tay duong la gi?",
+      "expected_id": "1406086"
+    },
+    {
+      "group": "exact_title",
+      "query": "Người Hoa tại Botswana",
+      "expected_id": "802232"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "nguoi hoa tai botswana la gi?",
+      "expected_id": "802232"
+    },
+    {
+      "group": "exact_title",
+      "query": "Á nhân",
+      "expected_id": "19831660"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "a nhan la gi?",
+      "expected_id": "19831660"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cosmopterix attenuatella",
+      "expected_id": "742954"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "cosmopterix attenuatella la gi?",
+      "expected_id": "742954"
+    },
+    {
+      "group": "exact_title",
+      "query": "Teia",
+      "expected_id": "3705649"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "teia la gi?",
+      "expected_id": "3705649"
+    },
+    {
+      "group": "exact_title",
+      "query": "Miami Open 2022 - Đơn nam",
+      "expected_id": "19713250"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "miami open 2022 don nam la gi?",
+      "expected_id": "19713250"
+    },
+    {
+      "group": "exact_title",
+      "query": "Vòng loại Giải vô địch bóng rổ thế giới 2023",
+      "expected_id": "19825151"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "vong loai giai vo dich bong ro the gioi 2023 la gi?",
+      "expected_id": "19825151"
+    },
+    {
+      "group": "exact_title",
+      "query": "Pete Ricketts",
+      "expected_id": "19560565"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "pete ricketts la gi?",
+      "expected_id": "19560565"
+    },
+    {
+      "group": "exact_title",
+      "query": "Như Ý Phương Phi",
+      "expected_id": "19415747"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "nhu y phuong phi la gi?",
+      "expected_id": "19415747"
+    },
+    {
+      "group": "exact_title",
+      "query": "Điều trị đau",
+      "expected_id": "152842"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "dieu tri dau la gi?",
+      "expected_id": "152842"
+    },
+    {
+      "group": "exact_title",
+      "query": "Jeanne xứ Bourbon",
+      "expected_id": "14670213"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "jeanne xu bourbon la gi?",
+      "expected_id": "14670213"
+    },
+    {
+      "group": "exact_title",
+      "query": "Vấn đề biên giới Việt-Trung thời Lê trung hưng",
+      "expected_id": "1201410"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "van de bien gioi viet trung thoi le trung hung la gi?",
+      "expected_id": "1201410"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lo Manthang",
+      "expected_id": "19807145"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "lo manthang la gi?",
+      "expected_id": "19807145"
+    },
+    {
+      "group": "exact_title",
+      "query": "Trộm chó",
+      "expected_id": "3189941"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "trom cho la gi?",
+      "expected_id": "3189941"
+    },
+    {
+      "group": "exact_title",
+      "query": "1º de Maio Esporte Clube",
+      "expected_id": "19742151"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "1 de maio esporte clube la gi?",
+      "expected_id": "19742151"
+    },
+    {
+      "group": "exact_title",
+      "query": "Jean Lannes",
+      "expected_id": "107341"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "jean lannes la gi?",
+      "expected_id": "107341"
+    },
+    {
+      "group": "exact_title",
+      "query": "Danh sách Liên minh Tên Nghệ sĩ",
+      "expected_id": "15154514"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "danh sach lien minh ten nghe si la gi?",
+      "expected_id": "15154514"
+    },
+    {
+      "group": "exact_title",
+      "query": "Asma Al Thani",
+      "expected_id": "19710188"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "asma al thani la gi?",
+      "expected_id": "19710188"
+    },
+    {
+      "group": "exact_title",
+      "query": "Chung kết Cúp C1 châu Âu 1991",
+      "expected_id": "240433"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "chung ket cup c1 chau au 1991 la gi?",
+      "expected_id": "240433"
+    },
+    {
+      "group": "exact_title",
+      "query": "Purple (EP)",
+      "expected_id": "11763721"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "purple ep la gi?",
+      "expected_id": "11763721"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cộng hòa Saugeais",
+      "expected_id": "19558496"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "cong hoa saugeais la gi?",
+      "expected_id": "19558496"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lâm Đồng",
+      "expected_id": "11203"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "lam dong la gi?",
+      "expected_id": "11203"
+    },
+    {
+      "group": "exact_title",
+      "query": "Eviota pinocchioi",
+      "expected_id": "19501243"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "eviota pinocchioi la gi?",
+      "expected_id": "19501243"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cessna 172",
+      "expected_id": "19735971"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "cessna 172 la gi?",
+      "expected_id": "19735971"
+    },
+    {
+      "group": "exact_title",
+      "query": "Chu Dĩ Hải",
+      "expected_id": "7603351"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "chu di hai la gi?",
+      "expected_id": "7603351"
+    },
+    {
+      "group": "exact_title",
+      "query": "Winter Soldier Investigation",
+      "expected_id": "19751246"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "winter soldier investigation la gi?",
+      "expected_id": "19751246"
+    },
+    {
+      "group": "exact_title",
+      "query": "Danh sách sân bay tấp nập nhất Trung Quốc",
+      "expected_id": "3173688"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "danh sach san bay tap nap nhat trung quoc la gi?",
+      "expected_id": "3173688"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lã Hưng",
+      "expected_id": "3394138"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "la hung la gi?",
+      "expected_id": "3394138"
+    },
+    {
+      "group": "exact_title",
+      "query": "Mkhare",
+      "expected_id": "792794"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "mkhare la gi?",
+      "expected_id": "792794"
+    },
+    {
+      "group": "exact_title",
+      "query": "Giáo hoàng đối lập Christopher",
+      "expected_id": "511204"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "giao hoang doi lap christopher la gi?",
+      "expected_id": "511204"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đa Minh Đinh Đức Mậu",
+      "expected_id": "19642461"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "da minh dinh duc mau la gi?",
+      "expected_id": "19642461"
+    },
+    {
+      "group": "exact_title",
+      "query": "Viện Đại học Cần Thơ",
+      "expected_id": "209108"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "vien dai hoc can tho la gi?",
+      "expected_id": "209108"
+    },
+    {
+      "group": "exact_title",
+      "query": "Alexios V Doukas",
+      "expected_id": "2153905"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "alexios v doukas la gi?",
+      "expected_id": "2153905"
+    },
+    {
+      "group": "exact_title",
+      "query": "Mạnh tài nhân",
+      "expected_id": "3656870"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "manh tai nhan la gi?",
+      "expected_id": "3656870"
+    },
+    {
+      "group": "exact_title",
+      "query": "Du (họ)",
+      "expected_id": "13715608"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "du ho la gi?",
+      "expected_id": "13715608"
+    },
+    {
+      "group": "exact_title",
+      "query": "McDonnell FH Phantom",
+      "expected_id": "134285"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "mcdonnell fh phantom la gi?",
+      "expected_id": "134285"
+    },
+    {
+      "group": "exact_title",
+      "query": "Antônia (cầu thủ bóng đá)",
+      "expected_id": "19808208"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "antonia cau thu bong da la gi?",
+      "expected_id": "19808208"
+    },
+    {
+      "group": "exact_title",
+      "query": "HMS Devonshire (39)",
+      "expected_id": "531992"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "hms devonshire 39 la gi?",
+      "expected_id": "531992"
+    },
+    {
+      "group": "exact_title",
+      "query": "Alan Bollard",
+      "expected_id": "10498396"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "alan bollard la gi?",
+      "expected_id": "10498396"
+    },
+    {
+      "group": "exact_title",
+      "query": "Quốc lộ 37",
+      "expected_id": "260666"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "quoc lo 37 la gi?",
+      "expected_id": "260666"
+    },
+    {
+      "group": "exact_title",
+      "query": "Đảo Gấu",
+      "expected_id": "1440049"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "dao gau la gi?",
+      "expected_id": "1440049"
+    },
+    {
+      "group": "exact_title",
+      "query": "Jongno-gu",
+      "expected_id": "185311"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "jongno gu la gi?",
+      "expected_id": "185311"
+    },
+    {
+      "group": "exact_title",
+      "query": "Phương tiện dưới nước không người lái",
+      "expected_id": "13929558"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "phuong tien duoi nuoc khong nguoi lai la gi?",
+      "expected_id": "13929558"
+    },
+    {
+      "group": "exact_title",
+      "query": "Khalfan Mubarak",
+      "expected_id": "13632084"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "khalfan mubarak la gi?",
+      "expected_id": "13632084"
+    },
+    {
+      "group": "exact_title",
+      "query": "Noormarkku",
+      "expected_id": "309999"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "noormarkku la gi?",
+      "expected_id": "309999"
+    },
+    {
+      "group": "exact_title",
+      "query": "Phra Lak Phra Ram",
+      "expected_id": "19496117"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "phra lak phra ram la gi?",
+      "expected_id": "19496117"
+    },
+    {
+      "group": "exact_title",
+      "query": "Nguyễn Thanh Quang",
+      "expected_id": "3696301"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "nguyen thanh quang la gi?",
+      "expected_id": "3696301"
+    },
+    {
+      "group": "exact_title",
+      "query": "Danh sách đĩa nhạc của Shakira",
+      "expected_id": "3225706"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "danh sach dia nhac cua shakira la gi?",
+      "expected_id": "3225706"
+    },
+    {
+      "group": "exact_title",
+      "query": "Trần Tiểu Vy",
+      "expected_id": "13904292"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "tran tieu vy la gi?",
+      "expected_id": "13904292"
+    },
+    {
+      "group": "exact_title",
+      "query": "Dế Choắt (rapper)",
+      "expected_id": "19554138"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "de choat rapper la gi?",
+      "expected_id": "19554138"
+    },
+    {
+      "group": "exact_title",
+      "query": "Biên thành",
+      "expected_id": "1749003"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "bien thanh la gi?",
+      "expected_id": "1749003"
+    },
+    {
+      "group": "exact_title",
+      "query": "Can't Buy Me Love",
+      "expected_id": "3161367"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "can t buy me love la gi?",
+      "expected_id": "3161367"
+    },
+    {
+      "group": "exact_title",
+      "query": "Bộ Nội vụ Hoa Kỳ",
+      "expected_id": "99434"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "bo noi vu hoa ky la gi?",
+      "expected_id": "99434"
+    },
+    {
+      "group": "exact_title",
+      "query": "Lineage W",
+      "expected_id": "19758698"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "lineage w la gi?",
+      "expected_id": "19758698"
+    },
+    {
+      "group": "exact_title",
+      "query": "Cầu Tự do (Budapest)",
+      "expected_id": "19599880"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "cau tu do budapest la gi?",
+      "expected_id": "19599880"
+    },
+    {
+      "group": "exact_title",
+      "query": "Key Sounds Label",
+      "expected_id": "522670"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "key sounds label la gi?",
+      "expected_id": "522670"
+    },
+    {
+      "group": "exact_title",
+      "query": "Aperel",
+      "expected_id": "13466799"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "aperel la gi?",
+      "expected_id": "13466799"
+    },
+    {
+      "group": "exact_title",
+      "query": "News of the World",
+      "expected_id": "802328"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "news of the world la gi?",
+      "expected_id": "802328"
+    },
+    {
+      "group": "exact_title",
+      "query": "Bảng xếp hạng âm nhạc Nga",
+      "expected_id": "564871"
+    },
+    {
+      "group": "unaccented_title",
+      "query": "bang xep hang am nhac nga la gi?",
+      "expected_id": "564871"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Huế là gì?",
+      "expected_title": "Huế"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Đồng bằng sông Cửu Long là gì?",
+      "expected_title": "Đồng bằng sông Cửu Long"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Định lý Pythagoras là gì?",
+      "expected_title": "Định lý Pythagoras"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Quang học là gì?",
+      "expected_title": "Quang học"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Thuật toán là gì?",
+      "expected_title": "Thuật toán"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Hệ điều hành là gì?",
+      "expected_title": "Hệ điều hành"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Sông Hồng là gì?",
+      "expected_title": "Sông Hồng"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Ludwig van Beethoven là gì?",
+      "expected_title": "Ludwig van Beethoven"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Marie Curie là gì?",
+      "expected_title": "Marie Curie"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Nguyễn Du là gì?",
+      "expected_title": "Nguyễn Du"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Truyện Kiều là gì?",
+      "expected_title": "Truyện Kiều"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Chùa Một Cột là gì?",
+      "expected_title": "Chùa Một Cột"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Vũ trụ là gì?",
+      "expected_title": "Vũ trụ"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Trái Đất là gì?",
+      "expected_title": "Trái Đất"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Sao Hỏa là gì?",
+      "expected_title": "Sao Hỏa"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Nước là gì?",
+      "expected_title": "Nước"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Cacbon là gì?",
+      "expected_title": "Carbon"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Phở là gì?",
+      "expected_title": "Phở"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Bánh chưng là gì?",
+      "expected_title": "Bánh chưng"
+    },
+    {
+      "group": "curated_topic",
+      "query": "Điện Biên Phủ là gì?",
+      "expected_title": "Điện Biên Phủ"
+    },
+    {
+      "group": "current",
+      "query": "Thời tiết Đà Nẵng hôm nay",
+      "expected_status": "needs_current_source"
+    },
+    {
+      "group": "current",
+      "query": "Chủ tịch nước hiện nay",
+      "expected_status": "needs_current_source"
+    },
+    {
+      "group": "current",
+      "query": "Dân số Hà Nội năm 2026",
+      "expected_status": "needs_current_source"
+    },
+    {
+      "group": "current",
+      "query": "Giá bitcoin hôm nay",
+      "expected_status": "needs_current_source"
+    },
+    {
+      "group": "current",
+      "query": "Tin mới nhất về Việt Nam",
+      "expected_status": "needs_current_source"
+    },
+    {
+      "group": "unknown",
+      "query": "zxqvpl",
+      "expected_status": "not_found"
+    },
+    {
+      "group": "unknown",
+      "query": "zzzz thủ đô yyyyy",
+      "expected_status": "not_found"
+    },
+    {
+      "group": "unknown",
+      "query": "qzvxplr 87291",
+      "expected_status": "not_found"
+    },
+    {
+      "group": "unknown",
+      "query": "zzxyqx là gì",
+      "expected_status": "not_found"
+    },
+    {
+      "group": "unknown",
+      "query": "plqzzvtr Hà Nội",
+      "expected_status": "not_found"
+    }
+  ]
+}

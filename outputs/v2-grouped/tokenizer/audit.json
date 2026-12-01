@@ -1,0 +1,97 @@
+{
+  "version": "v2-grouped",
+  "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "split_manifest_sha256": "60d8b644a32f340db41b9022ce819567edba4ac9e026e5e70b2f16d3062ce256",
+  "splits": {
+    "train": {
+      "articles": 2031,
+      "text_bytes_utf8": 10247374,
+      "content_tokens": 2144992,
+      "expected_targets_with_eos": 2147023,
+      "round_trip_passed": 2031,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350"
+    },
+    "val": {
+      "articles": 126,
+      "text_bytes_utf8": 604944,
+      "content_tokens": 119783,
+      "expected_targets_with_eos": 119909,
+      "round_trip_passed": 126,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952"
+    },
+    "test": {
+      "articles": 124,
+      "text_bytes_utf8": 611844,
+      "content_tokens": 123284,
+      "expected_targets_with_eos": 123408,
+      "round_trip_passed": 124,
+      "articles_with_reserved_ids_in_text": 0,
+      "sha256": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    }
+  },
+  "probes": {
+    "unicode_and_newlines": {
+      "text": "Hà Nội.\r\nĐà Nẵng có nắng.",
+      "ids": [
+        3852,
+        1358,
+        16,
+        201,
+        5931,
+        1460,
+        341,
+        5344,
+        16
+      ],
+      "decoded": "Hà Nội.\nĐà Nẵng có nắng."
+    },
+    "literal_special_tokens": {
+      "text": "Mẫu <bos> và <eos> với <pad>.",
+      "ids": [
+        47,
+        1520,
+        5264,
+        68,
+        821,
+        32,
+        297,
+        5264,
+        482,
+        85,
+        32,
+        388,
+        5264,
+        82,
+        892,
+        32,
+        16
+      ],
+      "decoded": "Mẫu <bos> và <eos> với <pad>."
+    }
+  },
+  "exact_overlap_checks": {
+    "train/val": {
+      "shared_ids": 0,
+      "shared_text_hashes": 0,
+      "shared_groups": 0
+    },
+    "train/test": {
+      "shared_ids": 0,
+      "shared_text_hashes": 0,
+      "shared_groups": 0
+    },
+    "val/test": {
+      "shared_ids": 0,
+      "shared_text_hashes": 0,
+      "shared_groups": 0
+    }
+  },
+  "repeated_template_review": {
+    "method": "So khung bài dưới 250 ký tự sau khi thay tiêu đề trong text bằng một ký hiệu chung.",
+    "templates_present_across_splits": 0,
+    "examples": [],
+    "interpretation": "Các bài có thể dùng chung mẫu câu và vẫn mô tả thực thể khác nhau. Kiểm tra này chỉ tìm mẫu lặp trong bài ngắn."
+  }
+}

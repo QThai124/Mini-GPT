@@ -1,0 +1,18 @@
+{
+  "version": "v2-grouped",
+  "algorithm": "byte-level BPE",
+  "vocab_size": 8192,
+  "tokenizers_version": "0.23.3",
+  "special_token_ids": {
+    "<bos>": 0,
+    "<eos>": 1,
+    "<pad>": 2
+  },
+  "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "training_input": {
+    "split": "train",
+    "sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "articles": 2031,
+    "split_manifest_sha256": "60d8b644a32f340db41b9022ce819567edba4ac9e026e5e70b2f16d3062ce256"
+  }
+}
