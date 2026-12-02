@@ -1,0 +1,3823 @@
+{
+  "schema": "attention-map-v1",
+  "rules": {
+    "score": "sum of reviewer totals (0-12)",
+    "passed": "either reviewer passes",
+    "cases": "highest and lowest score, ties to smallest id",
+    "queries": "positions predicting continuation tokens; mean over heads"
+  },
+  "bundle": "artifacts\\models\\gpt-continuation-6x512",
+  "checkpoint_sha256": "c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13",
+  "samples": "outputs\\member-c-decoding-scope-20261202\\parent-cpu\\samples-sequence.json",
+  "samples_sha256": "45a4ff31586550ce5d1a28cc46dd6e11cecaa599037f4a92bea97986e7725aff",
+  "packet_sha256": "183af955211ddcfc8c9a314c9246393e0727669267826c2f45a5351bffe2fc45",
+  "reviews_sha256": [
+    "dea41e135a80390db87b45b67b091da2b0a8d8d105868809eba8a0e08fce5988",
+    "568d12d07739197f9656c43c61e08e1cef36d47f52d334ae2139f297e020f790"
+  ],
+  "arm": "control",
+  "max_recompute_difference": 3.814697265625e-06,
+  "cases": {
+    "highest": "r01",
+    "lowest": "f08"
+  },
+  "case_tokens": {
+    "r01": [
+      "<bos>",
+      "t",
+      "ôi",
+      " là",
+      " người",
+      " đàn",
+      " bà",
+      " trong",
+      " gia",
+      " đình",
+      " có",
+      " truyền",
+      " thống",
+      " hiếu",
+      " học",
+      ",",
+      " giỏi",
+      " giang",
+      " và",
+      " có",
+      " cả",
+      " công",
+      " việc",
+      " quan",
+      " trọng",
+      " trong",
+      " cuộc",
+      " sống",
+      "."
+    ],
+    "f08": [
+      "<bos>",
+      "Hai",
+      " anh",
+      " em",
+      " được",
+      " cha",
+      " chia",
+      " cho",
+      " mỗi",
+      " người",
+      " một",
+      " mảnh",
+      " vườn",
+      ".",
+      " Người",
+      " anh",
+      " l",
+      "ười",
+      " b",
+      "iếng",
+      ",",
+      " còn",
+      " người",
+      " em",
+      " gái",
+      " thì",
+      " người",
+      " mẹ",
+      " c",
+      "ưng",
+      " là",
+      " anh",
+      " cả",
+      ".",
+      " Một",
+      " hôm",
+      ",",
+      " người",
+      " con",
+      " trai",
+      " cả",
+      " của",
+      " ông",
+      " cũng",
+      " bảo",
+      ":",
+      " -",
+      " T",
+      "ao",
+      " sẽ",
+      " làm",
+      " gì",
+      "?",
+      " Anh",
+      " bạn",
+      " ấy",
+      " bảo",
+      ":",
+      " –",
+      " Ta",
+      " không",
+      " có",
+      " ai",
+      " để",
+      " ý",
+      " đến",
+      " tôi",
+      " nữa",
+      "."
+    ]
+  },
+  "summary": {
+    "samples": 56,
+    "scored": 56,
+    "passed": 9,
+    "layers": [
+      {
+        "layer": 1,
+        "bos": {
+          "all": 0.045423298342419524,
+          "passed": 0.053727432878481016,
+          "failed": 0.043833144920620515,
+          "spearman_with_score": 0.24601341009275768,
+          "spearman_with_prompt_tokens": -0.8588036983691953
+        },
+        "prompt": {
+          "all": 0.23958756774663925,
+          "passed": 0.21185735364754996,
+          "failed": 0.2448976087443372,
+          "spearman_with_score": -0.17433884867234833,
+          "spearman_with_prompt_tokens": 0.8406718306939994
+        },
+        "prompt_excluding_bos": {
+          "all": 0.2583603129855224,
+          "passed": 0.2332224812772539,
+          "failed": 0.2631739403339142,
+          "spearman_with_score": -0.17378484240049977,
+          "spearman_with_prompt_tokens": 0.8159684512048331
+        },
+        "prompt_lift": {
+          "all": 0.5228056652205331,
+          "passed": 0.5234472850958506,
+          "failed": 0.5226828018401531,
+          "spearman_with_score": 0.15546801003750627,
+          "spearman_with_prompt_tokens": -0.44190836512375087
+        },
+        "continuation": {
+          "all": 0.7149891321148191,
+          "passed": 0.7344152132670084,
+          "failed": 0.7112692442346127,
+          "spearman_with_score": 0.13375788925944024,
+          "spearman_with_prompt_tokens": -0.7889598817076247
+        },
+        "entropy": {
+          "all": 2.4297858625650406,
+          "passed": 2.351974527041117,
+          "failed": 2.444685905537707,
+          "spearman_with_score": -0.20993375163861927,
+          "spearman_with_prompt_tokens": 0.8316575055879248
+        }
+      },
+      {
+        "layer": 2,
+        "bos": {
+          "all": 0.12348749781293529,
+          "passed": 0.1395086000363032,
+          "failed": 0.12041962717441802,
+          "spearman_with_score": 0.1970531058181399,
+          "spearman_with_prompt_tokens": -0.8306941425994894
+        },
+        "prompt": {
+          "all": 0.32285543344914913,
+          "passed": 0.29070742262734306,
+          "failed": 0.3290114355214099,
+          "spearman_with_score": -0.19199779858752167,
+          "spearman_with_prompt_tokens": 0.9202524947029714
+        },
+        "prompt_excluding_bos": {
+          "all": 0.37495412145342144,
+          "passed": 0.3463831908173031,
+          "failed": 0.3804251507241675,
+          "spearman_with_score": -0.17558536278400763,
+          "spearman_with_prompt_tokens": 0.8919709098281876
+        },
+        "prompt_lift": {
+          "all": 0.7751572898456028,
+          "passed": 0.8043231500519646,
+          "failed": 0.7695723378911932,
+          "spearman_with_score": -0.07039342191675951,
+          "spearman_with_prompt_tokens": 0.35799256766681936
+        },
+        "continuation": {
+          "all": 0.5536570676735469,
+          "passed": 0.5697839823034074,
+          "failed": 0.5505689350848503,
+          "spearman_with_score": 0.1347620256271658,
+          "spearman_with_prompt_tokens": -0.8024813693667366
+        },
+        "entropy": {
+          "all": 3.159046824489321,
+          "passed": 3.077308495839437,
+          "failed": 3.174698844869086,
+          "spearman_with_score": -0.16613263077059132,
+          "spearman_with_prompt_tokens": 0.8498581849051519
+        }
+      },
+      {
+        "layer": 3,
+        "bos": {
+          "all": 0.055903023940378,
+          "passed": 0.07072602543565962,
+          "failed": 0.053064576845536844,
+          "spearman_with_score": 0.28597111244983614,
+          "spearman_with_prompt_tokens": -0.8354421458996355
+        },
+        "prompt": {
+          "all": 0.26513797310846193,
+          "passed": 0.24885744518703884,
+          "failed": 0.2682555210083089,
+          "spearman_with_score": -0.13510827954707114,
+          "spearman_with_prompt_tokens": 0.8088464462546138
+        },
+        "prompt_excluding_bos": {
+          "all": 0.29259048455527853,
+          "passed": 0.28218801816304523,
+          "failed": 0.2945824462048551,
+          "spearman_with_score": -0.04553239046755473,
+          "spearman_with_prompt_tokens": 0.696683469743914
+        },
+        "prompt_lift": {
+          "all": 0.576892231724092,
+          "passed": 0.6391249828868442,
+          "failed": 0.5649753219269692,
+          "spearman_with_score": 0.21079938643838267,
+          "spearman_with_prompt_tokens": -0.4982650999472252
+        },
+        "continuation": {
+          "all": 0.678959001920053,
+          "passed": 0.6804165244102478,
+          "failed": 0.678679901868739,
+          "spearman_with_score": -0.0019390219514700113,
+          "spearman_with_prompt_tokens": -0.5996934603010727
+        },
+        "entropy": {
+          "all": 2.8484993406704495,
+          "passed": 2.778004593319363,
+          "failed": 2.8619983348440616,
+          "spearman_with_score": -0.26197571580039475,
+          "spearman_with_prompt_tokens": 0.8632420492802017
+        }
+      },
+      {
+        "layer": 4,
+        "bos": {
+          "all": 0.046727753626847904,
+          "passed": 0.06132742203772068,
+          "failed": 0.043932072441787165,
+          "spearman_with_score": 0.27423310456504446,
+          "spearman_with_prompt_tokens": -0.7328783934522748
+        },
+        "prompt": {
+          "all": 0.1845917118979352,
+          "passed": 0.17207459691498014,
+          "failed": 0.1869886062563734,
+          "spearman_with_score": -0.032374741511151085,
+          "spearman_with_prompt_tokens": 0.48078694287132473
+        },
+        "prompt_excluding_bos": {
+          "all": 0.20609244305108274,
+          "passed": 0.19829535484313965,
+          "failed": 0.20758550249515695,
+          "spearman_with_score": 0.020498232058397264,
+          "spearman_with_prompt_tokens": 0.3247221387447805
+        },
+        "prompt_lift": {
+          "all": 0.366846897240196,
+          "passed": 0.39008254806200665,
+          "failed": 0.3623975172955939,
+          "spearman_with_score": 0.14095997079347172,
+          "spearman_with_prompt_tokens": -0.38789122612933413
+        },
+        "continuation": {
+          "all": 0.7686805395143372,
+          "passed": 0.7665980060895284,
+          "failed": 0.7690793225105773,
+          "spearman_with_score": -0.08767149252003695,
+          "spearman_with_prompt_tokens": -0.1391371401868926
+        },
+        "entropy": {
+          "all": 2.05163383271013,
+          "passed": 2.030410779847039,
+          "failed": 2.0556978215562536,
+          "spearman_with_score": -0.12278163999844036,
+          "spearman_with_prompt_tokens": 0.5430958847304895
+        }
+      },
+      {
+        "layer": 5,
+        "bos": {
+          "all": 0.0663537315226027,
+          "passed": 0.07524400452772777,
+          "failed": 0.06465133881949364,
+          "spearman_with_score": 0.24068109972621515,
+          "spearman_with_prompt_tokens": -0.7533154511355127
+        },
+        "prompt": {
+          "all": 0.221725044905075,
+          "passed": 0.21036405281888115,
+          "failed": 0.2239005540279632,
+          "spearman_with_score": 0.01613543266758974,
+          "spearman_with_prompt_tokens": 0.5297808319974708
+        },
+        "prompt_excluding_bos": {
+          "all": 0.253678261967642,
+          "passed": 0.24277904960844252,
+          "failed": 0.25576534518536104,
+          "spearman_with_score": 0.03455614120655485,
+          "spearman_with_prompt_tokens": 0.44452320752093283
+        },
+        "prompt_lift": {
+          "all": 0.4884317634361131,
+          "passed": 0.5272696283128526,
+          "failed": 0.48099472548099276,
+          "spearman_with_score": 0.19611822023439543,
+          "spearman_with_prompt_tokens": -0.352797288693471
+        },
+        "continuation": {
+          "all": 0.7119212161217418,
+          "passed": 0.7143919467926025,
+          "failed": 0.7114480974826407,
+          "spearman_with_score": -0.1391940758019544,
+          "spearman_with_prompt_tokens": -0.22036928360461105
+        },
+        "entropy": {
+          "all": 2.10046791604587,
+          "passed": 2.10238614347246,
+          "failed": 2.100100595900353,
+          "spearman_with_score": -0.1952179600426415,
+          "spearman_with_prompt_tokens": 0.6143159342326823
+        }
+      },
+      {
+        "layer": 6,
+        "bos": {
+          "all": 0.15812296526772635,
+          "passed": 0.1901007443666458,
+          "failed": 0.15199956075942261,
+          "spearman_with_score": 0.4395001005358724,
+          "spearman_with_prompt_tokens": -0.540446636512292
+        },
+        "prompt": {
+          "all": 0.3742359895259142,
+          "passed": 0.3431076904137929,
+          "failed": 0.3801967276537672,
+          "spearman_with_score": -0.1135712857289578,
+          "spearman_with_prompt_tokens": 0.7873084022988782
+        },
+        "prompt_excluding_bos": {
+          "all": 0.4644572279815163,
+          "passed": 0.4443950636519326,
+          "failed": 0.46829891902335147,
+          "spearman_with_score": -0.009764360541331129,
+          "spearman_with_prompt_tokens": 0.7129918289052857
+        },
+        "prompt_lift": {
+          "all": 1.036450601049832,
+          "passed": 1.1079583366711934,
+          "failed": 1.022757630398933,
+          "spearman_with_score": 0.0290160784880691,
+          "spearman_with_prompt_tokens": -0.16342764982387237
+        },
+        "continuation": {
+          "all": 0.4676410587770598,
+          "passed": 0.466791570186615,
+          "failed": 0.46780372680501736,
+          "spearman_with_score": -0.11114750828962029,
+          "spearman_with_prompt_tokens": -0.5732009781190976
+        },
+        "entropy": {
+          "all": 2.5459332125527516,
+          "passed": 2.49604860941569,
+          "failed": 2.5554855833662318,
+          "spearman_with_score": -0.10626532801895473,
+          "spearman_with_prompt_tokens": 0.6240871874010991
+        }
+      }
+    ]
+  },
+  "per_sample": [
+    {
+      "id": "d01",
+      "prompt_tokens": 17,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.037033747881650925,
+          "prompt": 0.2531861960887909,
+          "continuation": 0.7097800374031067,
+          "prompt_excluding_bos": 0.26881659030914307,
+          "prompt_lift": 0.5168861150741577,
+          "entropy": 2.520779609680176
+        },
+        {
+          "bos": 0.11299878358840942,
+          "prompt": 0.3502436578273773,
+          "continuation": 0.5367575883865356,
+          "prompt_excluding_bos": 0.4012608230113983,
+          "prompt_lift": 0.7971011996269226,
+          "entropy": 3.314284563064575
+        },
+        {
+          "bos": 0.04494781419634819,
+          "prompt": 0.2868482768535614,
+          "continuation": 0.6682038307189941,
+          "prompt_excluding_bos": 0.30884209275245667,
+          "prompt_lift": 0.5887307524681091,
+          "entropy": 2.9641542434692383
+        },
+        {
+          "bos": 0.041622694581747055,
+          "prompt": 0.18067018687725067,
+          "continuation": 0.7777071595191956,
+          "prompt_excluding_bos": 0.19971859455108643,
+          "prompt_lift": 0.3342796564102173,
+          "entropy": 2.2007124423980713
+        },
+        {
+          "bos": 0.04738472402095795,
+          "prompt": 0.23100705444812775,
+          "continuation": 0.7216083407402039,
+          "prompt_excluding_bos": 0.2528563439846039,
+          "prompt_lift": 0.4724908769130707,
+          "entropy": 2.227703809738159
+        },
+        {
+          "bos": 0.16022132337093353,
+          "prompt": 0.4465073049068451,
+          "continuation": 0.39327141642570496,
+          "prompt_excluding_bos": 0.5488603711128235,
+          "prompt_lift": 1.1886523962020874,
+          "entropy": 2.7777140140533447
+        }
+      ],
+      "score": 9,
+      "passed": true,
+      "by_reviewer": {
+        "A": 4,
+        "B": 5
+      }
+    },
+    {
+      "id": "d02",
+      "prompt_tokens": 8,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.056431833654642105,
+          "prompt": 0.16973046958446503,
+          "continuation": 0.7738377451896667,
+          "prompt_excluding_bos": 0.1899988055229187,
+          "prompt_lift": 0.5011076927185059,
+          "entropy": 2.2928991317749023
+        },
+        {
+          "bos": 0.13662438094615936,
+          "prompt": 0.21790021657943726,
+          "continuation": 0.6454753875732422,
+          "prompt_excluding_bos": 0.26568344235420227,
+          "prompt_lift": 0.7333071231842041,
+          "entropy": 3.0270442962646484
+        },
+        {
+          "bos": 0.07102490216493607,
+          "prompt": 0.20560945570468903,
+          "continuation": 0.7233656048774719,
+          "prompt_excluding_bos": 0.2369411587715149,
+          "prompt_lift": 0.6259624361991882,
+          "entropy": 2.7696914672851562
+        },
+        {
+          "bos": 0.05024637654423714,
+          "prompt": 0.15040555596351624,
+          "continuation": 0.7993481159210205,
+          "prompt_excluding_bos": 0.17173480987548828,
+          "prompt_lift": 0.3728758990764618,
+          "entropy": 1.9530681371688843
+        },
+        {
+          "bos": 0.07719046622514725,
+          "prompt": 0.13608787953853607,
+          "continuation": 0.7867217063903809,
+          "prompt_excluding_bos": 0.1607445329427719,
+          "prompt_lift": 0.393489807844162,
+          "entropy": 2.068577766418457
+        },
+        {
+          "bos": 0.17856819927692413,
+          "prompt": 0.25352463126182556,
+          "continuation": 0.5679071545600891,
+          "prompt_excluding_bos": 0.3282290995121002,
+          "prompt_lift": 1.0099713802337646,
+          "entropy": 2.617159128189087
+        }
+      ],
+      "score": 9,
+      "passed": true,
+      "by_reviewer": {
+        "A": 5,
+        "B": 4
+      }
+    },
+    {
+      "id": "d03",
+      "prompt_tokens": 11,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.048938602209091187,
+          "prompt": 0.20869052410125732,
+          "continuation": 0.7423709034919739,
+          "prompt_excluding_bos": 0.22758452594280243,
+          "prompt_lift": 0.5318565964698792,
+          "entropy": 2.3825814723968506
+        },
+        {
+          "bos": 0.13319553434848785,
+          "prompt": 0.25322791934013367,
+          "continuation": 0.6135764718055725,
+          "prompt_excluding_bos": 0.3046422004699707,
+          "prompt_lift": 0.7218930125236511,
+          "entropy": 3.1219208240509033
+        },
+        {
+          "bos": 0.06166552007198334,
+          "prompt": 0.2182430624961853,
+          "continuation": 0.7200914025306702,
+          "prompt_excluding_bos": 0.24726295471191406,
+          "prompt_lift": 0.5502467751502991,
+          "entropy": 2.827850341796875
+        },
+        {
+          "bos": 0.05010872706770897,
+          "prompt": 0.1648237556219101,
+          "continuation": 0.7850674986839294,
+          "prompt_excluding_bos": 0.1856972724199295,
+          "prompt_lift": 0.36736759543418884,
+          "entropy": 1.9620386362075806
+        },
+        {
+          "bos": 0.09002093225717545,
+          "prompt": 0.19878248870372772,
+          "continuation": 0.7111966013908386,
+          "prompt_excluding_bos": 0.23490594327449799,
+          "prompt_lift": 0.5040135979652405,
+          "entropy": 2.0699098110198975
+        },
+        {
+          "bos": 0.1782667189836502,
+          "prompt": 0.27048254013061523,
+          "continuation": 0.551250696182251,
+          "prompt_excluding_bos": 0.3452872931957245,
+          "prompt_lift": 0.8639066219329834,
+          "entropy": 2.5711138248443604
+        }
+      ],
+      "score": 8,
+      "passed": false,
+      "by_reviewer": {
+        "A": 4,
+        "B": 4
+      }
+    },
+    {
+      "id": "d04",
+      "prompt_tokens": 9,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04795747995376587,
+          "prompt": 0.1834235042333603,
+          "continuation": 0.7686190605163574,
+          "prompt_excluding_bos": 0.20186060667037964,
+          "prompt_lift": 0.505519688129425,
+          "entropy": 2.3442108631134033
+        },
+        {
+          "bos": 0.13591744005680084,
+          "prompt": 0.23783405125141144,
+          "continuation": 0.6262485384941101,
+          "prompt_excluding_bos": 0.2876643240451813,
+          "prompt_lift": 0.7467830777168274,
+          "entropy": 3.060955762863159
+        },
+        {
+          "bos": 0.06632782518863678,
+          "prompt": 0.2071656733751297,
+          "continuation": 0.7265064716339111,
+          "prompt_excluding_bos": 0.23815356194972992,
+          "prompt_lift": 0.5834186673164368,
+          "entropy": 2.8110263347625732
+        },
+        {
+          "bos": 0.06104014813899994,
+          "prompt": 0.14975889027118683,
+          "continuation": 0.7892009615898132,
+          "prompt_excluding_bos": 0.17620722949504852,
+          "prompt_lift": 0.3635728657245636,
+          "entropy": 1.9479550123214722
+        },
+        {
+          "bos": 0.08253319561481476,
+          "prompt": 0.17388491332530975,
+          "continuation": 0.7435819506645203,
+          "prompt_excluding_bos": 0.20422327518463135,
+          "prompt_lift": 0.44748738408088684,
+          "entropy": 1.996950626373291
+        },
+        {
+          "bos": 0.13178765773773193,
+          "prompt": 0.33247271180152893,
+          "continuation": 0.5357396602630615,
+          "prompt_excluding_bos": 0.40777817368507385,
+          "prompt_lift": 1.1689125299453735,
+          "entropy": 2.558687448501587
+        }
+      ],
+      "score": 2,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "d05",
+      "prompt_tokens": 14,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04209123179316521,
+          "prompt": 0.2398754358291626,
+          "continuation": 0.7180333137512207,
+          "prompt_excluding_bos": 0.2569994032382965,
+          "prompt_lift": 0.5451272130012512,
+          "entropy": 2.5075557231903076
+        },
+        {
+          "bos": 0.11218500882387161,
+          "prompt": 0.323064923286438,
+          "continuation": 0.5647500157356262,
+          "prompt_excluding_bos": 0.3705657720565796,
+          "prompt_lift": 0.7887253165245056,
+          "entropy": 3.2379837036132812
+        },
+        {
+          "bos": 0.049032632261514664,
+          "prompt": 0.28768080472946167,
+          "continuation": 0.663286566734314,
+          "prompt_excluding_bos": 0.3135952055454254,
+          "prompt_lift": 0.6256980299949646,
+          "entropy": 2.8795366287231445
+        },
+        {
+          "bos": 0.03387162461876869,
+          "prompt": 0.19185806810855865,
+          "continuation": 0.7742702960968018,
+          "prompt_excluding_bos": 0.2091352343559265,
+          "prompt_lift": 0.3746565580368042,
+          "entropy": 2.106086492538452
+        },
+        {
+          "bos": 0.05743570625782013,
+          "prompt": 0.2078055590391159,
+          "continuation": 0.7347586750984192,
+          "prompt_excluding_bos": 0.23418593406677246,
+          "prompt_lift": 0.464618057012558,
+          "entropy": 2.144277811050415
+        },
+        {
+          "bos": 0.14908280968666077,
+          "prompt": 0.39745280146598816,
+          "continuation": 0.45346441864967346,
+          "prompt_excluding_bos": 0.487286239862442,
+          "prompt_lift": 1.1486560106277466,
+          "entropy": 2.7649343013763428
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "d06",
+      "prompt_tokens": 14,
+      "continuation_tokens": 37,
+      "layers": [
+        {
+          "bos": 0.041842106729745865,
+          "prompt": 0.28844019770622253,
+          "continuation": 0.6697177290916443,
+          "prompt_excluding_bos": 0.3076954483985901,
+          "prompt_lift": 0.5846790671348572,
+          "entropy": 2.398402452468872
+        },
+        {
+          "bos": 0.1242479756474495,
+          "prompt": 0.3741961717605591,
+          "continuation": 0.501555860042572,
+          "prompt_excluding_bos": 0.4349084198474884,
+          "prompt_lift": 0.8403019309043884,
+          "entropy": 3.109279155731201
+        },
+        {
+          "bos": 0.04861339181661606,
+          "prompt": 0.3142011761665344,
+          "continuation": 0.6371853947639465,
+          "prompt_excluding_bos": 0.3395371437072754,
+          "prompt_lift": 0.6145990490913391,
+          "entropy": 2.8890726566314697
+        },
+        {
+          "bos": 0.04655562341213226,
+          "prompt": 0.22170120477676392,
+          "continuation": 0.7317432165145874,
+          "prompt_excluding_bos": 0.24617540836334229,
+          "prompt_lift": 0.40096211433410645,
+          "entropy": 2.1341590881347656
+        },
+        {
+          "bos": 0.07964632660150528,
+          "prompt": 0.22377228736877441,
+          "continuation": 0.6965814232826233,
+          "prompt_excluding_bos": 0.2633642256259918,
+          "prompt_lift": 0.47367334365844727,
+          "entropy": 2.0865225791931152
+        },
+        {
+          "bos": 0.1706269532442093,
+          "prompt": 0.36609864234924316,
+          "continuation": 0.46327435970306396,
+          "prompt_excluding_bos": 0.4633641242980957,
+          "prompt_lift": 0.9421669244766235,
+          "entropy": 2.6260159015655518
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "d07",
+      "prompt_tokens": 10,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.049316346645355225,
+          "prompt": 0.20972245931625366,
+          "continuation": 0.7409611344337463,
+          "prompt_excluding_bos": 0.22930759191513062,
+          "prompt_lift": 0.5519097447395325,
+          "entropy": 2.350926160812378
+        },
+        {
+          "bos": 0.13178983330726624,
+          "prompt": 0.28547659516334534,
+          "continuation": 0.5827335715293884,
+          "prompt_excluding_bos": 0.3386431038379669,
+          "prompt_lift": 0.8759477138519287,
+          "entropy": 3.112952947616577
+        },
+        {
+          "bos": 0.0623587965965271,
+          "prompt": 0.2288839966058731,
+          "continuation": 0.708757221698761,
+          "prompt_excluding_bos": 0.2555558383464813,
+          "prompt_lift": 0.6006925106048584,
+          "entropy": 2.7899293899536133
+        },
+        {
+          "bos": 0.05050302669405937,
+          "prompt": 0.14938883483409882,
+          "continuation": 0.8001081943511963,
+          "prompt_excluding_bos": 0.17047053575515747,
+          "prompt_lift": 0.34170302748680115,
+          "entropy": 2.0521035194396973
+        },
+        {
+          "bos": 0.06945383548736572,
+          "prompt": 0.20699234306812286,
+          "continuation": 0.7235538363456726,
+          "prompt_excluding_bos": 0.24309873580932617,
+          "prompt_lift": 0.5738317370414734,
+          "entropy": 2.183638334274292
+        },
+        {
+          "bos": 0.22797709703445435,
+          "prompt": 0.3479346036911011,
+          "continuation": 0.4240882396697998,
+          "prompt_excluding_bos": 0.489700049161911,
+          "prompt_lift": 1.4042173624038696,
+          "entropy": 2.328491449356079
+        }
+      ],
+      "score": 10,
+      "passed": true,
+      "by_reviewer": {
+        "A": 5,
+        "B": 5
+      }
+    },
+    {
+      "id": "d08",
+      "prompt_tokens": 13,
+      "continuation_tokens": 32,
+      "layers": [
+        {
+          "bos": 0.04931752383708954,
+          "prompt": 0.2803956866264343,
+          "continuation": 0.6702867746353149,
+          "prompt_excluding_bos": 0.3048672378063202,
+          "prompt_lift": 0.5374491214752197,
+          "entropy": 2.223979949951172
+        },
+        {
+          "bos": 0.13728487491607666,
+          "prompt": 0.3815891742706299,
+          "continuation": 0.48112595081329346,
+          "prompt_excluding_bos": 0.4490460157394409,
+          "prompt_lift": 0.8472480177879333,
+          "entropy": 3.013925313949585
+        },
+        {
+          "bos": 0.06607115268707275,
+          "prompt": 0.33384230732917786,
+          "continuation": 0.6000865697860718,
+          "prompt_excluding_bos": 0.36578500270843506,
+          "prompt_lift": 0.6519812941551208,
+          "entropy": 2.754425048828125
+        },
+        {
+          "bos": 0.06838592886924744,
+          "prompt": 0.21132567524909973,
+          "continuation": 0.7202883958816528,
+          "prompt_excluding_bos": 0.2452307939529419,
+          "prompt_lift": 0.3829290270805359,
+          "entropy": 2.1581406593322754
+        },
+        {
+          "bos": 0.1048075333237648,
+          "prompt": 0.2759209871292114,
+          "continuation": 0.619271457195282,
+          "prompt_excluding_bos": 0.3383340537548065,
+          "prompt_lift": 0.6143774390220642,
+          "entropy": 2.0091397762298584
+        },
+        {
+          "bos": 0.24392633140087128,
+          "prompt": 0.36464545130729675,
+          "continuation": 0.3914281725883484,
+          "prompt_excluding_bos": 0.5076240301132202,
+          "prompt_lift": 1.0106308460235596,
+          "entropy": 2.1934571266174316
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 3
+      }
+    },
+    {
+      "id": "d09",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04394708201289177,
+          "prompt": 0.21420268714427948,
+          "continuation": 0.7418501377105713,
+          "prompt_excluding_bos": 0.23182666301727295,
+          "prompt_lift": 0.5010736584663391,
+          "entropy": 2.4254677295684814
+        },
+        {
+          "bos": 0.1203160509467125,
+          "prompt": 0.31083738803863525,
+          "continuation": 0.5688465237617493,
+          "prompt_excluding_bos": 0.3606429398059845,
+          "prompt_lift": 0.7963249087333679,
+          "entropy": 3.206679105758667
+        },
+        {
+          "bos": 0.05222141370177269,
+          "prompt": 0.2575218379497528,
+          "continuation": 0.6902567744255066,
+          "prompt_excluding_bos": 0.28167927265167236,
+          "prompt_lift": 0.583965539932251,
+          "entropy": 2.8758013248443604
+        },
+        {
+          "bos": 0.047624241560697556,
+          "prompt": 0.17304645478725433,
+          "continuation": 0.7793292999267578,
+          "prompt_excluding_bos": 0.19196683168411255,
+          "prompt_lift": 0.37543344497680664,
+          "entropy": 2.0995254516601562
+        },
+        {
+          "bos": 0.07887435704469681,
+          "prompt": 0.17172126471996307,
+          "continuation": 0.74940425157547,
+          "prompt_excluding_bos": 0.2066163867712021,
+          "prompt_lift": 0.45241299271583557,
+          "entropy": 2.111948013305664
+        },
+        {
+          "bos": 0.2409861832857132,
+          "prompt": 0.3240891396999359,
+          "continuation": 0.43492475152015686,
+          "prompt_excluding_bos": 0.45370426774024963,
+          "prompt_lift": 1.128592610359192,
+          "entropy": 2.522714853286743
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 3
+      }
+    },
+    {
+      "id": "d10",
+      "prompt_tokens": 10,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.05061718448996544,
+          "prompt": 0.19987303018569946,
+          "continuation": 0.7495098114013672,
+          "prompt_excluding_bos": 0.21902607381343842,
+          "prompt_lift": 0.5211628079414368,
+          "entropy": 2.4444732666015625
+        },
+        {
+          "bos": 0.12914662063121796,
+          "prompt": 0.2615649998188019,
+          "continuation": 0.6092883944511414,
+          "prompt_excluding_bos": 0.3096792995929718,
+          "prompt_lift": 0.7832078337669373,
+          "entropy": 3.1092355251312256
+        },
+        {
+          "bos": 0.04607691243290901,
+          "prompt": 0.21468935906887054,
+          "continuation": 0.739233672618866,
+          "prompt_excluding_bos": 0.233165442943573,
+          "prompt_lift": 0.5317831039428711,
+          "entropy": 2.819777488708496
+        },
+        {
+          "bos": 0.03445696830749512,
+          "prompt": 0.1391528695821762,
+          "continuation": 0.8263900876045227,
+          "prompt_excluding_bos": 0.15363767743110657,
+          "prompt_lift": 0.3064330220222473,
+          "entropy": 1.9976469278335571
+        },
+        {
+          "bos": 0.06624002009630203,
+          "prompt": 0.1127302423119545,
+          "continuation": 0.8210297226905823,
+          "prompt_excluding_bos": 0.13723216950893402,
+          "prompt_lift": 0.2512054741382599,
+          "entropy": 1.9947518110275269
+        },
+        {
+          "bos": 0.14265663921833038,
+          "prompt": 0.2212022989988327,
+          "continuation": 0.6361410617828369,
+          "prompt_excluding_bos": 0.2946634590625763,
+          "prompt_lift": 0.7317250370979309,
+          "entropy": 2.5512239933013916
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "d11",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.042393412441015244,
+          "prompt": 0.22620730102062225,
+          "continuation": 0.7313992977142334,
+          "prompt_excluding_bos": 0.24321460723876953,
+          "prompt_lift": 0.5285165905952454,
+          "entropy": 2.4111599922180176
+        },
+        {
+          "bos": 0.12052545696496964,
+          "prompt": 0.30821987986564636,
+          "continuation": 0.5712546706199646,
+          "prompt_excluding_bos": 0.3569910526275635,
+          "prompt_lift": 0.798189103603363,
+          "entropy": 3.167515993118286
+        },
+        {
+          "bos": 0.04306432604789734,
+          "prompt": 0.24893426895141602,
+          "continuation": 0.708001434803009,
+          "prompt_excluding_bos": 0.2678864896297455,
+          "prompt_lift": 0.5534552335739136,
+          "entropy": 2.8779289722442627
+        },
+        {
+          "bos": 0.036835383623838425,
+          "prompt": 0.1639884114265442,
+          "continuation": 0.7991762161254883,
+          "prompt_excluding_bos": 0.17688727378845215,
+          "prompt_lift": 0.3178877532482147,
+          "entropy": 2.036099433898926
+        },
+        {
+          "bos": 0.06085248664021492,
+          "prompt": 0.171230748295784,
+          "continuation": 0.7679166793823242,
+          "prompt_excluding_bos": 0.19985397160053253,
+          "prompt_lift": 0.39480337500572205,
+          "entropy": 2.1773345470428467
+        },
+        {
+          "bos": 0.15854237973690033,
+          "prompt": 0.31742432713508606,
+          "continuation": 0.5240333080291748,
+          "prompt_excluding_bos": 0.40463659167289734,
+          "prompt_lift": 1.0035032033920288,
+          "entropy": 2.519310235977173
+        }
+      ],
+      "score": 3,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 2
+      }
+    },
+    {
+      "id": "d12",
+      "prompt_tokens": 11,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.045363396406173706,
+          "prompt": 0.21102303266525269,
+          "continuation": 0.7436135411262512,
+          "prompt_excluding_bos": 0.2299373745918274,
+          "prompt_lift": 0.5302367806434631,
+          "entropy": 2.383213996887207
+        },
+        {
+          "bos": 0.11549142003059387,
+          "prompt": 0.3038332760334015,
+          "continuation": 0.5806752443313599,
+          "prompt_excluding_bos": 0.3521903455257416,
+          "prompt_lift": 0.8601182103157043,
+          "entropy": 3.173969030380249
+        },
+        {
+          "bos": 0.05098607763648033,
+          "prompt": 0.2560439705848694,
+          "continuation": 0.6929699778556824,
+          "prompt_excluding_bos": 0.2789437472820282,
+          "prompt_lift": 0.6414845585823059,
+          "entropy": 2.8701703548431396
+        },
+        {
+          "bos": 0.03854309767484665,
+          "prompt": 0.16199348866939545,
+          "continuation": 0.7994634509086609,
+          "prompt_excluding_bos": 0.18065375089645386,
+          "prompt_lift": 0.3598012924194336,
+          "entropy": 2.1109659671783447
+        },
+        {
+          "bos": 0.07128866761922836,
+          "prompt": 0.17989815771579742,
+          "continuation": 0.7488131523132324,
+          "prompt_excluding_bos": 0.2152392417192459,
+          "prompt_lift": 0.5321498513221741,
+          "entropy": 2.11946439743042
+        },
+        {
+          "bos": 0.1742197722196579,
+          "prompt": 0.3410476744174957,
+          "continuation": 0.48473262786865234,
+          "prompt_excluding_bos": 0.44111958146095276,
+          "prompt_lift": 1.1648904085159302,
+          "entropy": 2.4835641384124756
+        }
+      ],
+      "score": 1,
+      "passed": false,
+      "by_reviewer": {
+        "A": 0,
+        "B": 1
+      }
+    },
+    {
+      "id": "d13",
+      "prompt_tokens": 18,
+      "continuation_tokens": 34,
+      "layers": [
+        {
+          "bos": 0.04001937434077263,
+          "prompt": 0.2937433123588562,
+          "continuation": 0.6662373542785645,
+          "prompt_excluding_bos": 0.3121139407157898,
+          "prompt_lift": 0.5138547420501709,
+          "entropy": 2.4881856441497803
+        },
+        {
+          "bos": 0.11304916441440582,
+          "prompt": 0.4056657552719116,
+          "continuation": 0.48128509521484375,
+          "prompt_excluding_bos": 0.4602903425693512,
+          "prompt_lift": 0.7752661108970642,
+          "entropy": 3.1779472827911377
+        },
+        {
+          "bos": 0.044557541608810425,
+          "prompt": 0.32574817538261414,
+          "continuation": 0.6296942234039307,
+          "prompt_excluding_bos": 0.35079431533813477,
+          "prompt_lift": 0.5577532649040222,
+          "entropy": 2.8819985389709473
+        },
+        {
+          "bos": 0.04485680162906647,
+          "prompt": 0.22332331538200378,
+          "continuation": 0.7318199276924133,
+          "prompt_excluding_bos": 0.2483168989419937,
+          "prompt_lift": 0.3605425953865051,
+          "entropy": 1.965532660484314
+        },
+        {
+          "bos": 0.04126248136162758,
+          "prompt": 0.2201029658317566,
+          "continuation": 0.7386345863342285,
+          "prompt_excluding_bos": 0.24684998393058777,
+          "prompt_lift": 0.34535470604896545,
+          "entropy": 1.9996436834335327
+        },
+        {
+          "bos": 0.08925881236791611,
+          "prompt": 0.3590283989906311,
+          "continuation": 0.5517128109931946,
+          "prompt_excluding_bos": 0.41847866773605347,
+          "prompt_lift": 0.6688795685768127,
+          "entropy": 2.5400075912475586
+        }
+      ],
+      "score": 3,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 2
+      }
+    },
+    {
+      "id": "d14",
+      "prompt_tokens": 16,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04235033690929413,
+          "prompt": 0.23369772732257843,
+          "continuation": 0.7239518761634827,
+          "prompt_excluding_bos": 0.25096312165260315,
+          "prompt_lift": 0.49291834235191345,
+          "entropy": 2.5208981037139893
+        },
+        {
+          "bos": 0.10906188935041428,
+          "prompt": 0.3299107849597931,
+          "continuation": 0.5610273480415344,
+          "prompt_excluding_bos": 0.3773832321166992,
+          "prompt_lift": 0.7518541216850281,
+          "entropy": 3.267756700515747
+        },
+        {
+          "bos": 0.044732753187417984,
+          "prompt": 0.2608402967453003,
+          "continuation": 0.6944270133972168,
+          "prompt_excluding_bos": 0.2837468385696411,
+          "prompt_lift": 0.5317758917808533,
+          "entropy": 2.904109001159668
+        },
+        {
+          "bos": 0.04614250734448433,
+          "prompt": 0.1784002184867859,
+          "continuation": 0.7754572033882141,
+          "prompt_excluding_bos": 0.1978878378868103,
+          "prompt_lift": 0.3307373523712158,
+          "entropy": 2.080258369445801
+        },
+        {
+          "bos": 0.04198954999446869,
+          "prompt": 0.22945933043956757,
+          "continuation": 0.7285511493682861,
+          "prompt_excluding_bos": 0.2542017996311188,
+          "prompt_lift": 0.4760190546512604,
+          "entropy": 2.142277479171753
+        },
+        {
+          "bos": 0.12225986272096634,
+          "prompt": 0.43815112113952637,
+          "continuation": 0.4395890235900879,
+          "prompt_excluding_bos": 0.5199365019798279,
+          "prompt_lift": 1.144671082496643,
+          "entropy": 2.70965838432312
+        }
+      ],
+      "score": 2,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "d15",
+      "prompt_tokens": 18,
+      "continuation_tokens": 43,
+      "layers": [
+        {
+          "bos": 0.042374249547719955,
+          "prompt": 0.2828882038593292,
+          "continuation": 0.6747375130653381,
+          "prompt_excluding_bos": 0.3015766143798828,
+          "prompt_lift": 0.5429638028144836,
+          "entropy": 2.610679864883423
+        },
+        {
+          "bos": 0.11733151227235794,
+          "prompt": 0.3806098699569702,
+          "continuation": 0.5020586252212524,
+          "prompt_excluding_bos": 0.4366910755634308,
+          "prompt_lift": 0.8072457313537598,
+          "entropy": 3.2467381954193115
+        },
+        {
+          "bos": 0.04275762662291527,
+          "prompt": 0.29709699749946594,
+          "continuation": 0.6601453423500061,
+          "prompt_excluding_bos": 0.31991100311279297,
+          "prompt_lift": 0.545973539352417,
+          "entropy": 2.9407799243927
+        },
+        {
+          "bos": 0.03739645704627037,
+          "prompt": 0.19361631572246552,
+          "continuation": 0.768987238407135,
+          "prompt_excluding_bos": 0.2099790722131729,
+          "prompt_lift": 0.31991294026374817,
+          "entropy": 2.1136231422424316
+        },
+        {
+          "bos": 0.052444130182266235,
+          "prompt": 0.22770631313323975,
+          "continuation": 0.7198495864868164,
+          "prompt_excluding_bos": 0.2537533640861511,
+          "prompt_lift": 0.4065668284893036,
+          "entropy": 2.2261528968811035
+        },
+        {
+          "bos": 0.12835735082626343,
+          "prompt": 0.4264659881591797,
+          "continuation": 0.4451766312122345,
+          "prompt_excluding_bos": 0.5079955458641052,
+          "prompt_lift": 0.991763710975647,
+          "entropy": 2.749542713165283
+        }
+      ],
+      "score": 2,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "d16",
+      "prompt_tokens": 14,
+      "continuation_tokens": 43,
+      "layers": [
+        {
+          "bos": 0.05011468008160591,
+          "prompt": 0.24117742478847504,
+          "continuation": 0.708707869052887,
+          "prompt_excluding_bos": 0.26265814900398254,
+          "prompt_lift": 0.5288293361663818,
+          "entropy": 2.461496353149414
+        },
+        {
+          "bos": 0.12922433018684387,
+          "prompt": 0.35645410418510437,
+          "continuation": 0.514321506023407,
+          "prompt_excluding_bos": 0.4128541350364685,
+          "prompt_lift": 0.8648136258125305,
+          "entropy": 3.143732786178589
+        },
+        {
+          "bos": 0.04773614555597305,
+          "prompt": 0.26696479320526123,
+          "continuation": 0.6852990388870239,
+          "prompt_excluding_bos": 0.28930094838142395,
+          "prompt_lift": 0.5434415340423584,
+          "entropy": 2.874011278152466
+        },
+        {
+          "bos": 0.027689149603247643,
+          "prompt": 0.1549009382724762,
+          "continuation": 0.8174099326133728,
+          "prompt_excluding_bos": 0.16683430969715118,
+          "prompt_lift": 0.27656853199005127,
+          "entropy": 1.9984174966812134
+        },
+        {
+          "bos": 0.04099707305431366,
+          "prompt": 0.2023993581533432,
+          "continuation": 0.756603479385376,
+          "prompt_excluding_bos": 0.22080440819263458,
+          "prompt_lift": 0.4072408080101013,
+          "entropy": 2.138631582260132
+        },
+        {
+          "bos": 0.1320405751466751,
+          "prompt": 0.38010939955711365,
+          "continuation": 0.4878500699996948,
+          "prompt_excluding_bos": 0.4603211283683777,
+          "prompt_lift": 0.9897363185882568,
+          "entropy": 2.5696444511413574
+        }
+      ],
+      "score": 8,
+      "passed": true,
+      "by_reviewer": {
+        "A": 3,
+        "B": 5
+      }
+    },
+    {
+      "id": "d17",
+      "prompt_tokens": 18,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03631613776087761,
+          "prompt": 0.25759565830230713,
+          "continuation": 0.7060882449150085,
+          "prompt_excluding_bos": 0.2730555236339569,
+          "prompt_lift": 0.5140318274497986,
+          "entropy": 2.538757562637329
+        },
+        {
+          "bos": 0.10685906559228897,
+          "prompt": 0.3540174067020416,
+          "continuation": 0.5391234755516052,
+          "prompt_excluding_bos": 0.4021080434322357,
+          "prompt_lift": 0.7672401070594788,
+          "entropy": 3.2862226963043213
+        },
+        {
+          "bos": 0.03992237523198128,
+          "prompt": 0.28607699275016785,
+          "continuation": 0.6740006804466248,
+          "prompt_excluding_bos": 0.3070838153362274,
+          "prompt_lift": 0.5505620837211609,
+          "entropy": 2.908625602722168
+        },
+        {
+          "bos": 0.036405835300683975,
+          "prompt": 0.19977454841136932,
+          "continuation": 0.763819694519043,
+          "prompt_excluding_bos": 0.21956078708171844,
+          "prompt_lift": 0.3466756045818329,
+          "entropy": 1.9635295867919922
+        },
+        {
+          "bos": 0.05672981217503548,
+          "prompt": 0.23456455767154694,
+          "continuation": 0.7087056040763855,
+          "prompt_excluding_bos": 0.2677652835845947,
+          "prompt_lift": 0.45238545536994934,
+          "entropy": 2.129591703414917
+        },
+        {
+          "bos": 0.1662304699420929,
+          "prompt": 0.41683924198150635,
+          "continuation": 0.41693028807640076,
+          "prompt_excluding_bos": 0.5252813100814819,
+          "prompt_lift": 1.0474578142166138,
+          "entropy": 2.553241491317749
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 3
+      }
+    },
+    {
+      "id": "d18",
+      "prompt_tokens": 16,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03958158567547798,
+          "prompt": 0.2387744039297104,
+          "continuation": 0.7216439843177795,
+          "prompt_excluding_bos": 0.2555175721645355,
+          "prompt_lift": 0.5011014342308044,
+          "entropy": 2.560152769088745
+        },
+        {
+          "bos": 0.11801657825708389,
+          "prompt": 0.3380577862262726,
+          "continuation": 0.5439256429672241,
+          "prompt_excluding_bos": 0.38785210251808167,
+          "prompt_lift": 0.7962883114814758,
+          "entropy": 3.235825538635254
+        },
+        {
+          "bos": 0.039356425404548645,
+          "prompt": 0.25029098987579346,
+          "continuation": 0.7103524804115295,
+          "prompt_excluding_bos": 0.2689432203769684,
+          "prompt_lift": 0.5050980448722839,
+          "entropy": 2.9101574420928955
+        },
+        {
+          "bos": 0.02901853807270527,
+          "prompt": 0.14432992041110992,
+          "continuation": 0.8266515731811523,
+          "prompt_excluding_bos": 0.1572776585817337,
+          "prompt_lift": 0.2623113691806793,
+          "entropy": 1.9845126867294312
+        },
+        {
+          "bos": 0.04315038025379181,
+          "prompt": 0.1702653020620346,
+          "continuation": 0.7865843176841736,
+          "prompt_excluding_bos": 0.19117020070552826,
+          "prompt_lift": 0.340270072221756,
+          "entropy": 2.076888084411621
+        },
+        {
+          "bos": 0.09440910816192627,
+          "prompt": 0.3792516887187958,
+          "continuation": 0.5263392329216003,
+          "prompt_excluding_bos": 0.4370691478252411,
+          "prompt_lift": 0.9512255787849426,
+          "entropy": 2.690156936645508
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "d19",
+      "prompt_tokens": 11,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04899964854121208,
+          "prompt": 0.2197922021150589,
+          "continuation": 0.7312081456184387,
+          "prompt_excluding_bos": 0.23880934715270996,
+          "prompt_lift": 0.5603446364402771,
+          "entropy": 2.4731805324554443
+        },
+        {
+          "bos": 0.13118185102939606,
+          "prompt": 0.2689666152000427,
+          "continuation": 0.5998515486717224,
+          "prompt_excluding_bos": 0.32007113099098206,
+          "prompt_lift": 0.7481077313423157,
+          "entropy": 3.097245931625366
+        },
+        {
+          "bos": 0.05595831945538521,
+          "prompt": 0.23765933513641357,
+          "continuation": 0.7063823342323303,
+          "prompt_excluding_bos": 0.26460495591163635,
+          "prompt_lift": 0.5959409475326538,
+          "entropy": 2.789976119995117
+        },
+        {
+          "bos": 0.04629404470324516,
+          "prompt": 0.14741770923137665,
+          "continuation": 0.8062882423400879,
+          "prompt_excluding_bos": 0.16777049005031586,
+          "prompt_lift": 0.3273584842681885,
+          "entropy": 1.965997338294983
+        },
+        {
+          "bos": 0.06424900889396667,
+          "prompt": 0.19158373773097992,
+          "continuation": 0.7441673278808594,
+          "prompt_excluding_bos": 0.2155200093984604,
+          "prompt_lift": 0.5058506727218628,
+          "entropy": 2.0539052486419678
+        },
+        {
+          "bos": 0.13838712871074677,
+          "prompt": 0.3470112979412079,
+          "continuation": 0.5146015882492065,
+          "prompt_excluding_bos": 0.41881608963012695,
+          "prompt_lift": 1.0766762495040894,
+          "entropy": 2.5235989093780518
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "d20",
+      "prompt_tokens": 7,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.054471757262945175,
+          "prompt": 0.17682868242263794,
+          "continuation": 0.768699586391449,
+          "prompt_excluding_bos": 0.19640342891216278,
+          "prompt_lift": 0.5661587715148926,
+          "entropy": 2.3495705127716064
+        },
+        {
+          "bos": 0.15074323117733002,
+          "prompt": 0.19878661632537842,
+          "continuation": 0.6504701972007751,
+          "prompt_excluding_bos": 0.25293150544166565,
+          "prompt_lift": 0.7328595519065857,
+          "entropy": 2.9677717685699463
+        },
+        {
+          "bos": 0.07293420284986496,
+          "prompt": 0.19529296457767487,
+          "continuation": 0.7317728996276855,
+          "prompt_excluding_bos": 0.2314465194940567,
+          "prompt_lift": 0.6238940358161926,
+          "entropy": 2.732189893722534
+        },
+        {
+          "bos": 0.058015864342451096,
+          "prompt": 0.15261785686016083,
+          "continuation": 0.7893662452697754,
+          "prompt_excluding_bos": 0.17640383541584015,
+          "prompt_lift": 0.42374539375305176,
+          "entropy": 1.96941339969635
+        },
+        {
+          "bos": 0.07647823542356491,
+          "prompt": 0.16089016199111938,
+          "continuation": 0.7626315951347351,
+          "prompt_excluding_bos": 0.19406439363956451,
+          "prompt_lift": 0.5069528222084045,
+          "entropy": 1.9045456647872925
+        },
+        {
+          "bos": 0.1823834329843521,
+          "prompt": 0.2569217383861542,
+          "continuation": 0.5606948733329773,
+          "prompt_excluding_bos": 0.3522622585296631,
+          "prompt_lift": 1.1640805006027222,
+          "entropy": 2.4484293460845947
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "d21",
+      "prompt_tokens": 9,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.05038055405020714,
+          "prompt": 0.19923917949199677,
+          "continuation": 0.750380277633667,
+          "prompt_excluding_bos": 0.21945403516292572,
+          "prompt_lift": 0.559070885181427,
+          "entropy": 2.3634848594665527
+        },
+        {
+          "bos": 0.13783875107765198,
+          "prompt": 0.26582688093185425,
+          "continuation": 0.5963343977928162,
+          "prompt_excluding_bos": 0.3196757435798645,
+          "prompt_lift": 0.8437914848327637,
+          "entropy": 3.013490915298462
+        },
+        {
+          "bos": 0.06362883001565933,
+          "prompt": 0.23642182350158691,
+          "continuation": 0.6999494433403015,
+          "prompt_excluding_bos": 0.26816871762275696,
+          "prompt_lift": 0.6746313571929932,
+          "entropy": 2.747201681137085
+        },
+        {
+          "bos": 0.04789825156331062,
+          "prompt": 0.16440929472446442,
+          "continuation": 0.7876924872398376,
+          "prompt_excluding_bos": 0.18399524688720703,
+          "prompt_lift": 0.4273543655872345,
+          "entropy": 1.953823447227478
+        },
+        {
+          "bos": 0.0588812418282032,
+          "prompt": 0.22474609315395355,
+          "continuation": 0.7163726687431335,
+          "prompt_excluding_bos": 0.2520640790462494,
+          "prompt_lift": 0.6883237957954407,
+          "entropy": 2.1651480197906494
+        },
+        {
+          "bos": 0.13952068984508514,
+          "prompt": 0.3245016932487488,
+          "continuation": 0.5359776616096497,
+          "prompt_excluding_bos": 0.40482357144355774,
+          "prompt_lift": 1.2180262804031372,
+          "entropy": 2.4311068058013916
+        }
+      ],
+      "score": 1,
+      "passed": false,
+      "by_reviewer": {
+        "A": 0,
+        "B": 1
+      }
+    },
+    {
+      "id": "d22",
+      "prompt_tokens": 11,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.0467078797519207,
+          "prompt": 0.20598722994327545,
+          "continuation": 0.7473048567771912,
+          "prompt_excluding_bos": 0.22274471819400787,
+          "prompt_lift": 0.5173165202140808,
+          "entropy": 2.4039061069488525
+        },
+        {
+          "bos": 0.1319773942232132,
+          "prompt": 0.2694540321826935,
+          "continuation": 0.5985686182975769,
+          "prompt_excluding_bos": 0.32074207067489624,
+          "prompt_lift": 0.7531051635742188,
+          "entropy": 3.0961978435516357
+        },
+        {
+          "bos": 0.05831529572606087,
+          "prompt": 0.2277103215456009,
+          "continuation": 0.7139744162559509,
+          "prompt_excluding_bos": 0.2545181214809418,
+          "prompt_lift": 0.5727667212486267,
+          "entropy": 2.8191661834716797
+        },
+        {
+          "bos": 0.05823896452784538,
+          "prompt": 0.1748642772436142,
+          "continuation": 0.7668967247009277,
+          "prompt_excluding_bos": 0.20007891952991486,
+          "prompt_lift": 0.402246356010437,
+          "entropy": 2.0477888584136963
+        },
+        {
+          "bos": 0.07249514013528824,
+          "prompt": 0.19125156104564667,
+          "continuation": 0.7362532615661621,
+          "prompt_excluding_bos": 0.2154034972190857,
+          "prompt_lift": 0.47329506278038025,
+          "entropy": 2.0802934169769287
+        },
+        {
+          "bos": 0.16174553334712982,
+          "prompt": 0.33192601799964905,
+          "continuation": 0.5063284635543823,
+          "prompt_excluding_bos": 0.4213624894618988,
+          "prompt_lift": 1.138097882270813,
+          "entropy": 2.4987411499023438
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "d23",
+      "prompt_tokens": 11,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.046054378151893616,
+          "prompt": 0.21163402497768402,
+          "continuation": 0.7423116564750671,
+          "prompt_excluding_bos": 0.22917169332504272,
+          "prompt_lift": 0.5356065034866333,
+          "entropy": 2.463068962097168
+        },
+        {
+          "bos": 0.12316296249628067,
+          "prompt": 0.2484481930732727,
+          "continuation": 0.6283888220787048,
+          "prompt_excluding_bos": 0.293508380651474,
+          "prompt_lift": 0.6899397373199463,
+          "entropy": 3.1142218112945557
+        },
+        {
+          "bos": 0.05907881259918213,
+          "prompt": 0.21577571332454681,
+          "continuation": 0.7251455187797546,
+          "prompt_excluding_bos": 0.24403542280197144,
+          "prompt_lift": 0.5415734648704529,
+          "entropy": 2.821059226989746
+        },
+        {
+          "bos": 0.05930660665035248,
+          "prompt": 0.14101138710975647,
+          "continuation": 0.7996819615364075,
+          "prompt_excluding_bos": 0.16554373502731323,
+          "prompt_lift": 0.31177279353141785,
+          "entropy": 1.962817668914795
+        },
+        {
+          "bos": 0.07691530138254166,
+          "prompt": 0.15413625538349152,
+          "continuation": 0.768948495388031,
+          "prompt_excluding_bos": 0.18448467552661896,
+          "prompt_lift": 0.37051597237586975,
+          "entropy": 2.0395095348358154
+        },
+        {
+          "bos": 0.14419682323932648,
+          "prompt": 0.2720049023628235,
+          "continuation": 0.5837982296943665,
+          "prompt_excluding_bos": 0.33863362669944763,
+          "prompt_lift": 0.8400519490242004,
+          "entropy": 2.7084648609161377
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "d24",
+      "prompt_tokens": 10,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04630456864833832,
+          "prompt": 0.1980755478143692,
+          "continuation": 0.7556199431419373,
+          "prompt_excluding_bos": 0.21610833704471588,
+          "prompt_lift": 0.5212517976760864,
+          "entropy": 2.364875555038452
+        },
+        {
+          "bos": 0.12133152037858963,
+          "prompt": 0.2564164400100708,
+          "continuation": 0.6222519874572754,
+          "prompt_excluding_bos": 0.3046814203262329,
+          "prompt_lift": 0.74421626329422,
+          "entropy": 3.063638687133789
+        },
+        {
+          "bos": 0.05848003551363945,
+          "prompt": 0.2169332057237625,
+          "continuation": 0.7245867252349854,
+          "prompt_excluding_bos": 0.2456926703453064,
+          "prompt_lift": 0.5502263903617859,
+          "entropy": 2.816521406173706
+        },
+        {
+          "bos": 0.0465363971889019,
+          "prompt": 0.14681591093540192,
+          "continuation": 0.8066477179527283,
+          "prompt_excluding_bos": 0.16869355738162994,
+          "prompt_lift": 0.3258001506328583,
+          "entropy": 1.9919748306274414
+        },
+        {
+          "bos": 0.06498740613460541,
+          "prompt": 0.1833088994026184,
+          "continuation": 0.751703679561615,
+          "prompt_excluding_bos": 0.21580559015274048,
+          "prompt_lift": 0.48731496930122375,
+          "entropy": 1.970899224281311
+        },
+        {
+          "bos": 0.13656850159168243,
+          "prompt": 0.3314112722873688,
+          "continuation": 0.5320202708244324,
+          "prompt_excluding_bos": 0.41510209441185,
+          "prompt_lift": 1.1095777750015259,
+          "entropy": 2.5081536769866943
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 3
+      }
+    },
+    {
+      "id": "r01",
+      "prompt_tokens": 3,
+      "continuation_tokens": 25,
+      "layers": [
+        {
+          "bos": 0.11009535193443298,
+          "prompt": 0.14204402267932892,
+          "continuation": 0.7478607296943665,
+          "prompt_excluding_bos": 0.1871461719274521,
+          "prompt_lift": 0.5453239679336548,
+          "entropy": 1.8168243169784546
+        },
+        {
+          "bos": 0.26865726709365845,
+          "prompt": 0.17885568737983704,
+          "continuation": 0.5524870753288269,
+          "prompt_excluding_bos": 0.2776698172092438,
+          "prompt_lift": 0.9027494192123413,
+          "entropy": 2.284964084625244
+        },
+        {
+          "bos": 0.18118219077587128,
+          "prompt": 0.2383582442998886,
+          "continuation": 0.5804595351219177,
+          "prompt_excluding_bos": 0.32037273049354553,
+          "prompt_lift": 1.1050375699996948,
+          "entropy": 2.168396472930908
+        },
+        {
+          "bos": 0.15810374915599823,
+          "prompt": 0.16332603991031647,
+          "continuation": 0.6785701513290405,
+          "prompt_excluding_bos": 0.22705212235450745,
+          "prompt_lift": 0.6489067673683167,
+          "entropy": 1.8355796337127686
+        },
+        {
+          "bos": 0.17338792979717255,
+          "prompt": 0.1805863380432129,
+          "continuation": 0.6460257768630981,
+          "prompt_excluding_bos": 0.24015405774116516,
+          "prompt_lift": 0.7620237469673157,
+          "entropy": 1.750704050064087
+        },
+        {
+          "bos": 0.35192036628723145,
+          "prompt": 0.16382759809494019,
+          "continuation": 0.48425209522247314,
+          "prompt_excluding_bos": 0.2973945140838623,
+          "prompt_lift": 1.0177842378616333,
+          "entropy": 1.8791344165802002
+        }
+      ],
+      "score": 12,
+      "passed": true,
+      "by_reviewer": {
+        "A": 6,
+        "B": 6
+      }
+    },
+    {
+      "id": "r02",
+      "prompt_tokens": 4,
+      "continuation_tokens": 45,
+      "layers": [
+        {
+          "bos": 0.07057370245456696,
+          "prompt": 0.12049552798271179,
+          "continuation": 0.8089308142662048,
+          "prompt_excluding_bos": 0.14061510562896729,
+          "prompt_lift": 0.5052962303161621,
+          "entropy": 2.2638394832611084
+        },
+        {
+          "bos": 0.17479243874549866,
+          "prompt": 0.12678678333759308,
+          "continuation": 0.6984208226203918,
+          "prompt_excluding_bos": 0.17330540716648102,
+          "prompt_lift": 0.6761120557785034,
+          "entropy": 2.7851078510284424
+        },
+        {
+          "bos": 0.10194281488656998,
+          "prompt": 0.13060428202152252,
+          "continuation": 0.7674528956413269,
+          "prompt_excluding_bos": 0.16886669397354126,
+          "prompt_lift": 0.6413584351539612,
+          "entropy": 2.5821290016174316
+        },
+        {
+          "bos": 0.09401602298021317,
+          "prompt": 0.12209504097700119,
+          "continuation": 0.7838888168334961,
+          "prompt_excluding_bos": 0.15698882937431335,
+          "prompt_lift": 0.5229476690292358,
+          "entropy": 1.8467575311660767
+        },
+        {
+          "bos": 0.12537522614002228,
+          "prompt": 0.1127132698893547,
+          "continuation": 0.7619115114212036,
+          "prompt_excluding_bos": 0.15019981563091278,
+          "prompt_lift": 0.5047512054443359,
+          "entropy": 1.847171664237976
+        },
+        {
+          "bos": 0.22365465760231018,
+          "prompt": 0.13331224024295807,
+          "continuation": 0.6430331468582153,
+          "prompt_excluding_bos": 0.19493478536605835,
+          "prompt_lift": 0.88132643699646,
+          "entropy": 2.3874943256378174
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "r03",
+      "prompt_tokens": 5,
+      "continuation_tokens": 39,
+      "layers": [
+        {
+          "bos": 0.06720161437988281,
+          "prompt": 0.15818139910697937,
+          "continuation": 0.7746169567108154,
+          "prompt_excluding_bos": 0.17991401255130768,
+          "prompt_lift": 0.5427054762840271,
+          "entropy": 2.160287857055664
+        },
+        {
+          "bos": 0.20738530158996582,
+          "prompt": 0.1567353457212448,
+          "continuation": 0.6358793377876282,
+          "prompt_excluding_bos": 0.2216552048921585,
+          "prompt_lift": 0.6856721639633179,
+          "entropy": 2.6933071613311768
+        },
+        {
+          "bos": 0.11765216290950775,
+          "prompt": 0.15191689133644104,
+          "continuation": 0.7304309606552124,
+          "prompt_excluding_bos": 0.2001509964466095,
+          "prompt_lift": 0.5781052708625793,
+          "entropy": 2.5130207538604736
+        },
+        {
+          "bos": 0.08424268662929535,
+          "prompt": 0.14623603224754333,
+          "continuation": 0.7695212960243225,
+          "prompt_excluding_bos": 0.17876103520393372,
+          "prompt_lift": 0.46279799938201904,
+          "entropy": 1.9520682096481323
+        },
+        {
+          "bos": 0.0901590958237648,
+          "prompt": 0.15259625017642975,
+          "continuation": 0.7572446465492249,
+          "prompt_excluding_bos": 0.18358956277370453,
+          "prompt_lift": 0.4806874096393585,
+          "entropy": 1.9761019945144653
+        },
+        {
+          "bos": 0.2626116871833801,
+          "prompt": 0.13479264080524445,
+          "continuation": 0.6025958061218262,
+          "prompt_excluding_bos": 0.21790003776550293,
+          "prompt_lift": 0.6814464330673218,
+          "entropy": 2.1738550662994385
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "r04",
+      "prompt_tokens": 6,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.0667133554816246,
+          "prompt": 0.16005852818489075,
+          "continuation": 0.773228108882904,
+          "prompt_excluding_bos": 0.1824076622724533,
+          "prompt_lift": 0.5787228941917419,
+          "entropy": 2.329591751098633
+        },
+        {
+          "bos": 0.1544571816921234,
+          "prompt": 0.170667827129364,
+          "continuation": 0.674875020980835,
+          "prompt_excluding_bos": 0.21712976694107056,
+          "prompt_lift": 0.7000892162322998,
+          "entropy": 2.8940517902374268
+        },
+        {
+          "bos": 0.07247907668352127,
+          "prompt": 0.15677936375141144,
+          "continuation": 0.7707416415214539,
+          "prompt_excluding_bos": 0.18677693605422974,
+          "prompt_lift": 0.542411744594574,
+          "entropy": 2.675659418106079
+        },
+        {
+          "bos": 0.09617312997579575,
+          "prompt": 0.08432067185640335,
+          "continuation": 0.8195061683654785,
+          "prompt_excluding_bos": 0.12206825613975525,
+          "prompt_lift": 0.2709362208843231,
+          "entropy": 1.8238340616226196
+        },
+        {
+          "bos": 0.10009624809026718,
+          "prompt": 0.12493319064378738,
+          "continuation": 0.774970531463623,
+          "prompt_excluding_bos": 0.16485902667045593,
+          "prompt_lift": 0.4400036334991455,
+          "entropy": 1.9648395776748657
+        },
+        {
+          "bos": 0.19870536029338837,
+          "prompt": 0.17569518089294434,
+          "continuation": 0.6255993843078613,
+          "prompt_excluding_bos": 0.24204175174236298,
+          "prompt_lift": 0.8493340611457825,
+          "entropy": 2.4481911659240723
+        }
+      ],
+      "score": 9,
+      "passed": true,
+      "by_reviewer": {
+        "A": 4,
+        "B": 5
+      }
+    },
+    {
+      "id": "f01",
+      "prompt_tokens": 24,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.029508443549275398,
+          "prompt": 0.2630428075790405,
+          "continuation": 0.7074487805366516,
+          "prompt_excluding_bos": 0.27599701285362244,
+          "prompt_lift": 0.4632643163204193,
+          "entropy": 2.5878798961639404
+        },
+        {
+          "bos": 0.09087559580802917,
+          "prompt": 0.4114095866680145,
+          "continuation": 0.4977147877216339,
+          "prompt_excluding_bos": 0.45267677307128906,
+          "prompt_lift": 0.7905834317207336,
+          "entropy": 3.49550724029541
+        },
+        {
+          "bos": 0.025603482499718666,
+          "prompt": 0.27126652002334595,
+          "continuation": 0.7031300067901611,
+          "prompt_excluding_bos": 0.28378036618232727,
+          "prompt_lift": 0.46022889018058777,
+          "entropy": 3.082188606262207
+        },
+        {
+          "bos": 0.014476903714239597,
+          "prompt": 0.15754838287830353,
+          "continuation": 0.8279747366905212,
+          "prompt_excluding_bos": 0.16468627750873566,
+          "prompt_lift": 0.23989365994930267,
+          "entropy": 2.165823221206665
+        },
+        {
+          "bos": 0.040345337241888046,
+          "prompt": 0.1752861887216568,
+          "continuation": 0.7843684554100037,
+          "prompt_excluding_bos": 0.1950206160545349,
+          "prompt_lift": 0.2932153046131134,
+          "entropy": 2.271794080734253
+        },
+        {
+          "bos": 0.09690696001052856,
+          "prompt": 0.399571031332016,
+          "continuation": 0.5035219788551331,
+          "prompt_excluding_bos": 0.45678290724754333,
+          "prompt_lift": 0.8019681572914124,
+          "entropy": 2.9631588459014893
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "f02",
+      "prompt_tokens": 22,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03134528174996376,
+          "prompt": 0.254864364862442,
+          "continuation": 0.7137903571128845,
+          "prompt_excluding_bos": 0.26743075251579285,
+          "prompt_lift": 0.4631516635417938,
+          "entropy": 2.5628979206085205
+        },
+        {
+          "bos": 0.0967782512307167,
+          "prompt": 0.3879169225692749,
+          "continuation": 0.5153047442436218,
+          "prompt_excluding_bos": 0.43170997500419617,
+          "prompt_lift": 0.7641475796699524,
+          "entropy": 3.4158220291137695
+        },
+        {
+          "bos": 0.03151192143559456,
+          "prompt": 0.2858541011810303,
+          "continuation": 0.6826339364051819,
+          "prompt_excluding_bos": 0.30308952927589417,
+          "prompt_lift": 0.506641685962677,
+          "entropy": 3.0010080337524414
+        },
+        {
+          "bos": 0.02488366700708866,
+          "prompt": 0.17043347656726837,
+          "continuation": 0.8046827912330627,
+          "prompt_excluding_bos": 0.18329410254955292,
+          "prompt_lift": 0.2694905698299408,
+          "entropy": 2.09924578666687
+        },
+        {
+          "bos": 0.03526151552796364,
+          "prompt": 0.2262229323387146,
+          "continuation": 0.7385155558586121,
+          "prompt_excluding_bos": 0.24626648426055908,
+          "prompt_lift": 0.3796522319316864,
+          "entropy": 2.2248308658599854
+        },
+        {
+          "bos": 0.09942949563264847,
+          "prompt": 0.40357503294944763,
+          "continuation": 0.4969955384731293,
+          "prompt_excluding_bos": 0.4679388999938965,
+          "prompt_lift": 0.8341615200042725,
+          "entropy": 2.761927843093872
+        }
+      ],
+      "score": 3,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 2
+      }
+    },
+    {
+      "id": "f03",
+      "prompt_tokens": 21,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03603477403521538,
+          "prompt": 0.26462939381599426,
+          "continuation": 0.6993357539176941,
+          "prompt_excluding_bos": 0.279899001121521,
+          "prompt_lift": 0.49711182713508606,
+          "entropy": 2.5741875171661377
+        },
+        {
+          "bos": 0.09850574284791946,
+          "prompt": 0.37221992015838623,
+          "continuation": 0.5292744040489197,
+          "prompt_excluding_bos": 0.41245928406715393,
+          "prompt_lift": 0.7478306293487549,
+          "entropy": 3.393949270248413
+        },
+        {
+          "bos": 0.035557761788368225,
+          "prompt": 0.26927244663238525,
+          "continuation": 0.6951697468757629,
+          "prompt_excluding_bos": 0.2867559790611267,
+          "prompt_lift": 0.4975321590900421,
+          "entropy": 2.990307092666626
+        },
+        {
+          "bos": 0.018901987001299858,
+          "prompt": 0.15042255818843842,
+          "continuation": 0.8306755423545837,
+          "prompt_excluding_bos": 0.15860708057880402,
+          "prompt_lift": 0.23570187389850616,
+          "entropy": 2.078901767730713
+        },
+        {
+          "bos": 0.027128197252750397,
+          "prompt": 0.18951316177845,
+          "continuation": 0.783358633518219,
+          "prompt_excluding_bos": 0.20586079359054565,
+          "prompt_lift": 0.31485751271247864,
+          "entropy": 2.2367913722991943
+        },
+        {
+          "bos": 0.06978631019592285,
+          "prompt": 0.43615713715553284,
+          "continuation": 0.4940565824508667,
+          "prompt_excluding_bos": 0.4829825162887573,
+          "prompt_lift": 0.8820476531982422,
+          "entropy": 2.731529951095581
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "f04",
+      "prompt_tokens": 26,
+      "continuation_tokens": 46,
+      "layers": [
+        {
+          "bos": 0.027575848624110222,
+          "prompt": 0.2908777594566345,
+          "continuation": 0.6815463900566101,
+          "prompt_excluding_bos": 0.30370017886161804,
+          "prompt_lift": 0.48648303747177124,
+          "entropy": 2.5886871814727783
+        },
+        {
+          "bos": 0.09531164914369583,
+          "prompt": 0.4205717444419861,
+          "continuation": 0.48411664366722107,
+          "prompt_excluding_bos": 0.4672653377056122,
+          "prompt_lift": 0.767022430896759,
+          "entropy": 3.4820821285247803
+        },
+        {
+          "bos": 0.038263529539108276,
+          "prompt": 0.3251612186431885,
+          "continuation": 0.6365752816200256,
+          "prompt_excluding_bos": 0.34808149933815,
+          "prompt_lift": 0.5445256233215332,
+          "entropy": 3.0357956886291504
+        },
+        {
+          "bos": 0.03376123309135437,
+          "prompt": 0.2106713205575943,
+          "continuation": 0.7555674910545349,
+          "prompt_excluding_bos": 0.2260952591896057,
+          "prompt_lift": 0.325926274061203,
+          "entropy": 2.0934062004089355
+        },
+        {
+          "bos": 0.03807520493865013,
+          "prompt": 0.2764381468296051,
+          "continuation": 0.6854866147041321,
+          "prompt_excluding_bos": 0.2969001233577728,
+          "prompt_lift": 0.4509526491165161,
+          "entropy": 2.182610273361206
+        },
+        {
+          "bos": 0.14256779849529266,
+          "prompt": 0.48129335045814514,
+          "continuation": 0.3761388659477234,
+          "prompt_excluding_bos": 0.583325207233429,
+          "prompt_lift": 0.9830251932144165,
+          "entropy": 2.803318738937378
+        }
+      ],
+      "score": 9,
+      "passed": true,
+      "by_reviewer": {
+        "A": 4,
+        "B": 5
+      }
+    },
+    {
+      "id": "f05",
+      "prompt_tokens": 20,
+      "continuation_tokens": 43,
+      "layers": [
+        {
+          "bos": 0.03338325396180153,
+          "prompt": 0.284755140542984,
+          "continuation": 0.6818616390228271,
+          "prompt_excluding_bos": 0.2997995615005493,
+          "prompt_lift": 0.5206164121627808,
+          "entropy": 2.588432788848877
+        },
+        {
+          "bos": 0.1049983873963356,
+          "prompt": 0.3771253526210785,
+          "continuation": 0.5178762674331665,
+          "prompt_excluding_bos": 0.4216039478778839,
+          "prompt_lift": 0.7462276220321655,
+          "entropy": 3.3275511264801025
+        },
+        {
+          "bos": 0.033759232610464096,
+          "prompt": 0.2944469153881073,
+          "continuation": 0.6717938184738159,
+          "prompt_excluding_bos": 0.3116651475429535,
+          "prompt_lift": 0.521122395992279,
+          "entropy": 2.962684392929077
+        },
+        {
+          "bos": 0.01984885148704052,
+          "prompt": 0.14441725611686707,
+          "continuation": 0.8357338905334473,
+          "prompt_excluding_bos": 0.1536012589931488,
+          "prompt_lift": 0.22510600090026855,
+          "entropy": 1.983771800994873
+        },
+        {
+          "bos": 0.02561083436012268,
+          "prompt": 0.17895470559597015,
+          "continuation": 0.7954343557357788,
+          "prompt_excluding_bos": 0.19310733675956726,
+          "prompt_lift": 0.29660823941230774,
+          "entropy": 2.137396812438965
+        },
+        {
+          "bos": 0.0851774662733078,
+          "prompt": 0.42361578345298767,
+          "continuation": 0.4912067651748657,
+          "prompt_excluding_bos": 0.48140645027160645,
+          "prompt_lift": 0.8739222884178162,
+          "entropy": 2.7129952907562256
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "f06",
+      "prompt_tokens": 22,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.029331116005778313,
+          "prompt": 0.2608681619167328,
+          "continuation": 0.7098007202148438,
+          "prompt_excluding_bos": 0.27419742941856384,
+          "prompt_lift": 0.47298142313957214,
+          "entropy": 2.52421498298645
+        },
+        {
+          "bos": 0.09623325616121292,
+          "prompt": 0.3927995264530182,
+          "continuation": 0.5109672546386719,
+          "prompt_excluding_bos": 0.4401579797267914,
+          "prompt_lift": 0.7761598229408264,
+          "entropy": 3.42661190032959
+        },
+        {
+          "bos": 0.03887424245476723,
+          "prompt": 0.302424818277359,
+          "continuation": 0.6587010025978088,
+          "prompt_excluding_bos": 0.32398703694343567,
+          "prompt_lift": 0.5405645370483398,
+          "entropy": 3.0221869945526123
+        },
+        {
+          "bos": 0.028651632368564606,
+          "prompt": 0.20090579986572266,
+          "continuation": 0.770442545413971,
+          "prompt_excluding_bos": 0.21491162478923798,
+          "prompt_lift": 0.32719722390174866,
+          "entropy": 2.1494691371917725
+        },
+        {
+          "bos": 0.06097031757235527,
+          "prompt": 0.29308128356933594,
+          "continuation": 0.6459483504295349,
+          "prompt_excluding_bos": 0.3326300084590912,
+          "prompt_lift": 0.5458481907844543,
+          "entropy": 2.1606216430664062
+        },
+        {
+          "bos": 0.1291918307542801,
+          "prompt": 0.5005446076393127,
+          "continuation": 0.37026357650756836,
+          "prompt_excluding_bos": 0.5916542410850525,
+          "prompt_lift": 1.1056824922561646,
+          "entropy": 2.8371121883392334
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 3
+      }
+    },
+    {
+      "id": "f07",
+      "prompt_tokens": 22,
+      "continuation_tokens": 34,
+      "layers": [
+        {
+          "bos": 0.03691897168755531,
+          "prompt": 0.3172065019607544,
+          "continuation": 0.6458745002746582,
+          "prompt_excluding_bos": 0.3346988558769226,
+          "prompt_lift": 0.522750973701477,
+          "entropy": 2.492969512939453
+        },
+        {
+          "bos": 0.10603449493646622,
+          "prompt": 0.4630962908267975,
+          "continuation": 0.4308692216873169,
+          "prompt_excluding_bos": 0.5236831903457642,
+          "prompt_lift": 0.8273320198059082,
+          "entropy": 3.2889552116394043
+        },
+        {
+          "bos": 0.03453492373228073,
+          "prompt": 0.3628234267234802,
+          "continuation": 0.6026415824890137,
+          "prompt_excluding_bos": 0.3830123543739319,
+          "prompt_lift": 0.5768733024597168,
+          "entropy": 2.9762985706329346
+        },
+        {
+          "bos": 0.04091479629278183,
+          "prompt": 0.2563818395137787,
+          "continuation": 0.7027034163475037,
+          "prompt_excluding_bos": 0.2775631844997406,
+          "prompt_lift": 0.39070725440979004,
+          "entropy": 2.1466283798217773
+        },
+        {
+          "bos": 0.05847087502479553,
+          "prompt": 0.28141945600509644,
+          "continuation": 0.6601096391677856,
+          "prompt_excluding_bos": 0.31574273109436035,
+          "prompt_lift": 0.45617157220840454,
+          "entropy": 2.2416770458221436
+        },
+        {
+          "bos": 0.16655918955802917,
+          "prompt": 0.5091215968132019,
+          "continuation": 0.3243192732334137,
+          "prompt_excluding_bos": 0.6290667057037354,
+          "prompt_lift": 1.0370666980743408,
+          "entropy": 2.6918821334838867
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 3
+      }
+    },
+    {
+      "id": "f08",
+      "prompt_tokens": 23,
+      "continuation_tokens": 45,
+      "layers": [
+        {
+          "bos": 0.03239399194717407,
+          "prompt": 0.2842315435409546,
+          "continuation": 0.6833744645118713,
+          "prompt_excluding_bos": 0.2987235188484192,
+          "prompt_lift": 0.49310871958732605,
+          "entropy": 2.6001477241516113
+        },
+        {
+          "bos": 0.10161678493022919,
+          "prompt": 0.4117409884929657,
+          "continuation": 0.4866423010826111,
+          "prompt_excluding_bos": 0.4610918164253235,
+          "prompt_lift": 0.7884171605110168,
+          "entropy": 3.4130311012268066
+        },
+        {
+          "bos": 0.03256453573703766,
+          "prompt": 0.2875501811504364,
+          "continuation": 0.6798852682113647,
+          "prompt_excluding_bos": 0.3049089312553406,
+          "prompt_lift": 0.48542502522468567,
+          "entropy": 3.0128631591796875
+        },
+        {
+          "bos": 0.028617439791560173,
+          "prompt": 0.17228588461875916,
+          "continuation": 0.7990967035293579,
+          "prompt_excluding_bos": 0.1887637823820114,
+          "prompt_lift": 0.263336718082428,
+          "entropy": 2.113030433654785
+        },
+        {
+          "bos": 0.03314409404993057,
+          "prompt": 0.24708718061447144,
+          "continuation": 0.7197685837745667,
+          "prompt_excluding_bos": 0.2646664083003998,
+          "prompt_lift": 0.39496785402297974,
+          "entropy": 2.222648859024048
+        },
+        {
+          "bos": 0.07249831408262253,
+          "prompt": 0.4794149696826935,
+          "continuation": 0.44808676838874817,
+          "prompt_excluding_bos": 0.5259846448898315,
+          "prompt_lift": 0.8970469236373901,
+          "entropy": 2.770817995071411
+        }
+      ],
+      "score": 0,
+      "passed": false,
+      "by_reviewer": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "id": "f09",
+      "prompt_tokens": 20,
+      "continuation_tokens": 13,
+      "layers": [
+        {
+          "bos": 0.05663328990340233,
+          "prompt": 0.4799981415271759,
+          "continuation": 0.4633685350418091,
+          "prompt_excluding_bos": 0.5152804255485535,
+          "prompt_lift": 0.6416222453117371,
+          "entropy": 2.36429762840271
+        },
+        {
+          "bos": 0.14251381158828735,
+          "prompt": 0.6044752597808838,
+          "continuation": 0.25301092863082886,
+          "prompt_excluding_bos": 0.6960840821266174,
+          "prompt_lift": 0.8761157989501953,
+          "entropy": 2.912322998046875
+        },
+        {
+          "bos": 0.0645599514245987,
+          "prompt": 0.5260047316551208,
+          "continuation": 0.4094352424144745,
+          "prompt_excluding_bos": 0.5702407360076904,
+          "prompt_lift": 0.7006695866584778,
+          "entropy": 2.7084200382232666
+        },
+        {
+          "bos": 0.0450303889811039,
+          "prompt": 0.3707013726234436,
+          "continuation": 0.5842682719230652,
+          "prompt_excluding_bos": 0.3994673192501068,
+          "prompt_lift": 0.47280293703079224,
+          "entropy": 2.0352823734283447
+        },
+        {
+          "bos": 0.06890448182821274,
+          "prompt": 0.38497394323349,
+          "continuation": 0.5461215972900391,
+          "prompt_excluding_bos": 0.43013837933540344,
+          "prompt_lift": 0.5115752816200256,
+          "entropy": 1.8488541841506958
+        },
+        {
+          "bos": 0.21374176442623138,
+          "prompt": 0.5264900922775269,
+          "continuation": 0.25976818799972534,
+          "prompt_excluding_bos": 0.6944414973258972,
+          "prompt_lift": 0.8694130182266235,
+          "entropy": 2.3271257877349854
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "f10",
+      "prompt_tokens": 20,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03706391528248787,
+          "prompt": 0.2687690556049347,
+          "continuation": 0.6941669583320618,
+          "prompt_excluding_bos": 0.2858344614505768,
+          "prompt_lift": 0.5088399052619934,
+          "entropy": 2.630622148513794
+        },
+        {
+          "bos": 0.10639497637748718,
+          "prompt": 0.38327062129974365,
+          "continuation": 0.5103344321250916,
+          "prompt_excluding_bos": 0.4358450174331665,
+          "prompt_lift": 0.8021822571754456,
+          "entropy": 3.328664541244507
+        },
+        {
+          "bos": 0.038012560456991196,
+          "prompt": 0.2846660912036896,
+          "continuation": 0.6773213744163513,
+          "prompt_excluding_bos": 0.30423504114151,
+          "prompt_lift": 0.5289039611816406,
+          "entropy": 2.9563286304473877
+        },
+        {
+          "bos": 0.03007294237613678,
+          "prompt": 0.18905915319919586,
+          "continuation": 0.780867874622345,
+          "prompt_excluding_bos": 0.20535290241241455,
+          "prompt_lift": 0.32881638407707214,
+          "entropy": 2.135134220123291
+        },
+        {
+          "bos": 0.04580119624733925,
+          "prompt": 0.25290223956108093,
+          "continuation": 0.7012965679168701,
+          "prompt_excluding_bos": 0.27731457352638245,
+          "prompt_lift": 0.46727630496025085,
+          "entropy": 2.3099992275238037
+        },
+        {
+          "bos": 0.10821423679590225,
+          "prompt": 0.4907876253128052,
+          "continuation": 0.40099814534187317,
+          "prompt_excluding_bos": 0.5639655590057373,
+          "prompt_lift": 1.0947237014770508,
+          "entropy": 2.6234452724456787
+        }
+      ],
+      "score": 1,
+      "passed": false,
+      "by_reviewer": {
+        "A": 0,
+        "B": 1
+      }
+    },
+    {
+      "id": "f11",
+      "prompt_tokens": 24,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.031121527776122093,
+          "prompt": 0.2858442962169647,
+          "continuation": 0.6830341815948486,
+          "prompt_excluding_bos": 0.30002591013908386,
+          "prompt_lift": 0.5084964632987976,
+          "entropy": 2.6502625942230225
+        },
+        {
+          "bos": 0.09562904387712479,
+          "prompt": 0.416679710149765,
+          "continuation": 0.487691193819046,
+          "prompt_excluding_bos": 0.4629312753677368,
+          "prompt_lift": 0.7985079884529114,
+          "entropy": 3.457101821899414
+        },
+        {
+          "bos": 0.0367778055369854,
+          "prompt": 0.3120599389076233,
+          "continuation": 0.651162326335907,
+          "prompt_excluding_bos": 0.33296459913253784,
+          "prompt_lift": 0.544704258441925,
+          "entropy": 3.0368993282318115
+        },
+        {
+          "bos": 0.028998086228966713,
+          "prompt": 0.20079366862773895,
+          "continuation": 0.7702081799507141,
+          "prompt_excluding_bos": 0.21484555304050446,
+          "prompt_lift": 0.32223328948020935,
+          "entropy": 2.206315040588379
+        },
+        {
+          "bos": 0.03366798534989357,
+          "prompt": 0.25156447291374207,
+          "continuation": 0.7147675156593323,
+          "prompt_excluding_bos": 0.2701631486415863,
+          "prompt_lift": 0.44044747948646545,
+          "entropy": 2.21561336517334
+        },
+        {
+          "bos": 0.1310928612947464,
+          "prompt": 0.4695996940135956,
+          "continuation": 0.399307519197464,
+          "prompt_excluding_bos": 0.5629293918609619,
+          "prompt_lift": 1.0169142484664917,
+          "entropy": 2.7834701538085938
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 2
+      }
+    },
+    {
+      "id": "f12",
+      "prompt_tokens": 22,
+      "continuation_tokens": 43,
+      "layers": [
+        {
+          "bos": 0.034500230103731155,
+          "prompt": 0.2831422984600067,
+          "continuation": 0.6823574900627136,
+          "prompt_excluding_bos": 0.2989995777606964,
+          "prompt_lift": 0.5089197158813477,
+          "entropy": 2.5302839279174805
+        },
+        {
+          "bos": 0.09694065898656845,
+          "prompt": 0.432830810546875,
+          "continuation": 0.47022855281829834,
+          "prompt_excluding_bos": 0.48054376244544983,
+          "prompt_lift": 0.8282753825187683,
+          "entropy": 3.395357608795166
+        },
+        {
+          "bos": 0.03590570390224457,
+          "prompt": 0.3227636516094208,
+          "continuation": 0.6413305997848511,
+          "prompt_excluding_bos": 0.34235116839408875,
+          "prompt_lift": 0.556191623210907,
+          "entropy": 3.0262603759765625
+        },
+        {
+          "bos": 0.026309417560696602,
+          "prompt": 0.2283540517091751,
+          "continuation": 0.7453364729881287,
+          "prompt_excluding_bos": 0.24146780371665955,
+          "prompt_lift": 0.358717143535614,
+          "entropy": 2.1033973693847656
+        },
+        {
+          "bos": 0.04036584496498108,
+          "prompt": 0.26281794905662537,
+          "continuation": 0.6968162059783936,
+          "prompt_excluding_bos": 0.28938767313957214,
+          "prompt_lift": 0.4454365074634552,
+          "entropy": 2.2062888145446777
+        },
+        {
+          "bos": 0.13014477491378784,
+          "prompt": 0.4777752161026001,
+          "continuation": 0.39208000898361206,
+          "prompt_excluding_bos": 0.5742044448852539,
+          "prompt_lift": 1.0014816522598267,
+          "entropy": 2.780366897583008
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "n01",
+      "prompt_tokens": 14,
+      "continuation_tokens": 42,
+      "layers": [
+        {
+          "bos": 0.042098674923181534,
+          "prompt": 0.24915608763694763,
+          "continuation": 0.7087452411651611,
+          "prompt_excluding_bos": 0.26654052734375,
+          "prompt_lift": 0.5218032598495483,
+          "entropy": 2.4500629901885986
+        },
+        {
+          "bos": 0.11539846658706665,
+          "prompt": 0.3266773223876953,
+          "continuation": 0.557924211025238,
+          "prompt_excluding_bos": 0.37701278924942017,
+          "prompt_lift": 0.7563023567199707,
+          "entropy": 3.1484036445617676
+        },
+        {
+          "bos": 0.05086897686123848,
+          "prompt": 0.27274757623672485,
+          "continuation": 0.6763834953308105,
+          "prompt_excluding_bos": 0.30006319284439087,
+          "prompt_lift": 0.5695581436157227,
+          "entropy": 2.8509695529937744
+        },
+        {
+          "bos": 0.050236236304044724,
+          "prompt": 0.19294492900371552,
+          "continuation": 0.7568188905715942,
+          "prompt_excluding_bos": 0.21761998534202576,
+          "prompt_lift": 0.39962050318717957,
+          "entropy": 1.938537836074829
+        },
+        {
+          "bos": 0.05010885372757912,
+          "prompt": 0.27597343921661377,
+          "continuation": 0.6739176511764526,
+          "prompt_excluding_bos": 0.30384016036987305,
+          "prompt_lift": 0.6044820547103882,
+          "entropy": 2.031017780303955
+        },
+        {
+          "bos": 0.1321398913860321,
+          "prompt": 0.4354867935180664,
+          "continuation": 0.4323733150959015,
+          "prompt_excluding_bos": 0.5107997059822083,
+          "prompt_lift": 1.1277029514312744,
+          "entropy": 2.656968832015991
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 2
+      }
+    },
+    {
+      "id": "n02",
+      "prompt_tokens": 13,
+      "continuation_tokens": 25,
+      "layers": [
+        {
+          "bos": 0.055536821484565735,
+          "prompt": 0.3239591121673584,
+          "continuation": 0.6205040216445923,
+          "prompt_excluding_bos": 0.3509964048862457,
+          "prompt_lift": 0.577298104763031,
+          "entropy": 2.281888246536255
+        },
+        {
+          "bos": 0.15137051045894623,
+          "prompt": 0.3812171220779419,
+          "continuation": 0.46741238236427307,
+          "prompt_excluding_bos": 0.4531758427619934,
+          "prompt_lift": 0.7635377645492554,
+          "entropy": 2.894075393676758
+        },
+        {
+          "bos": 0.08428618311882019,
+          "prompt": 0.3173973858356476,
+          "continuation": 0.5983164310455322,
+          "prompt_excluding_bos": 0.36176568269729614,
+          "prompt_lift": 0.5755828619003296,
+          "entropy": 2.6525681018829346
+        },
+        {
+          "bos": 0.07716019451618195,
+          "prompt": 0.2549663484096527,
+          "continuation": 0.6678734421730042,
+          "prompt_excluding_bos": 0.2979840934276581,
+          "prompt_lift": 0.43310290575027466,
+          "entropy": 2.0139732360839844
+        },
+        {
+          "bos": 0.09149491041898727,
+          "prompt": 0.329476922750473,
+          "continuation": 0.5790281891822815,
+          "prompt_excluding_bos": 0.38642680644989014,
+          "prompt_lift": 0.6058504581451416,
+          "entropy": 2.1043083667755127
+        },
+        {
+          "bos": 0.1464511752128601,
+          "prompt": 0.49501389265060425,
+          "continuation": 0.35853490233421326,
+          "prompt_excluding_bos": 0.5821985006332397,
+          "prompt_lift": 1.0169605016708374,
+          "entropy": 2.4893970489501953
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "n03",
+      "prompt_tokens": 15,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04243209958076477,
+          "prompt": 0.2242237776517868,
+          "continuation": 0.7333440780639648,
+          "prompt_excluding_bos": 0.2406737357378006,
+          "prompt_lift": 0.48797813057899475,
+          "entropy": 2.502598524093628
+        },
+        {
+          "bos": 0.10196948796510696,
+          "prompt": 0.32522401213645935,
+          "continuation": 0.5728064179420471,
+          "prompt_excluding_bos": 0.37086567282676697,
+          "prompt_lift": 0.7653325200080872,
+          "entropy": 3.231172561645508
+        },
+        {
+          "bos": 0.048855800181627274,
+          "prompt": 0.26060372591018677,
+          "continuation": 0.6905404925346375,
+          "prompt_excluding_bos": 0.28492704033851624,
+          "prompt_lift": 0.5429615378379822,
+          "entropy": 2.845534563064575
+        },
+        {
+          "bos": 0.04572880268096924,
+          "prompt": 0.1693532019853592,
+          "continuation": 0.7849180102348328,
+          "prompt_excluding_bos": 0.1933806985616684,
+          "prompt_lift": 0.3176294267177582,
+          "entropy": 2.0357556343078613
+        },
+        {
+          "bos": 0.07104325294494629,
+          "prompt": 0.21781015396118164,
+          "continuation": 0.7111466526985168,
+          "prompt_excluding_bos": 0.25717997550964355,
+          "prompt_lift": 0.4731314182281494,
+          "entropy": 2.0001466274261475
+        },
+        {
+          "bos": 0.19095738232135773,
+          "prompt": 0.4210250675678253,
+          "continuation": 0.38801753520965576,
+          "prompt_excluding_bos": 0.5395311117172241,
+          "prompt_lift": 1.197849154472351,
+          "entropy": 2.3642795085906982
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "n04",
+      "prompt_tokens": 14,
+      "continuation_tokens": 42,
+      "layers": [
+        {
+          "bos": 0.05048251152038574,
+          "prompt": 0.25389745831489563,
+          "continuation": 0.695620059967041,
+          "prompt_excluding_bos": 0.27552539110183716,
+          "prompt_lift": 0.5464257001876831,
+          "entropy": 2.4710400104522705
+        },
+        {
+          "bos": 0.12395748496055603,
+          "prompt": 0.3217273950576782,
+          "continuation": 0.5543150901794434,
+          "prompt_excluding_bos": 0.3790198564529419,
+          "prompt_lift": 0.7614367604255676,
+          "entropy": 3.1002414226531982
+        },
+        {
+          "bos": 0.057075586169958115,
+          "prompt": 0.2758900225162506,
+          "continuation": 0.6670344471931458,
+          "prompt_excluding_bos": 0.3070889115333557,
+          "prompt_lift": 0.5779673457145691,
+          "entropy": 2.8402419090270996
+        },
+        {
+          "bos": 0.07005400955677032,
+          "prompt": 0.20992186665534973,
+          "continuation": 0.7200241088867188,
+          "prompt_excluding_bos": 0.24393832683563232,
+          "prompt_lift": 0.42057305574417114,
+          "entropy": 1.9919673204421997
+        },
+        {
+          "bos": 0.07628294080495834,
+          "prompt": 0.26375406980514526,
+          "continuation": 0.6599628925323486,
+          "prompt_excluding_bos": 0.3076465427875519,
+          "prompt_lift": 0.5915664434432983,
+          "entropy": 1.9667322635650635
+        },
+        {
+          "bos": 0.1461058408021927,
+          "prompt": 0.4211193323135376,
+          "continuation": 0.4327748119831085,
+          "prompt_excluding_bos": 0.5124872922897339,
+          "prompt_lift": 1.1427431106567383,
+          "entropy": 2.528108596801758
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 2
+      }
+    },
+    {
+      "id": "n05",
+      "prompt_tokens": 14,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.042564257979393005,
+          "prompt": 0.22439725697040558,
+          "continuation": 0.7330384254455566,
+          "prompt_excluding_bos": 0.24151189625263214,
+          "prompt_lift": 0.5029605031013489,
+          "entropy": 2.412585973739624
+        },
+        {
+          "bos": 0.10954686999320984,
+          "prompt": 0.3330977261066437,
+          "continuation": 0.5573554039001465,
+          "prompt_excluding_bos": 0.3839271366596222,
+          "prompt_lift": 0.82461017370224,
+          "entropy": 3.2591392993927
+        },
+        {
+          "bos": 0.06351356953382492,
+          "prompt": 0.2750585079193115,
+          "continuation": 0.661427915096283,
+          "prompt_excluding_bos": 0.31053417921066284,
+          "prompt_lift": 0.6122701168060303,
+          "entropy": 2.887967348098755
+        },
+        {
+          "bos": 0.04753202199935913,
+          "prompt": 0.23688049614429474,
+          "continuation": 0.7155875563621521,
+          "prompt_excluding_bos": 0.2602411210536957,
+          "prompt_lift": 0.4692668616771698,
+          "entropy": 2.1820945739746094
+        },
+        {
+          "bos": 0.05583277717232704,
+          "prompt": 0.2951568067073822,
+          "continuation": 0.6490103602409363,
+          "prompt_excluding_bos": 0.3246822655200958,
+          "prompt_lift": 0.6453580260276794,
+          "entropy": 2.1916725635528564
+        },
+        {
+          "bos": 0.17812086641788483,
+          "prompt": 0.3955172598361969,
+          "continuation": 0.42636188864707947,
+          "prompt_excluding_bos": 0.5167755484580994,
+          "prompt_lift": 1.193190097808838,
+          "entropy": 2.5018835067749023
+        }
+      ],
+      "score": 10,
+      "passed": true,
+      "by_reviewer": {
+        "A": 5,
+        "B": 5
+      }
+    },
+    {
+      "id": "n06",
+      "prompt_tokens": 13,
+      "continuation_tokens": 43,
+      "layers": [
+        {
+          "bos": 0.0452178455889225,
+          "prompt": 0.24606533348560333,
+          "continuation": 0.7087168097496033,
+          "prompt_excluding_bos": 0.2653071880340576,
+          "prompt_lift": 0.5567993521690369,
+          "entropy": 2.3765645027160645
+        },
+        {
+          "bos": 0.12103105336427689,
+          "prompt": 0.3037330210208893,
+          "continuation": 0.5752359628677368,
+          "prompt_excluding_bos": 0.3512424826622009,
+          "prompt_lift": 0.7295119762420654,
+          "entropy": 3.142554759979248
+        },
+        {
+          "bos": 0.0634850487112999,
+          "prompt": 0.26111292839050293,
+          "continuation": 0.675402045249939,
+          "prompt_excluding_bos": 0.2932478189468384,
+          "prompt_lift": 0.562888503074646,
+          "entropy": 2.8516316413879395
+        },
+        {
+          "bos": 0.053292274475097656,
+          "prompt": 0.22460518777370453,
+          "continuation": 0.7221025228500366,
+          "prompt_excluding_bos": 0.25294768810272217,
+          "prompt_lift": 0.4664073884487152,
+          "entropy": 2.0388662815093994
+        },
+        {
+          "bos": 0.06576628237962723,
+          "prompt": 0.3154311776161194,
+          "continuation": 0.6188026070594788,
+          "prompt_excluding_bos": 0.35431554913520813,
+          "prompt_lift": 0.7181518077850342,
+          "entropy": 2.109520435333252
+        },
+        {
+          "bos": 0.11416185647249222,
+          "prompt": 0.4300335645675659,
+          "continuation": 0.4558045566082001,
+          "prompt_excluding_bos": 0.4970080256462097,
+          "prompt_lift": 1.140892505645752,
+          "entropy": 2.7315452098846436
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "n07",
+      "prompt_tokens": 13,
+      "continuation_tokens": 27,
+      "layers": [
+        {
+          "bos": 0.05533134192228317,
+          "prompt": 0.3122638165950775,
+          "continuation": 0.6324048042297363,
+          "prompt_excluding_bos": 0.33872923254966736,
+          "prompt_lift": 0.5824909806251526,
+          "entropy": 2.307145118713379
+        },
+        {
+          "bos": 0.1496463119983673,
+          "prompt": 0.3581468462944031,
+          "continuation": 0.4922068119049072,
+          "prompt_excluding_bos": 0.4260156750679016,
+          "prompt_lift": 0.7398349642753601,
+          "entropy": 2.874089241027832
+        },
+        {
+          "bos": 0.07733307033777237,
+          "prompt": 0.3176935315132141,
+          "continuation": 0.6049733757972717,
+          "prompt_excluding_bos": 0.36010849475860596,
+          "prompt_lift": 0.592980146408081,
+          "entropy": 2.7492520809173584
+        },
+        {
+          "bos": 0.05907494202256203,
+          "prompt": 0.23415330052375793,
+          "continuation": 0.706771731376648,
+          "prompt_excluding_bos": 0.265330970287323,
+          "prompt_lift": 0.4102558493614197,
+          "entropy": 2.027231216430664
+        },
+        {
+          "bos": 0.06143435463309288,
+          "prompt": 0.2616581618785858,
+          "continuation": 0.676907479763031,
+          "prompt_excluding_bos": 0.2939606010913849,
+          "prompt_lift": 0.4586568772792816,
+          "entropy": 1.9864981174468994
+        },
+        {
+          "bos": 0.15638016164302826,
+          "prompt": 0.44315090775489807,
+          "continuation": 0.4004688858985901,
+          "prompt_excluding_bos": 0.5389922857284546,
+          "prompt_lift": 0.976106584072113,
+          "entropy": 2.380560874938965
+        }
+      ],
+      "score": 3,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 2
+      }
+    },
+    {
+      "id": "n08",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04384872317314148,
+          "prompt": 0.2128632515668869,
+          "continuation": 0.7432880401611328,
+          "prompt_excluding_bos": 0.22940529882907867,
+          "prompt_lift": 0.49223780632019043,
+          "entropy": 2.40761137008667
+        },
+        {
+          "bos": 0.10799796134233475,
+          "prompt": 0.271000474691391,
+          "continuation": 0.6210016012191772,
+          "prompt_excluding_bos": 0.3136674463748932,
+          "prompt_lift": 0.6790499687194824,
+          "entropy": 3.21193790435791
+        },
+        {
+          "bos": 0.04749072715640068,
+          "prompt": 0.2442491501569748,
+          "continuation": 0.7082601189613342,
+          "prompt_excluding_bos": 0.2674492299556732,
+          "prompt_lift": 0.5455216765403748,
+          "entropy": 2.876783609390259
+        },
+        {
+          "bos": 0.03796955570578575,
+          "prompt": 0.1812334507703781,
+          "continuation": 0.780797004699707,
+          "prompt_excluding_bos": 0.19803041219711304,
+          "prompt_lift": 0.36176756024360657,
+          "entropy": 1.9504469633102417
+        },
+        {
+          "bos": 0.07172335684299469,
+          "prompt": 0.2194613367319107,
+          "continuation": 0.708815336227417,
+          "prompt_excluding_bos": 0.24907976388931274,
+          "prompt_lift": 0.4913971424102783,
+          "entropy": 2.0408520698547363
+        },
+        {
+          "bos": 0.18374335765838623,
+          "prompt": 0.32151201367378235,
+          "continuation": 0.4947446286678314,
+          "prompt_excluding_bos": 0.4133976995944977,
+          "prompt_lift": 0.999241292476654,
+          "entropy": 2.5193822383880615
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 3
+      }
+    },
+    {
+      "id": "n09",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.042729560285806656,
+          "prompt": 0.2188359647989273,
+          "continuation": 0.7384344935417175,
+          "prompt_excluding_bos": 0.2363676279783249,
+          "prompt_lift": 0.49488604068756104,
+          "entropy": 2.3193519115448
+        },
+        {
+          "bos": 0.11420055478811264,
+          "prompt": 0.29405295848846436,
+          "continuation": 0.59174644947052,
+          "prompt_excluding_bos": 0.33977484703063965,
+          "prompt_lift": 0.7364986538887024,
+          "entropy": 3.1872920989990234
+        },
+        {
+          "bos": 0.051757726818323135,
+          "prompt": 0.24081693589687347,
+          "continuation": 0.7074253559112549,
+          "prompt_excluding_bos": 0.2656349241733551,
+          "prompt_lift": 0.5486311316490173,
+          "entropy": 2.869138479232788
+        },
+        {
+          "bos": 0.031298983842134476,
+          "prompt": 0.1584855169057846,
+          "continuation": 0.8102156519889832,
+          "prompt_excluding_bos": 0.17377954721450806,
+          "prompt_lift": 0.3120390474796295,
+          "entropy": 2.158514976501465
+        },
+        {
+          "bos": 0.0734015628695488,
+          "prompt": 0.19916464388370514,
+          "continuation": 0.7274337410926819,
+          "prompt_excluding_bos": 0.23467446863651276,
+          "prompt_lift": 0.4671351909637451,
+          "entropy": 2.1080644130706787
+        },
+        {
+          "bos": 0.21356554329395294,
+          "prompt": 0.2700357437133789,
+          "continuation": 0.5163987278938293,
+          "prompt_excluding_bos": 0.3778879940509796,
+          "prompt_lift": 0.8430314660072327,
+          "entropy": 2.3083417415618896
+        }
+      ],
+      "score": 7,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 4
+      }
+    },
+    {
+      "id": "n10",
+      "prompt_tokens": 15,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.03978141024708748,
+          "prompt": 0.23798859119415283,
+          "continuation": 0.7222300171852112,
+          "prompt_excluding_bos": 0.2540492117404938,
+          "prompt_lift": 0.516582190990448,
+          "entropy": 2.504012107849121
+        },
+        {
+          "bos": 0.1093268096446991,
+          "prompt": 0.3187372088432312,
+          "continuation": 0.5719360113143921,
+          "prompt_excluding_bos": 0.36420392990112305,
+          "prompt_lift": 0.7445496916770935,
+          "entropy": 3.229840040206909
+        },
+        {
+          "bos": 0.04800795018672943,
+          "prompt": 0.2535015046596527,
+          "continuation": 0.6984904408454895,
+          "prompt_excluding_bos": 0.27738967537879944,
+          "prompt_lift": 0.5349099636077881,
+          "entropy": 2.8306169509887695
+        },
+        {
+          "bos": 0.04311658814549446,
+          "prompt": 0.1693442016839981,
+          "continuation": 0.7875391840934753,
+          "prompt_excluding_bos": 0.1884360909461975,
+          "prompt_lift": 0.31026560068130493,
+          "entropy": 2.1064224243164062
+        },
+        {
+          "bos": 0.07316877692937851,
+          "prompt": 0.21401573717594147,
+          "continuation": 0.7128154635429382,
+          "prompt_excluding_bos": 0.24655099213123322,
+          "prompt_lift": 0.4525045156478882,
+          "entropy": 2.0290439128875732
+        },
+        {
+          "bos": 0.19219861924648285,
+          "prompt": 0.39485517144203186,
+          "continuation": 0.4129462242126465,
+          "prompt_excluding_bos": 0.5075506567955017,
+          "prompt_lift": 1.1459429264068604,
+          "entropy": 2.378319501876831
+        }
+      ],
+      "score": 8,
+      "passed": false,
+      "by_reviewer": {
+        "A": 4,
+        "B": 4
+      }
+    },
+    {
+      "id": "n11",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.043608274310827255,
+          "prompt": 0.22602184116840363,
+          "continuation": 0.7303698658943176,
+          "prompt_excluding_bos": 0.24371981620788574,
+          "prompt_lift": 0.5262343883514404,
+          "entropy": 2.4493157863616943
+        },
+        {
+          "bos": 0.11434205621480942,
+          "prompt": 0.2985343635082245,
+          "continuation": 0.5871235728263855,
+          "prompt_excluding_bos": 0.34507933259010315,
+          "prompt_lift": 0.7525820732116699,
+          "entropy": 3.1869325637817383
+        },
+        {
+          "bos": 0.058192599564790726,
+          "prompt": 0.24665512144565582,
+          "continuation": 0.6951522827148438,
+          "prompt_excluding_bos": 0.27512916922569275,
+          "prompt_lift": 0.5610177516937256,
+          "entropy": 2.841714859008789
+        },
+        {
+          "bos": 0.03938106819987297,
+          "prompt": 0.19520778954029083,
+          "continuation": 0.7654111385345459,
+          "prompt_excluding_bos": 0.21230025589466095,
+          "prompt_lift": 0.40648627281188965,
+          "entropy": 2.113677740097046
+        },
+        {
+          "bos": 0.09358080476522446,
+          "prompt": 0.256776362657547,
+          "continuation": 0.649642825126648,
+          "prompt_excluding_bos": 0.30302730202674866,
+          "prompt_lift": 0.6612780690193176,
+          "entropy": 2.11065411567688
+        },
+        {
+          "bos": 0.16606399416923523,
+          "prompt": 0.42327508330345154,
+          "continuation": 0.41066089272499084,
+          "prompt_excluding_bos": 0.5236893892288208,
+          "prompt_lift": 1.3462797403335571,
+          "entropy": 2.3919341564178467
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 2
+      }
+    },
+    {
+      "id": "n12",
+      "prompt_tokens": 14,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04174057021737099,
+          "prompt": 0.2279949188232422,
+          "continuation": 0.7302644848823547,
+          "prompt_excluding_bos": 0.2457314133644104,
+          "prompt_lift": 0.4982673227787018,
+          "entropy": 2.378427743911743
+        },
+        {
+          "bos": 0.10898975282907486,
+          "prompt": 0.3214571177959442,
+          "continuation": 0.5695531368255615,
+          "prompt_excluding_bos": 0.3672104775905609,
+          "prompt_lift": 0.7832463383674622,
+          "entropy": 3.189030408859253
+        },
+        {
+          "bos": 0.053687795996665955,
+          "prompt": 0.2621077299118042,
+          "continuation": 0.6842045783996582,
+          "prompt_excluding_bos": 0.28745606541633606,
+          "prompt_lift": 0.5763763785362244,
+          "entropy": 2.8917014598846436
+        },
+        {
+          "bos": 0.04435758292675018,
+          "prompt": 0.20442664623260498,
+          "continuation": 0.7512156963348389,
+          "prompt_excluding_bos": 0.2252291589975357,
+          "prompt_lift": 0.4291172921657562,
+          "entropy": 2.1019132137298584
+        },
+        {
+          "bos": 0.08437969535589218,
+          "prompt": 0.22522301971912384,
+          "continuation": 0.6903972625732422,
+          "prompt_excluding_bos": 0.26298782229423523,
+          "prompt_lift": 0.5515857338905334,
+          "entropy": 2.1351187229156494
+        },
+        {
+          "bos": 0.14882196485996246,
+          "prompt": 0.4466002285480499,
+          "continuation": 0.4045778214931488,
+          "prompt_excluding_bos": 0.5440801978111267,
+          "prompt_lift": 1.285617470741272,
+          "entropy": 2.411665201187134
+        }
+      ],
+      "score": 0,
+      "passed": false,
+      "by_reviewer": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "id": "n13",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04372404143214226,
+          "prompt": 0.22509770095348358,
+          "continuation": 0.7311782836914062,
+          "prompt_excluding_bos": 0.24238987267017365,
+          "prompt_lift": 0.520020067691803,
+          "entropy": 2.4252774715423584
+        },
+        {
+          "bos": 0.11413902789354324,
+          "prompt": 0.2891530692577362,
+          "continuation": 0.5967078804969788,
+          "prompt_excluding_bos": 0.33437690138816833,
+          "prompt_lift": 0.7294295430183411,
+          "entropy": 3.220391035079956
+        },
+        {
+          "bos": 0.054959774017333984,
+          "prompt": 0.2383308857679367,
+          "continuation": 0.7067093849182129,
+          "prompt_excluding_bos": 0.26316311955451965,
+          "prompt_lift": 0.5221186280250549,
+          "entropy": 2.868586301803589
+        },
+        {
+          "bos": 0.03872985020279884,
+          "prompt": 0.1878058910369873,
+          "continuation": 0.7734642624855042,
+          "prompt_excluding_bos": 0.20494705438613892,
+          "prompt_lift": 0.36422398686408997,
+          "entropy": 2.134618043899536
+        },
+        {
+          "bos": 0.08350574225187302,
+          "prompt": 0.24287964403629303,
+          "continuation": 0.6736146807670593,
+          "prompt_excluding_bos": 0.28648918867111206,
+          "prompt_lift": 0.5434075593948364,
+          "entropy": 2.206486940383911
+        },
+        {
+          "bos": 0.17447762191295624,
+          "prompt": 0.39185330271720886,
+          "continuation": 0.43366917967796326,
+          "prompt_excluding_bos": 0.4926615059375763,
+          "prompt_lift": 1.1483100652694702,
+          "entropy": 2.3342111110687256
+        }
+      ],
+      "score": 4,
+      "passed": false,
+      "by_reviewer": {
+        "A": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "n14",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.043701473623514175,
+          "prompt": 0.21552206575870514,
+          "continuation": 0.7407764792442322,
+          "prompt_excluding_bos": 0.23345528542995453,
+          "prompt_lift": 0.4988022744655609,
+          "entropy": 2.3939802646636963
+        },
+        {
+          "bos": 0.1169671043753624,
+          "prompt": 0.30309924483299255,
+          "continuation": 0.5799336433410645,
+          "prompt_excluding_bos": 0.35301515460014343,
+          "prompt_lift": 0.7732674479484558,
+          "entropy": 3.1775245666503906
+        },
+        {
+          "bos": 0.05502820387482643,
+          "prompt": 0.2560531497001648,
+          "continuation": 0.6889186501502991,
+          "prompt_excluding_bos": 0.28328678011894226,
+          "prompt_lift": 0.5890525579452515,
+          "entropy": 2.8364360332489014
+        },
+        {
+          "bos": 0.04631541669368744,
+          "prompt": 0.21810732781887054,
+          "continuation": 0.7355772852897644,
+          "prompt_excluding_bos": 0.2404431849718094,
+          "prompt_lift": 0.4702796936035156,
+          "entropy": 2.1344809532165527
+        },
+        {
+          "bos": 0.07477778196334839,
+          "prompt": 0.2396753579378128,
+          "continuation": 0.685546875,
+          "prompt_excluding_bos": 0.28091195225715637,
+          "prompt_lift": 0.6000353693962097,
+          "entropy": 2.213097333908081
+        },
+        {
+          "bos": 0.1407851129770279,
+          "prompt": 0.4435598850250244,
+          "continuation": 0.4156550168991089,
+          "prompt_excluding_bos": 0.5329079031944275,
+          "prompt_lift": 1.3357139825820923,
+          "entropy": 2.53890061378479
+        }
+      ],
+      "score": 9,
+      "passed": true,
+      "by_reviewer": {
+        "A": 5,
+        "B": 4
+      }
+    },
+    {
+      "id": "n15",
+      "prompt_tokens": 13,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.04373982921242714,
+          "prompt": 0.209281325340271,
+          "continuation": 0.7469788193702698,
+          "prompt_excluding_bos": 0.22649790346622467,
+          "prompt_lift": 0.4816664159297943,
+          "entropy": 2.352057695388794
+        },
+        {
+          "bos": 0.11329237371683121,
+          "prompt": 0.2879553735256195,
+          "continuation": 0.5987522602081299,
+          "prompt_excluding_bos": 0.33521369099617004,
+          "prompt_lift": 0.7255153059959412,
+          "entropy": 3.176743745803833
+        },
+        {
+          "bos": 0.06526730209589005,
+          "prompt": 0.24062032997608185,
+          "continuation": 0.6941123008728027,
+          "prompt_excluding_bos": 0.2724800407886505,
+          "prompt_lift": 0.5523807406425476,
+          "entropy": 2.843470811843872
+        },
+        {
+          "bos": 0.03494320809841156,
+          "prompt": 0.21315620839595795,
+          "continuation": 0.7519006729125977,
+          "prompt_excluding_bos": 0.23110008239746094,
+          "prompt_lift": 0.4547974765300751,
+          "entropy": 2.174323081970215
+        },
+        {
+          "bos": 0.06630610674619675,
+          "prompt": 0.29074111580848694,
+          "continuation": 0.6429527997970581,
+          "prompt_excluding_bos": 0.33062899112701416,
+          "prompt_lift": 0.6823117136955261,
+          "entropy": 2.149196147918701
+        },
+        {
+          "bos": 0.13234375417232513,
+          "prompt": 0.3964146077632904,
+          "continuation": 0.47124162316322327,
+          "prompt_excluding_bos": 0.4805084764957428,
+          "prompt_lift": 1.195741057395935,
+          "entropy": 2.392986536026001
+        }
+      ],
+      "score": 2,
+      "passed": false,
+      "by_reviewer": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "n16",
+      "prompt_tokens": 17,
+      "continuation_tokens": 48,
+      "layers": [
+        {
+          "bos": 0.037847504019737244,
+          "prompt": 0.24612222611904144,
+          "continuation": 0.7160302996635437,
+          "prompt_excluding_bos": 0.2628956735134125,
+          "prompt_lift": 0.5042957663536072,
+          "entropy": 2.4867541790008545
+        },
+        {
+          "bos": 0.10649757832288742,
+          "prompt": 0.3583059012889862,
+          "continuation": 0.5351964831352234,
+          "prompt_excluding_bos": 0.4071100056171417,
+          "prompt_lift": 0.802802324295044,
+          "entropy": 3.31632924079895
+        },
+        {
+          "bos": 0.041728001087903976,
+          "prompt": 0.28645938634872437,
+          "continuation": 0.6718125343322754,
+          "prompt_excluding_bos": 0.30850860476493835,
+          "prompt_lift": 0.5657961964607239,
+          "entropy": 2.953742265701294
+        },
+        {
+          "bos": 0.026967274025082588,
+          "prompt": 0.23899586498737335,
+          "continuation": 0.7340368628501892,
+          "prompt_excluding_bos": 0.25208398699760437,
+          "prompt_lift": 0.43914714455604553,
+          "entropy": 2.2638347148895264
+        },
+        {
+          "bos": 0.04992936924099922,
+          "prompt": 0.2980653941631317,
+          "continuation": 0.6520051956176758,
+          "prompt_excluding_bos": 0.3250374495983124,
+          "prompt_lift": 0.5862070918083191,
+          "entropy": 2.328143835067749
+        },
+        {
+          "bos": 0.16414548456668854,
+          "prompt": 0.37568387389183044,
+          "continuation": 0.4601706266403198,
+          "prompt_excluding_bos": 0.4798392057418823,
+          "prompt_lift": 1.012495994567871,
+          "entropy": 2.5228164196014404
+        }
+      ],
+      "score": 5,
+      "passed": false,
+      "by_reviewer": {
+        "A": 3,
+        "B": 2
+      }
+    }
+  ]
+}
