@@ -12,7 +12,7 @@ def main():
     e.add_argument('--control', type=Path, required=True)
     e.add_argument('--candidate', type=Path, required=True)
     e.add_argument('--output', type=Path, required=True)
-    e.add_argument('--purpose', choices=['mechanism_pilot','quality_run'], required=True)
+    e.add_argument('--purpose', choices=['mechanism_pilot','quality_run','decoding_variant'], required=True)
     c = sub.add_parser('compare')
     for arg in ('packet','mapping','review-a','review-b','output'):c.add_argument('--'+arg, type=Path, required=True)
     a = p.parse_args()

@@ -45,6 +45,28 @@ class PairedReviewTests(unittest.TestCase):
                 left, right = self.fixtures();right[0][key] = value
                 with self.assertRaisesRegex(ValueError, 'prompts or generation'):export_packet(left, right, Path(tmp)/key)
 
+    def test_decoding_variant_allows_only_repetition_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            left, right = self.fixtures()
+            for row in right:row['config'] = {'seed': 42, 'repetition_scope': 'generated'}
+            with self.assertRaisesRegex(ValueError, 'prompts or generation'):
+                export_packet(left, right, Path(tmp)/'model-pair', purpose='quality_run')
+            result = export_packet(left, right, Path(tmp)/'variant', purpose='decoding_variant')
+            self.assertEqual(result['outputs'], 112)
+            page = (Path(tmp)/'variant'/'review-A.html').read_text(encoding='utf8')
+            self.assertIn('hai cách giải mã', page)
+            self.assertNotIn('generated', page)
+            cases = [({'seed': 43, 'repetition_scope': 'generated'}, 'other key'),
+                     ({'seed': 42, 'repetition_scope': 'sequence'}, 'same scope'),
+                     ({'seed': 42}, 'missing scope')]
+            for config, name in cases:
+                left, right = self.fixtures()
+                for row in right:row['config'] = config
+                with self.subTest(name), self.assertRaisesRegex(ValueError, 'prompts or generation'):
+                    export_packet(left, right, Path(tmp)/name, purpose='decoding_variant')
+            with self.assertRaisesRegex(ValueError, 'purpose'):
+                export_packet(*self.fixtures(), Path(tmp)/'bad', purpose='other')
+
     def test_incomplete_labels_rejected_and_disagreement_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/'review';export_packet(*self.fixtures(), out)

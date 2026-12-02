@@ -20,8 +20,23 @@ def score(values):
     return {'complete': True, 'total': total, 'passed': total >= 5 and all(values.values())}
 
 
+PURPOSES = ('mechanism_pilot', 'quality_run', 'decoding_variant')
+
+
+def same_settings(left, right, purpose):
+    """Model comparisons need identical decoding. A decoding comparison on one
+    model may differ only in the repetition scope, from whole sequence to new tokens."""
+    if purpose != 'decoding_variant':
+        return left == right
+    rest = lambda c: {k: v for k, v in c.items() if k != 'repetition_scope'}
+    return (rest(left) == rest(right) and left.get('repetition_scope', 'sequence') == 'sequence'
+            and right.get('repetition_scope') == 'generated')
+
+
 def export_packet(control, candidate, output, *, seed=19417, purpose='mechanism_pilot'):
     output = Path(output)
+    if purpose not in PURPOSES:
+        raise ValueError('Unknown review purpose')
     if output.exists():
         raise ValueError('Review output already exists')
     arms = [{r['id']: r for r in rows} for rows in (control, candidate)]
@@ -32,7 +47,7 @@ def export_packet(control, candidate, output, *, seed=19417, purpose='mechanism_
     order = sorted(arms[0], key=lambda i: hashlib.sha256(f'{seed}:{i}'.encode()).hexdigest())
     for n, ident in enumerate(order, 1):
         left, right = arms[0][ident], arms[1][ident]
-        if left['prompt'] != right['prompt'] or left['config'] != right['config']:
+        if left['prompt'] != right['prompt'] or not same_settings(left['config'], right['config'], purpose):
             raise ValueError('Paired prompts or generation settings differ')
         pair_id = f'P{n:03d}'
         pair = {'pair_id': pair_id, 'prompt': left['prompt']}
@@ -78,8 +93,11 @@ function collect(){return template.rows.map(r=>{const e=document.querySelector('
 function update(){document.getElementById('progress').textContent=collect().filter(r=>Object.values(r.scores).every(v=>v!==null)).length+'/'+template.rows.length+' mẫu đã đủ điểm';}
 document.addEventListener('change',update);update();
 document.getElementById('save').onclick=()=>{const reviewer=document.getElementById('reviewer').value.trim();if(!reviewer){alert('Điền tên người chấm.');return;}const rows=collect();const obj={...template,reviewer,rows,status:rows.every(r=>Object.values(r.scores).every(v=>v!==null))?'scored':'partial',saved_at:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='review-'+template.reviewer_slot+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};</script></html>'''
-        purpose_text = ('Đây là đầu ra kiểm cơ chế của pilot 8 bước; không dùng để kết luận chất lượng tăng hoặc mở train dài.'
-                        if purpose == 'mechanism_pilot' else 'Chấm hai nhánh đối chứng; chưa có nhãn người chấm được điền sẵn.')
+        purpose_text = {
+            'mechanism_pilot': 'Đây là đầu ra kiểm cơ chế của pilot 8 bước; không dùng để kết luận chất lượng tăng hoặc mở train dài.',
+            'quality_run': 'Chấm hai nhánh đối chứng; chưa có nhãn người chấm được điền sẵn.',
+            'decoding_variant': 'Chấm hai cách giải mã trên cùng một model và cùng prompt; chưa có nhãn người chấm được điền sẵn.',
+        }[purpose]
         page = page.replace('REVIEWER', reviewer).replace('PURPOSE', purpose_text).replace('TEMPLATE', js).replace('SECTIONS', ''.join(sections))
         (output/f'review-{reviewer}.html').write_text(page, encoding='utf8')
     return {'pairs': 56, 'outputs': 112, 'packet_sha256': digest, 'human_labels_received': False}

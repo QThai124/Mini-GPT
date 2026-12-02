@@ -213,6 +213,31 @@ class SamplingTests(unittest.TestCase):
         constraint.accept(index[b"\x87"])
         self.assertTrue(constraint.complete)
 
+    def test_generated_scope_penalizes_only_new_tokens(self):
+        special = {"<bos>": 0, "<eos>": 1, "<pad>": 2}
+        settings = dict(greedy=True, context_length=4, max_new_tokens=3, repetition_penalty=2.)
+        # Logits a=5, b=4, c=3. A penalized prompt token "a" drops to 2.5.
+        whole = generate(ConstantModel(), FakeTokenizer(), "a", GenerationConfig(**settings), special_ids=special)
+        self.assertEqual(whole["config"]["repetition_scope"], "sequence")
+        self.assertEqual(whole["continuation"], "bca")
+        new = generate(ConstantModel(), FakeTokenizer(), "a",
+                       GenerationConfig(**settings, repetition_scope="generated"), special_ids=special)
+        self.assertEqual(new["continuation"], "abc")
+        self.assertEqual(new["config"]["repetition_scope"], "generated")
+        values = repetition_logits(torch.tensor([2., -2., 3., 4.]), [0, 1],
+                                   GenerationConfig(repetition_penalty=2.), penalized=[])
+        torch.testing.assert_close(values, torch.tensor([2., -2., 3., 4.]))
+
+    def test_generated_scope_keeps_prompt_ngram_ban(self):
+        special = {"<bos>": 0, "<eos>": 1, "<pad>": 2}
+        config = GenerationConfig(greedy=True, context_length=4, max_new_tokens=1, no_repeat_ngram_size=2,
+                                  repetition_scope="generated")
+        result = generate(ConstantModel(), FakeTokenizer(), "aa", config, special_ids=special)
+        self.assertEqual(result["continuation"], "b")
+        for value in ("prompt", "", None, 1):
+            with self.assertRaises(ValueError):
+                GenerationConfig(repetition_scope=value)
+
     def test_sampling_settings_reject_nonfinite_penalty(self):
         for value in (0.9, float("nan"), float("inf")):
             with self.assertRaises(ValueError):
