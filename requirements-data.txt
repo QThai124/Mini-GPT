@@ -1,6 +1,4 @@
-# Data preparation and data tests. Use the group's selected PyTorch build for integration.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0+cpu
+# Data extras. Install into the group's existing PyTorch environment.
 tokenizers==0.23.3
 numpy==2.3.3
 pyarrow==26.0.1

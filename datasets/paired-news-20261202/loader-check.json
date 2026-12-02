@@ -1,0 +1,109 @@
+{
+  "pools": {
+    "narrative": {
+      "articles": 32,
+      "document_targets": 32808,
+      "packed": {
+        "targets": 32768,
+        "ignored_padding": 0,
+        "bos": 31,
+        "eos": 31,
+        "blocks": 128,
+        "unique_target_blocks": 128,
+        "dropped_tail_targets": 71,
+        "full_loader_pass": true,
+        "shifted_labels_verified": true
+      },
+      "document_length": {
+        "min": 535,
+        "median": 971.0,
+        "max": 1537
+      },
+      "publisher": {
+        "VnExpress": 32
+      },
+      "sections": {
+        "opinion_culture": 2,
+        "journey": 15,
+        "household": 15
+      },
+      "publication_years": {
+        "2024": 3,
+        "2025": 1,
+        "2026": 28
+      },
+      "publication_dates": {
+        "min": "2024-02-12",
+        "median": "2026-10-12",
+        "max": "2026-12-01"
+      },
+      "source_error_flagged_articles": 0,
+      "original_42_decisions": {
+        "hold": 9,
+        "accept": 32,
+        "reject": 1
+      },
+      "cohort_decisions": {
+        "reject": 51,
+        "hold": 17,
+        "accept": 32
+      },
+      "unsupported_layouts_held": 20,
+      "source_text_changed": false,
+      "body_tokens_per_1000_characters": 271.5807964469781
+    },
+    "control": {
+      "articles": 28,
+      "document_targets": 32811,
+      "packed": {
+        "targets": 32768,
+        "ignored_padding": 0,
+        "bos": 27,
+        "eos": 27,
+        "blocks": 128,
+        "unique_target_blocks": 128,
+        "dropped_tail_targets": 70,
+        "full_loader_pass": true,
+        "shifted_labels_verified": true
+      },
+      "document_length": {
+        "min": 561,
+        "median": 1150.5,
+        "max": 1853
+      },
+      "publisher": {
+        "VnExpress": 28
+      },
+      "sections": {
+        "opinion_culture": 18,
+        "household": 9,
+        "journey": 1
+      },
+      "publication_years": {
+        "2024": 1,
+        "2025": 8,
+        "2026": 19
+      },
+      "publication_dates": {
+        "min": "2024-11-09",
+        "median": "2026-02-27",
+        "max": "2026-11-26"
+      },
+      "source_error_flagged_articles": 0,
+      "original_42_decisions": {
+        "reject": 42
+      },
+      "cohort_decisions": {
+        "hold": 29,
+        "reject": 43,
+        "accept": 28
+      },
+      "unsupported_layouts_held": 20,
+      "source_text_changed": false,
+      "body_tokens_per_1000_characters": 265.6106947538991
+    }
+  },
+  "cross_arm_shared_target_blocks": 0,
+  "parent_evaluation_splits_modified": false,
+  "model_training_run": false
+}

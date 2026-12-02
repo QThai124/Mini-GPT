@@ -1,5 +1,7 @@
 # Dữ liệu tiếng Việt của manhnguyen
 
+Nhóm thống nhất giữ kho này làm **nguồn nền**. Nó không thay thế [hai pool VnExpress văn kể/đối chứng](../../datasets/paired-news-20261202/README.md). Wikibooks, Wikivoyage, Tatoeba, văn bản dân sự Wikisource và truyện dịch được giữ để bảo toàn phiên bản nền và sự đa dạng ngôn ngữ/thể loại; chỉ dùng kho nền trong thí nghiệm khác nếu nhóm chốt riêng. Không quy kết tác dụng sửa lỗi viết tiếp cho các nguồn này khi chưa có kết quả.
+
 Bản train ngày 02/12/2026 có **99.999.991 token đích** trong **410.888 đoạn/câu**. Số token gồm EOS, loại BOS và padding. Phần bổ sung so với bản 90.158.715 token có 9.841.276 token và 38.507 đoạn Wikipedia. Toàn bộ corpus dùng tokenizer BPE 8.192 token của nhóm, SHA-256 `491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305`.
 
 ## Khôi phục trên nhánh manhnguyen
