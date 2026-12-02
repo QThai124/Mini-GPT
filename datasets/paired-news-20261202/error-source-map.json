@@ -1,0 +1,187 @@
+{
+  "analysis_sha256": "1e74738c0eb4fca7db1fa6f31b000815ee9c67eb74372b073c21f5b46232ea3e",
+  "source_samples_sha256": "0d1fb4bb7e806f130eef4e36d795bc7a1a1c015fea8b0d30a5d9a862db303cb5",
+  "verified_cases": 28,
+  "supplied_counts": {
+    "development": {
+      "total": 24,
+      "historical_passes": 0,
+      "onset_counts": {
+        "opening_sentence": 15,
+        "later_sentence": 9
+      },
+      "plausible_opening_fragments": 13,
+      "primary_failure_counts": {
+        "predicate_mismatch": 2,
+        "self_reference": 1,
+        "causal_disconnect": 2,
+        "participant_drift": 3,
+        "incoherent_utterance": 2,
+        "numeric_relation": 1,
+        "object_drift": 1,
+        "event_drift": 2,
+        "spatial_relation": 1,
+        "topic_drift": 2,
+        "narrator_switch": 1,
+        "cross_modal_relation": 1,
+        "task_substitution": 1,
+        "contradictory_advice": 1,
+        "semantic_role": 1,
+        "unintroduced_reference": 1,
+        "vague_topic_drift": 1
+      },
+      "all_tag_counts": {
+        "predicate_mismatch": 2,
+        "entity_type": 1,
+        "numeric_relation": 2,
+        "self_reference": 1,
+        "discourse_drift": 1,
+        "causal_disconnect": 5,
+        "ambiguous_reference": 3,
+        "participant_drift": 6,
+        "event_drift": 5,
+        "reporting_voice_shift": 3,
+        "incoherent_utterance": 4,
+        "topic_drift": 6,
+        "object_drift": 1,
+        "spatial_relation": 1,
+        "local_repetition": 1,
+        "narrator_switch": 1,
+        "cross_modal_relation": 1,
+        "task_substitution": 1,
+        "contradictory_advice": 1,
+        "semantic_role": 1,
+        "unintroduced_reference": 2,
+        "vague_topic_drift": 1
+      },
+      "stop_counts": {
+        "max_new_tokens": 22,
+        "eos": 2
+      }
+    },
+    "regression": {
+      "total": 4,
+      "historical_passes": 0,
+      "onset_counts": {
+        "opening_sentence": 3,
+        "later_sentence": 1
+      },
+      "plausible_opening_fragments": 3,
+      "primary_failure_counts": {
+        "self_reference": 1,
+        "topic_drift": 1,
+        "incoherent_utterance": 1,
+        "semantic_relation": 1
+      },
+      "all_tag_counts": {
+        "self_reference": 1,
+        "participant_drift": 1,
+        "topic_drift": 1,
+        "local_repetition": 1,
+        "incoherent_utterance": 1,
+        "event_drift": 1,
+        "semantic_relation": 1,
+        "ambiguous_reference": 1
+      },
+      "stop_counts": {
+        "max_new_tokens": 4
+      }
+    },
+    "all": {
+      "total": 28,
+      "historical_passes": 0,
+      "onset_counts": {
+        "opening_sentence": 18,
+        "later_sentence": 10
+      },
+      "plausible_opening_fragments": 16,
+      "primary_failure_counts": {
+        "predicate_mismatch": 2,
+        "self_reference": 2,
+        "causal_disconnect": 2,
+        "participant_drift": 3,
+        "incoherent_utterance": 3,
+        "numeric_relation": 1,
+        "object_drift": 1,
+        "event_drift": 2,
+        "spatial_relation": 1,
+        "topic_drift": 3,
+        "narrator_switch": 1,
+        "cross_modal_relation": 1,
+        "task_substitution": 1,
+        "contradictory_advice": 1,
+        "semantic_role": 1,
+        "unintroduced_reference": 1,
+        "vague_topic_drift": 1,
+        "semantic_relation": 1
+      },
+      "all_tag_counts": {
+        "predicate_mismatch": 2,
+        "entity_type": 1,
+        "numeric_relation": 2,
+        "self_reference": 2,
+        "discourse_drift": 1,
+        "causal_disconnect": 5,
+        "ambiguous_reference": 4,
+        "participant_drift": 7,
+        "event_drift": 6,
+        "reporting_voice_shift": 3,
+        "incoherent_utterance": 5,
+        "topic_drift": 7,
+        "object_drift": 1,
+        "spatial_relation": 1,
+        "local_repetition": 2,
+        "narrator_switch": 1,
+        "cross_modal_relation": 1,
+        "task_substitution": 1,
+        "contradictory_advice": 1,
+        "semantic_role": 1,
+        "unintroduced_reference": 2,
+        "vague_topic_drift": 1,
+        "semantic_relation": 1
+      },
+      "stop_counts": {
+        "max_new_tokens": 26,
+        "eos": 2
+      }
+    }
+  },
+  "mapping": [
+    {
+      "tags": [
+        "participant_drift",
+        "ambiguous_reference"
+      ],
+      "source_role": "Named household/family scenes and travel stories with explicitly introduced speakers/actions.",
+      "limit": "More entities can also make reference harder; admission is not evidence of improved generation."
+    },
+    {
+      "tags": [
+        "topic_drift",
+        "event_drift",
+        "causal_disconnect"
+      ],
+      "source_role": "Unspliced full bodies preserve event order, motives, consequences and scene transitions.",
+      "limit": "Genre labels do not establish causal effects; topic and period remain confounded."
+    },
+    {
+      "tags": [
+        "reporting_voice_shift"
+      ],
+      "source_role": "Retain actual source voice; two opinion/personal-scene bodies add some first-person narration, while most news still has reporter voice.",
+      "limit": "This pool does not directly solve first-person continuation. The expository control tests the data-form hypothesis, and B must diagnose generation/model causes."
+    },
+    {
+      "tags": [
+        "incoherent_utterance"
+      ],
+      "source_role": "Hash-verified full-body readings, entity/time holds and recorded source-error exclusion.",
+      "limit": "Correct source text and loader tests do not prove coherent model output."
+    }
+  ],
+  "raw_prompts_or_generated_answers_exported": false,
+  "new_model_outputs_generated": false,
+  "historical_scores_changed": false,
+  "background100m_used_as_source_arm": false,
+  "scope_decision": "Keep broad background unchanged; the two news pools are the controlled source arms, with separate group admission."
+}

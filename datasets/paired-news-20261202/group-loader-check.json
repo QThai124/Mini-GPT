@@ -1,0 +1,84 @@
+{
+  "group_commit": "6c04105abf597c84c128225d783f0d995ac7c9f3",
+  "python": "3.12.14",
+  "torch": "2.15.0+cpu",
+  "source_manifests": {
+    "narrative": {
+      "path": "datasets/paired-news-20261202/narrative/manifest.json",
+      "sha256": "9312d2aeabe9a089c4889a24fa1fea6fb044713219aad4126f011df612b64fe7"
+    },
+    "control": {
+      "path": "datasets/paired-news-20261202/control/manifest.json",
+      "sha256": "0aba5432480b85a2cbb2ae2abe8f942a801ba01728c971141af396411368f8da"
+    }
+  },
+  "group_module_sha256": {
+    "data/next_token_dataset.py": "3d319d41d6eb20e9daf584b2ff4ce24ab0ad7888e4d3845dac46f8589e3819a1",
+    "data/packed_continuation_dataset.py": "7a9ed26a727bc2773047f9634f31ad55366cf63054c664c491bafe18f34c7307",
+    "data/matched_replay_dataset.py": "e6b4204c8cf8aa6efe592766ee3f4f6e366fb365cc5f2b4ccf2ae911fbb4f9f6",
+    "data/next_token_loader.py": "155e0a34f208c04ecdf9e4942348a4cb1841e4720fe79c88d2aba693d85166ea",
+    "train/paired_continuation.py": "37e9664213e6cced19e4be5df7c5a8d4dc0aecb79613d3ca9500c20b7db2a55c"
+  },
+  "seed": 19113,
+  "total_blocks": 4096,
+  "source_every": 16,
+  "pools": {
+    "narrative": {
+      "source": {
+        "pool_blocks": 128,
+        "planned_block_presentations": 256,
+        "distinct_block_positions": 128,
+        "unseen_blocks": 0,
+        "min_presentations_per_pool_block": 2,
+        "max_presentations_per_pool_block": 2,
+        "block_visit_histogram": {
+          "2": 128
+        },
+        "planned_target_presentations": 65536,
+        "distinct_target_positions": 32768,
+        "pool_epoch_equivalents": 2.0
+      },
+      "mixture_targets_loaded": 1048576,
+      "replay_fixture": true
+    },
+    "control": {
+      "source": {
+        "pool_blocks": 128,
+        "planned_block_presentations": 256,
+        "distinct_block_positions": 128,
+        "unseen_blocks": 0,
+        "min_presentations_per_pool_block": 2,
+        "max_presentations_per_pool_block": 2,
+        "block_visit_histogram": {
+          "2": 128
+        },
+        "planned_target_presentations": 65536,
+        "distinct_target_positions": 32768,
+        "pool_epoch_equivalents": 2.0
+      },
+      "mixture_targets_loaded": 1048576,
+      "replay_fixture": true
+    }
+  },
+  "replay_plans_equal": true,
+  "replay_is_synthetic_fixture": true,
+  "actual_parent_replay_or_private_evaluation_tested": false,
+  "random_model_check": {
+    "config_sha256": "50fdce493c697ec1b94825b5fe305cd989527644b2773e1c9cef5d227a48e360",
+    "parameters": 27684096,
+    "input_shape": [
+      2,
+      256
+    ],
+    "logits_shape": [
+      2,
+      256,
+      8192
+    ],
+    "loss": 9.176290512084961,
+    "finite_gradients": true
+  },
+  "pretrained_checkpoint_loaded": false,
+  "optimizer_steps": 0,
+  "model_quality_conclusion": null
+}

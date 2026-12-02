@@ -1,0 +1,214 @@
+{
+  "archive_sha256": "d939a0a1dcd426a09e8f3fda57033bb329ac04cf13dd3bbd99fe30fcce137864",
+  "cohort_text_sha256": {
+    "vnexpress-4229427": "738b271eea483d3c362ae3137bf1b32b4d72f395ef5adedfe5f950901cb64bb2",
+    "vnexpress-4285162": "0b40c6a4cda0a962be7156d36009f5c228c9e61c351c0c32e560c105d1e0653a",
+    "vnexpress-4410850": "531e8872b526f88b34d73271efff118888f62f6a6df0afc3894485a71aca0325",
+    "vnexpress-4538847": "d1a8d0c653163113a8f681fe070c9122915a4339f322aa184dccbe68270e1dc7",
+    "vnexpress-4711029": "0c0f024075a1d6d56c6c144a213259c71c63a1c9e43bc458cbcac6cb87a551c5",
+    "vnexpress-4714331": "533dcdd40a57202819bd5ff491363ae5cdd36eaa6904c6ce27549bc60a3455bb",
+    "vnexpress-4715990": "8d17eaeef8477d8371436b253d9f0d4959efd41e2b90c395c6f72de6b572404f",
+    "vnexpress-4725103": "db69c6f9e9fc813f65131b8eb9f9cdc01986505ecd8ff02b72238c1661e906ed",
+    "vnexpress-4726320": "b4e99965c052d965e31e635fad70249d55054b93c8f9affd7581689bdd5afc3c",
+    "vnexpress-4728588": "9de2951826bee45735d768e9d970b1d91cfb04c58fc47ad38d61d8552e089425",
+    "vnexpress-4740707": "6f5e7ed824cbd5b46fa8e627c79100d050171651dc824dcf39faa260015a6ec5",
+    "vnexpress-4744375": "140162f7c682aae5e9f6c54ea85716ea3ae9259e377ffa1a7ceb04145d73d0ea",
+    "vnexpress-4745149": "58a66e56e6ae95a9b6db4598a7eca093fa5e77606760d4e0213f31d0a7c7539d",
+    "vnexpress-4751000": "ab9fbbb66626722067ec8e32927742616d506e5e7911eb5e1844671f57b65a4b",
+    "vnexpress-4753271": "612099b4c68b0805f7178dc7c928c9b4a41bd8032012e6f38e18e885cd9fe650",
+    "vnexpress-4758872": "87deae18cf644946ba1f5a9d16082c5b6896a21eb1fee78200b40f2df22fd8ab",
+    "vnexpress-4776039": "c7464e0c63eb4f6e335f51ccc1e3a65482e727de8724b08aacef34e5030dcc88",
+    "vnexpress-4780238": "466e80cd720340ceeca7d5582fa7291124cf624852da6b7af4c058cc2cfcc9ce",
+    "vnexpress-4795404": "fdc6cc617d3772a14f3484569a9782a216c0210884074549bf1621d56c4c757b",
+    "vnexpress-4802248": "3b0c42086e85798c5707d5044a2f5860567edd75560afb1204a66719dbc64010",
+    "vnexpress-4812280": "fa7f7075beaa8d996e73071d3cbddc9cbd7318262182a05cd564e28bce8283bc",
+    "vnexpress-4825136": "72dda87d8b4526f079fc7506ecd51e735896a7351aee5d7c9070098e131ab85c",
+    "vnexpress-4834939": "71c20c0038e41fbfaaabe8caabb0d60bebc0a4d2c0ec74bca7db2b09c9f6fb00",
+    "vnexpress-4835057": "b308622f14098870ab6452ff41892bff3a4c43e1538116a090172809981b0cba",
+    "vnexpress-4846789": "396edad0bdca06bdc66b57e2d6ec8559a59c5b45e08642dcbcfed28c704e3ee0",
+    "vnexpress-4854062": "81804475e0599c8f6e37bcdd94258b509efcd5fc5bfa9be3041a0757f0f9a8a8",
+    "vnexpress-4892231": "0961cab17ef09fa797cddb8d0f1dbca281f47aa11dd930eab1bda49fe4d21008",
+    "vnexpress-4918495": "11828502ba86430c22796d39343aeac7b3ff48469dca55e40ef3d52bf192e3d9",
+    "vnexpress-4922625": "0b36329dc0411f5b5f8dba0364c1eeb794939cf11031968adf881f7790b1c178",
+    "vnexpress-4935801": "64db02bfbacbc4487a8ea0f4ea8e67b76d71bc60bae87b6d4b8a774b0eec043f",
+    "vnexpress-4935917": "ec1507d6c495611a74cdaf158aae5b5d01cf97cf168845b29057d590741c9ec4",
+    "vnexpress-4958787": "b1ce8e0a48fbda1e4ede3b08c0818d002a72a9d0dbfadd62d6fe7a3aa2e1ff6c",
+    "vnexpress-4959750": "c3829d7c12c38518f0d8a8434fa3373f0d9978426b7a877d6eb1ae482dc8ac1e",
+    "vnexpress-4961937": "8d4b47297846ea4116881b57daf7da6986d3a81b8bc45ecd39467b036f094478",
+    "vnexpress-4985386": "fb272d50cbf43c854a63f8ed6872e98f0bc6d4e6a5909151e45463e682b25cec",
+    "vnexpress-4991670": "0332f796f19671e3ad50e488936f9c14fcd0b9f8e8266c2b5269a15f084e2ac4",
+    "vnexpress-5007555": "f4a8709b699bf52a54b829c6b811ed054ab59716727f38661d3fc6c02bc0b1fd",
+    "vnexpress-5008192": "f7c5b982f4fc222afbc7610c476b65d1ec78821a122ccf04d066bf008cd2ab44",
+    "vnexpress-5008208": "85963118760c4b881bb319772560768b7e2cf2afb82332d7dcccb248a86ef0bf",
+    "vnexpress-5041197": "4da6ade4a9e18844a60b69a8e231da07bc62e9d48ae0d8044a42f29b50409292",
+    "vnexpress-5041288": "20f8674b4dace62398a6305b4bcf651a676d2b84761bc6f6c16d7988dc89eb30",
+    "vnexpress-5041507": "b7352647bb39fd7588fe483410c6be942cadac38875b60c0bd6bb95e3ed23fd7",
+    "vnexpress-5041802": "409d75a83ac0519de145d924bc5c6f7b1e635a2e01f074fe95701a23e0972660",
+    "vnexpress-5041991": "31f34a750869659e5e0761ce55f7c1735a6e82b9e416e8a96e4cb60f380a0c77",
+    "vnexpress-5042215": "361561eef480805b6e36c6962fb7d58ee35e4f2c590bb42a0a41c9990571c2da",
+    "vnexpress-5042557": "225983366996cf4389fcadf1f60f62b3811d2583aa3015201a47d943bec1ca3a",
+    "vnexpress-5043279": "cb96c9e64845a316e7258ed24634541ba6fc766953373377ca01e061d852141f",
+    "vnexpress-5043315": "75d5da8d39a9efb2df59e52d4852c551cdb3765bb4b7820aa82c819427905664",
+    "vnexpress-5043496": "25d0929a88daf69379548d65f590f665d0ab87ac78e2014e136651082ab8265b",
+    "vnexpress-5045086": "88e31bab51ed63d9410b450292f8f24f6a82d34960f48ff397389eec9e15b087",
+    "vnexpress-5047392": "cb7c9a9b628bf73234a6ffcc3718c37ede371cdbf09980a3db4e3beb5a3c6151",
+    "vnexpress-5053994": "82a8f806ead69f936ca68244d82b75f21d85b459cf3d199b55707d19cc6fc4c2",
+    "vnexpress-5056643": "9b00ff0012b0469182f118428d42ddd0079815a1aa9d027ab67582dd11cc4ebe",
+    "vnexpress-5057334": "83be6a3df6d4f777385c0b3c176c3a1b09d21e11db3441e5bf55e6ed9b30923f",
+    "vnexpress-5059561": "82fba0c5a3844af79c212c3cd34306cd6a51774a0dfece7536157c04fc515796",
+    "vnexpress-5064682": "9b254b80a69bf632346e5e91cf6b3f9d6f13f27f15f1cfb4855c3d800b0c3bb8",
+    "vnexpress-5066141": "c8fc24f20b8cf26daba3e0cd6d79b5aa9e19cb391a496bc17d64f33673775af2",
+    "vnexpress-5067534": "ab7a76244a661b4669a96e417270c1b61c49512316f6bc937a6bacfeefc6266c",
+    "vnexpress-5074350": "f61e75e6da5007d392008a65bf69775aee4e03f6d1acdae855ae6e03b88401e9",
+    "vnexpress-5076242": "62d80483dbf53ca820b8c70408cd8706060f34a7b9aa20ed75b7b60350917077",
+    "vnexpress-5081575": "7aa43d8130826afb787b8fe8ba003bee831f7cc5d952b8692f62438a121ae7d0",
+    "vnexpress-5101463": "4c38df0eacb5e363e2c6417a06e700dec53cf8aa39f8a4703afcbb39df3f7743",
+    "vnexpress-5120867": "a4f5dbc619eaf15c85e26269f3e23bbe2a0c48db1f7f94f4fd6e82ecac579441",
+    "vnexpress-5121627": "50b19033421b4be93d986befb42a06077c2ad75bc01d7f0cc0cabd9b89348f43",
+    "vnexpress-5123303": "eabc273111dae65cd57eab631a71e6fc795ea247591ae19579a626324f59d8f4",
+    "vnexpress-5123475": "906b911dd1a397e59c666e843c1025182172cc1be05f8e5744ae819c34f15a95",
+    "vnexpress-5124952": "82c749d6b0fca5897c3b73969c7b84617d82fc50d43d744698c9dfca2f9dd2ab",
+    "vnexpress-5125120": "47633e4dbf081485c854c2f283ccafb416abe387fb178ee75ccb5beba1349fe6",
+    "vnexpress-5126181": "661a2ad886fc477aaa24ce1b904b955534faa67b1dc8ba29f08a5c27eee50e5c",
+    "vnexpress-5126293": "03302be75131c5fd71839bda6615c335258d48000acd63c490ddb63f5792ad3e",
+    "vnexpress-5126406": "b14161d25300f02a83c2357ad33699bb0de02219c71e31bd192657fb31020b01",
+    "vnexpress-5126860": "16c7d2c75de71bf7082e30433ad389e9e97e1b91b1367379c03a5d3318c25b61",
+    "vnexpress-5129230": "8a15d1d104ba25a7481db3bf210a5249cb4c339ca6284a4a4a4ed0d917f1d038",
+    "vnexpress-5129848": "1d267953c89a70a38c5b3eb82966b0ff5ce81c97d90b0b022f5183913f345073",
+    "vnexpress-5129884": "26d2d982a30c198ea43557fe97e088263e9af25256473eea792b65bb4cb9f9e3",
+    "vnexpress-5131164": "6dc1418b1de3372155bb97d14e88122a9aaa2314d714c9f6ad9ad0fe308a98a6",
+    "vnexpress-5131905": "16230daa1e7481214dc10b931383ac9cff29e01249cc8cfc6f2945e6dd558df9",
+    "vnexpress-5132430": "bb5a1f938601856276c9c6e6ce434956e442fd9d1a0b06865ed14f48c320666d",
+    "vnexpress-5138062": "6596512a76fc97c2407b1e9f189b30c3fc9e9e87ea0aef062001b7575c7a19f3",
+    "vnexpress-5138663": "0554cd3dbed81fe23dfc9ee9e049b7a3c0dfa74d634d391f779541ea39367279",
+    "vnexpress-5139311": "809b4dc1db6a9503c58c65ee39855cfab730ce275f1495f1e89d23d7c1c75765",
+    "vnexpress-5140368": "16db1259844f1c56426d744f88072c17df2db32c0ae984f280f1830c7a0bf2ff",
+    "vnexpress-5142446": "002c0ed066ddc699c46724608005e2cbbaaecad3367d0dbf9c880b6c7941cd2b",
+    "vnexpress-5143676": "20839b89728729ee4b6fada7899dc30c46b38725342197138096bc06ae4513ea",
+    "vnexpress-5144639": "b5be0b0d15f5e33aa741105a621740b8ec34e243aff578be9d2d44181fea649f",
+    "vnexpress-5144983": "a03a94ec8cf1630ded10bb952a6305d2462004a7c75154e9d2a06e5937b297a9",
+    "vnexpress-5144986": "52ba0a2791f234a8a729d88f6a702a40e54b3e1914234f1870780306994364ed",
+    "vnexpress-5145173": "011dcaf57ead9b229781257a1318ca1fa6ae445c668b7dd482f6cd5c4cf9f061",
+    "vnexpress-5146368": "9e8388aef3eb47d1bf27670b067c0aea4c870b172ce34d7794cdc733dfbe2d95",
+    "vnexpress-5147308": "a2946f8ef736cbb6080b8a560432b2b8014ef55d7c8903daccc4620f02b9a4be",
+    "vnexpress-5147368": "1d64950effe203d08d6af96afc7d203420b112631a10a04d3c529c5262014401",
+    "vnexpress-5147663": "9bf1ac2cf7f922b8b672ffb2b11cacab453039af50d101942c37ff6c8c5a7770",
+    "vnexpress-5147721": "9e472dd3062950488996cf080188e098fbbf772b0915a15ad6886e54447e737e",
+    "vnexpress-5147921": "53320669a064a6165662bc51332e990cc92a905b68ea8e69888a9b2bbc69c17f",
+    "vnexpress-5148113": "612740558d0d58d658a76fac168258c83021deafbdd70cf59fdeb3ffb8629b16",
+    "vnexpress-5148126": "405c3760c43eb4cccf544defe5f50bd823b15426e3290b348ba18ed0050eab1e",
+    "vnexpress-5148501": "08f334d0ddab4a17470b722f2589e7e5eda7138945c60683072e750cbdee639c",
+    "vnexpress-5149165": "3f37f417c84cded84768a332ed5f870945c9aafbf8e795ae4d387de29fffd032",
+    "vnexpress-5149174": "e695f77b33a676d677a7e79ac094c3010d4b265ff4050396463fbbcff5d92ef6",
+    "vnexpress-5149297": "694800be9898ab419ccf0019bbdae2c81d0a34899ffac92a1b21e9b3a77cbd09"
+  },
+  "available_reference_rows": {
+    "v1/train": 2052,
+    "v1/val": 114,
+    "v1/test": 115,
+    "v2-grouped/train": 2031,
+    "v2-grouped/val": 126,
+    "v2-grouped/test": 124,
+    "v3-expanded-c256/train": 22043,
+    "v3-expanded-c256/val": 458,
+    "v3-expanded-c256/test": 489,
+    "diverse-vi-100m/train": 410888
+  },
+  "reference_sha256": {
+    "v1/train": "e1cad1a786e22bedf1ef7ced84886be21710de5744bb04b87e1350dbff7bf765",
+    "v1/val": "d926dd8b924a5d4064623f0335985f9bc604b0e4818b6038f195b64c32a06dcc",
+    "v1/test": "2870674fea7f17dbacec2ef757fcb7da794a3251c6c8b24feb36ac1b386d933c",
+    "v2-grouped/train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "v2-grouped/val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+    "v2-grouped/test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c",
+    "v3-expanded-c256/train": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+    "v3-expanded-c256/val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+    "v3-expanded-c256/test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+    "diverse-vi-100m/train": "72ac62ab611fbd5f0c2f00c74fea0ad8051ada19703677085190f67bd7e1c395",
+    "configs/continuation_eval.json": "31b83cec02a55baa7046a50fa20c7ac2a3572033b72a244b040726a89fb2572b",
+    "configs/continuation_fairytale_probe.json": "0c94443644401a73286b85d7b7884cd726f4aa268683e284092c70b1c3349f4f",
+    "supplied_development_samples": "0d1fb4bb7e806f130eef4e36d795bc7a1a1c015fea8b0d30a5d9a862db303cb5"
+  },
+  "raw_reference_audit_sha256": "2a892ef6e13197e0a77ed7958bd15b6ec18e820013826897b496ce39db088720",
+  "shared_16_word_or_exact_matches": {},
+  "full_prompt_or_completion_conflicts": {},
+  "generic_short_regression_phrase_hits": {
+    "vnexpress-4758872": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-4802248": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-4835057": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-4922625": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-4961937": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-5076242": [
+      {
+        "sha256": "cdfecb7e8117dd2a5890c65f25b0466b197e1df822469f0e691931c86788481e",
+        "words": 2
+      }
+    ],
+    "vnexpress-5041288": [
+      {
+        "sha256": "613cbfc09c69bc37f9369fc17581ca9b753555dfe2e607c07d8b16003a45b247",
+        "words": 3
+      }
+    ]
+  },
+  "prompt_policy": "Full normalized prefixes >=6 words, as in group prepare_continuation_prose; shorter hits recorded, not interpreted as memorized examples.",
+  "supplied_train_groups_sha256": "a0d232ac0ef1c01e843991e55d3f93f9a6acb0125433cb8ca63de62248c97f43",
+  "supplied_train_groups": 49,
+  "supplied_train_rows": 328,
+  "supplied_train_text_matches": {
+    "vnexpress-4758872": [
+      {
+        "group_id": "0adba51dee5b982ebd0f0e214414cd99b841410e74b799880b9c6b3c0fbf5fc1",
+        "row_id": "news-92136-10938"
+      }
+    ]
+  },
+  "inherited_train_overlap_exclusions": [
+    "vnexpress-5008208"
+  ],
+  "cohort_shared_phrase_pairs": [],
+  "inherited_protected_family_leads": [
+    {
+      "protected_file": "wiki_val",
+      "group_id": "2443486",
+      "candidate_ids": [
+        "5148113"
+      ]
+    }
+  ],
+  "mandatory_hold_ids": [
+    "vnexpress-5148113"
+  ],
+  "conflicting_ids": [
+    "vnexpress-4758872",
+    "vnexpress-5008208"
+  ],
+  "private_references_supplied": false,
+  "full_parent_320942_rows_scanned_locally": false,
+  "limits": "Available full v1/v2/v3/background references and 328 supplied parent TRAIN rows checked. The complete parent TRAIN, current private heldouts and paraphrased families need C's independent confirmation. No evaluation content exported."
+}

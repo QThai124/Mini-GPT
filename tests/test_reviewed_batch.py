@@ -1,6 +1,11 @@
 import unittest
 
-from data.audit_reviewed_batch import phrase_index
+try:
+    from data.audit_reviewed_batch import phrase_index
+except ModuleNotFoundError as exc:
+    if exc.name != "ahocorasick":
+        raise
+    phrase_index = None
 from data.build_reviewed_batch import check_decisions
 from data.prepare_reviewed_batch import extract_body
 
@@ -37,11 +42,13 @@ class ReviewedBatchTests(unittest.TestCase):
             check_decisions([dict(id="one"), dict(id="two")], dict(decisions=decisions),
                             dict(matches={}, public_prompt_conflicts={}))
 
+    @unittest.skipIf(phrase_index is None, "Install pyahocorasick with python -m pip install -r requirements-data.txt")
     def test_short_documents_can_use_exact_matching(self):
         matcher, exact = phrase_index([dict(id="short", text="Một câu ngắn.")])
         self.assertIsNone(matcher)
         self.assertEqual(len(exact), 1)
 
+    @unittest.skipIf(phrase_index is None, "Install pyahocorasick with python -m pip install -r requirements-data.txt")
     def test_shared_phrase_is_found_after_offset_change(self):
         body = " ".join(f"từ{i}" for i in range(30))
         matcher, _ = phrase_index([dict(id="long", text=body)])

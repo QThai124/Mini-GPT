@@ -1,0 +1,1023 @@
+{
+  "archive_sha256": "d939a0a1dcd426a09e8f3fda57033bb329ac04cf13dd3bbd99fe30fcce137864",
+  "packed_blocks": 128,
+  "context_length": 256,
+  "review_method": "Reuse hash-verified full-body C reviews; complete supplied 49 entity/story leads; conservative family/source holds; whole-article budget matching without evaluation outcomes.",
+  "family_review_sha256": "a8ac8174bff4fbd49e28d9a7d0d554f2c3860d0e7962703d69400069d0a6c982",
+  "articles": {
+    "4229427": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ dự phòng do giai đoạn đăng cũ hơn 2025; control ưu tiên cùng giai đoạn, chỉ có ngoại lệ 4812280 để ghép ngân sách."
+      }
+    },
+    "4285162": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4410850": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Dự phòng: có lỗi chữ nhẹ hoặc nhiều tiểu cảnh xen giải thích; ưu tiên lô sạch hơn, không sửa lời nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4538847": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4711029": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4714331": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4715990": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ dự phòng do giai đoạn đăng cũ hơn 2025; control ưu tiên cùng giai đoạn, chỉ có ngoại lệ 4812280 để ghép ngân sách."
+      }
+    },
+    "4725103": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "4726320": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4728588": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "4740707": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Grant Wilson đã có trong train; bài nắng nóng là sự kiện khác nhưng còn cờ lỗi chữ nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4744375": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4745149": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "4751000": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ dự phòng do giai đoạn đăng cũ hơn 2025; control ưu tiên cùng giai đoạn, chỉ có ngoại lệ 4812280 để ghép ngân sách."
+      }
+    },
+    "4753271": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "4758872": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Cùng họ tiểu sử Quốc Tuấn/Bôm trong train, đồng thời có câu trùng chỉ mục; không nhận như câu chuyện độc lập mới."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4776039": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Dự phòng: có lỗi chữ nhẹ hoặc nhiều tiểu cảnh xen giải thích; ưu tiên lô sạch hơn, không sửa lời nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4780238": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "4795404": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4802248": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ dự phòng do giai đoạn đăng cũ hơn 2025; control ưu tiên cùng giai đoạn, chỉ có ngoại lệ 4812280 để ghép ngân sách."
+      }
+    },
+    "4812280": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4825136": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ dự phòng do giai đoạn đăng cũ hơn 2025; control ưu tiên cùng giai đoạn, chỉ có ngoại lệ 4812280 để ghép ngân sách."
+      }
+    },
+    "4834939": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4835057": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4846789": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "4854062": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "4892231": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Bài thuyết minh sạch được giữ dự phòng khi ghép ngân sách: thay bằng bài văn hóa 4812280 để cùng 128 block với narrative, không sửa hoặc cắt bài."
+      }
+    },
+    "4918495": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4922625": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4935801": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "4935917": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4958787": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4959750": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4961937": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "4985386": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "4991670": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5007555": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5008192": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "5008208": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Đã trùng train."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Đã trùng train."
+      }
+    },
+    "5041197": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5041288": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Dự phòng: có lỗi chữ nhẹ hoặc nhiều tiểu cảnh xen giải thích; ưu tiên lô sạch hơn, không sửa lời nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5041507": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5041802": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5041991": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5042215": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5042557": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5043279": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Giữ ngoài control sạch vì có cờ lỗi chữ hoặc tên/viết tắt trong nguồn; giữ nguyên lời nguồn."
+      }
+    },
+    "5043315": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "5043496": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "5045086": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5047392": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5053994": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Dự phòng: có lỗi chữ nhẹ hoặc nhiều tiểu cảnh xen giải thích; ưu tiên lô sạch hơn, không sửa lời nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5056643": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5057334": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5059561": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5064682": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Dự phòng: bài danh sách/lời khuyên hoặc nhiều tiểu cảnh xen phân tích; control khóa chỉ lấy dạng thuyết minh/nghị luận."
+      }
+    },
+    "5066141": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "5067534": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "5074350": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5076242": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5081575": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "5101463": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5120867": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Đoàn Phước Trường đã có nhiều bài trong train; Nicosia khác sự kiện, tạm giữ để tránh tái dùng người kể."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5121627": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5123303": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5123475": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5124952": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5125120": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5126181": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5126293": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5126406": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5126860": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5129230": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5129848": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5129884": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5131164": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "5131905": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5132430": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5138062": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5138663": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Dự phòng: có lỗi chữ nhẹ hoặc nhiều tiểu cảnh xen giải thích; ưu tiên lô sạch hơn, không sửa lời nguồn."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5139311": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5140368": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5142446": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5143676": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian theo hồ sơ đọc; không tự sửa để nhận."
+      },
+      "control": {
+        "decision": "hold",
+        "reason": "Nguồn còn mâu thuẫn tên hoặc thời gian; không tự sửa."
+      }
+    },
+    "5144639": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5144983": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5144986": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5145173": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5146368": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5147308": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5147368": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Iryna Yang đã có trong train. Sự kiện cưới khác các bài cũ, nhưng tạm tránh tái dùng nhân vật khi làm đối chứng."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5147663": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5147721": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5147921": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5148113": {
+      "narrative": {
+        "decision": "hold",
+        "reason": "Hồ sơ đầu vào có đầu mối trùng tên với chỉ mục bảo vệ wiki_val/2443486. Không mở văn bản bảo vệ; chờ C loại trừ họ bài."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5148126": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5148501": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5149165": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    },
+    "5149174": {
+      "narrative": {
+        "decision": "reject",
+        "reason": "Thân bài chủ yếu thuyết minh/nghị luận/lời khuyên; không thuộc pool diễn biến."
+      },
+      "control": {
+        "decision": "accept",
+        "reason": "Bài thuyết minh/nghị luận nguyên thân, nguồn VnExpress, không có cờ lỗi nguồn; ghép ngân sách nguyên bài thành cùng 128 block. Chủ yếu 2025–2026, một bài tháng 11/2024 để ghép lượng."
+      }
+    },
+    "5149297": {
+      "narrative": {
+        "decision": "accept",
+        "reason": "Văn xuôi có cảnh, nhân vật và chuỗi sự việc theo hồ sơ đọc toàn thân; không có cờ lỗi nguồn hoặc họ bài train đã biết."
+      },
+      "control": {
+        "decision": "reject",
+        "reason": "Thuộc nhóm ứng viên văn kể, giữ tách khỏi pool thuyết minh."
+      }
+    }
+  },
+  "protected_lead_holds": [
+    "5148113"
+  ],
+  "generic_short_prefix_policy": "Use existing group >=6 normalized word rule; record shorter regression phrase hits separately.",
+  "background100m_role": "Preserve original background unchanged; not either source arm, and only used in separately agreed experiments.",
+  "remaining_group_checks": [
+    "C: full original 320942-row parent TRAIN, private heldouts/prompt-family exclusion, target/exposure confirmation.",
+    "B: tokenizer and model interface confirmation."
+  ],
+  "matching_limits": [
+    "Same publisher and zero recorded source errors, exactly equal packed target counts.",
+    "Publication date and article length only approximately matched; control skews earlier and longer.",
+    "Narrative has more travel/household and character chains; control has more opinion/policy. Some narrative articles mix exposition. These covariates limit causal attribution."
+  ]
+}
