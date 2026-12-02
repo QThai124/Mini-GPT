@@ -1,5 +1,9 @@
 # Mini-GPT tiếng Việt · Dữ liệu, tokenizer và baseline của manhnguyen
 
+Hai pool VnExpress mới gồm **32 bài văn kể** và **28 bài thuyết minh/nghị luận**, mỗi pool đúng **32.768 target sau packing** (128 block × 256). Có hồ sơ nguồn, quyết định toàn bộ 100 bài, đối chiếu 49 nhóm train được gửi kèm, manifest, thống kê và lệnh dựng lại từ ZIP nguồn riêng. [Cách dùng và giới hạn đối chứng](datasets/paired-news-20261202/README.md).
+
+Bản 100M là **kho nền**, giữ nguyên theo thống nhất nhóm. Hai pool tin tức có nguồn riêng để làm đối chứng; kho nền chỉ dùng cho thí nghiệm khác khi nhóm chốt. Các nguồn phụ giúp đa dạng ngôn ngữ/thể loại của kho nền, chưa có bằng chứng chúng cải thiện lỗi viết tiếp. Lô 12 truyện Global African Storybook bên dưới là phần phụ.
+
 Bản mở rộng ngày 02/12/2026 có 99.999.991 token train, dùng tokenizer gốc và val/test v3. Chạy `python -m data.restore_diverse_vi` từ thư mục gốc để khôi phục. [Nguồn, kiểm tra và cách tích hợp bản mới](docs/data/DIVERSE_VI_100M.md)
 
 [Tải ZIP dữ liệu](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip), giải nén vào gốc repo rồi chạy lệnh khôi phục. ZIP đã được tải lại và xác minh SHA-256.
@@ -9,6 +13,15 @@ Các số liệu v1 bên dưới là hồ sơ baseline lịch sử.
 Lô văn kể đã đọc riêng gồm 25 ứng viên, nhận 12 truyện với 6.060 target, giữ chờ 4 và loại 9. Có raw, ghi công, quyết định từng truyện và kiểm họ bài. [Hồ sơ lô văn kể](datasets/reviewed-narrative-20261202/README.md)
 
 Môi trường dữ liệu có thể cài từ `requirements-data.txt`. Khi tích hợp model/trainer, dùng môi trường PyTorch của lần chạy tương ứng.
+
+Trong môi trường nhóm đã có PyTorch, cài phụ thuộc dữ liệu và chạy test bằng các lệnh sau. File phụ thuộc dữ liệu giữ runtime PyTorch do nhóm chọn.
+
+```powershell
+python -m pip install -r requirements-data.txt
+python -m unittest discover -s tests
+```
+
+Các test cần bộ trích nguồn sẽ báo skip kèm lệnh cài khi thiếu `pyahocorasick`, `mwparserfromhell` hoặc `pyarrow`.
 
 Pipeline dữ liệu gồm Wikipedia tiếng Việt, tokenizer v1, Dataset/DataLoader và baseline unigram/bigram. Kết quả so sánh LSTM/GPT được trình bày trong `docs/RESULTS_MULTISEED.md`.
 

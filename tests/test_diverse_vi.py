@@ -3,7 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from data.diverse_vi_sources import passages, supplement
+try:
+    from data.diverse_vi_sources import passages, supplement
+except ModuleNotFoundError as exc:
+    if exc.name not in {"mwparserfromhell", "pyarrow", "pyarrow.parquet"}:
+        raise
+    raise unittest.SkipTest(
+        "Source extraction dependencies missing; run python -m pip install -r requirements-data.txt"
+    ) from exc
 
 
 class DiverseSourcesTest(unittest.TestCase):

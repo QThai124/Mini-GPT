@@ -1,0 +1,41 @@
+{
+  "version": "paired-news-20261202-narrative",
+  "tokenizer": {
+    "file": "datasets/reviewed-narrative-20261202/accepted/tokenizer.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    }
+  },
+  "batch_contract": {
+    "context_length": 256,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  },
+  "split": {
+    "files": {
+      "train": {
+        "file": "datasets/paired-news-20261202/narrative/train.jsonl",
+        "sha256": "a9166c6a13f8df2a3060cdc6b0fd4eef9430f13d65b3504396e6904e779865b6",
+        "articles": 32,
+        "expected_targets_with_eos": 32808
+      }
+    }
+  },
+  "archive_sha256": "d939a0a1dcd426a09e8f3fda57033bb329ac04cf13dd3bbd99fe30fcce137864",
+  "plan_sha256": "f6463dfce040e57f41ef229dc3a7936fcb6d0a6b85c63705f7683d20a18e4acf",
+  "sources_sha256": "0be5d78750c193a7957913440867528bcd8e66144f703f4e435bfc87ecf572a3",
+  "review_sha256": "ebf74c05b5efa6b37bb201c52fd6b4cb80d61d7ff462ec047c3f618de6b9940e",
+  "reference_audit_sha256": "a2416b80c6f8bfe036d430441ac94f4a07a145959b387fe86ec30cac532897d6",
+  "private_group_confirmation": false,
+  "experiment_ready": false,
+  "purpose": "Controlled continuation source pool; group must validate private references and approve adoption.",
+  "packing": {
+    "context_length": 256,
+    "full_batch_size": 1,
+    "policy": "concatenate complete BOS/body/EOS encodings; drop final short target block"
+  }
+}
