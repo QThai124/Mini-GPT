@@ -195,6 +195,35 @@ Tỷ lệ attention về prompt (không tính \texttt{<bos>}) chủ yếu phản
 \label{fig:attention}
 \end{figure*}
 
+\section{Tinh chỉnh cho thơ lục bát}
+\label{sec:lucbat}
+Đề tài cho phép dùng thơ lục bát. Thí nghiệm này hỏi mô hình học trước trên Wikipedia có học được khuôn lục bát từ một tập thơ nhỏ hay không, và GPT có hơn LSTM khi cùng dữ liệu và ngân sách hay không. Nhiệm vụ là cho câu sáu, sinh câu tám.
+
+\subsection{Dữ liệu và thước đo}
+Dữ liệu là \emph{Truyện Kiều} của Nguyễn Du trên Wikisource tiếng Việt, revision 206607. Nguyên tác thuộc phạm vi công cộng; bản chép dùng theo CC BY-SA 4.0, ghi công người đóng góp Wikisource. Chỉ giữ phần thơ, chuẩn hóa NFC và ghép mỗi câu sáu với câu tám liền sau thành một khổ. Các khổ được chia theo khối liên tiếp 80/10/10 trong tác phẩm, không xáo trộn. Hai khổ ở mỗi phía ranh giới và hai khổ validation có dòng trùng tập trước bị loại, còn 1.299/157/161 khổ cho train/validation/test; sau chuẩn hóa, không dòng nào xuất hiện ở hai tập. Tokenizer v2 giữ nguyên. Mỗi mẫu gồm \texttt{<bos>}, câu sáu, ký tự xuống dòng, câu tám và EOS; train có 27.930 target. Corpus Wikipedia v2 dùng để học trước không có chuỗi năm tiếng liên tiếp nào trùng một dòng thơ của cả ba tập. Test là đoạn cuối của cùng tác phẩm, nên kết quả đo khả năng viết tiếp trong một tác phẩm, không đo tổng quát hóa sang tác giả khác.
+
+Một câu tám đạt khi thỏa cả ba luật. Thứ nhất, hai câu có 6 và 8 tiếng. Thứ hai, tiếng 2, 4, 6 của câu sáu là bằng--trắc--bằng và tiếng 2, 4, 6, 8 của câu tám là bằng--trắc--bằng--bằng; thanh ngang và huyền là bằng. Thứ ba, tiếng 6 câu sáu vần với tiếng 6 câu tám. Vần so phần sau phụ âm đầu, bỏ dấu thanh. Vần nghiêm đòi giống hệt; vần nới chấp nhận vần thông, tức cùng loại âm cuối và nguyên âm chính cùng nhóm, như \textit{đênh/sinh}. Luật đạt dùng vần nới. Thước đo chỉ được hiệu chỉnh trên validation và khóa trước khi huấn luyện. Nó kiểm hình thức, không chấm nghĩa hay độ liền mạch với câu sáu.
+
+Câu thật cho mức trần: 93,0\% khổ validation đạt (Bảng~\ref{tab:lucbat}). Vần nghiêm chỉ 50,3\%, nên phần lớn vần trong tác phẩm là vần thông. Mười một khổ không đạt gồm bốn khổ nguyên tác lệch luật thanh ở tiếng 2, một âm tiết mang hai dấu thanh trong bản chép, và sáu cặp vần thông khác nhóm mà thước đo không nhận, như \textit{đoài/ngồi} hay \textit{binh/thành}. Chúng tôi không nới thêm luật để tránh khớp quá sát validation. Mức sàn lấy từ văn xuôi: 1.151 bài tin tức được cắt thành 5.170 cặp 6 và 8 tiếng liên tiếp, chỉ 0,06\% đạt.
+
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\input{w2-table.tex}
+\caption{Kiểm hình thức câu tám trên validation (\%). ``Chính'': đạt cả ba luật và không chép nguyên văn một dòng train, trung bình theo prompt. Câu thật là mức trần; văn tin tức cắt thành cặp 6/8 tiếng là mức sàn; hai dòng này không có phép kiểm chép. Lấy mẫu dùng $T=0{,}8$, top-k 40, ba seed mỗi prompt.}
+\label{tab:lucbat}
+\end{table*}
+
+\subsection{Thiết kế khóa trước}
+Bốn nhánh dùng chung dữ liệu, prompt và thước đo: n-gram với tham số chọn trên validation; GPT-L v2 không tinh chỉnh; LSTM v2 và GPT-L v2 tinh chỉnh từ checkpoint seed 42 ở Bảng~\ref{tab:main}. Tinh chỉnh chỉ nạp trọng số và dùng optimizer mới. Mỗi lượt học 558.600 target (20 epoch, 1.640 update, batch 16 khổ) với AdamW, warmup 41 update rồi cosine về 10\% learning rate, BF16. Learning rate được chọn theo validation NLL trong lưới ba giá trị với seed 1201: GPT \{$3\!\times\!10^{-5}$; $10^{-4}$; $3\!\times\!10^{-4}$\}, LSTM \{$3\!\times\!10^{-4}$; $10^{-3}$; $3\!\times\!10^{-3}$\}. Giá trị được chọn chạy lại với seed 1202. Checkpoint là điểm có validation NLL nhỏ nhất, đo mỗi 41 update.
+
+Prompt gồm \texttt{<bos>}, câu sáu và ký tự xuống dòng, đúng tiền tố lúc huấn luyện. Câu tám là dòng không rỗng đầu tiên của phần sinh, tối đa 24 token mới; câu tám thật dài tối đa 16 token. Bộ giải mã chính dùng temperature 0,8, top-k 40, ba mẫu mỗi prompt với seed 2026--2028; greedy chỉ báo kèm. Chỉ số chính là tỷ lệ câu tám đạt luật và không chép nguyên văn một dòng train, lấy trung bình theo prompt rồi theo hai seed huấn luyện.
+
+Gate chỉ tính trên test. G1 đạt khi GPT tinh chỉnh hơn GPT không tinh chỉnh: khoảng tin cậy 95\% của hiệu, từ bootstrap ghép cặp theo prompt (10.000 lần, seed 0), có cận dưới dương và cả hai seed cho hiệu dương. G2 so GPT với LSTM bằng cùng kiểm định; nếu khoảng chứa 0 hoặc hai seed ngược chiều, kết quả là không phân biệt được. G3 báo PPL test, không đặt ngưỡng. Test chỉ mở một lần, sau khi đủ tám lượt huấn luyện và đã ghi kết quả validation.
+
+\subsection{Kết quả}
+Không tinh chỉnh, GPT-L v2 viết tiếp văn bách khoa thay vì câu thơ. Dòng đầu của 124/157 mẫu greedy là ``Xem thêm'', ``Tham khảo'' hoặc ``Chú thích''. Chỉ 2,5\% câu tám đủ 8 tiếng và 366/471 mẫu lấy mẫu dừng ở giới hạn 24 token. Chỉ số chính bằng 0 ở cả hai cách giải mã; đây là mốc 0 của G1.
+
 \section{Kết luận}
 Trên thiết kế v2-grouped đã khóa, neural LM cải thiện PPL so với bigram và GPT sâu hơn có NLL trung bình thấp hơn trong ba cấu hình khảo sát. Pipeline bảo toàn số target, truy vết nguồn, phát hiện vấn đề resume và công bố mọi seed. Hướng cải thiện có giá trị nhất là mở rộng corpus có kiểm soát chất lượng, đánh giá trùng lặp ngữ nghĩa, khảo sát nhiều seed/ngân sách và đo chất lượng sinh bằng đánh giá con người. Các bước đó cần thiết trước khi nâng mục tiêu từ demo nghiên cứu lên ứng dụng phục vụ người dùng thực tế.
 
