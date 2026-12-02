@@ -21,6 +21,14 @@ class DecodingEvidenceTests(unittest.TestCase):
         self.assertFalse(generation_config_matches(dict(legacy,temperature=1.5),expected))
         self.assertFalse(generation_config_matches(dict(legacy,unknown_option=False),expected))
 
+    def test_legacy_config_defaults_whole_sequence_repetition_scope(self):
+        expected=asdict(GenerationConfig())
+        legacy={k:v for k,v in expected.items() if k not in ('heal_trailing_space','repetition_scope')}
+        self.assertTrue(generation_config_matches(legacy,expected))
+        self.assertFalse(generation_config_matches(dict(legacy,repetition_scope='generated'),expected))
+        self.assertFalse(generation_config_matches(legacy,asdict(GenerationConfig(repetition_scope='generated'))))
+        self.assertFalse(generation_config_matches(dict(legacy,repetition_scope=None),expected))
+
     def test_complete_fixed_study_verifies(self):
         root=Path(__file__).resolve().parents[1]/'outputs/course-decoding-balanced-20261129'
         self.assertEqual(verify(root)['cases'],432)

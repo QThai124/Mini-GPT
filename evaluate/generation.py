@@ -22,6 +22,10 @@ class GenerationConfig:
     valid_utf8: bool = False
     use_kv_cache: bool = False
     heal_trailing_space: bool = False
+    # Tokens seen by repetition_penalty: "sequence" (prompt and generated, the
+    # original behaviour) or "generated" (new tokens only). The n-gram ban
+    # always checks the whole sequence.
+    repetition_scope: str = "sequence"
 
     def __post_init__(self):
         if not isinstance(self.max_new_tokens, int) or self.max_new_tokens < 1:
@@ -42,12 +46,17 @@ class GenerationConfig:
             raise ValueError("use_kv_cache must be boolean")
         if type(self.heal_trailing_space) is not bool:
             raise ValueError("heal_trailing_space must be boolean")
+        if self.repetition_scope not in ("sequence", "generated"):
+            raise ValueError("repetition_scope must be 'sequence' or 'generated'")
 
 
-def repetition_logits(logits, sequence, config):
+def repetition_logits(logits, sequence, config, penalized=None):
+    """Apply the repetition penalty to ``penalized`` (default: ``sequence``)
+    and the no-repeat n-gram ban to ``sequence``."""
     values = logits.clone()
-    if config.repetition_penalty != 1.0:
-        indices = torch.tensor(sorted(set(sequence)), device=values.device, dtype=torch.long)
+    penalized = sequence if penalized is None else penalized
+    if config.repetition_penalty != 1.0 and penalized:
+        indices = torch.tensor(sorted(set(penalized)), device=values.device, dtype=torch.long)
         selected = values[indices]
         values[indices] = torch.where(selected < 0, selected * config.repetition_penalty,
                                      selected / config.repetition_penalty)
@@ -137,7 +146,8 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                 logits = cache.forward(x)[0].float()
             if not torch.isfinite(logits).all():
                 raise ValueError("Non-finite generation logits")
-            logits = repetition_logits(logits, sequence[1:], config)
+            logits = repetition_logits(logits, sequence[1:], config,
+                                       generated if config.repetition_scope == "generated" else None)
             logits[bos] = logits[pad] = -torch.inf
             if position == 0 and space_tokens is not None:
                 # Byte BPE normally merges a separator with the following
