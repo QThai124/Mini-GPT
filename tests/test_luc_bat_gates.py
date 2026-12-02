@@ -40,6 +40,8 @@ class LucBatGateTests(unittest.TestCase):
             gates(run([0.0] * 12), [run([0.0] * 12, split='val')], [run([0.0] * 12)])
         with self.assertRaises(ValueError):
             gates(run([0.0] * 12), [run([0.0] * 12)] * 2, [run([0.0] * 12)])
+        only_g1 = gates(run([0.0] * 12), [run([1.0] * 12)] * 2)
+        self.assertEqual((only_g1['G1']['passed'], only_g1['G2']), (True, None))
 
     def test_load_rejects_greedy_and_subsets(self):
         with tempfile.TemporaryDirectory() as folder:

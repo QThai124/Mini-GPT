@@ -5,7 +5,7 @@ one file for GPT-L without fine-tuning, and one file per training seed for the
 fine-tuned GPT-L and LSTM, in the same seed order.
 
 * G1: fine-tuned GPT-L against GPT-L without fine-tuning.
-* G2: fine-tuned GPT-L against fine-tuned LSTM.
+* G2: fine-tuned GPT-L against fine-tuned LSTM, when LSTM results are given.
 
 A prompt's score is its primary score averaged over the training seeds. The
 difference of means gets a 95% interval from a paired bootstrap over prompts
@@ -58,18 +58,19 @@ def compare(first, second):
     return {**interval, 'per_seed_difference': per_seed, 'verdict': verdict}
 
 
-def gates(base, gpt, lstm):
+def gates(base, gpt, lstm=()):
+    """G1 always; G2 only when LSTM results are given."""
     runs = [base, *gpt, *lstm]
     if len({(run['split'], run['split_sha256']) for run in runs}) != 1:
         raise ValueError('All results must come from the same split file')
-    if len(gpt) != len(lstm):
+    if lstm and len(gpt) != len(lstm):
         raise ValueError('GPT and LSTM need the same number of training seeds')
-    g1, g2 = compare(gpt, [base]), compare(gpt, lstm)
+    g1 = compare(gpt, [base])
     return {'split': base['split'],
             'primary': {'gpt_base': base['primary'], 'gpt_finetuned': [r['primary'] for r in gpt],
                         'lstm_finetuned': [r['primary'] for r in lstm]},
             'G1': {**g1, 'passed': g1['verdict'] == 'better'},
-            'G2': g2,
+            'G2': compare(gpt, lstm) if lstm else None,
             'sources': [{key: run[key] for key in ('path', 'sha256', 'checkpoint_sha256')} for run in runs]}
 
 
@@ -77,7 +78,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--base', type=Path, required=True, help='GPT-L without fine-tuning')
     parser.add_argument('--gpt', type=Path, nargs='+', required=True, help='Fine-tuned GPT-L, one file per seed')
-    parser.add_argument('--lstm', type=Path, nargs='+', required=True, help='Fine-tuned LSTM, same seed order')
+    parser.add_argument('--lstm', type=Path, nargs='+', default=[],
+                        help='Fine-tuned LSTM, same seed order; without it only G1 is computed')
     parser.add_argument('--reference', action='store_true', help='Allow a split other than test')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
