@@ -1,0 +1,94 @@
+"""Diagnostics for generated lục bát lines, beyond the pass rate.
+
+* Chance level: real 8-syllable lines paired with shuffled 6-syllable lines
+  of the same split (20 permutations, seed 0). Rhyme and pass rates of these
+  pairs show what well-formed lines reach without using the prompt.
+* Tone pattern of the 8-syllable line alone, among lines with 8 syllables,
+  overall and per checked position, for real and generated lines.
+* Partial copying: share of generated lines with a run of four syllables that
+  also occurs in a training line. Exact copies are counted by the scorer.
+* Stop reasons of the generation.
+"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import random
+
+from evaluate.luc_bat import EIGHT_RULE, check_couplet, level, syllables
+
+PERMUTATIONS = 20
+RUN = 4
+
+
+def stanzas(path):
+    rows = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        if line.strip():
+            six, eight = json.loads(line)['text'].split('\n')
+            rows.append((six, eight))
+    return rows
+
+
+def chance(pairs, permutations=PERMUTATIONS, seed=0):
+    generator = random.Random(seed)
+    totals = Counter()
+    for _ in range(permutations):
+        sixes = [six for six, _ in pairs]
+        generator.shuffle(sixes)
+        for six, (_, eight) in zip(sixes, pairs):
+            result = check_couplet(six, eight)
+            totals['rhyme_lenient'] += result['rhyme_lenient']
+            totals['passed'] += result['passed']
+    count = permutations * len(pairs)
+    return {key: totals[key] / count for key in ('rhyme_lenient', 'passed')}
+
+
+def eight_tones(lines):
+    """Tone pattern of 8-syllable lines alone: share fully correct and per position."""
+    eights = [syllables(line) for line in lines]
+    eights = [words for words in eights if len(words) == 8]
+    if not eights:
+        return {'lines': 0}
+    position = {p: sum(level(w[p - 1]) == wanted for w in eights) / len(eights) for p, wanted in EIGHT_RULE.items()}
+    full = sum(all(level(w[p - 1]) == wanted for p, wanted in EIGHT_RULE.items()) for w in eights) / len(eights)
+    return {'lines': len(eights), 'pattern_ok': full, 'position_ok': position}
+
+
+def shared_run_rate(lines, training_lines, size=RUN):
+    runs = set()
+    for line in training_lines:
+        words = syllables(line)
+        runs.update(tuple(words[i:i + size]) for i in range(len(words) - size + 1))
+    def shares(line):
+        words = syllables(line)
+        return any(tuple(words[i:i + size]) in runs for i in range(len(words) - size + 1))
+    return sum(shares(line) for line in lines) / len(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--split', type=Path, required=True, help='Stanza JSONL used for the chance level')
+    parser.add_argument('--train', type=Path, required=True, help='Training stanza JSONL')
+    parser.add_argument('results', type=Path, nargs='+', help='Outputs of scripts.luc_bat_generate')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit(f'{args.output} exists; choose a new output path')
+    pairs = stanzas(args.split)
+    training_lines = [line for pair in stanzas(args.train) for line in pair]
+    report = {'split': args.split.as_posix(), 'chance_shuffled_sixes': chance(pairs),
+              'real_eight_tones': eight_tones([eight for _, eight in pairs]), 'runs': {}}
+    for path in args.results:
+        rows = json.loads(path.read_text(encoding='utf-8'))['rows']
+        lines = [row['generated_eight'] for row in rows]
+        report['runs'][path.as_posix()] = {
+            'samples': len(rows), 'stop': dict(Counter(row['stop'] for row in rows)),
+            'eight_tones': eight_tones(lines), f'shares_{RUN}_syllable_run_with_train': shared_run_rate(lines, training_lines)}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    main()
