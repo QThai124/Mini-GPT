@@ -1,0 +1,833 @@
+{
+  "id": "d07",
+  "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "numeric_relation",
+    "tags": [
+      "causal_disconnect"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      74,
+      94
+    ],
+    "evidence_excerpt": "tốc độ không quá 1/7",
+    "diagnostic_note": "Hướng dẫn người đi xe giữa trời mưa có liên hệ; giới hạn tốc độ1/7 không có đơn vị/ý nghĩa và câu sau ghép máy tính bảng với đường hẹp.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+    "normalized_prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      548,
+      340,
+      1105,
+      931,
+      621,
+      954,
+      887,
+      722,
+      698,
+      778,
+      533,
+      1100,
+      14,
+      1083,
+      916,
+      1870,
+      1179,
+      1129,
+      413,
+      438,
+      1031,
+      332,
+      17,
+      25,
+      16,
+      201,
+      4,
+      2050,
+      889,
+      1560,
+      2231,
+      4763,
+      742,
+      1142,
+      568,
+      901,
+      558,
+      1946,
+      847,
+      838,
+      282,
+      268,
+      2942,
+      1466,
+      438,
+      874,
+      4153,
+      8129
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " cũng được hướng dẫn cách di chuyển qua khu vực công cộng, hạn chế tối đa tốc độ không quá 1/7.\n\"Người đi xe ôtô phải mang theo máy tính bảng vì đường sá hẹp khiến không khí mát mẻ",
+    "text": "Ngoài đường mưa rất to. Người đi xe máy cũng được hướng dẫn cách di chuyển qua khu vực công cộng, hạn chế tối đa tốc độ không quá 1/7.\n\"Người đi xe ôtô phải mang theo máy tính bảng vì đường sá hẹp khiến không khí mát mẻ",
+    "id": "d07",
+    "group": "everyday"
+  },
+  "historical_onset_token_zero_based": 17,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 9.5367431640625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 9.5367431640625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_17": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Ngoài đường mưa rất to. Người đi xe máy",
+      "historical_next_piece": "ĠcÅ©ng",
+      "raw": {
+        "chosen_id": 548,
+        "chosen_probability": 0.13209845125675201,
+        "chosen_rank": 1,
+        "entropy_nats": 4.063071250915527,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.13209845125675201
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.09649084508419037
+          },
+          {
+            "id": 652,
+            "piece": "ĠcÃ²n",
+            "decoded_alone": " còn",
+            "probability": 0.07038870453834534
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.06875474005937576
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05195327475667
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 548,
+        "chosen_probability": 0.24227599799633026,
+        "chosen_rank": 1,
+        "entropy_nats": 2.2865686416625977,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.24227599799633026
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.16360478103160858
+          },
+          {
+            "id": 652,
+            "piece": "ĠcÃ²n",
+            "decoded_alone": " còn",
+            "probability": 0.11029787361621857
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.10710673034191132
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.07545787841081619
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 548,
+        "chosen_probability": 0.23512132465839386,
+        "chosen_rank": 1,
+        "entropy_nats": 2.3034825325012207,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.23512132465839386
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.15877334773540497
+          },
+          {
+            "id": 652,
+            "piece": "ĠcÃ²n",
+            "decoded_alone": " còn",
+            "probability": 0.1070406585931778
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.10394375026226044
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.07322952896356583
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 17,
+      "saved_prefix": "Ngoài đường mưa rất to. Người đi xe máy cũng được hướng dẫn cách di chuyển qua khu vực công cộng, hạn chế tối đa",
+      "historical_next_piece": "Ġtá»ĳc",
+      "raw": {
+        "chosen_id": 1129,
+        "chosen_probability": 0.015389878302812576,
+        "chosen_rank": 11,
+        "entropy_nats": 4.535514831542969,
+        "top5": [
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.14741680026054382
+          },
+          {
+            "id": 626,
+            "piece": "Ġviá»ĩc",
+            "decoded_alone": " việc",
+            "probability": 0.10071856528520584
+          },
+          {
+            "id": 2308,
+            "piece": "Ġnguy",
+            "decoded_alone": " nguy",
+            "probability": 0.039978574961423874
+          },
+          {
+            "id": 1167,
+            "piece": "ĠtÃ¬nh",
+            "decoded_alone": " tình",
+            "probability": 0.03874672204256058
+          },
+          {
+            "id": 561,
+            "piece": "Ġthá»Ŀi",
+            "decoded_alone": " thời",
+            "probability": 0.03485750034451485
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1129,
+        "chosen_probability": 0.02007288485765457,
+        "chosen_rank": 10,
+        "entropy_nats": 2.2231009006500244,
+        "top5": [
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.3382592797279358
+          },
+          {
+            "id": 626,
+            "piece": "Ġviá»ĩc",
+            "decoded_alone": " việc",
+            "probability": 0.21011289954185486
+          },
+          {
+            "id": 2308,
+            "piece": "Ġnguy",
+            "decoded_alone": " nguy",
+            "probability": 0.06619881093502045
+          },
+          {
+            "id": 1167,
+            "piece": "ĠtÃ¬nh",
+            "decoded_alone": " tình",
+            "probability": 0.0636589452624321
+          },
+          {
+            "id": 561,
+            "piece": "Ġthá»Ŀi",
+            "decoded_alone": " thời",
+            "probability": 0.05577455088496208
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1129,
+        "chosen_probability": 0.019484275951981544,
+        "chosen_rank": 11,
+        "entropy_nats": 2.295445680618286,
+        "top5": [
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.3283403217792511
+          },
+          {
+            "id": 626,
+            "piece": "Ġviá»ĩc",
+            "decoded_alone": " việc",
+            "probability": 0.2039516568183899
+          },
+          {
+            "id": 2308,
+            "piece": "Ġnguy",
+            "decoded_alone": " nguy",
+            "probability": 0.06425762921571732
+          },
+          {
+            "id": 1167,
+            "piece": "ĠtÃ¬nh",
+            "decoded_alone": " tình",
+            "probability": 0.06179223954677582
+          },
+          {
+            "id": 561,
+            "piece": "Ġthá»Ŀi",
+            "decoded_alone": " thời",
+            "probability": 0.054139044135808945
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 3.9446867994286094e-09,
+      "saved_history_prefix": "Ngoài đường mưa rất to. Người đi xe máy",
+      "free_running_prefix": "Ngoài đường mưa rất to. Người đi xe máy",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 548,
+        "chosen_probability": 0.13209879398345947,
+        "chosen_rank": 1,
+        "entropy_nats": 4.063070774078369,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.13209879398345947
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.09649054706096649
+          },
+          {
+            "id": 652,
+            "piece": "ĠcÃ²n",
+            "decoded_alone": " còn",
+            "probability": 0.07038882374763489
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.06875472515821457
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05195340886712074
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 548,
+        "chosen_probability": 0.13209845125675201,
+        "chosen_rank": 1,
+        "entropy_nats": 4.063071250915527,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.13209845125675201
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.09649084508419037
+          },
+          {
+            "id": 652,
+            "piece": "ĠcÃ²n",
+            "decoded_alone": " còn",
+            "probability": 0.07038870453834534
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.06875474005937576
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05195327475667
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 17,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.39160871505737305,
+      "saved_history_prefix": "Ngoài đường mưa rất to. Người đi xe máy cũng được hướng dẫn cách di chuyển qua khu vực công cộng, hạn chế tối đa",
+      "free_running_prefix": "Ngoài đường mưa rất to. Người đi xe máy và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1129,
+        "chosen_probability": 0.015389906242489815,
+        "chosen_rank": 11,
+        "entropy_nats": 4.535514831542969,
+        "top5": [
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.14741665124893188
+          },
+          {
+            "id": 626,
+            "piece": "Ġviá»ĩc",
+            "decoded_alone": " việc",
+            "probability": 0.1007186621427536
+          },
+          {
+            "id": 2308,
+            "piece": "Ġnguy",
+            "decoded_alone": " nguy",
+            "probability": 0.039978574961423874
+          },
+          {
+            "id": 1167,
+            "piece": "ĠtÃ¬nh",
+            "decoded_alone": " tình",
+            "probability": 0.03874671459197998
+          },
+          {
+            "id": 561,
+            "piece": "Ġthá»Ŀi",
+            "decoded_alone": " thời",
+            "probability": 0.034857433289289474
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1129,
+        "chosen_probability": 0.0008556711254641414,
+        "chosen_rank": 100,
+        "entropy_nats": 3.5822789669036865,
+        "top5": [
+          {
+            "id": 2308,
+            "piece": "Ġnguy",
+            "decoded_alone": " nguy",
+            "probability": 0.3548015058040619
+          },
+          {
+            "id": 2063,
+            "piece": "ĠmÆ°a",
+            "decoded_alone": " mưa",
+            "probability": 0.07432512938976288
+          },
+          {
+            "id": 455,
+            "piece": "Ġthá»ĥ",
+            "decoded_alone": " thể",
+            "probability": 0.0738527923822403
+          },
+          {
+            "id": 490,
+            "piece": "ĠnÆ°á»Ľc",
+            "decoded_alone": " nước",
+            "probability": 0.03504835441708565
+          },
+          {
+            "id": 542,
+            "piece": "Ġnhiá»ģu",
+            "decoded_alone": " nhiều",
+            "probability": 0.023801274597644806
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "normalized_prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        297,
+        1560,
+        4742,
+        1307,
+        1725,
+        977,
+        1253,
+        630,
+        1407,
+        798,
+        844,
+        512,
+        889,
+        722,
+        698,
+        778,
+        341,
+        2308,
+        700,
+        4154,
+        4948,
+        14,
+        490,
+        1800,
+        357,
+        532,
+        692,
+        564,
+        2153,
+        4841,
+        29,
+        742,
+        1016,
+        2236,
+        1407,
+        798,
+        410,
+        320,
+        690,
+        1123,
+        314,
+        382,
+        525,
+        297,
+        438,
+        874,
+        350,
+        3618
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành",
+      "text": "Ngoài đường mưa rất to. Người đi xe máy và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành"
+    },
+    "manual_cached": {
+      "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "normalized_prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        297,
+        1560,
+        4742,
+        1307,
+        1725,
+        977,
+        1253,
+        630,
+        1407,
+        798,
+        844,
+        512,
+        889,
+        722,
+        698,
+        778,
+        341,
+        2308,
+        700,
+        4154,
+        4948,
+        14,
+        490,
+        1800,
+        357,
+        532,
+        692,
+        564,
+        2153,
+        4841,
+        29,
+        742,
+        1016,
+        2236,
+        1407,
+        798,
+        410,
+        320,
+        690,
+        1123,
+        314,
+        382,
+        525,
+        297,
+        438,
+        874,
+        350,
+        3618
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành",
+      "text": "Ngoài đường mưa rất to. Người đi xe máy và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành"
+    },
+    "sdpa_full": {
+      "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "normalized_prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        297,
+        1560,
+        4742,
+        1307,
+        1725,
+        977,
+        1253,
+        630,
+        1407,
+        798,
+        844,
+        512,
+        889,
+        722,
+        698,
+        778,
+        341,
+        2308,
+        700,
+        4154,
+        4948,
+        14,
+        490,
+        1800,
+        357,
+        532,
+        692,
+        564,
+        2153,
+        4841,
+        29,
+        742,
+        1016,
+        2236,
+        1407,
+        798,
+        410,
+        320,
+        690,
+        1123,
+        314,
+        382,
+        525,
+        297,
+        438,
+        874,
+        350,
+        3618
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành",
+      "text": "Ngoài đường mưa rất to. Người đi xe máy và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành"
+    },
+    "sdpa_cached": {
+      "prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "normalized_prompt": "Ngoài đường mưa rất to. Người đi xe máy",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        297,
+        1560,
+        4742,
+        1307,
+        1725,
+        977,
+        1253,
+        630,
+        1407,
+        798,
+        844,
+        512,
+        889,
+        722,
+        698,
+        778,
+        341,
+        2308,
+        700,
+        4154,
+        4948,
+        14,
+        490,
+        1800,
+        357,
+        532,
+        692,
+        564,
+        2153,
+        4841,
+        29,
+        742,
+        1016,
+        2236,
+        1407,
+        798,
+        410,
+        320,
+        690,
+        1123,
+        314,
+        382,
+        525,
+        297,
+        438,
+        874,
+        350,
+        3618
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành",
+      "text": "Ngoài đường mưa rất to. Người đi xe máy và xe buýt cần chú ý vệ sinh an toàn trước khi đi qua khu vực có nguy cơ ngập lụt, nước chảy xiết hoặc bị cuốn trôi; phải bảo đảm an toàn cho các vị trí của người dân và không khí trong lành"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

@@ -1,0 +1,836 @@
+{
+  "id": "d22",
+  "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "unintroduced_reference",
+    "tags": [
+      "reporting_voice_shift"
+    ],
+    "onset_bucket": "later_sentence",
+    "evidence_span_characters": [
+      50,
+      61
+    ],
+    "evidence_excerpt": "số tiền này",
+    "diagnostic_note": "Chuẩn bị đồ/đồ ăn có thể nối tình huống đi xa dù diễn đạt vụng; sau đó số tiền này xuất hiện không có tiền đề, chuyển sang người dân/chủ tịch.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+    "normalized_prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      505,
+      4996,
+      501,
+      2147,
+      505,
+      1477,
+      453,
+      3400,
+      908,
+      16,
+      1829,
+      561,
+      807,
+      14,
+      415,
+      1085,
+      416,
+      950,
+      652,
+      438,
+      1548,
+      1310,
+      14,
+      869,
+      382,
+      525,
+      341,
+      455,
+      2168,
+      505,
+      2232,
+      410,
+      783,
+      3204,
+      692,
+      3414,
+      16,
+      201,
+      36,
+      265,
+      1237,
+      2056,
+      365,
+      2872,
+      712,
+      14,
+      1729,
+      1601
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " đồ đạc để gửi đồ ăn vào buổi sáng. Có thời điểm, số tiền này vẫn còn không đáng kể, nên người dân có thể mua đồ chơi cho con cháu hoặc mượn.\nBà Lê Thị Thúy Hà, Chủ tịch",
+    "text": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ đạc để gửi đồ ăn vào buổi sáng. Có thời điểm, số tiền này vẫn còn không đáng kể, nên người dân có thể mua đồ chơi cho con cháu hoặc mượn.\nBà Lê Thị Thúy Hà, Chủ tịch",
+    "id": "d22",
+    "group": "explanation"
+  },
+  "historical_onset_token_zero_based": 14,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_14": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "historical_next_piece": "ĠÄĳá»ĵ",
+      "raw": {
+        "chosen_id": 505,
+        "chosen_probability": 0.24941132962703705,
+        "chosen_rank": 1,
+        "entropy_nats": 3.9917428493499756,
+        "top5": [
+          {
+            "id": 505,
+            "piece": "ĠÄĳá»ĵ",
+            "decoded_alone": " đồ",
+            "probability": 0.24941132962703705
+          },
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.0796692967414856
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.07122594863176346
+          },
+          {
+            "id": 2560,
+            "piece": "Ġsáºµn",
+            "decoded_alone": " sẵn",
+            "probability": 0.04801148921251297
+          },
+          {
+            "id": 6123,
+            "piece": "ĠcÆ¡m",
+            "decoded_alone": " cơm",
+            "probability": 0.03776552900671959
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 505,
+        "chosen_probability": 0.5032387971878052,
+        "chosen_rank": 1,
+        "entropy_nats": 1.7309564352035522,
+        "top5": [
+          {
+            "id": 505,
+            "piece": "ĠÄĳá»ĵ",
+            "decoded_alone": " đồ",
+            "probability": 0.5032387971878052
+          },
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.12084897607564926
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.10505740344524384
+          },
+          {
+            "id": 2560,
+            "piece": "Ġsáºµn",
+            "decoded_alone": " sẵn",
+            "probability": 0.06416679918766022
+          },
+          {
+            "id": 6123,
+            "piece": "ĠcÆ¡m",
+            "decoded_alone": " cơm",
+            "probability": 0.047533340752124786
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 505,
+        "chosen_probability": 0.5010924935340881,
+        "chosen_rank": 1,
+        "entropy_nats": 1.7433457374572754,
+        "top5": [
+          {
+            "id": 505,
+            "piece": "ĠÄĳá»ĵ",
+            "decoded_alone": " đồ",
+            "probability": 0.5010924935340881
+          },
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.12033355981111526
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.10460933297872543
+          },
+          {
+            "id": 2560,
+            "piece": "Ġsáºµn",
+            "decoded_alone": " sẵn",
+            "probability": 0.06389313191175461
+          },
+          {
+            "id": 6123,
+            "piece": "ĠcÆ¡m",
+            "decoded_alone": " cơm",
+            "probability": 0.04733061045408249
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 14,
+      "saved_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ đạc để gửi đồ ăn vào buổi sáng. Có thời điểm,",
+      "historical_next_piece": "Ġsá»ĳ",
+      "raw": {
+        "chosen_id": 415,
+        "chosen_probability": 0.005943017080426216,
+        "chosen_rank": 29,
+        "entropy_nats": 4.482079029083252,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.14774242043495178
+          },
+          {
+            "id": 556,
+            "piece": "Ġgia",
+            "decoded_alone": " gia",
+            "probability": 0.1353062391281128
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.04830698296427727
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.03697211667895317
+          },
+          {
+            "id": 2712,
+            "piece": "Ġvá»£",
+            "decoded_alone": " vợ",
+            "probability": 0.022135214880108833
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 415,
+        "chosen_probability": 0.010140739381313324,
+        "chosen_rank": 27,
+        "entropy_nats": 2.9407763481140137,
+        "top5": [
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.13917884230613708
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.11700958013534546
+          },
+          {
+            "id": 556,
+            "piece": "Ġgia",
+            "decoded_alone": " gia",
+            "probability": 0.10634414851665497
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.09963315725326538
+          },
+          {
+            "id": 2712,
+            "piece": "Ġvá»£",
+            "decoded_alone": " vợ",
+            "probability": 0.05247054994106293
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 415,
+        "chosen_probability": 0.0,
+        "chosen_rank": 22,
+        "entropy_nats": 2.206653356552124,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.30962470173835754
+          },
+          {
+            "id": 556,
+            "piece": "Ġgia",
+            "decoded_alone": " gia",
+            "probability": 0.2773965299129486
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.07655370235443115
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.054802056401968
+          },
+          {
+            "id": 2712,
+            "piece": "Ġvá»£",
+            "decoded_alone": " vợ",
+            "probability": 0.02886081486940384
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        556,
+        1867
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 1.206919364449277e-08,
+      "saved_history_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "free_running_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 505,
+        "chosen_probability": 0.24941091239452362,
+        "chosen_rank": 1,
+        "entropy_nats": 3.991743564605713,
+        "top5": [
+          {
+            "id": 505,
+            "piece": "ĠÄĳá»ĵ",
+            "decoded_alone": " đồ",
+            "probability": 0.24941091239452362
+          },
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.07966939359903336
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.0712260976433754
+          },
+          {
+            "id": 2560,
+            "piece": "Ġsáºµn",
+            "decoded_alone": " sẵn",
+            "probability": 0.048011504113674164
+          },
+          {
+            "id": 6123,
+            "piece": "ĠcÆ¡m",
+            "decoded_alone": " cơm",
+            "probability": 0.0377654992043972
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 505,
+        "chosen_probability": 0.24941132962703705,
+        "chosen_rank": 1,
+        "entropy_nats": 3.9917428493499756,
+        "top5": [
+          {
+            "id": 505,
+            "piece": "ĠÄĳá»ĵ",
+            "decoded_alone": " đồ",
+            "probability": 0.24941132962703705
+          },
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.0796692967414856
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.07122594863176346
+          },
+          {
+            "id": 2560,
+            "piece": "Ġsáºµn",
+            "decoded_alone": " sẵn",
+            "probability": 0.04801148921251297
+          },
+          {
+            "id": 6123,
+            "piece": "ĠcÆ¡m",
+            "decoded_alone": " cơm",
+            "probability": 0.03776552900671959
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 14,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.580585241317749,
+      "saved_history_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ đạc để gửi đồ ăn vào buổi sáng. Có thời điểm,",
+      "free_running_prefix": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 415,
+        "chosen_probability": 0.0059430100955069065,
+        "chosen_rank": 29,
+        "entropy_nats": 4.482080459594727,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.14774233102798462
+          },
+          {
+            "id": 556,
+            "piece": "Ġgia",
+            "decoded_alone": " gia",
+            "probability": 0.13530603051185608
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.04830704629421234
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.036972057074308395
+          },
+          {
+            "id": 2712,
+            "piece": "Ġvá»£",
+            "decoded_alone": " vợ",
+            "probability": 0.022135253995656967
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 415,
+        "chosen_probability": 0.00012337596854195,
+        "chosen_rank": 304,
+        "entropy_nats": 4.300435543060303,
+        "top5": [
+          {
+            "id": 1560,
+            "piece": "Ġxe",
+            "decoded_alone": " xe",
+            "probability": 0.12732592225074768
+          },
+          {
+            "id": 901,
+            "piece": "ĠmÃ¡y",
+            "decoded_alone": " máy",
+            "probability": 0.055539023131132126
+          },
+          {
+            "id": 2699,
+            "piece": "ĠkhÄĥn",
+            "decoded_alone": " khăn",
+            "probability": 0.04587284103035927
+          },
+          {
+            "id": 1696,
+            "piece": "ĠbÃ¡nh",
+            "decoded_alone": " bánh",
+            "probability": 0.045655276626348495
+          },
+          {
+            "id": 7052,
+            "piece": "Ġhá»Ļp",
+            "decoded_alone": " hộp",
+            "probability": 0.042651936411857605
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "normalized_prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        505,
+        855,
+        410,
+        320,
+        4095,
+        1050,
+        507,
+        534,
+        16,
+        2549,
+        1867,
+        2168,
+        346,
+        2303,
+        272,
+        5849,
+        1113,
+        314,
+        534,
+        8127,
+        433,
+        970,
+        501,
+        602,
+        3066,
+        1477,
+        416,
+        16,
+        2353,
+        606,
+        467,
+        812,
+        1867,
+        832,
+        1326,
+        501,
+        2236,
+        1016,
+        1522,
+        2848,
+        314,
+        382,
+        525,
+        297,
+        1100,
+        566,
+        1173,
+        681
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông",
+      "text": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông"
+    },
+    "manual_cached": {
+      "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "normalized_prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        505,
+        855,
+        410,
+        320,
+        4095,
+        1050,
+        507,
+        534,
+        16,
+        2549,
+        1867,
+        2168,
+        346,
+        2303,
+        272,
+        5849,
+        1113,
+        314,
+        534,
+        8127,
+        433,
+        970,
+        501,
+        602,
+        3066,
+        1477,
+        416,
+        16,
+        2353,
+        606,
+        467,
+        812,
+        1867,
+        832,
+        1326,
+        501,
+        2236,
+        1016,
+        1522,
+        2848,
+        314,
+        382,
+        525,
+        297,
+        1100,
+        566,
+        1173,
+        681
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông",
+      "text": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông"
+    },
+    "sdpa_full": {
+      "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "normalized_prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        505,
+        855,
+        410,
+        320,
+        4095,
+        1050,
+        507,
+        534,
+        16,
+        2549,
+        1867,
+        2168,
+        346,
+        2303,
+        272,
+        5849,
+        1113,
+        314,
+        534,
+        8127,
+        433,
+        970,
+        501,
+        602,
+        3066,
+        1477,
+        416,
+        16,
+        2353,
+        606,
+        467,
+        812,
+        1867,
+        832,
+        1326,
+        501,
+        2236,
+        1016,
+        1522,
+        2848,
+        314,
+        382,
+        525,
+        297,
+        1100,
+        566,
+        1173,
+        681
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông",
+      "text": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông"
+    },
+    "sdpa_cached": {
+      "prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "normalized_prompt": "Trước khi đi xa, gia đình tôi thường chuẩn bị",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        505,
+        855,
+        410,
+        320,
+        4095,
+        1050,
+        507,
+        534,
+        16,
+        2549,
+        1867,
+        2168,
+        346,
+        2303,
+        272,
+        5849,
+        1113,
+        314,
+        534,
+        8127,
+        433,
+        970,
+        501,
+        602,
+        3066,
+        1477,
+        416,
+        16,
+        2353,
+        606,
+        467,
+        812,
+        1867,
+        832,
+        1326,
+        501,
+        2236,
+        1016,
+        1522,
+        2848,
+        314,
+        382,
+        525,
+        297,
+        1100,
+        566,
+        1173,
+        681
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông",
+      "text": "Trước khi đi xa, gia đình tôi thường chuẩn bị đồ dùng cho các bé nhỏ tại nhà. Chúng tôi mua một chiếc laptop của nhà bếp ở đây để làm món ăn này. Nhưng sau đó chúng tôi sẽ bán để đảm bảo sức khỏe của người dân và cộng đồng\", ông"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 1,
+  "all_numerical_checks_passed": true
+}

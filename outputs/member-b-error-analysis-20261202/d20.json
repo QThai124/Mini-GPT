@@ -1,0 +1,835 @@
+{
+  "id": "d20",
+  "prompt": "Đọc sách mỗi ngày giúp người đọc",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "contradictory_advice",
+    "tags": [
+      "topic_drift"
+    ],
+    "onset_bucket": "later_sentence",
+    "evidence_span_characters": [
+      64,
+      119
+    ],
+    "evidence_excerpt": "không nên dành thời gian cho mình trong những cuốn sách",
+    "diagnostic_note": "Câu đầu về học công nghệ qua sách hợp lý; lời khuyên sau tự làm lệch ý và chuyển sang phim được viết.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Đọc sách mỗi ngày giúp người đọc",
+    "normalized_prompt": "Đọc sách mỗi ngày giúp người đọc",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1765,
+      598,
+      495,
+      533,
+      1186,
+      14,
+      409,
+      467,
+      341,
+      455,
+      423,
+      2084,
+      1024,
+      16,
+      201,
+      42,
+      3268,
+      2293,
+      732,
+      438,
+      869,
+      2113,
+      561,
+      825,
+      410,
+      1103,
+      350,
+      456,
+      2153,
+      905,
+      711,
+      320,
+      1039,
+      574,
+      701,
+      2154,
+      16,
+      355,
+      590,
+      832,
+      974,
+      346,
+      703,
+      2071,
+      1075,
+      467,
+      340,
+      969
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " hiểu hơn về công nghệ, từ đó có thể học hỏi thêm.\nHãy nhớ rằng không nên dành thời gian cho mình trong những cuốn sách hay các hoạt động thường xuyên. Bạn sẽ thấy một bộ phim nào đó được viết",
+    "text": "Đọc sách mỗi ngày giúp người đọc hiểu hơn về công nghệ, từ đó có thể học hỏi thêm.\nHãy nhớ rằng không nên dành thời gian cho mình trong những cuốn sách hay các hoạt động thường xuyên. Bạn sẽ thấy một bộ phim nào đó được viết",
+    "id": "d20",
+    "group": "explanation"
+  },
+  "historical_onset_token_zero_based": 19,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_19": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Đọc sách mỗi ngày giúp người đọc",
+      "historical_next_piece": "Ġhiá»ĥu",
+      "raw": {
+        "chosen_id": 1765,
+        "chosen_probability": 0.40501439571380615,
+        "chosen_rank": 1,
+        "entropy_nats": 3.37247896194458,
+        "top5": [
+          {
+            "id": 1765,
+            "piece": "Ġhiá»ĥu",
+            "decoded_alone": " hiểu",
+            "probability": 0.40501439571380615
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.08019740134477615
+          },
+          {
+            "id": 1799,
+            "piece": "Ġdá»ħ",
+            "decoded_alone": " dễ",
+            "probability": 0.07784059643745422
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.02980361320078373
+          },
+          {
+            "id": 1717,
+            "piece": "ĠÄĳá»įc",
+            "decoded_alone": " đọc",
+            "probability": 0.017603276297450066
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1765,
+        "chosen_probability": 0.741894543170929,
+        "chosen_rank": 1,
+        "entropy_nats": 0.9471951723098755,
+        "top5": [
+          {
+            "id": 1765,
+            "piece": "Ġhiá»ĥu",
+            "decoded_alone": " hiểu",
+            "probability": 0.741894543170929
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.09799514710903168
+          },
+          {
+            "id": 1799,
+            "piece": "Ġdá»ħ",
+            "decoded_alone": " dễ",
+            "probability": 0.09440860152244568
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.028434136882424355
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.011033404618501663
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1765,
+        "chosen_probability": 0.7372704744338989,
+        "chosen_rank": 1,
+        "entropy_nats": 0.9691735506057739,
+        "top5": [
+          {
+            "id": 1765,
+            "piece": "Ġhiá»ĥu",
+            "decoded_alone": " hiểu",
+            "probability": 0.7372704744338989
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.09738436341285706
+          },
+          {
+            "id": 1799,
+            "piece": "Ġdá»ħ",
+            "decoded_alone": " dễ",
+            "probability": 0.09382017701864243
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.028256913647055626
+          },
+          {
+            "id": 1717,
+            "piece": "ĠÄĳá»įc",
+            "decoded_alone": " đọc",
+            "probability": 0.014631223864853382
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        1717
+      ]
+    },
+    {
+      "step_zero_based": 19,
+      "saved_prefix": "Đọc sách mỗi ngày giúp người đọc hiểu hơn về công nghệ, từ đó có thể học hỏi thêm.\nHãy nhớ rằng",
+      "historical_next_piece": "ĠkhÃ´ng",
+      "raw": {
+        "chosen_id": 438,
+        "chosen_probability": 0.00650086160749197,
+        "chosen_rank": 24,
+        "entropy_nats": 4.242399215698242,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.24987055361270905
+          },
+          {
+            "id": 28,
+            "piece": ":",
+            "decoded_alone": ":",
+            "probability": 0.06885326653718948
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.056149423122406006
+          },
+          {
+            "id": 1542,
+            "piece": "Ġnáº¿u",
+            "decoded_alone": " nếu",
+            "probability": 0.032392024993896484
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.027509428560733795
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 438,
+        "chosen_probability": 0.009722007438540459,
+        "chosen_rank": 20,
+        "entropy_nats": 2.5344643592834473,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.188566192984581
+          },
+          {
+            "id": 28,
+            "piece": ":",
+            "decoded_alone": ":",
+            "probability": 0.18575821816921234
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.1439540833234787
+          },
+          {
+            "id": 1542,
+            "piece": "Ġnáº¿u",
+            "decoded_alone": " nếu",
+            "probability": 0.07237520813941956
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.059005722403526306
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 438,
+        "chosen_probability": 0.0,
+        "chosen_rank": 18,
+        "entropy_nats": 1.8339567184448242,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.5337351560592651
+          },
+          {
+            "id": 28,
+            "piece": ":",
+            "decoded_alone": ":",
+            "probability": 0.10655844956636429
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.0825779065489769
+          },
+          {
+            "id": 1542,
+            "piece": "Ġnáº¿u",
+            "decoded_alone": " nếu",
+            "probability": 0.041517358273267746
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.033848077058792114
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 2.0510604770151986e-08,
+      "saved_history_prefix": "Đọc sách mỗi ngày giúp người đọc",
+      "free_running_prefix": "Đọc sách mỗi ngày giúp người đọc",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1765,
+        "chosen_probability": 0.4050135910511017,
+        "chosen_rank": 1,
+        "entropy_nats": 3.372483015060425,
+        "top5": [
+          {
+            "id": 1765,
+            "piece": "Ġhiá»ĥu",
+            "decoded_alone": " hiểu",
+            "probability": 0.4050135910511017
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.08019746840000153
+          },
+          {
+            "id": 1799,
+            "piece": "Ġdá»ħ",
+            "decoded_alone": " dễ",
+            "probability": 0.0778408870100975
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.02980361133813858
+          },
+          {
+            "id": 1717,
+            "piece": "ĠÄĳá»įc",
+            "decoded_alone": " đọc",
+            "probability": 0.017603309825062752
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1765,
+        "chosen_probability": 0.40501439571380615,
+        "chosen_rank": 1,
+        "entropy_nats": 3.37247896194458,
+        "top5": [
+          {
+            "id": 1765,
+            "piece": "Ġhiá»ĥu",
+            "decoded_alone": " hiểu",
+            "probability": 0.40501439571380615
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.08019740134477615
+          },
+          {
+            "id": 1799,
+            "piece": "Ġdá»ħ",
+            "decoded_alone": " dễ",
+            "probability": 0.07784059643745422
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.02980361320078373
+          },
+          {
+            "id": 1717,
+            "piece": "ĠÄĳá»įc",
+            "decoded_alone": " đọc",
+            "probability": 0.017603276297450066
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 19,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.4049537777900696,
+      "saved_history_prefix": "Đọc sách mỗi ngày giúp người đọc hiểu hơn về công nghệ, từ đó có thể học hỏi thêm.\nHãy nhớ rằng",
+      "free_running_prefix": "Đọc sách mỗi ngày giúp người đọc cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 438,
+        "chosen_probability": 0.00650086160749197,
+        "chosen_rank": 24,
+        "entropy_nats": 4.242396354675293,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.2498713731765747
+          },
+          {
+            "id": 28,
+            "piece": ":",
+            "decoded_alone": ":",
+            "probability": 0.06885330379009247
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.05614933744072914
+          },
+          {
+            "id": 1542,
+            "piece": "Ġnáº¿u",
+            "decoded_alone": " nếu",
+            "probability": 0.032391976565122604
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.027509385719895363
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 438,
+        "chosen_probability": 0.02636845037341118,
+        "chosen_rank": 4,
+        "entropy_nats": 5.305784702301025,
+        "top5": [
+          {
+            "id": 420,
+            "piece": "ĠnhÆ°",
+            "decoded_alone": " như",
+            "probability": 0.04338447377085686
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.03702111169695854
+          },
+          {
+            "id": 495,
+            "piece": "Ġvá»ģ",
+            "decoded_alone": " về",
+            "probability": 0.0356915183365345
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.02636845037341118
+          },
+          {
+            "id": 780,
+            "piece": "ĠtÆ°Æ¡ng",
+            "decoded_alone": " tương",
+            "probability": 0.0245051346719265
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "normalized_prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1839,
+        808,
+        489,
+        517,
+        857,
+        314,
+        1284,
+        703,
+        905,
+        16,
+        1519,
+        681,
+        14,
+        456,
+        2153,
+        905,
+        341,
+        1330,
+        1585,
+        875,
+        1050,
+        4095,
+        14,
+        542,
+        382,
+        832,
+        438,
+        602,
+        1698,
+        320,
+        793,
+        1071,
+        711,
+        760,
+        586,
+        742,
+        969,
+        609,
+        1853,
+        501,
+        1765,
+        598,
+        495,
+        1103,
+        16,
+        201,
+        4,
+        3722
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không",
+      "text": "Đọc sách mỗi ngày giúp người đọc cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không"
+    },
+    "manual_cached": {
+      "prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "normalized_prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1839,
+        808,
+        489,
+        517,
+        857,
+        314,
+        1284,
+        703,
+        905,
+        16,
+        1519,
+        681,
+        14,
+        456,
+        2153,
+        905,
+        341,
+        1330,
+        1585,
+        875,
+        1050,
+        4095,
+        14,
+        542,
+        382,
+        832,
+        438,
+        602,
+        1698,
+        320,
+        793,
+        1071,
+        711,
+        760,
+        586,
+        742,
+        969,
+        609,
+        1853,
+        501,
+        1765,
+        598,
+        495,
+        1103,
+        16,
+        201,
+        4,
+        3722
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không",
+      "text": "Đọc sách mỗi ngày giúp người đọc cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không"
+    },
+    "sdpa_full": {
+      "prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "normalized_prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1839,
+        808,
+        489,
+        517,
+        857,
+        314,
+        1284,
+        703,
+        905,
+        16,
+        1519,
+        681,
+        14,
+        456,
+        2153,
+        905,
+        341,
+        1330,
+        1585,
+        875,
+        1050,
+        4095,
+        14,
+        542,
+        382,
+        832,
+        438,
+        602,
+        1698,
+        320,
+        793,
+        1071,
+        711,
+        760,
+        586,
+        742,
+        969,
+        609,
+        1853,
+        501,
+        1765,
+        598,
+        495,
+        1103,
+        16,
+        201,
+        4,
+        3722
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không",
+      "text": "Đọc sách mỗi ngày giúp người đọc cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không"
+    },
+    "sdpa_cached": {
+      "prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "normalized_prompt": "Đọc sách mỗi ngày giúp người đọc",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1839,
+        808,
+        489,
+        517,
+        857,
+        314,
+        1284,
+        703,
+        905,
+        16,
+        1519,
+        681,
+        14,
+        456,
+        2153,
+        905,
+        341,
+        1330,
+        1585,
+        875,
+        1050,
+        4095,
+        14,
+        542,
+        382,
+        832,
+        438,
+        602,
+        1698,
+        320,
+        793,
+        1071,
+        711,
+        760,
+        586,
+        742,
+        969,
+        609,
+        1853,
+        501,
+        1765,
+        598,
+        495,
+        1103,
+        16,
+        201,
+        4,
+        3722
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không",
+      "text": "Đọc sách mỗi ngày giúp người đọc cảm nhận sự khác biệt của từng bộ sách. Theo ông, những cuốn sách có nội dung rất nhỏ bé, nhiều người sẽ không làm tốt các tác phẩm hay nhưng lại phải viết bằng tay để hiểu hơn về mình.\n\"Không"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

@@ -1,0 +1,833 @@
+{
+  "id": "d09",
+  "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "causal_disconnect",
+    "tags": [
+      "event_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      50,
+      140
+    ],
+    "evidence_excerpt": "chỉ có một chiếc ôtô riêng biệt với những người đã mất tích trong suốt quá trình hoạt động",
+    "diagnostic_note": "Quy định đi khuya riêng lẻ chưa đủ để loại; quan hệ ôtô/người mất tích/quá trình hoạt động không được giải thích ngay trong câu đầu.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+    "normalized_prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      438,
+      340,
+      1096,
+      889,
+      586,
+      513,
+      838,
+      453,
+      1537,
+      4355,
+      67,
+      14,
+      594,
+      341,
+      346,
+      2303,
+      2231,
+      4763,
+      1269,
+      857,
+      388,
+      456,
+      382,
+      414,
+      1414,
+      833,
+      350,
+      2021,
+      1031,
+      648,
+      1039,
+      574,
+      16,
+      1981,
+      382,
+      410,
+      732,
+      341,
+      455,
+      573,
+      1040,
+      357,
+      279,
+      3467,
+      5285,
+      438,
+      869,
+      4667
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " không được phép đi lại trên đường vào lúc khuya, chỉ có một chiếc ôtô riêng biệt với những người đã mất tích trong suốt quá trình hoạt động. Nhiều người cho rằng có thể do tài xế chở rác không nên ngồi",
+    "text": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh không được phép đi lại trên đường vào lúc khuya, chỉ có một chiếc ôtô riêng biệt với những người đã mất tích trong suốt quá trình hoạt động. Nhiều người cho rằng có thể do tài xế chở rác không nên ngồi",
+    "id": "d09",
+    "group": "everyday"
+  },
+  "historical_onset_token_zero_based": 12,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_12": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "historical_next_piece": "ĠkhÃ´ng",
+      "raw": {
+        "chosen_id": 438,
+        "chosen_probability": 0.028858916833996773,
+        "chosen_rank": 6,
+        "entropy_nats": 5.03424072265625,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.04691075533628464
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.0460268072783947
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.0311054065823555
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.031071489676833153
+          },
+          {
+            "id": 832,
+            "piece": "Ġsáº½",
+            "decoded_alone": " sẽ",
+            "probability": 0.029965456575155258
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 438,
+        "chosen_probability": 0.05379220470786095,
+        "chosen_rank": 6,
+        "entropy_nats": 3.080078125,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.09873248636722565
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.09641242772340775
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.05907641723752022
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.05899590626358986
+          },
+          {
+            "id": 832,
+            "piece": "Ġsáº½",
+            "decoded_alone": " sẽ",
+            "probability": 0.056382667273283005
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 438,
+        "chosen_probability": 0.05271031707525253,
+        "chosen_rank": 6,
+        "entropy_nats": 3.1166067123413086,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.09674674272537231
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.09447334706783295
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.057888250797986984
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.057809360325336456
+          },
+          {
+            "id": 832,
+            "piece": "Ġsáº½",
+            "decoded_alone": " sẽ",
+            "probability": 0.0552486777305603
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 12,
+      "saved_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh không được phép đi lại trên đường vào lúc khuya,",
+      "historical_next_piece": "Ġchá»ī",
+      "raw": {
+        "chosen_id": 594,
+        "chosen_probability": 0.037084538489580154,
+        "chosen_rank": 5,
+        "entropy_nats": 5.010438919067383,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.07208454608917236
+          },
+          {
+            "id": 760,
+            "piece": "ĠnhÆ°ng",
+            "decoded_alone": " nhưng",
+            "probability": 0.0701705664396286
+          },
+          {
+            "id": 847,
+            "piece": "ĠvÃ¬",
+            "decoded_alone": " vì",
+            "probability": 0.056622669100761414
+          },
+          {
+            "id": 692,
+            "piece": "Ġhoáº·c",
+            "decoded_alone": " hoặc",
+            "probability": 0.04070555791258812
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.037084538489580154
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 594,
+        "chosen_probability": 0.08211363852024078,
+        "chosen_rank": 4,
+        "entropy_nats": 2.799896717071533,
+        "top5": [
+          {
+            "id": 760,
+            "piece": "ĠnhÆ°ng",
+            "decoded_alone": " nhưng",
+            "probability": 0.1822291910648346
+          },
+          {
+            "id": 847,
+            "piece": "ĠvÃ¬",
+            "decoded_alone": " vì",
+            "probability": 0.1393676996231079
+          },
+          {
+            "id": 692,
+            "piece": "Ġhoáº·c",
+            "decoded_alone": " hoặc",
+            "probability": 0.09225533902645111
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.08211363852024078
+          },
+          {
+            "id": 869,
+            "piece": "ĠnÃªn",
+            "decoded_alone": " nên",
+            "probability": 0.07759696245193481
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 594,
+        "chosen_probability": 0.07154541462659836,
+        "chosen_rank": 5,
+        "entropy_nats": 2.727398633956909,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.1642076075077057
+          },
+          {
+            "id": 760,
+            "piece": "ĠnhÆ°ng",
+            "decoded_alone": " nhưng",
+            "probability": 0.15877585113048553
+          },
+          {
+            "id": 847,
+            "piece": "ĠvÃ¬",
+            "decoded_alone": " vì",
+            "probability": 0.12143074721097946
+          },
+          {
+            "id": 692,
+            "piece": "Ġhoáº·c",
+            "decoded_alone": " hoặc",
+            "probability": 0.0803818553686142
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.07154541462659836
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 1.0009177486836052e-08,
+      "saved_history_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "free_running_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 438,
+        "chosen_probability": 0.02885890193283558,
+        "chosen_rank": 6,
+        "entropy_nats": 5.034239768981934,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.046910639852285385
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.04602687060832977
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.031105374917387962
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.03107151761651039
+          },
+          {
+            "id": 832,
+            "piece": "Ġsáº½",
+            "decoded_alone": " sẽ",
+            "probability": 0.029965469613671303
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 438,
+        "chosen_probability": 0.028858916833996773,
+        "chosen_rank": 6,
+        "entropy_nats": 5.03424072265625,
+        "top5": [
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.04691075533628464
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.0460268072783947
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.0311054065823555
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.031071489676833153
+          },
+          {
+            "id": 832,
+            "piece": "Ġsáº½",
+            "decoded_alone": " sẽ",
+            "probability": 0.029965456575155258
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 12,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.44151073694229126,
+      "saved_history_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh không được phép đi lại trên đường vào lúc khuya,",
+      "free_running_prefix": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh đã nhận được nhiều thư mời đóng góp từ các anh chị",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 594,
+        "chosen_probability": 0.037084560841321945,
+        "chosen_rank": 5,
+        "entropy_nats": 5.010437965393066,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.07208465039730072
+          },
+          {
+            "id": 760,
+            "piece": "ĠnhÆ°ng",
+            "decoded_alone": " nhưng",
+            "probability": 0.07017046213150024
+          },
+          {
+            "id": 847,
+            "piece": "ĠvÃ¬",
+            "decoded_alone": " vì",
+            "probability": 0.056622643023729324
+          },
+          {
+            "id": 692,
+            "piece": "Ġhoáº·c",
+            "decoded_alone": " hoặc",
+            "probability": 0.04070558026432991
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.037084560841321945
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 594,
+        "chosen_probability": 0.0002890028990805149,
+        "chosen_rank": 237,
+        "entropy_nats": 4.127448081970215,
+        "top5": [
+          {
+            "id": 1784,
+            "piece": "Ġem",
+            "decoded_alone": " em",
+            "probability": 0.17017236351966858
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.1308220624923706
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.09694492071866989
+          },
+          {
+            "id": 2533,
+            "piece": "ĠkhÃ³a",
+            "decoded_alone": " khóa",
+            "probability": 0.053864043205976486
+          },
+          {
+            "id": 16,
+            "piece": ".",
+            "decoded_alone": ".",
+            "probability": 0.04665631428360939
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "normalized_prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        340,
+        542,
+        1210,
+        4862,
+        1139,
+        1743,
+        409,
+        320,
+        1933,
+        1500,
+        14,
+        456,
+        382,
+        341,
+        1207,
+        1589,
+        1859,
+        2699,
+        420,
+        1867,
+        14,
+        1500,
+        1784,
+        2541,
+        3663,
+        2549,
+        1867,
+        548,
+        875,
+        3604,
+        847,
+        832,
+        1511,
+        3228,
+        320,
+        1784,
+        1050,
+        350,
+        561,
+        825,
+        898,
+        1173,
+        2642,
+        854,
+        2056,
+        288
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T",
+      "text": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T"
+    },
+    "manual_cached": {
+      "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "normalized_prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        340,
+        542,
+        1210,
+        4862,
+        1139,
+        1743,
+        409,
+        320,
+        1933,
+        1500,
+        14,
+        456,
+        382,
+        341,
+        1207,
+        1589,
+        1859,
+        2699,
+        420,
+        1867,
+        14,
+        1500,
+        1784,
+        2541,
+        3663,
+        2549,
+        1867,
+        548,
+        875,
+        3604,
+        847,
+        832,
+        1511,
+        3228,
+        320,
+        1784,
+        1050,
+        350,
+        561,
+        825,
+        898,
+        1173,
+        2642,
+        854,
+        2056,
+        288
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T",
+      "text": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T"
+    },
+    "sdpa_full": {
+      "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "normalized_prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        340,
+        542,
+        1210,
+        4862,
+        1139,
+        1743,
+        409,
+        320,
+        1933,
+        1500,
+        14,
+        456,
+        382,
+        341,
+        1207,
+        1589,
+        1859,
+        2699,
+        420,
+        1867,
+        14,
+        1500,
+        1784,
+        2541,
+        3663,
+        2549,
+        1867,
+        548,
+        875,
+        3604,
+        847,
+        832,
+        1511,
+        3228,
+        320,
+        1784,
+        1050,
+        350,
+        561,
+        825,
+        898,
+        1173,
+        2642,
+        854,
+        2056,
+        288
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T",
+      "text": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T"
+    },
+    "sdpa_cached": {
+      "prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "normalized_prompt": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        340,
+        542,
+        1210,
+        4862,
+        1139,
+        1743,
+        409,
+        320,
+        1933,
+        1500,
+        14,
+        456,
+        382,
+        341,
+        1207,
+        1589,
+        1859,
+        2699,
+        420,
+        1867,
+        14,
+        1500,
+        1784,
+        2541,
+        3663,
+        2549,
+        1867,
+        548,
+        875,
+        3604,
+        847,
+        832,
+        1511,
+        3228,
+        320,
+        1784,
+        1050,
+        350,
+        561,
+        825,
+        898,
+        1173,
+        2642,
+        854,
+        2056,
+        288
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T",
+      "text": "Chiếc xe buýt dừng trước cổng trường. Các bạn học sinh đã nhận được nhiều thư mời đóng góp từ các anh chị, những người có hoàn cảnh khó khăn như tôi, chị em gái… Chúng tôi cũng rất vui vì sẽ giúp đỡ các em nhỏ trong thời gian tới\", cô Nguyễn Thị T"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

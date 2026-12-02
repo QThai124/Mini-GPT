@@ -1,0 +1,626 @@
+{
+  "id": "d19",
+  "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "task_substitution",
+    "tags": [
+      "topic_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      32
+    ],
+    "evidence_excerpt": "chọn lối đi phù hợp với nhu cầu",
+    "diagnostic_note": "Yêu cầu giữ phòng gọn bị thay bằng chọn lối đi/đặt phòng/tìm chỗ ở.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+    "normalized_prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1650,
+      2663,
+      889,
+      2093,
+      661,
+      388,
+      1779,
+      891,
+      314,
+      1284,
+      1382,
+      612,
+      297,
+      556,
+      1287,
+      14,
+      438,
+      523,
+      971,
+      742,
+      1110,
+      1261,
+      16,
+      201,
+      2529,
+      1307,
+      341,
+      456,
+      4587,
+      977,
+      501,
+      2394,
+      1273,
+      2337,
+      433,
+      410,
+      1269,
+      1103,
+      513,
+      838,
+      889,
+      703,
+      692,
+      2168,
+      5903,
+      1320,
+      1522,
+      568
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " chọn lối đi phù hợp với nhu cầu của từng cá nhân và gia đình, không nhất thiết phải đặt phòng.\nKhi cần có những gợi ý để bạn tìm chỗ ở cho riêng mình trên đường đi bộ hoặc mua sắm trang sức theo",
+    "text": "Để giữ căn phòng gọn gàng, chúng ta nên chọn lối đi phù hợp với nhu cầu của từng cá nhân và gia đình, không nhất thiết phải đặt phòng.\nKhi cần có những gợi ý để bạn tìm chỗ ở cho riêng mình trên đường đi bộ hoặc mua sắm trang sức theo",
+    "id": "d19",
+    "group": "explanation"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "historical_next_piece": "Ġchá»įn",
+      "raw": {
+        "chosen_id": 1650,
+        "chosen_probability": 0.057779461145401,
+        "chosen_rank": 1,
+        "entropy_nats": 4.991499900817871,
+        "top5": [
+          {
+            "id": 1650,
+            "piece": "Ġchá»įn",
+            "decoded_alone": " chọn",
+            "probability": 0.057779461145401
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.046851783990859985
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.04232407361268997
+          },
+          {
+            "id": 521,
+            "piece": "Ġsá»Ń",
+            "decoded_alone": " sử",
+            "probability": 0.03476028889417648
+          },
+          {
+            "id": 2113,
+            "piece": "ĠdÃłnh",
+            "decoded_alone": " dành",
+            "probability": 0.030756667256355286
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1650,
+        "chosen_probability": 0.13259920477867126,
+        "chosen_rank": 1,
+        "entropy_nats": 3.0927786827087402,
+        "top5": [
+          {
+            "id": 1650,
+            "piece": "Ġchá»įn",
+            "decoded_alone": " chọn",
+            "probability": 0.13259920477867126
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.10203090310096741
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.0898582935333252
+          },
+          {
+            "id": 521,
+            "piece": "Ġsá»Ń",
+            "decoded_alone": " sử",
+            "probability": 0.07025513797998428
+          },
+          {
+            "id": 2113,
+            "piece": "ĠdÃłnh",
+            "decoded_alone": " dành",
+            "probability": 0.0602903887629509
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1650,
+        "chosen_probability": 0.13042350113391876,
+        "chosen_rank": 1,
+        "entropy_nats": 3.1060807704925537,
+        "top5": [
+          {
+            "id": 1650,
+            "piece": "Ġchá»įn",
+            "decoded_alone": " chọn",
+            "probability": 0.13042350113391876
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.10035676509141922
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.08838388323783875
+          },
+          {
+            "id": 521,
+            "piece": "Ġsá»Ń",
+            "decoded_alone": " sử",
+            "probability": 0.06910238415002823
+          },
+          {
+            "id": 2113,
+            "piece": "ĠdÃłnh",
+            "decoded_alone": " dành",
+            "probability": 0.05930113419890404
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 4.075382520341009e-08,
+      "saved_history_prefix": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "free_running_prefix": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1650,
+        "chosen_probability": 0.05777965113520622,
+        "chosen_rank": 1,
+        "entropy_nats": 4.991500377655029,
+        "top5": [
+          {
+            "id": 1650,
+            "piece": "Ġchá»įn",
+            "decoded_alone": " chọn",
+            "probability": 0.05777965113520622
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.04685180261731148
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.042323965579271317
+          },
+          {
+            "id": 521,
+            "piece": "Ġsá»Ń",
+            "decoded_alone": " sử",
+            "probability": 0.03476027026772499
+          },
+          {
+            "id": 2113,
+            "piece": "ĠdÃłnh",
+            "decoded_alone": " dành",
+            "probability": 0.030756624415516853
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1650,
+        "chosen_probability": 0.057779461145401,
+        "chosen_rank": 1,
+        "entropy_nats": 4.991499900817871,
+        "top5": [
+          {
+            "id": 1650,
+            "piece": "Ġchá»įn",
+            "decoded_alone": " chọn",
+            "probability": 0.057779461145401
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.046851783990859985
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.04232407361268997
+          },
+          {
+            "id": 521,
+            "piece": "Ġsá»Ń",
+            "decoded_alone": " sử",
+            "probability": 0.03476028889417648
+          },
+          {
+            "id": 2113,
+            "piece": "ĠdÃłnh",
+            "decoded_alone": " dành",
+            "probability": 0.030756667256355286
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "normalized_prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1650,
+        698,
+        778,
+        341,
+        542,
+        2170,
+        1477,
+        7304,
+        297,
+        438,
+        825,
+        2468,
+        582,
+        16,
+        1008,
+        415,
+        2170,
+        6123,
+        433,
+        970,
+        652,
+        341,
+        2170,
+        280,
+        6209,
+        3860,
+        501,
+        602,
+        3066,
+        1477,
+        410,
+        6556,
+        7670,
+        16,
+        201,
+        36,
+        590,
+        548,
+        869,
+        1650,
+        320,
+        3066,
+        1477,
+        409,
+        2796,
+        7868,
+        711,
+        4672
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau",
+      "text": "Để giữ căn phòng gọn gàng, chúng ta nên chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau"
+    },
+    "manual_cached": {
+      "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "normalized_prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1650,
+        698,
+        778,
+        341,
+        542,
+        2170,
+        1477,
+        7304,
+        297,
+        438,
+        825,
+        2468,
+        582,
+        16,
+        1008,
+        415,
+        2170,
+        6123,
+        433,
+        970,
+        652,
+        341,
+        2170,
+        280,
+        6209,
+        3860,
+        501,
+        602,
+        3066,
+        1477,
+        410,
+        6556,
+        7670,
+        16,
+        201,
+        36,
+        590,
+        548,
+        869,
+        1650,
+        320,
+        3066,
+        1477,
+        409,
+        2796,
+        7868,
+        711,
+        4672
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau",
+      "text": "Để giữ căn phòng gọn gàng, chúng ta nên chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau"
+    },
+    "sdpa_full": {
+      "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "normalized_prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1650,
+        698,
+        778,
+        341,
+        542,
+        2170,
+        1477,
+        7304,
+        297,
+        438,
+        825,
+        2468,
+        582,
+        16,
+        1008,
+        415,
+        2170,
+        6123,
+        433,
+        970,
+        652,
+        341,
+        2170,
+        280,
+        6209,
+        3860,
+        501,
+        602,
+        3066,
+        1477,
+        410,
+        6556,
+        7670,
+        16,
+        201,
+        36,
+        590,
+        548,
+        869,
+        1650,
+        320,
+        3066,
+        1477,
+        409,
+        2796,
+        7868,
+        711,
+        4672
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau",
+      "text": "Để giữ căn phòng gọn gàng, chúng ta nên chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau"
+    },
+    "sdpa_cached": {
+      "prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "normalized_prompt": "Để giữ căn phòng gọn gàng, chúng ta nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1650,
+        698,
+        778,
+        341,
+        542,
+        2170,
+        1477,
+        7304,
+        297,
+        438,
+        825,
+        2468,
+        582,
+        16,
+        1008,
+        415,
+        2170,
+        6123,
+        433,
+        970,
+        652,
+        341,
+        2170,
+        280,
+        6209,
+        3860,
+        501,
+        602,
+        3066,
+        1477,
+        410,
+        6556,
+        7670,
+        16,
+        201,
+        36,
+        590,
+        548,
+        869,
+        1650,
+        320,
+        3066,
+        1477,
+        409,
+        2796,
+        7868,
+        711,
+        4672
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau",
+      "text": "Để giữ căn phòng gọn gàng, chúng ta nên chọn khu vực có nhiều quán ăn ngon và không gian ẩm thực. Một số quán cơm ở đây còn có quán bún bò để làm món ăn cho bữa trưa.\nBạn cũng nên chọn các món ăn từ thịt heo hay rau"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 1,
+  "all_numerical_checks_passed": true
+}

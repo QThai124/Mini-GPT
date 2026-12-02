@@ -69,3 +69,21 @@ Thêm `tests/test_paired_inputs.py` với 9 test hồi quy. Chạy cùng hai mod
 Kiểm thêm parent thật với lô của A bằng `tests/check_model_handoff.py`: nạp strict 77 tensor, 27.435.008 tham số; batch `[2,256]` có 307 target hợp lệ, logits `[2,256,8192]`, loss `3.823646068572998`, logits/loss/gradient hữu hạn. Không optimizer step, weights giữ nguyên; đây không phải điểm validation hoặc kết quả cải thiện chất lượng. Toàn lô có 6.060 target đúng như manifest.
 
 Tài liệu bàn giao: [model, checkpoint/cache, patch và lệnh kiểm](docs/MEMBER_B_HANDOFF.md). Config, log và số liệu nằm trong `outputs/member-b-integration-20261202/`. Bản sửa runner cần C review và khóa source hash mới trước thí nghiệm. Chưa nghiệm thu GPU, chấm độc lập đầu ra đối chứng hoặc đổi bundle mặc định.
+
+## Chẩn đoán lỗi sinh theo danh sách bổ sung của C
+
+Đã kiểm 28 ca (24 development, 4 regression) bằng parent và tokenizer đúng hash bàn giao. Trên 1.323 bước token lịch sử, cả 28 ca đạt so manual/SDPA, cache/full và kiểm causal prefix; sai số tuyệt đối lớn nhất `9.5367432e-6`. Bốn tổ hợp sinh trên CPU cho cùng chuỗi token và điều kiện dừng ở từng ca. Không có ca nào trùng toàn bộ token CUDA lịch sử, nên chưa xác nhận exact replay trên runtime của C.
+
+Đã lưu phân phối token đầu và đầu trích đoạn lỗi, đối chiếu prefix C lưu với prefix CPU tự sinh, lập bảng ca → bằng chứng → giả thuyết → người kiểm chính. Gói chưa có continuation đúng làm tham chiếu; phép đối chiếu này không xác định chắc chắn lỗi do dữ liệu hay khả năng học của model. Phạt lặp làm đổi token đứng đầu tại 5/28 prompt; C cần đánh giá riêng biến thể chỉ phạt phần sinh theo kế hoạch, chưa có kết quả chất lượng của biến thể đó.
+
+Kết luận phía B: chưa phát hiện lỗi triển khai forward, attention hoặc cache trên các ca và runtime đã kiểm. Không đổi kiến trúc, tokenizer, decoder mặc định hoặc gate; trọng số parent không đổi. Bảng chi tiết và lệnh tái kiểm nằm trong [chẩn đoán 28 ca](docs/MEMBER_B_ERROR_ANALYSIS.md), số liệu trong `outputs/member-b-error-analysis-20261202/`.
+
+Đã tách diff riêng hai file runner/test của commit `6c04105`, kiểm patch khớp bản hiện tại và chạy lại **18/18 test đạt**. Patch cùng hướng dẫn review ở `outputs/member-b-runner-patch-20261202/`. Chờ C review, khóa snapshot mới và kết quả đối chứng để cập nhật Method/Related Work; không dùng kiểm thử phần mềm thay cho đánh giá chất lượng.
+
+## Nhận hai pool VnExpress từ A
+
+Đã tích hợp commit `5d021ba` vào `thai` tại merge `9ba763f`. Giữ hướng dẫn môi trường mới của A và thông tin kết quả LSTM/GPT hiện có khi giải quyết xung đột README; model, generation, cache, runner và hai loader chính không đổi.
+
+Hồ sơ A ghi 32 bài văn kể, 28 bài control, mỗi pool 128 block/32.768 target. B đã kiểm khớp 5 hash cho mỗi manifest: tokenizer, selection, sources, review và reference audit. ZIP nguồn riêng và hai tệp `train.jsonl` chưa có tại máy B, nên chưa tự xác minh lượng target hoặc forward trên hai pool. Hai manifest vẫn chưa cho phép chạy thí nghiệm.
+
+Kiểm các module `test_paired_news`, `test_reviewed_batch`, `test_diverse_vi`: 12 test đạt; 2 test dò cụm từ và 1 module trích nguồn được bỏ qua do thiếu phụ thuộc dữ liệu. Không cài thêm thư viện, dựng corpus hoặc chạy huấn luyện trong lượt tích hợp này.

@@ -1,0 +1,793 @@
+{
+  "id": "d06",
+  "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "incoherent_utterance",
+    "tags": [
+      "topic_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      39,
+      75
+    ],
+    "evidence_excerpt": "Đừng nghe được, hãy viết lên đầu tôi",
+    "diagnostic_note": "Việc nhớ lời một nhân vật trong truyện có thể hợp lệ; lời thoại cụ thể thiếu nghĩa, phần sau chuyển sang danh sách đề tài.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+    "normalized_prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1867,
+      974,
+      2642,
+      2126,
+      941,
+      388,
+      320,
+      2394,
+      732,
+      28,
+      502,
+      733,
+      1327,
+      2714,
+      340,
+      14,
+      5270,
+      969,
+      868,
+      486,
+      1867,
+      1041,
+      5347,
+      414,
+      1717,
+      875,
+      542,
+      456,
+      660,
+      1040,
+      517,
+      791,
+      420,
+      28,
+      2081,
+      1219,
+      1349,
+      660,
+      513,
+      838,
+      653,
+      297,
+      977,
+      1604,
+      350,
+      781,
+      903,
+      314
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " tôi thấy cô ấy nói với các bạn rằng: \"Đừng nghe được, hãy viết lên đầu tôi\". Tôi đã đọc rất nhiều những đề tài khác nhau như: Giải quyết vấn đề trên đường phố và ý tưởng trong cuộc sống của",
+    "text": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là tôi thấy cô ấy nói với các bạn rằng: \"Đừng nghe được, hãy viết lên đầu tôi\". Tôi đã đọc rất nhiều những đề tài khác nhau như: Giải quyết vấn đề trên đường phố và ý tưởng trong cuộc sống của",
+    "id": "d06",
+    "group": "first_person"
+  },
+  "historical_onset_token_zero_based": 11,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_11": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "historical_next_piece": "ĠtÃ´i",
+      "raw": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.14155982434749603,
+        "chosen_rank": 1,
+        "entropy_nats": 4.910201072692871,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.14155982434749603
+          },
+          {
+            "id": 512,
+            "piece": "Ġkhi",
+            "decoded_alone": " khi",
+            "probability": 0.06189795956015587
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.03597741201519966
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.025019878521561623
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.021785296499729156
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.1156148910522461,
+        "chosen_rank": 2,
+        "entropy_nats": 2.9874439239501953,
+        "top5": [
+          {
+            "id": 512,
+            "piece": "Ġkhi",
+            "decoded_alone": " khi",
+            "probability": 0.18279339373111725
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.1156148910522461
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.09276894479990005
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.058914411813020706
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.049552932381629944
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.36377862095832825,
+        "chosen_rank": 1,
+        "entropy_nats": 2.510179042816162,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.36377862095832825
+          },
+          {
+            "id": 512,
+            "piece": "Ġkhi",
+            "decoded_alone": " khi",
+            "probability": 0.1293473243713379
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.06564468145370483
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.0416887141764164
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.035064395517110825
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        1867
+      ]
+    },
+    {
+      "step_zero_based": 11,
+      "saved_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là tôi thấy cô ấy nói với các bạn rằng: \"",
+      "historical_next_piece": "ÄĲ",
+      "raw": {
+        "chosen_id": 733,
+        "chosen_probability": 0.028581036254763603,
+        "chosen_rank": 7,
+        "entropy_nats": 4.277268409729004,
+        "top5": [
+          {
+            "id": 5125,
+            "piece": "TÃ´i",
+            "decoded_alone": "Tôi",
+            "probability": 0.1452305167913437
+          },
+          {
+            "id": 47,
+            "piece": "M",
+            "decoded_alone": "M",
+            "probability": 0.06941374391317368
+          },
+          {
+            "id": 39,
+            "piece": "E",
+            "decoded_alone": "E",
+            "probability": 0.0454723984003067
+          },
+          {
+            "id": 36,
+            "piece": "B",
+            "decoded_alone": "B",
+            "probability": 0.03925187885761261
+          },
+          {
+            "id": 37,
+            "piece": "C",
+            "decoded_alone": "C",
+            "probability": 0.033236511051654816
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 733,
+        "chosen_probability": 0.05085604637861252,
+        "chosen_rank": 7,
+        "entropy_nats": 2.9540321826934814,
+        "top5": [
+          {
+            "id": 47,
+            "piece": "M",
+            "decoded_alone": "M",
+            "probability": 0.15418846905231476
+          },
+          {
+            "id": 39,
+            "piece": "E",
+            "decoded_alone": "E",
+            "probability": 0.09087200462818146
+          },
+          {
+            "id": 36,
+            "piece": "B",
+            "decoded_alone": "B",
+            "probability": 0.07560854405164719
+          },
+          {
+            "id": 37,
+            "piece": "C",
+            "decoded_alone": "C",
+            "probability": 0.06141358241438866
+          },
+          {
+            "id": 549,
+            "piece": "Th",
+            "decoded_alone": "Th",
+            "probability": 0.06030930578708649
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 733,
+        "chosen_probability": 0.0392022542655468,
+        "chosen_rank": 7,
+        "entropy_nats": 2.57796573638916,
+        "top5": [
+          {
+            "id": 5125,
+            "piece": "TÃ´i",
+            "decoded_alone": "Tôi",
+            "probability": 0.2990790903568268
+          },
+          {
+            "id": 47,
+            "piece": "M",
+            "decoded_alone": "M",
+            "probability": 0.118855781853199
+          },
+          {
+            "id": 39,
+            "piece": "E",
+            "decoded_alone": "E",
+            "probability": 0.07004845142364502
+          },
+          {
+            "id": 36,
+            "piece": "B",
+            "decoded_alone": "B",
+            "probability": 0.05828264728188515
+          },
+          {
+            "id": 37,
+            "piece": "C",
+            "decoded_alone": "C",
+            "probability": 0.047340501099824905
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        5125
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": -3.811592819147336e-08,
+      "saved_history_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "free_running_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.14155998826026917,
+        "chosen_rank": 1,
+        "entropy_nats": 4.910202503204346,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.14155998826026917
+          },
+          {
+            "id": 512,
+            "piece": "Ġkhi",
+            "decoded_alone": " khi",
+            "probability": 0.06189785525202751
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.03597733750939369
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.025019917637109756
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.02178533375263214
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.14155982434749603,
+        "chosen_rank": 1,
+        "entropy_nats": 4.910201072692871,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.14155982434749603
+          },
+          {
+            "id": 512,
+            "piece": "Ġkhi",
+            "decoded_alone": " khi",
+            "probability": 0.06189795956015587
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.03597741201519966
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.025019878521561623
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.021785296499729156
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 11,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.6848887205123901,
+      "saved_history_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là tôi thấy cô ấy nói với các bạn rằng: \"",
+      "free_running_prefix": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là đã nói chuyện với ông chủ cũ, biết về anh",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 733,
+        "chosen_probability": 0.028581080958247185,
+        "chosen_rank": 7,
+        "entropy_nats": 4.277268886566162,
+        "top5": [
+          {
+            "id": 5125,
+            "piece": "TÃ´i",
+            "decoded_alone": "Tôi",
+            "probability": 0.14523033797740936
+          },
+          {
+            "id": 47,
+            "piece": "M",
+            "decoded_alone": "M",
+            "probability": 0.06941378861665726
+          },
+          {
+            "id": 39,
+            "piece": "E",
+            "decoded_alone": "E",
+            "probability": 0.045472342520952225
+          },
+          {
+            "id": 36,
+            "piece": "B",
+            "decoded_alone": "B",
+            "probability": 0.039251942187547684
+          },
+          {
+            "id": 37,
+            "piece": "C",
+            "decoded_alone": "C",
+            "probability": 0.03323637321591377
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 733,
+        "chosen_probability": 1.0519312354517751e-07,
+        "chosen_rank": 4660,
+        "entropy_nats": 4.354778289794922,
+        "top5": [
+          {
+            "id": 650,
+            "piece": "Ġchá»§",
+            "decoded_alone": " chủ",
+            "probability": 0.14234450459480286
+          },
+          {
+            "id": 1114,
+            "piece": "Ġta",
+            "decoded_alone": " ta",
+            "probability": 0.0902668759226799
+          },
+          {
+            "id": 2126,
+            "piece": "Ġáº¥y",
+            "decoded_alone": " ấy",
+            "probability": 0.0868469849228859
+          },
+          {
+            "id": 16,
+            "piece": ".",
+            "decoded_alone": ".",
+            "probability": 0.06250809133052826
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.05039718747138977
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "normalized_prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        2486,
+        388,
+        681,
+        650,
+        1732,
+        14,
+        1107,
+        495,
+        1933,
+        1114,
+        14,
+        760,
+        512,
+        2126,
+        14,
+        1867,
+        950,
+        875,
+        1119,
+        3345,
+        297,
+        410,
+        443,
+        292,
+        604,
+        844,
+        489,
+        1407,
+        798,
+        314,
+        456,
+        1887,
+        1867,
+        969,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết.",
+      "text": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết."
+    },
+    "manual_cached": {
+      "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "normalized_prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        2486,
+        388,
+        681,
+        650,
+        1732,
+        14,
+        1107,
+        495,
+        1933,
+        1114,
+        14,
+        760,
+        512,
+        2126,
+        14,
+        1867,
+        950,
+        875,
+        1119,
+        3345,
+        297,
+        410,
+        443,
+        292,
+        604,
+        844,
+        489,
+        1407,
+        798,
+        314,
+        456,
+        1887,
+        1867,
+        969,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết.",
+      "text": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết."
+    },
+    "sdpa_full": {
+      "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "normalized_prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        2486,
+        388,
+        681,
+        650,
+        1732,
+        14,
+        1107,
+        495,
+        1933,
+        1114,
+        14,
+        760,
+        512,
+        2126,
+        14,
+        1867,
+        950,
+        875,
+        1119,
+        3345,
+        297,
+        410,
+        443,
+        292,
+        604,
+        844,
+        489,
+        1407,
+        798,
+        314,
+        456,
+        1887,
+        1867,
+        969,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết.",
+      "text": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết."
+    },
+    "sdpa_cached": {
+      "prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "normalized_prompt": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        2486,
+        388,
+        681,
+        650,
+        1732,
+        14,
+        1107,
+        495,
+        1933,
+        1114,
+        14,
+        760,
+        512,
+        2126,
+        14,
+        1867,
+        950,
+        875,
+        1119,
+        3345,
+        297,
+        410,
+        443,
+        292,
+        604,
+        844,
+        489,
+        1407,
+        798,
+        314,
+        456,
+        1887,
+        1867,
+        969,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết.",
+      "text": "Tôi vừa đọc xong một cuốn truyện. Điều khiến tôi nhớ nhất là đã nói chuyện với ông chủ cũ, biết về anh ta, nhưng khi ấy, tôi vẫn rất bất ngờ và choáng ngợp trước sự an toàn của những gì tôi viết."
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

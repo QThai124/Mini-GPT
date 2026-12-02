@@ -1,0 +1,628 @@
+{
+  "id": "d11",
+  "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "spatial_relation",
+    "tags": [
+      "participant_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      35
+    ],
+    "evidence_excerpt": "thờ, hai cha con cùng nhau vào bếp",
+    "diagnostic_note": "Nối thành “Trên bàn thờ, hai cha con ... vào bếp”, vị trí không ăn nhập; tiếp tục đổi sang các bà mẹ/vợ chồng.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+    "normalized_prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1666,
+      14,
+      645,
+      2222,
+      783,
+      748,
+      791,
+      453,
+      8127,
+      4217,
+      1477,
+      297,
+      4217,
+      6123,
+      16,
+      877,
+      6556,
+      8119,
+      14,
+      320,
+      2159,
+      1883,
+      941,
+      2486,
+      388,
+      791,
+      341,
+      456,
+      382,
+      3678,
+      1511,
+      3228,
+      791,
+      16,
+      201,
+      549,
+      383,
+      489,
+      376,
+      1792,
+      1578,
+      1200,
+      2712,
+      3308,
+      1103,
+      16,
+      2007,
+      652
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " thờ, hai cha con cùng nhau vào bếp nấu ăn và nấu cơm. Trong bữa tiệc, các bà mẹ nói chuyện với nhau có những người quen giúp đỡ nhau.\nThật sự họ luôn yêu thương vợ chồng mình. Họ còn",
+    "text": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn thờ, hai cha con cùng nhau vào bếp nấu ăn và nấu cơm. Trong bữa tiệc, các bà mẹ nói chuyện với nhau có những người quen giúp đỡ nhau.\nThật sự họ luôn yêu thương vợ chồng mình. Họ còn",
+    "id": "d11",
+    "group": "everyday"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "historical_next_piece": "Ġthá»Ŀ",
+      "raw": {
+        "chosen_id": 1666,
+        "chosen_probability": 0.05496075004339218,
+        "chosen_rank": 5,
+        "entropy_nats": 3.7061331272125244,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.20445767045021057
+          },
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.13627535104751587
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.11087964475154877
+          },
+          {
+            "id": 8119,
+            "piece": "Ġtiá»ĩc",
+            "decoded_alone": " tiệc",
+            "probability": 0.07332339882850647
+          },
+          {
+            "id": 1666,
+            "piece": "Ġthá»Ŀ",
+            "decoded_alone": " thờ",
+            "probability": 0.05496075004339218
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1666,
+        "chosen_probability": 0.09376470744609833,
+        "chosen_rank": 4,
+        "entropy_nats": 1.9693284034729004,
+        "top5": [
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.29173949360847473
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.22544395923614502
+          },
+          {
+            "id": 8119,
+            "piece": "Ġtiá»ĩc",
+            "decoded_alone": " tiệc",
+            "probability": 0.13443951308727264
+          },
+          {
+            "id": 1666,
+            "piece": "Ġthá»Ŀ",
+            "decoded_alone": " thờ",
+            "probability": 0.09376470744609833
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.08863700181245804
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1666,
+        "chosen_probability": 0.06845388561487198,
+        "chosen_rank": 5,
+        "entropy_nats": 1.7697436809539795,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.3536606729030609
+          },
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.21298740804195404
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.16458767652511597
+          },
+          {
+            "id": 8119,
+            "piece": "Ġtiá»ĩc",
+            "decoded_alone": " tiệc",
+            "probability": 0.09814894199371338
+          },
+          {
+            "id": 1666,
+            "piece": "Ġthá»Ŀ",
+            "decoded_alone": " thờ",
+            "probability": 0.06845388561487198
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        14
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 1.3228403261678068e-08,
+      "saved_history_prefix": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "free_running_prefix": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1666,
+        "chosen_probability": 0.05496075749397278,
+        "chosen_rank": 5,
+        "entropy_nats": 3.7061338424682617,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.20445770025253296
+          },
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.1362752467393875
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.11087945848703384
+          },
+          {
+            "id": 8119,
+            "piece": "Ġtiá»ĩc",
+            "decoded_alone": " tiệc",
+            "probability": 0.07332348078489304
+          },
+          {
+            "id": 1666,
+            "piece": "Ġthá»Ŀ",
+            "decoded_alone": " thờ",
+            "probability": 0.05496075749397278
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1666,
+        "chosen_probability": 0.05496075004339218,
+        "chosen_rank": 5,
+        "entropy_nats": 3.7061331272125244,
+        "top5": [
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.20445767045021057
+          },
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.13627535104751587
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.11087964475154877
+          },
+          {
+            "id": 8119,
+            "piece": "Ġtiá»ĩc",
+            "decoded_alone": " tiệc",
+            "probability": 0.07332339882850647
+          },
+          {
+            "id": 1666,
+            "piece": "Ġthá»Ŀ",
+            "decoded_alone": " thờ",
+            "probability": 0.05496075004339218
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "normalized_prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1666,
+        652,
+        341,
+        346,
+        415,
+        382,
+        4667,
+        513,
+        3422,
+        534,
+        763,
+        14,
+        760,
+        456,
+        690,
+        1558,
+        4667,
+        513,
+        1560,
+        548,
+        438,
+        341,
+        1887,
+        501,
+        586,
+        2429,
+        1072,
+        388,
+        542,
+        382,
+        16,
+        1008,
+        690,
+        1558,
+        1284,
+        2122,
+        515,
+        2539,
+        409,
+        908,
+        2142,
+        4582,
+        844,
+        297,
+        889,
+        453,
+        1537,
+        2087
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21",
+      "text": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21"
+    },
+    "manual_cached": {
+      "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "normalized_prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1666,
+        652,
+        341,
+        346,
+        415,
+        382,
+        4667,
+        513,
+        3422,
+        534,
+        763,
+        14,
+        760,
+        456,
+        690,
+        1558,
+        4667,
+        513,
+        1560,
+        548,
+        438,
+        341,
+        1887,
+        501,
+        586,
+        2429,
+        1072,
+        388,
+        542,
+        382,
+        16,
+        1008,
+        690,
+        1558,
+        1284,
+        2122,
+        515,
+        2539,
+        409,
+        908,
+        2142,
+        4582,
+        844,
+        297,
+        889,
+        453,
+        1537,
+        2087
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21",
+      "text": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21"
+    },
+    "sdpa_full": {
+      "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "normalized_prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1666,
+        652,
+        341,
+        346,
+        415,
+        382,
+        4667,
+        513,
+        3422,
+        534,
+        763,
+        14,
+        760,
+        456,
+        690,
+        1558,
+        4667,
+        513,
+        1560,
+        548,
+        438,
+        341,
+        1887,
+        501,
+        586,
+        2429,
+        1072,
+        388,
+        542,
+        382,
+        16,
+        1008,
+        690,
+        1558,
+        1284,
+        2122,
+        515,
+        2539,
+        409,
+        908,
+        2142,
+        4582,
+        844,
+        297,
+        889,
+        453,
+        1537,
+        2087
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21",
+      "text": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21"
+    },
+    "sdpa_cached": {
+      "prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "normalized_prompt": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        1666,
+        652,
+        341,
+        346,
+        415,
+        382,
+        4667,
+        513,
+        3422,
+        534,
+        763,
+        14,
+        760,
+        456,
+        690,
+        1558,
+        4667,
+        513,
+        1560,
+        548,
+        438,
+        341,
+        1887,
+        501,
+        586,
+        2429,
+        1072,
+        388,
+        542,
+        382,
+        16,
+        1008,
+        690,
+        1558,
+        1284,
+        2122,
+        515,
+        2539,
+        409,
+        908,
+        2142,
+        4582,
+        844,
+        297,
+        889,
+        453,
+        1537,
+        2087
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21",
+      "text": "Buổi chiều, nắng chiếu qua cửa sổ. Trên bàn thờ còn có một số người ngồi trên ghế nhà trường, nhưng những vị khách ngồi trên xe cũng không có gì để lại ấn tượng với nhiều người. Một vị khách từng ghé thăm từ sáng sớm hôm trước và đi vào lúc 21"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 1,
+  "all_numerical_checks_passed": true
+}

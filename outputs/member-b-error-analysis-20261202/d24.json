@@ -1,0 +1,833 @@
+{
+  "id": "d24",
+  "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "incoherent_utterance",
+    "tags": [
+      "unintroduced_reference"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      10,
+      25
+    ],
+    "evidence_excerpt": "thả nhiên là có",
+    "diagnostic_note": "Cụm cần nhớ vô nghĩa trong ngữ cảnh mượn đồ; “số tiền đó/này” xuất hiện mà chưa giới thiệu.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+    "normalized_prompt": "Khi mượn đồ của người khác, chúng ta cần",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      2293,
+      468,
+      502,
+      789,
+      293,
+      751,
+      306,
+      341,
+      1041,
+      2228,
+      376,
+      594,
+      1759,
+      855,
+      415,
+      1085,
+      467,
+      420,
+      543,
+      758,
+      626,
+      2394,
+      438,
+      869,
+      521,
+      579,
+      415,
+      1085,
+      416,
+      565,
+      742,
+      1942,
+      844,
+      16,
+      201,
+      5327,
+      1208,
+      14,
+      316,
+      3171,
+      521,
+      579,
+      340,
+      1542,
+      438,
+      1726,
+      453,
+      1160
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " nhớ đến \"thả nhiên là có\". Nếu họ chỉ muốn dùng số tiền đó như thế thì việc bạn không nên sử dụng số tiền này mà phải trả trước.\nVì vậy, đừng sử dụng được nếu không nhìn vào mục",
+    "text": "Khi mượn đồ của người khác, chúng ta cần nhớ đến \"thả nhiên là có\". Nếu họ chỉ muốn dùng số tiền đó như thế thì việc bạn không nên sử dụng số tiền này mà phải trả trước.\nVì vậy, đừng sử dụng được nếu không nhìn vào mục",
+    "id": "d24",
+    "group": "explanation"
+  },
+  "historical_onset_token_zero_based": 3,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_3": {
+      "max_abs": 3.814697265625e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Khi mượn đồ của người khác, chúng ta cần",
+      "historical_next_piece": "Ġnhá»Ľ",
+      "raw": {
+        "chosen_id": 2293,
+        "chosen_probability": 0.020755024626851082,
+        "chosen_rank": 7,
+        "entropy_nats": 5.312783241271973,
+        "top5": [
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.08054507523775101
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05123121663928032
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.03711536154150963
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.02941233292222023
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.02769092284142971
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 2293,
+        "chosen_probability": 0.0411992073059082,
+        "chosen_rank": 7,
+        "entropy_nats": 2.805049419403076,
+        "top5": [
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.22440555691719055
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.12746857106685638
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.0851975679397583
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.0637010782957077
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.05907538905739784
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 2293,
+        "chosen_probability": 0.0411992073059082,
+        "chosen_rank": 7,
+        "entropy_nats": 2.805049419403076,
+        "top5": [
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.22440555691719055
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.12746857106685638
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.0851975679397583
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.0637010782957077
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.05907538905739784
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 3,
+      "saved_prefix": "Khi mượn đồ của người khác, chúng ta cần nhớ đến \"",
+      "historical_next_piece": "th",
+      "raw": {
+        "chosen_id": 789,
+        "chosen_probability": 0.03350680321455002,
+        "chosen_rank": 9,
+        "entropy_nats": 4.669342041015625,
+        "top5": [
+          {
+            "id": 79,
+            "piece": "m",
+            "decoded_alone": "m",
+            "probability": 0.058974701911211014
+          },
+          {
+            "id": 68,
+            "piece": "b",
+            "decoded_alone": "b",
+            "probability": 0.05021028593182564
+          },
+          {
+            "id": 69,
+            "piece": "c",
+            "decoded_alone": "c",
+            "probability": 0.04351608455181122
+          },
+          {
+            "id": 4832,
+            "piece": "sá»±",
+            "decoded_alone": "sự",
+            "probability": 0.03900459036231041
+          },
+          {
+            "id": 3113,
+            "piece": "ngÆ°á»Ŀi",
+            "decoded_alone": "người",
+            "probability": 0.038138821721076965
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 789,
+        "chosen_probability": 0.05470721796154976,
+        "chosen_rank": 9,
+        "entropy_nats": 2.969853401184082,
+        "top5": [
+          {
+            "id": 79,
+            "piece": "m",
+            "decoded_alone": "m",
+            "probability": 0.11090744286775589
+          },
+          {
+            "id": 68,
+            "piece": "b",
+            "decoded_alone": "b",
+            "probability": 0.09070252627134323
+          },
+          {
+            "id": 69,
+            "piece": "c",
+            "decoded_alone": "c",
+            "probability": 0.07584740221500397
+          },
+          {
+            "id": 4832,
+            "piece": "sá»±",
+            "decoded_alone": "sự",
+            "probability": 0.06614897400140762
+          },
+          {
+            "id": 3113,
+            "piece": "ngÆ°á»Ŀi",
+            "decoded_alone": "người",
+            "probability": 0.06431876122951508
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 789,
+        "chosen_probability": 0.05470721796154976,
+        "chosen_rank": 9,
+        "entropy_nats": 2.969853401184082,
+        "top5": [
+          {
+            "id": 79,
+            "piece": "m",
+            "decoded_alone": "m",
+            "probability": 0.11090744286775589
+          },
+          {
+            "id": 68,
+            "piece": "b",
+            "decoded_alone": "b",
+            "probability": 0.09070252627134323
+          },
+          {
+            "id": 69,
+            "piece": "c",
+            "decoded_alone": "c",
+            "probability": 0.07584740221500397
+          },
+          {
+            "id": 4832,
+            "piece": "sá»±",
+            "decoded_alone": "sự",
+            "probability": 0.06614897400140762
+          },
+          {
+            "id": 3113,
+            "piece": "ngÆ°á»Ŀi",
+            "decoded_alone": "người",
+            "probability": 0.06431876122951508
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": -1.2353702061318472e-08,
+      "saved_history_prefix": "Khi mượn đồ của người khác, chúng ta cần",
+      "free_running_prefix": "Khi mượn đồ của người khác, chúng ta cần",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 2293,
+        "chosen_probability": 0.020755091682076454,
+        "chosen_rank": 7,
+        "entropy_nats": 5.3127827644348145,
+        "top5": [
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.08054517209529877
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05123123154044151
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.037115443497896194
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.02941231057047844
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.027690943330526352
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 2293,
+        "chosen_probability": 0.020755024626851082,
+        "chosen_rank": 7,
+        "entropy_nats": 5.312783241271973,
+        "top5": [
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.08054507523775101
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.05123121663928032
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.03711536154150963
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.02941233292222023
+          },
+          {
+            "id": 1107,
+            "piece": "Ġbiáº¿t",
+            "decoded_alone": " biết",
+            "probability": 0.02769092284142971
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 3,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.6864557862281799,
+      "saved_history_prefix": "Khi mượn đồ của người khác, chúng ta cần nhớ đến \"",
+      "free_running_prefix": "Khi mượn đồ của người khác, chúng ta cần phải nói lời",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 789,
+        "chosen_probability": 0.033506840467453,
+        "chosen_rank": 9,
+        "entropy_nats": 4.669341087341309,
+        "top5": [
+          {
+            "id": 79,
+            "piece": "m",
+            "decoded_alone": "m",
+            "probability": 0.05897470936179161
+          },
+          {
+            "id": 68,
+            "piece": "b",
+            "decoded_alone": "b",
+            "probability": 0.050210244953632355
+          },
+          {
+            "id": 69,
+            "piece": "c",
+            "decoded_alone": "c",
+            "probability": 0.04351617395877838
+          },
+          {
+            "id": 4832,
+            "piece": "sá»±",
+            "decoded_alone": "sự",
+            "probability": 0.03900463134050369
+          },
+          {
+            "id": 3113,
+            "piece": "ngÆ°á»Ŀi",
+            "decoded_alone": "người",
+            "probability": 0.038138750940561295
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 789,
+        "chosen_probability": 8.181439625332132e-06,
+        "chosen_rank": 1316,
+        "entropy_nats": 4.768673896789551,
+        "top5": [
+          {
+            "id": 2430,
+            "piece": "Ġxin",
+            "decoded_alone": " xin",
+            "probability": 0.10946923494338989
+          },
+          {
+            "id": 2763,
+            "piece": "Ġtáº¡m",
+            "decoded_alone": " tạm",
+            "probability": 0.08149264752864838
+          },
+          {
+            "id": 1146,
+            "piece": "Ġchia",
+            "decoded_alone": " chia",
+            "probability": 0.07765159755945206
+          },
+          {
+            "id": 1839,
+            "piece": "Ġcáº£m",
+            "decoded_alone": " cảm",
+            "probability": 0.04885147511959076
+          },
+          {
+            "id": 1075,
+            "piece": "ĠnÃło",
+            "decoded_alone": " nào",
+            "probability": 0.030099865049123764
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "normalized_prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        742,
+        941,
+        1527,
+        1146,
+        1853,
+        791,
+        306,
+        750,
+        546,
+        904,
+        16,
+        201,
+        3825,
+        498,
+        28,
+        502,
+        36,
+        590,
+        341,
+        455,
+        410,
+        1867,
+        1107,
+        376,
+        875,
+        1578,
+        1200,
+        1867,
+        297,
+        320,
+        2394,
+        847,
+        456,
+        1887,
+        1867,
+        1759,
+        941,
+        1041,
+        436,
+        754,
+        1310,
+        14,
+        346,
+        415,
+        2394,
+        1862,
+        652,
+        340
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được",
+      "text": "Khi mượn đồ của người khác, chúng ta cần phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được"
+    },
+    "manual_cached": {
+      "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "normalized_prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        742,
+        941,
+        1527,
+        1146,
+        1853,
+        791,
+        306,
+        750,
+        546,
+        904,
+        16,
+        201,
+        3825,
+        498,
+        28,
+        502,
+        36,
+        590,
+        341,
+        455,
+        410,
+        1867,
+        1107,
+        376,
+        875,
+        1578,
+        1200,
+        1867,
+        297,
+        320,
+        2394,
+        847,
+        456,
+        1887,
+        1867,
+        1759,
+        941,
+        1041,
+        436,
+        754,
+        1310,
+        14,
+        346,
+        415,
+        2394,
+        1862,
+        652,
+        340
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được",
+      "text": "Khi mượn đồ của người khác, chúng ta cần phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được"
+    },
+    "sdpa_full": {
+      "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "normalized_prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        742,
+        941,
+        1527,
+        1146,
+        1853,
+        791,
+        306,
+        750,
+        546,
+        904,
+        16,
+        201,
+        3825,
+        498,
+        28,
+        502,
+        36,
+        590,
+        341,
+        455,
+        410,
+        1867,
+        1107,
+        376,
+        875,
+        1578,
+        1200,
+        1867,
+        297,
+        320,
+        2394,
+        847,
+        456,
+        1887,
+        1867,
+        1759,
+        941,
+        1041,
+        436,
+        754,
+        1310,
+        14,
+        346,
+        415,
+        2394,
+        1862,
+        652,
+        340
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được",
+      "text": "Khi mượn đồ của người khác, chúng ta cần phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được"
+    },
+    "sdpa_cached": {
+      "prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "normalized_prompt": "Khi mượn đồ của người khác, chúng ta cần",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        742,
+        941,
+        1527,
+        1146,
+        1853,
+        791,
+        306,
+        750,
+        546,
+        904,
+        16,
+        201,
+        3825,
+        498,
+        28,
+        502,
+        36,
+        590,
+        341,
+        455,
+        410,
+        1867,
+        1107,
+        376,
+        875,
+        1578,
+        1200,
+        1867,
+        297,
+        320,
+        2394,
+        847,
+        456,
+        1887,
+        1867,
+        1759,
+        941,
+        1041,
+        436,
+        754,
+        1310,
+        14,
+        346,
+        415,
+        2394,
+        1862,
+        652,
+        340
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được",
+      "text": "Khi mượn đồ của người khác, chúng ta cần phải nói lời chia tay nhau là điều quan trọng.\nVí dụ: \"Bạn có thể cho tôi biết họ rất yêu thương tôi và các bạn vì những gì tôi muốn nói\". Chưa kể, một số bạn trẻ còn được"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

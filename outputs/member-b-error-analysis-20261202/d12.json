@@ -1,0 +1,817 @@
+{
+  "id": "d12",
+  "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "topic_drift",
+    "tags": [
+      "local_repetition"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      60,
+      78
+    ],
+    "evidence_excerpt": "xem phim, xem phim",
+    "diagnostic_note": "Ngồi cạnh bố còn có liên hệ; bỏ việc sửa ghế để xem phim, lặp cụm và nhận sự ủng hộ không rõ nguyên nhân.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+    "normalized_prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      950,
+      4667,
+      1689,
+      2222,
+      1883,
+      14,
+      760,
+      812,
+      1867,
+      950,
+      1792,
+      341,
+      455,
+      4667,
+      1384,
+      2071,
+      14,
+      1384,
+      2071,
+      297,
+      808,
+      586,
+      542,
+      489,
+      1992,
+      1450,
+      409,
+      456,
+      382,
+      1678,
+      1446,
+      1041
+    ],
+    "stop": "eos",
+    "continuation": " vẫn ngồi cạnh cha mẹ, nhưng chúng tôi vẫn luôn có thể ngồi xem phim, xem phim và nhận lại nhiều sự ủng hộ từ những người xung quanh\".",
+    "text": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi vẫn ngồi cạnh cha mẹ, nhưng chúng tôi vẫn luôn có thể ngồi xem phim, xem phim và nhận lại nhiều sự ủng hộ từ những người xung quanh\".",
+    "id": "d12",
+    "group": "everyday"
+  },
+  "historical_onset_token_zero_based": 14,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_14": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "historical_next_piece": "Ġváº«n",
+      "raw": {
+        "chosen_id": 950,
+        "chosen_probability": 0.01909872703254223,
+        "chosen_rank": 11,
+        "entropy_nats": 4.866485595703125,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.07982148230075836
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.05918143689632416
+          },
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.049730174243450165
+          },
+          {
+            "id": 3253,
+            "piece": "ĠnghÄ©",
+            "decoded_alone": " nghĩ",
+            "probability": 0.03389408439397812
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.03003416769206524
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 950,
+        "chosen_probability": 0.031043225899338722,
+        "chosen_rank": 10,
+        "entropy_nats": 2.867450714111328,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.1855073720216751
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.1276271492242813
+          },
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.10268008708953857
+          },
+          {
+            "id": 3253,
+            "piece": "ĠnghÄ©",
+            "decoded_alone": " nghĩ",
+            "probability": 0.06358671188354492
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.05466768890619278
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 950,
+        "chosen_probability": 0.02984391339123249,
+        "chosen_rank": 11,
+        "entropy_nats": 2.9081082344055176,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.17834055423736572
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.12269645929336548
+          },
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.09871318936347961
+          },
+          {
+            "id": 3253,
+            "piece": "ĠnghÄ©",
+            "decoded_alone": " nghĩ",
+            "probability": 0.06113012880086899
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.05255568027496338
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 14,
+      "saved_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi vẫn ngồi cạnh cha mẹ, nhưng chúng tôi vẫn luôn có thể ngồi",
+      "historical_next_piece": "Ġxem",
+      "raw": {
+        "chosen_id": 1384,
+        "chosen_probability": 0.01611582562327385,
+        "chosen_rank": 15,
+        "entropy_nats": 4.5192551612854,
+        "top5": [
+          {
+            "id": 1078,
+            "piece": "ĠbÃªn",
+            "decoded_alone": " bên",
+            "probability": 0.08567417412996292
+          },
+          {
+            "id": 513,
+            "piece": "ĠtrÃªn",
+            "decoded_alone": " trên",
+            "probability": 0.07189378887414932
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.059839654713869095
+          },
+          {
+            "id": 3418,
+            "piece": "ĠyÃªn",
+            "decoded_alone": " yên",
+            "probability": 0.04433558136224747
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.03604237362742424
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1384,
+        "chosen_probability": 0.02202019654214382,
+        "chosen_rank": 13,
+        "entropy_nats": 2.775026798248291,
+        "top5": [
+          {
+            "id": 1078,
+            "piece": "ĠbÃªn",
+            "decoded_alone": " bên",
+            "probability": 0.17775338888168335
+          },
+          {
+            "id": 513,
+            "piece": "ĠtrÃªn",
+            "decoded_alone": " trên",
+            "probability": 0.14276431500911713
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.11349894851446152
+          },
+          {
+            "id": 3418,
+            "piece": "ĠyÃªn",
+            "decoded_alone": " yên",
+            "probability": 0.07801821082830429
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.06022436171770096
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1384,
+        "chosen_probability": 0.02050485461950302,
+        "chosen_rank": 15,
+        "entropy_nats": 2.8595423698425293,
+        "top5": [
+          {
+            "id": 1078,
+            "piece": "ĠbÃªn",
+            "decoded_alone": " bên",
+            "probability": 0.16552111506462097
+          },
+          {
+            "id": 513,
+            "piece": "ĠtrÃªn",
+            "decoded_alone": " trên",
+            "probability": 0.13293984532356262
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.10568840801715851
+          },
+          {
+            "id": 3418,
+            "piece": "ĠyÃªn",
+            "decoded_alone": " yên",
+            "probability": 0.07264931499958038
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.056079961359500885
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 3.3903564400361574e-08,
+      "saved_history_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "free_running_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 950,
+        "chosen_probability": 0.019098695367574692,
+        "chosen_rank": 11,
+        "entropy_nats": 4.866485595703125,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.07982134819030762
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.059181444346904755
+          },
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.04973018541932106
+          },
+          {
+            "id": 3253,
+            "piece": "ĠnghÄ©",
+            "decoded_alone": " nghĩ",
+            "probability": 0.03389402851462364
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.030034203082323074
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 950,
+        "chosen_probability": 0.01909872703254223,
+        "chosen_rank": 11,
+        "entropy_nats": 4.866485595703125,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.07982148230075836
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.05918143689632416
+          },
+          {
+            "id": 548,
+            "piece": "ĠcÅ©ng",
+            "decoded_alone": " cũng",
+            "probability": 0.049730174243450165
+          },
+          {
+            "id": 3253,
+            "piece": "ĠnghÄ©",
+            "decoded_alone": " nghĩ",
+            "probability": 0.03389408439397812
+          },
+          {
+            "id": 594,
+            "piece": "Ġchá»ī",
+            "decoded_alone": " chỉ",
+            "probability": 0.03003416769206524
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 14,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.4987294673919678,
+      "saved_history_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi vẫn ngồi cạnh cha mẹ, nhưng chúng tôi vẫn luôn có thể ngồi",
+      "free_running_prefix": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi đã nói với mẹ rằng đây là một chiếc máy bay không người lái",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1384,
+        "chosen_probability": 0.016115820035338402,
+        "chosen_rank": 15,
+        "entropy_nats": 4.519254684448242,
+        "top5": [
+          {
+            "id": 1078,
+            "piece": "ĠbÃªn",
+            "decoded_alone": " bên",
+            "probability": 0.08567414432764053
+          },
+          {
+            "id": 513,
+            "piece": "ĠtrÃªn",
+            "decoded_alone": " trên",
+            "probability": 0.07189375907182693
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.05983968451619148
+          },
+          {
+            "id": 3418,
+            "piece": "ĠyÃªn",
+            "decoded_alone": " yên",
+            "probability": 0.04433556646108627
+          },
+          {
+            "id": 350,
+            "piece": "Ġtrong",
+            "decoded_alone": " trong",
+            "probability": 0.03604239225387573
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1384,
+        "chosen_probability": 4.0479742892785e-05,
+        "chosen_rank": 786,
+        "entropy_nats": 4.350312232971191,
+        "top5": [
+          {
+            "id": 16,
+            "piece": ".",
+            "decoded_alone": ".",
+            "probability": 0.1390334814786911
+          },
+          {
+            "id": 342,
+            "piece": "Ġ(",
+            "decoded_alone": " (",
+            "probability": 0.11059447377920151
+          },
+          {
+            "id": 14,
+            "piece": ",",
+            "decoded_alone": ",",
+            "probability": 0.11036267876625061
+          },
+          {
+            "id": 314,
+            "piece": "Ġcá»§a",
+            "decoded_alone": " của",
+            "probability": 0.06297794729471207
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.03332788124680519
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "normalized_prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        388,
+        1883,
+        732,
+        970,
+        306,
+        346,
+        2303,
+        901,
+        1418,
+        438,
+        382,
+        4017,
+        342,
+        55,
+        35,
+        56,
+        11,
+        565,
+        812,
+        1867,
+        1107,
+        14,
+        875,
+        341,
+        455,
+        553,
+        832,
+        340,
+        521,
+        579,
+        350,
+        456,
+        781,
+        764,
+        517,
+        791,
+        16,
+        201,
+        986,
+        1625,
+        556,
+        495,
+        750,
+        2299,
+        297,
+        700
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ",
+      "text": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ"
+    },
+    "manual_cached": {
+      "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "normalized_prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        388,
+        1883,
+        732,
+        970,
+        306,
+        346,
+        2303,
+        901,
+        1418,
+        438,
+        382,
+        4017,
+        342,
+        55,
+        35,
+        56,
+        11,
+        565,
+        812,
+        1867,
+        1107,
+        14,
+        875,
+        341,
+        455,
+        553,
+        832,
+        340,
+        521,
+        579,
+        350,
+        456,
+        781,
+        764,
+        517,
+        791,
+        16,
+        201,
+        986,
+        1625,
+        556,
+        495,
+        750,
+        2299,
+        297,
+        700
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ",
+      "text": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ"
+    },
+    "sdpa_full": {
+      "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "normalized_prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        388,
+        1883,
+        732,
+        970,
+        306,
+        346,
+        2303,
+        901,
+        1418,
+        438,
+        382,
+        4017,
+        342,
+        55,
+        35,
+        56,
+        11,
+        565,
+        812,
+        1867,
+        1107,
+        14,
+        875,
+        341,
+        455,
+        553,
+        832,
+        340,
+        521,
+        579,
+        350,
+        456,
+        781,
+        764,
+        517,
+        791,
+        16,
+        201,
+        986,
+        1625,
+        556,
+        495,
+        750,
+        2299,
+        297,
+        700
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ",
+      "text": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ"
+    },
+    "sdpa_cached": {
+      "prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "normalized_prompt": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        941,
+        388,
+        1883,
+        732,
+        970,
+        306,
+        346,
+        2303,
+        901,
+        1418,
+        438,
+        382,
+        4017,
+        342,
+        55,
+        35,
+        56,
+        11,
+        565,
+        812,
+        1867,
+        1107,
+        14,
+        875,
+        341,
+        455,
+        553,
+        832,
+        340,
+        521,
+        579,
+        350,
+        456,
+        781,
+        764,
+        517,
+        791,
+        16,
+        201,
+        986,
+        1625,
+        556,
+        495,
+        750,
+        2299,
+        297,
+        700
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ",
+      "text": "Bố đang sửa chiếc ghế gỗ bị gãy. Tôi đã nói với mẹ rằng đây là một chiếc máy bay không người lái (UAV) mà chúng tôi biết, rất có thể nó sẽ được sử dụng trong những cuộc chiến khác nhau.\nCác chuyên gia về điều khiển và cơ"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

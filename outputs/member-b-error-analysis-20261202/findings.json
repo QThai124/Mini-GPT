@@ -1,0 +1,12 @@
+{
+  "fixed_history_prediction_steps": 1323,
+  "first_token_top1_changed_by_repetition_penalty": [
+    "d01",
+    "d06",
+    "d11",
+    "d15",
+    "d17"
+  ],
+  "source_summary": "summary.json",
+  "new_quality_scores": false
+}

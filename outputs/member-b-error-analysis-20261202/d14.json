@@ -1,0 +1,626 @@
+{
+  "id": "d14",
+  "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "event_drift",
+    "tags": [
+      "participant_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      23
+    ],
+    "evidence_excerpt": "đi tìm cô con gái khác",
+    "diagnostic_note": "Bỏ cây/chậu ngay ở hành động tiếp; thêm cô con gái khác rồi đảo vai mẹ/con và người kể.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+    "normalized_prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      889,
+      1273,
+      2642,
+      783,
+      2541,
+      517,
+      14,
+      297,
+      2642,
+      4095,
+      414,
+      341,
+      455,
+      2714,
+      974,
+      340,
+      608,
+      941,
+      314,
+      1103,
+      28,
+      628,
+      6205,
+      223,
+      787,
+      3,
+      756,
+      5347,
+      1109,
+      4646,
+      346,
+      2613,
+      889,
+      16,
+      756,
+      5347,
+      1398,
+      1284,
+      2025,
+      1883,
+      4746,
+      1634,
+      758,
+      1867,
+      438,
+      652,
+      2293,
+      1887
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " đi tìm cô con gái khác, và cô bé đã có thể nghe thấy được tiếng nói của mình: - Mẹ ơi! – Tôi đang đợi một chuyến đi. – Tôi chưa từng gặp mẹ ruột nữa thì tôi không còn nhớ gì",
+    "text": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi đi tìm cô con gái khác, và cô bé đã có thể nghe thấy được tiếng nói của mình: - Mẹ ơi! – Tôi đang đợi một chuyến đi. – Tôi chưa từng gặp mẹ ruột nữa thì tôi không còn nhớ gì",
+    "id": "d14",
+    "group": "story"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 6.67572021484375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "historical_next_piece": "ĠÄĳi",
+      "raw": {
+        "chosen_id": 889,
+        "chosen_probability": 0.04738449305295944,
+        "chosen_rank": 1,
+        "entropy_nats": 5.376194000244141,
+        "top5": [
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.04738449305295944
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.03781032934784889
+          },
+          {
+            "id": 1422,
+            "piece": "Ġláº¥y",
+            "decoded_alone": " lấy",
+            "probability": 0.03140342980623245
+          },
+          {
+            "id": 1803,
+            "piece": "ĠÄĳem",
+            "decoded_alone": " đem",
+            "probability": 0.02696891687810421
+          },
+          {
+            "id": 1215,
+            "piece": "ĠÄĳÆ°a",
+            "decoded_alone": " đưa",
+            "probability": 0.0248983446508646
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 889,
+        "chosen_probability": 0.13691186904907227,
+        "chosen_rank": 1,
+        "entropy_nats": 3.1234679222106934,
+        "top5": [
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.13691186904907227
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.10325448960065842
+          },
+          {
+            "id": 1422,
+            "piece": "Ġláº¥y",
+            "decoded_alone": " lấy",
+            "probability": 0.08186858147382736
+          },
+          {
+            "id": 1803,
+            "piece": "ĠÄĳem",
+            "decoded_alone": " đem",
+            "probability": 0.06768230348825455
+          },
+          {
+            "id": 1215,
+            "piece": "ĠÄĳÆ°a",
+            "decoded_alone": " đưa",
+            "probability": 0.06125039979815483
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 889,
+        "chosen_probability": 0.13000884652137756,
+        "chosen_rank": 1,
+        "entropy_nats": 3.163790225982666,
+        "top5": [
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.13000884652137756
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.09804845601320267
+          },
+          {
+            "id": 1422,
+            "piece": "Ġláº¥y",
+            "decoded_alone": " lấy",
+            "probability": 0.07774081081151962
+          },
+          {
+            "id": 1803,
+            "piece": "ĠÄĳem",
+            "decoded_alone": " đem",
+            "probability": 0.06426980346441269
+          },
+          {
+            "id": 1215,
+            "piece": "ĠÄĳÆ°a",
+            "decoded_alone": " đưa",
+            "probability": 0.05816219002008438
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": -1.0958287788298549e-07,
+      "saved_history_prefix": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "free_running_prefix": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 889,
+        "chosen_probability": 0.04738444462418556,
+        "chosen_rank": 1,
+        "entropy_nats": 5.376195430755615,
+        "top5": [
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.04738444462418556
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.037810396403074265
+          },
+          {
+            "id": 1422,
+            "piece": "Ġláº¥y",
+            "decoded_alone": " lấy",
+            "probability": 0.03140345960855484
+          },
+          {
+            "id": 1803,
+            "piece": "ĠÄĳem",
+            "decoded_alone": " đem",
+            "probability": 0.02696888893842697
+          },
+          {
+            "id": 1215,
+            "piece": "ĠÄĳÆ°a",
+            "decoded_alone": " đưa",
+            "probability": 0.0248982273042202
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 889,
+        "chosen_probability": 0.04738449305295944,
+        "chosen_rank": 1,
+        "entropy_nats": 5.376194000244141,
+        "top5": [
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.04738449305295944
+          },
+          {
+            "id": 1110,
+            "piece": "ĠÄĳáº·t",
+            "decoded_alone": " đặt",
+            "probability": 0.03781032934784889
+          },
+          {
+            "id": 1422,
+            "piece": "Ġláº¥y",
+            "decoded_alone": " lấy",
+            "probability": 0.03140342980623245
+          },
+          {
+            "id": 1803,
+            "piece": "ĠÄĳem",
+            "decoded_alone": " đem",
+            "probability": 0.02696891687810421
+          },
+          {
+            "id": 1215,
+            "piece": "ĠÄĳÆ°a",
+            "decoded_alone": " đưa",
+            "probability": 0.0248983446508646
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "normalized_prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        1273,
+        346,
+        4524,
+        4095,
+        433,
+        350,
+        2031,
+        1934,
+        14,
+        760,
+        438,
+        341,
+        1887,
+        1548,
+        3345,
+        16,
+        2007,
+        1219,
+        583,
+        410,
+        791,
+        1477,
+        14,
+        297,
+        606,
+        467,
+        553,
+        832,
+        792,
+        411,
+        1415,
+        4671,
+        16,
+        4785,
+        3486,
+        314,
+        2642,
+        4095,
+        414,
+        4845,
+        868,
+        346,
+        946,
+        16,
+        1008,
+        619,
+        281
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n",
+      "text": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n"
+    },
+    "manual_cached": {
+      "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "normalized_prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        1273,
+        346,
+        4524,
+        4095,
+        433,
+        350,
+        2031,
+        1934,
+        14,
+        760,
+        438,
+        341,
+        1887,
+        1548,
+        3345,
+        16,
+        2007,
+        1219,
+        583,
+        410,
+        791,
+        1477,
+        14,
+        297,
+        606,
+        467,
+        553,
+        832,
+        792,
+        411,
+        1415,
+        4671,
+        16,
+        4785,
+        3486,
+        314,
+        2642,
+        4095,
+        414,
+        4845,
+        868,
+        346,
+        946,
+        16,
+        1008,
+        619,
+        281
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n",
+      "text": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n"
+    },
+    "sdpa_full": {
+      "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "normalized_prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        1273,
+        346,
+        4524,
+        4095,
+        433,
+        350,
+        2031,
+        1934,
+        14,
+        760,
+        438,
+        341,
+        1887,
+        1548,
+        3345,
+        16,
+        2007,
+        1219,
+        583,
+        410,
+        791,
+        1477,
+        14,
+        297,
+        606,
+        467,
+        553,
+        832,
+        792,
+        411,
+        1415,
+        4671,
+        16,
+        4785,
+        3486,
+        314,
+        2642,
+        4095,
+        414,
+        4845,
+        868,
+        346,
+        946,
+        16,
+        1008,
+        619,
+        281
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n",
+      "text": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n"
+    },
+    "sdpa_cached": {
+      "prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "normalized_prompt": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        1273,
+        346,
+        4524,
+        4095,
+        433,
+        350,
+        2031,
+        1934,
+        14,
+        760,
+        438,
+        341,
+        1887,
+        1548,
+        3345,
+        16,
+        2007,
+        1219,
+        583,
+        410,
+        791,
+        1477,
+        14,
+        297,
+        606,
+        467,
+        553,
+        832,
+        792,
+        411,
+        1415,
+        4671,
+        16,
+        4785,
+        3486,
+        314,
+        2642,
+        4095,
+        414,
+        4845,
+        868,
+        346,
+        946,
+        16,
+        1008,
+        619,
+        281
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n",
+      "text": "Chi mang một cây non về nhà. Cô bé chọn một chiếc chậu rồi đi tìm một đứa bé ở trong rừng sâu, nhưng không có gì đáng ngờ. Họ quyết định cho nhau ăn, và sau đó nó sẽ trở thành cây già. Cây cỏ của cô bé đã mọc lên một lần. Một ngày n"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 2,
+  "all_numerical_checks_passed": true
+}

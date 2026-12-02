@@ -1,0 +1,628 @@
+{
+  "id": "d03",
+  "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "causal_disconnect",
+    "tags": [
+      "ambiguous_reference"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      63
+    ],
+    "evidence_excerpt": "tôi không biết chuyện gì xảy ra và thấy có những người đi cùng",
+    "diagnostic_note": "Không phát triển hậu quả của quên chìa khóa; các người đi cùng/người này/ông xuất hiện mà quan hệ không rõ.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+    "normalized_prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1867,
+      438,
+      1107,
+      2486,
+      1887,
+      1758,
+      476,
+      297,
+      974,
+      341,
+      456,
+      382,
+      889,
+      748,
+      16,
+      1829,
+      946,
+      346,
+      1103,
+      1867,
+      808,
+      921,
+      7879,
+      14,
+      382,
+      416,
+      941,
+      388,
+      1867,
+      732,
+      414,
+      658,
+      888,
+      410,
+      681,
+      2714,
+      16,
+      5347,
+      2084,
+      2539,
+      28,
+      502,
+      4697,
+      2126,
+      438,
+      802,
+      1405,
+      3253
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " tôi không biết chuyện gì xảy ra và thấy có những người đi cùng. Có lần một mình tôi nhận tin nhắn, người này nói với tôi rằng đã gọi điện cho ông nghe. Tôi hỏi thăm: \"Ông ấy không bao giờ nghĩ",
+    "text": "Sáng nay tôi quên mang theo chìa khóa nên tôi không biết chuyện gì xảy ra và thấy có những người đi cùng. Có lần một mình tôi nhận tin nhắn, người này nói với tôi rằng đã gọi điện cho ông nghe. Tôi hỏi thăm: \"Ông ấy không bao giờ nghĩ",
+    "id": "d03",
+    "group": "first_person"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "historical_next_piece": "ĠtÃ´i",
+      "raw": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.03130578622221947,
+        "chosen_rank": 3,
+        "entropy_nats": 5.67344331741333,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.04321752116084099
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.03254052996635437
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.03130578622221947
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.029184406623244286
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.026600820943713188
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.027575895190238953,
+        "chosen_rank": 14,
+        "entropy_nats": 3.0817160606384277,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.144158273935318
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.10111027210950851
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.08824766427278519
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.07859290391206741
+          },
+          {
+            "id": 468,
+            "piece": "ĠÄĳáº¿n",
+            "decoded_alone": " đến",
+            "probability": 0.05502074584364891
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.0895380899310112,
+        "chosen_rank": 3,
+        "entropy_nats": 3.076146125793457,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.13398373126983643
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.09397401660680771
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.0895380899310112
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.08201923966407776
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.07304590195417404
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        1867
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 7.443775373872086e-09,
+      "saved_history_prefix": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "free_running_prefix": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.03130587562918663,
+        "chosen_rank": 3,
+        "entropy_nats": 5.6734442710876465,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.04321747645735741
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.032540466636419296
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.03130587562918663
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.029184486716985703
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.02660081908106804
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.03130578622221947,
+        "chosen_rank": 3,
+        "entropy_nats": 5.67344331741333,
+        "top5": [
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.04321752116084099
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.03254052996635437
+          },
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.03130578622221947
+          },
+          {
+            "id": 414,
+            "piece": "ĠÄĳÃ£",
+            "decoded_alone": " đã",
+            "probability": 0.029184406623244286
+          },
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.026600820943713188
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "normalized_prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        1527,
+        660,
+        1322,
+        314,
+        382,
+        1492,
+        16,
+        5347,
+        594,
+        1107,
+        602,
+        1175,
+        501,
+        341,
+        340,
+        489,
+        1407,
+        798,
+        410,
+        610,
+        1492,
+        14,
+        556,
+        1287,
+        297,
+        2394,
+        5557,
+        16,
+        436,
+        3923,
+        2533,
+        306,
+        1867,
+        1792,
+        3433,
+        285,
+        358,
+        1103,
+        732,
+        742,
+        2523,
+        5702,
+        904,
+        14,
+        2560,
+        4059
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng",
+      "text": "Sáng nay tôi quên mang theo chìa khóa nên đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng"
+    },
+    "manual_cached": {
+      "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "normalized_prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        1527,
+        660,
+        1322,
+        314,
+        382,
+        1492,
+        16,
+        5347,
+        594,
+        1107,
+        602,
+        1175,
+        501,
+        341,
+        340,
+        489,
+        1407,
+        798,
+        410,
+        610,
+        1492,
+        14,
+        556,
+        1287,
+        297,
+        2394,
+        5557,
+        16,
+        436,
+        3923,
+        2533,
+        306,
+        1867,
+        1792,
+        3433,
+        285,
+        358,
+        1103,
+        732,
+        742,
+        2523,
+        5702,
+        904,
+        14,
+        2560,
+        4059
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng",
+      "text": "Sáng nay tôi quên mang theo chìa khóa nên đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng"
+    },
+    "sdpa_full": {
+      "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "normalized_prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        1527,
+        660,
+        1322,
+        314,
+        382,
+        1492,
+        16,
+        5347,
+        594,
+        1107,
+        602,
+        1175,
+        501,
+        341,
+        340,
+        489,
+        1407,
+        798,
+        410,
+        610,
+        1492,
+        14,
+        556,
+        1287,
+        297,
+        2394,
+        5557,
+        16,
+        436,
+        3923,
+        2533,
+        306,
+        1867,
+        1792,
+        3433,
+        285,
+        358,
+        1103,
+        732,
+        742,
+        2523,
+        5702,
+        904,
+        14,
+        2560,
+        4059
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng",
+      "text": "Sáng nay tôi quên mang theo chìa khóa nên đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng"
+    },
+    "sdpa_cached": {
+      "prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "normalized_prompt": "Sáng nay tôi quên mang theo chìa khóa nên",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        808,
+        1527,
+        660,
+        1322,
+        314,
+        382,
+        1492,
+        16,
+        5347,
+        594,
+        1107,
+        602,
+        1175,
+        501,
+        341,
+        340,
+        489,
+        1407,
+        798,
+        410,
+        610,
+        1492,
+        14,
+        556,
+        1287,
+        297,
+        2394,
+        5557,
+        16,
+        436,
+        3923,
+        2533,
+        306,
+        1867,
+        1792,
+        3433,
+        285,
+        358,
+        1103,
+        732,
+        742,
+        2523,
+        5702,
+        904,
+        14,
+        2560,
+        4059
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng",
+      "text": "Sáng nay tôi quên mang theo chìa khóa nên đã nhận lời đề nghị của người thân. Tôi chỉ biết làm sao để có được sự an toàn cho bản thân, gia đình và bạn bè. Chìa khóa là tôi luôn nhắc nhở mình rằng phải thật cẩn trọng, sẵn sàng"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}
