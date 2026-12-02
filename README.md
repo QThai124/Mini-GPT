@@ -10,6 +10,7 @@ Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết q
 
 ## Nội dung
 
+- [Dữ liệu gần 100 triệu token](docs/data/DIVERSE_VI_100M.md), [gói tải corpus](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip) và [lô văn kể đã đọc](datasets/reviewed-narrative-20261202/README.md).
 - [Dữ liệu và chia tập theo nhóm](docs/GROUPED_SPLIT.md); [pipeline dữ liệu và bigram](README-manhnguyen.md).
 - [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md); [môi trường](docs/ENVIRONMENT.md).
 - [Benchmark ba seed](docs/RESULTS_MULTISEED.md), [kết quả seed 42](docs/RESULTS_5090.md), [thử nghiệm dữ liệu mở rộng](docs/RESULTS_V3.md).

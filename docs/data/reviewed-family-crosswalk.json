@@ -1,0 +1,85 @@
+{
+  "scope": "Full frozen candidate bodies, six existing Global ASP stories and name-related contexts found in supplied training references",
+  "cases": [
+    {
+      "candidate_ids": [
+        "asp-0110"
+      ],
+      "reference_ids": [
+        "widewiki-269271-0",
+        "widewiki-269271-1",
+        "widewiki-269271-2"
+      ],
+      "reference_train_sha256": "72ac62ab611fbd5f0c2f00c74fea0ad8051ada19703677085190f67bd7e1c395",
+      "same_family": true,
+      "reason": "Đã so nội dung tuổi nhỏ và học tập, du học Mỹ, về Kenya, phong trào trồng cây và Nobel. Đây là hai cách kể về cùng cuộc đời/sự nghiệp, nên truyện mới không được tính thêm là nhóm độc lập."
+    },
+    {
+      "candidate_ids": [
+        "asp-0089"
+      ],
+      "reference_ids": [
+        "widewiki-141234-2",
+        "widewiki-141234-3",
+        "widewiki-141234-5"
+      ],
+      "same_family": false,
+      "reason": "Khalai của ứng viên là em bé trò chuyện với cây trên đường học. Khalai trong tham chiếu là nhóm Protoss của StarCraft, khác thực thể và cốt truyện."
+    },
+    {
+      "candidate_ids": [
+        "asp-0243"
+      ],
+      "reference_ids": [
+        "wiki-15124758"
+      ],
+      "same_family": false,
+      "reason": "Apiyo trong ứng viên là đứa trẻ đi nghỉ cùng Odongo và bà; Winnie Apiyo là kỹ sư điện địa nhiệt Kenya. Vai trò và diễn biến khác nhau."
+    },
+    {
+      "candidate_ids": [
+        "asp-0291"
+      ],
+      "reference_ids": [
+        "widewiki-13631305-1",
+        "widewiki-14607092-0",
+        "widewiki-15154083-1"
+      ],
+      "same_family": false,
+      "reason": "Vusi trong ứng viên mang quà tới đám cưới chị. Vusi trong các tham chiếu là người sản xuất âm nhạc, nhân vật phim Muvhango và nghệ sĩ Vusi Mahlasela, khác tuyến sự kiện."
+    },
+    {
+      "candidate_ids": [
+        "asp-0210"
+      ],
+      "reference_ids": [
+        "widewiki-810097-0"
+      ],
+      "same_family": false,
+      "reason": "Tingi trong truyện là trẻ đi trốn cùng bà; Tingi trong tham chiếu là tên Berber cũ của Tangier, khác loại thực thể."
+    },
+    {
+      "candidate_ids": [
+        "asp-0262",
+        "asp-0052"
+      ],
+      "reference_ids": [
+        "asp-0066"
+      ],
+      "same_family": false,
+      "reason": "Có mô-típ trẻ gặp khó khăn nhưng Magozwe học đọc qua Thomas, Simbegwire bỏ đi với chăn kỷ niệm rồi hòa giải mẹ kế, còn Nozibele bị chó giữ và thoát nhờ ba sợi tóc. Khác nhân vật, chuỗi hành động và cách kết thúc."
+    },
+    {
+      "candidate_ids": [
+        "asp-0294",
+        "asp-0296",
+        "asp-0342"
+      ],
+      "reference_ids": [],
+      "same_family": false,
+      "reason": "Cùng có trái cây nhưng một truyện khám phá chỗ bà ủ chuối rồi lấy trộm, một truyện Tom vượt định kiến ở chợ, một truyện Rahim ăn trước giờ và đau bụng. Khác xung đột, quan hệ nhân vật và kết quả."
+    }
+  ],
+  "remaining_group_confirmation": "Private acceptance families and undisclosed alternative versions require the group's private index or confirmation.",
+  "review_method": "Full source content and reference relationships recorded"
+}

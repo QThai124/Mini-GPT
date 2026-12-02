@@ -1,0 +1,180 @@
+{
+  "manifest_sha256": "3b0d4e202b19560c6be5097bd81b5ccdeb482f5c6017c996e7aca5b2e98b4235",
+  "train_sha256": "72ac62ab611fbd5f0c2f00c74fea0ad8051ada19703677085190f67bd7e1c395",
+  "rows": 410888,
+  "targets": 99999991,
+  "characters": 359399121,
+  "body_tokens_per_1000_characters": 277.09890531423974,
+  "targets_per_row": {
+    "min": 7,
+    "median": 177.0,
+    "p95": 682.0,
+    "max": 2061
+  },
+  "unique_urls": 201778,
+  "observed_groups": 201778,
+  "group_basis_rows": {
+    "existing_group_id": 31345,
+    "source_url": 379543
+  },
+  "group_note": "Existing group_id when available, otherwise URL. Semantic story families still require review.",
+  "name_probes": [
+    {
+      "text": "Nguyễn Trãi",
+      "ids": [
+        3076,
+        7011
+      ],
+      "pieces": [
+        "Nguyá»ħn",
+        "ĠTrÃ£i"
+      ],
+      "token_count": 2,
+      "round_trip": true
+    },
+    {
+      "text": "Hà Nội",
+      "ids": [
+        3852,
+        1358
+      ],
+      "pieces": [
+        "HÃł",
+        "ĠNá»Ļi"
+      ],
+      "token_count": 2,
+      "round_trip": true
+    },
+    {
+      "text": "Anansi",
+      "ids": [
+        3107,
+        2008,
+        75
+      ],
+      "pieces": [
+        "An",
+        "ans",
+        "i"
+      ],
+      "token_count": 3,
+      "round_trip": true
+    },
+    {
+      "text": "Nozibele",
+      "ids": [
+        48,
+        4007,
+        1487,
+        4433
+      ],
+      "pieces": [
+        "N",
+        "oz",
+        "ib",
+        "ele"
+      ],
+      "token_count": 4,
+      "round_trip": true
+    }
+  ],
+  "source_dialogue_probes": [
+    {
+      "id": "asp-0111",
+      "url": "https://github.com/global-asp/global-asp/blob/788ac05f83790a9fda27dfa8f2d449808ed1825e/vi/0111_v%C3%AC-sao-h%C3%A0-m%C3%A3-kh%C3%B4ng-c%C3%B3-l%C3%B4ng.md",
+      "text": "Cái bạn Hà mã kia! Bạn không thấy là bạn đã đạp lên chân tôi sao?",
+      "ids": [
+        37,
+        473,
+        2394,
+        712,
+        1459,
+        2532,
+        3,
+        355,
+        590,
+        438,
+        974,
+        306,
+        2394,
+        414,
+        3613,
+        868,
+        1856,
+        1867,
+        1175,
+        33
+      ],
+      "token_count": 20,
+      "round_trip": true
+    },
+    {
+      "id": "asp-0141",
+      "url": "https://github.com/global-asp/global-asp/blob/788ac05f83790a9fda27dfa8f2d449808ed1825e/vi/0141_g%C3%A0-v%C3%A0-cu%E1%BB%91n-chi%E1%BA%BFu.md",
+      "text": "Cháu có thấy con của bác đâu không?",
+      "ids": [
+        649,
+        1518,
+        341,
+        974,
+        783,
+        314,
+        2368,
+        4349,
+        438,
+        33
+      ],
+      "token_count": 10,
+      "round_trip": true
+    },
+    {
+      "id": "asp-0006",
+      "url": "https://github.com/global-asp/global-asp/blob/788ac05f83790a9fda27dfa8f2d449808ed1825e/vi/0006_anansi-v%C3%A0-chi%E1%BA%BFc-b%C3%ACnh-th%C3%B4ng-th%C3%A1i.md",
+      "text": "Nếu mình giấu cái bình ở một cái cây cao, mình có thể giữ hết trí tuệ này cho bản thân!",
+      "ids": [
+        4651,
+        1103,
+        6321,
+        1395,
+        940,
+        433,
+        346,
+        1395,
+        1415,
+        699,
+        14,
+        1103,
+        341,
+        455,
+        668,
+        1178,
+        1123,
+        4230,
+        416,
+        410,
+        610,
+        1492,
+        3
+      ],
+      "token_count": 23,
+      "round_trip": true
+    },
+    {
+      "id": "asp-0066",
+      "url": "https://github.com/global-asp/global-asp/blob/788ac05f83790a9fda27dfa8f2d449808ed1825e/vi/0066_nozibele-v%C3%A0-3-s%E1%BB%A3i-t%C3%B3c.md",
+      "text": "Làm ơn hãy về với tôi!",
+      "ids": [
+        46,
+        1528,
+        5977,
+        5270,
+        495,
+        388,
+        1867,
+        3
+      ],
+      "token_count": 8,
+      "round_trip": true
+    }
+  ]
+}

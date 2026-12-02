@@ -2,3 +2,6 @@
 /outputs/**/*.json -text
 /outputs/**/*.jsonl -text
 /outputs/**/*.csv -text
+/datasets/** -text whitespace=cr-at-eol
+# Preserve Markdown spacing from the pinned original source files.
+/datasets/reviewed-narrative-20261202/raw/*.md -text -whitespace

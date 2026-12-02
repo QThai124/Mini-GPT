@@ -1,0 +1,16 @@
+/.venv/
+/artifacts/
+/dist/
+/tmp/
+/outputs/diverse-vi-100m/
+/datasets/diverse-vi-100m/*.gz
+__pycache__/
+*.py[cod]
+/outputs/**/*.zip
+/outputs/ngay-1/wiki-vi-mau-tho.jsonl
+/outputs/ngay-1/tokenizer-thu-chay-lai/
+/outputs/ngay-2/wiki-vi-tap-con-tho.jsonl
+/outputs/ngay-2/wiki-vi-tap-con-sach.jsonl
+/outputs/ngay-2/splits/*.jsonl
+/outputs/ngay-3/doi-chieu-target-chay-lai.json
+/outputs/ngram-v1-chay-lai/
