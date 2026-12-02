@@ -26,6 +26,11 @@ class GenerationConfig:
     # original behaviour) or "generated" (new tokens only). The n-gram ban
     # always checks the whole sequence.
     repetition_scope: str = "sequence"
+    # Stop once a sentence is complete: a new token that starts with a space
+    # or line break follows a token ending in . ! ? or an ellipsis. The new
+    # token is not kept, so "3.5" or "1.000" never stops mid-number. A line
+    # break after any text also stops. Off by default for evaluation.
+    stop_at_sentence_end: bool = False
 
     def __post_init__(self):
         if not isinstance(self.max_new_tokens, int) or self.max_new_tokens < 1:
@@ -48,6 +53,8 @@ class GenerationConfig:
             raise ValueError("heal_trailing_space must be boolean")
         if self.repetition_scope not in ("sequence", "generated"):
             raise ValueError("repetition_scope must be 'sequence' or 'generated'")
+        if type(self.stop_at_sentence_end) is not bool:
+            raise ValueError("stop_at_sentence_end must be boolean")
 
 
 def repetition_logits(logits, sequence, config, penalized=None):
@@ -116,6 +123,7 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
             space_tokens[eos] = True
     if not set(original_ids + prompt_ids).isdisjoint((bos, eos, pad)):
         raise ValueError("Prompt must encode control-token spellings as ordinary text")
+    raw_tokens = byte_level_tokens(tokenizer) if config.stop_at_sentence_end else None
     model_context = getattr(getattr(model, "config", None), "context_length", config.context_length)
     if config.context_length > model_context:
         raise ValueError("Generation context exceeds model context")
@@ -166,6 +174,13 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
             if token == eos:
                 stop = "eos"
                 break
+            if raw_tokens is not None and generated and (utf8 is None or utf8.complete):
+                head = raw_tokens[token]
+                # Closing quotes and brackets may be separate tokens after "!".
+                last = b"".join(raw_tokens[t] for t in generated[-4:]).decode("utf-8", "ignore").rstrip("\"')”’")
+                if head.startswith(b"\n") or (head.startswith(b" ") and last.endswith((".", "!", "?", "…"))):
+                    stop = "sentence_end"
+                    break
             generated.append(token)
             sequence.append(token)
             if utf8 is not None:

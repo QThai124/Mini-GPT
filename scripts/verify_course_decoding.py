@@ -11,14 +11,16 @@ from scripts.course_decoding_study import metrics
 def generation_config_matches(recorded, expected):
     """Accept opt-in fields that postdate the frozen study.
 
-    Missing healing means disabled and a missing repetition scope means the
-    original whole-sequence penalty, as in the original generation path.
-    All other fields and explicit values must still match the design.
+    Missing healing or sentence stopping means disabled and a missing
+    repetition scope means the original whole-sequence penalty, as in the
+    original generation path. All other fields and explicit values must
+    still match the design.
     """
     recorded = dict(recorded)
     recorded.setdefault('heal_trailing_space', False)
     recorded.setdefault('repetition_scope', 'sequence')
-    return (type(recorded['heal_trailing_space']) is bool
+    recorded.setdefault('stop_at_sentence_end', False)
+    return (type(recorded['heal_trailing_space']) is bool and type(recorded['stop_at_sentence_end']) is bool
             and type(recorded['repetition_scope']) is str and recorded == expected)
 
 

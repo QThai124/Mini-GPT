@@ -15,6 +15,16 @@ from inference.results import save_result, suggested_result_path
 from train.common import read_json, write_json
 from scripts.reference_gui import ReferenceView
 
+# Openings in the style of the training text. Continuation models follow the
+# domain they were trained on: v2/v3 mostly Wikipedia, the 6x512 model mostly news.
+PROMPT_PRESETS = {
+    'Bách khoa: Hà Nội là…': 'Hà Nội là',
+    'Bách khoa: Sông Hồng là…': 'Sông Hồng là con sông',
+    'Tin tức: Theo Sở Y tế…': 'Theo Sở Y tế Hà Nội,',
+    'Tin tức: Sáng 2/12, tại TP HCM…': 'Sáng 2/12, tại TP HCM,',
+    'Truyện: Ngày xửa ngày xưa…': 'Ngày xửa ngày xưa, có hai anh em',
+}
+
 
 class DemoApp:
     def __init__(self, root, model_dir, *, parent=None, course=False):
@@ -60,6 +70,15 @@ class DemoApp:
         self.decode_modes = ttk.Combobox(bar, textvariable=self.mode, values=("Ít lặp, UTF-8 hợp lệ", "Nguyên bản", "Greedy"),
                      state="readonly", width=24)
         self.decode_modes.pack(side="left")
+        # Instruction models always answer greedily; remember the user's mode
+        # so it comes back when a continuation model is selected again.
+        self.continuation_mode = None
+        self.preset = tk.StringVar(value='')
+        ttk.Label(bar, text="Prompt mẫu").pack(side="left", padx=(24, 10))
+        self.presets = ttk.Combobox(bar, textvariable=self.preset, values=list(PROMPT_PRESETS),
+                                    state="readonly", width=28)
+        self.presets.pack(side="left")
+        self.presets.bind('<<ComboboxSelected>>', self.preset_selected)
         self.input_label = ttk.Label(body, text="Đoạn mở đầu", font=("Segoe UI", 12, "bold"))
         self.input_label.pack(anchor="w", pady=(20, 7))
         self.prompt = tk.Text(body, height=4, font=("Segoe UI", 12), wrap="word", padx=12, pady=10, relief="solid", bd=1)
@@ -86,6 +105,9 @@ class DemoApp:
             ttk.Label(controls, text=label).pack(side="left", padx=(0, 8))
             entry = ttk.Entry(controls, textvariable=variable, width=width)
             entry.pack(side="left", padx=(0, 20)); self.option_entries[label] = entry
+        self.sentence_stop = tk.BooleanVar(value=True)
+        self.sentence_toggle = ttk.Checkbutton(controls, text="Dừng ở cuối câu", variable=self.sentence_stop)
+        self.sentence_toggle.pack(side="left")
         self.start = ttk.Button(controls, text="Viết tiếp", style="Accent.TButton", command=self.generate)
         self.start.pack(side="right")
         self.stop = ttk.Button(controls, text="Dừng", command=self.cancel.set, state="disabled")
@@ -120,9 +142,17 @@ class DemoApp:
         self.input_label.configure(text='Câu hỏi' if instruction else 'Đoạn mở đầu')
         self.start.configure(text='Trả lời' if instruction else 'Viết tiếp')
         self.decode_modes.configure(state='disabled' if instruction else 'readonly')
+        self.presets.configure(state='disabled' if instruction else 'readonly')
+        self.sentence_toggle.configure(state='disabled' if instruction else 'normal')
         for key in ('Temperature', 'Seed'):
             self.option_entries[key].configure(state='disabled' if instruction else 'normal')
-        if instruction:self.mode.set('Greedy')
+        if instruction:
+            if self.continuation_mode is None:
+                self.continuation_mode = self.mode.get()
+            self.mode.set('Greedy')
+        elif self.continuation_mode is not None:
+            self.mode.set(self.continuation_mode)
+            self.continuation_mode = None
         current = self.prompt.get('1.0', 'end-1c')
         if current in ('Hà Nội là', 'Hà Nội là gì?'):
             self.prompt.delete('1.0', 'end'); self.prompt.insert('1.0', 'Hà Nội là gì?' if instruction else 'Hà Nội là')
@@ -131,6 +161,11 @@ class DemoApp:
                         else 'Sẵn sàng. Mô hình viết tiếp văn bản, chưa học làm theo câu hỏi.')
         if task == 'multitask_instruction':
             self.status.set('Bạn có thể hỏi ngắn hoặc cung cấp đoạn văn để mô hình đọc. Câu trả lời do mô hình tự sinh, vẫn có thể sai.')
+
+    def preset_selected(self, event=None):
+        text = PROMPT_PRESETS.get(self.preset.get())
+        if text is not None:
+            self.prompt.delete('1.0', 'end'); self.prompt.insert('1.0', text)
 
     def toggle_context(self):
         if self.context_enabled.get():
@@ -163,7 +198,7 @@ class DemoApp:
                     top_k=40 if constrained else 0, top_p=0.9 if constrained else 1.0, seed=int(self.seed.get()),
                     greedy=self.mode.get() == "Greedy", repetition_penalty=1.15 if constrained else 1.0,
                     no_repeat_ngram_size=3 if constrained else 0, valid_utf8=constrained,context_length=context,
-                    heal_trailing_space=True)
+                    heal_trailing_space=True, stop_at_sentence_end=self.sentence_stop.get())
             if settings.max_new_tokens > 256:
                 raise ValueError("Chọn tối đa 256 token mới.")
             if len(prompt) > 8000:
@@ -172,7 +207,8 @@ class DemoApp:
             messagebox.showerror("Kiểm tra thiết lập", str(error)); return
         self.cancel.clear()
         # Keep the visible request identical to the one captured by the worker.
-        controls = [self.models, self.decode_modes, self.context_toggle, self.context_example,
+        controls = [self.models, self.decode_modes, self.presets, self.sentence_toggle,
+                    self.context_toggle, self.context_example,
                     self.prompt, self.context_input, *self.option_entries.values()]
         self.request_control_states = [(control, str(control.cget('state'))) for control in controls]
         for control, _ in self.request_control_states:
@@ -208,6 +244,7 @@ class DemoApp:
                 self.output.insert("1.0", value.get('answer', value["text"])); self.output.configure(state="disabled")
                 note=f" · dùng {value['config']['context_length']} token cuối của prompt" if value["context_truncated"] else ""
                 stop={'max_new_tokens':'đạt độ dài đã chọn','eos':'kết thúc văn bản','cancelled':'đã dừng',
+                      'sentence_end':'hết câu',
                       'context_limit':'đã hết chỗ cho câu trả lời; hãy rút ngắn đoạn văn'}.get(value['stop'],value['stop'])
                 self.status.set(f"{len(value['new_token_ids'])} token mới · {seconds:.1f} giây · seed {value['config']['seed']} · {stop}{note}")
         except queue.Empty:
