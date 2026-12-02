@@ -6,7 +6,7 @@
 \setmonofont{Consolas}[Scale=0.85]
 \usepackage{graphicx,booktabs,amsmath}
 \usepackage{microtype}
-\graphicspath{{../outputs/course-training-analysis-20261129-r2/}{../outputs/member-c-5090/}{../outputs/multiseed-5090/}}
+\graphicspath{{../outputs/course-training-analysis-20261129-r2/}{../outputs/member-c-5090/}{../outputs/multiseed-5090/}{../outputs/member-c-attention-20261202/}}
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
@@ -178,11 +178,28 @@ V5 giữ nguồn weights tự huấn luyện nhưng chưa đạt tiêu chí thay
 
 E66 bị loại, không train nối hoặc đưa vào demo. Đây là một seed, trên development dùng nhiều lần, không phải test độc lập hay kết luận nhân quả tổng quát. Thí nghiệm minh họa đánh đổi giữa các mục tiêu; không thay bảng LM chính. Tra cứu Wikipedia là tiện ích riêng, không dùng sửa đầu ra hoặc tính điểm mô hình.
 
+\subsection{Đối chứng nguồn văn kể cho viết tiếp}
+Từ cùng một GPT viết tiếp 6×512 (context 256, corpus chủ yếu tin tức), hai nhánh học tiếp 128 update, batch 32. Mỗi nhánh có 1/16 target (65.536) lấy từ pool VnExpress mới, phần còn lại là replay giống hệt nhau giữa hai nhánh: văn kể 32 bài (candidate) và văn thuyết minh 28 bài (control). Thí nghiệm chạy hai seed, cùng tokenizer và optimizer mới. Gate khóa trước gồm: candidate đạt ít nhất 8/24 prompt development, hơn control ít nhất 4, NLL news thấp hơn control và NLL wiki không quá 3,98688. Một đầu ra đạt khi tổng ba tiêu chí 0--2 từ 5 trở lên và không tiêu chí nào bằng 0. Hai phiếu chấm mù được đếm theo bốn cách: phiếu A, phiếu B, cả hai cùng đạt, ít nhất một phiếu đạt. Gate chỉ đạt khi đạt ở cả bốn cách.
+
+Ở seed chính, candidate chỉ đạt 2/24 development theo cả bốn cách tính, control 0/24; seed thứ hai cho 1--2/24, không hơn control. Gate NLL đạt nhưng biên độ nhỏ: news 3,19727 so với 3,19831, wiki 3,82096. Trên tập held-out văn kể, NLL của candidate giảm 0,012, của control giảm 0,001. Mô hình gốc với cùng decoder và rubric cũng chỉ đạt 1--4/24. Ở seed chính, tiêu chí mạch lạc bằng 0 ở 44--58/112 đầu ra. Do đó kết quả được ghi là \emph{không đạt}: mô hình gốc giữ làm mặc định và không chạy dài công thức này. Hai phiếu chưa phải nhãn của hai người chấm độc lập như thiết kế yêu cầu; chi tiết ở \texttt{docs/RESULTS\_PAIRED\_NEWS.md}.
+
+\subsection{Attention khi sinh lạc mạch}
+Để xét mô hình gốc có bỏ qua prompt khi sinh lạc mạch hay không, chúng tôi lấy trọng số attention của GPT 6×512 trên 56 đầu ra sinh bằng decoder khóa, đã được chấm hai lượt theo cùng rubric. Mỗi chuỗi \texttt{<bos>}, prompt và phần sinh đi qua mô hình một lần. Hook tính lại softmax từ đầu vào khối attention và kiểm rằng kết quả tái tạo đầu ra của khối, sai lệch lớn nhất $3{,}8\times10^{-6}$. Quy tắc được ghi trước khi xem hình: điểm là tổng hai phiếu (0--12); mẫu đạt khi ít nhất một phiếu cho đạt (9/56); hai ca minh họa có điểm cao nhất và thấp nhất.
+
+Tỷ lệ attention về prompt (không tính \texttt{<bos>}) chủ yếu phản ánh độ dài prompt: tương quan hạng Spearman với số token prompt là 0,32--0,89 tùy lớp. Vì vậy chúng tôi dùng \emph{lift}, tức tỷ lệ thật chia cho tỷ lệ khi attention chia đều cho các vị trí nhìn thấy được. Ở lớp 1--5, lift là 0,36--0,80: token sinh nhìn prompt ít hơn mức chia đều, phần lớn khối lượng nằm gần đường chéo, tức các token vừa sinh. Lớp 6 xấp xỉ 1. Nhóm đạt và không đạt chênh nhau tối đa 0,09 ở mọi lớp, và tương quan giữa lift và điểm có $|\rho|\le0{,}21$ (Hình~\ref{fig:attention}). Trên mẫu này, câu lạc mạch không đi kèm việc nhìn prompt ít hơn rõ rệt. Attention cũng không cho biết thông tin trong prompt có được dùng đúng hay không. Với 56 mẫu và 9 mẫu đạt, đây là mô tả tương quan, không phải kết luận nhân quả.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{attention-map.png}
+\caption{Attention của GPT 6×512, trung bình mọi lớp và head. Trái và giữa: ca điểm cao nhất (r01, prompt 3 token) và thấp nhất (f08, prompt 23 token). Hàng là token sinh, cột là vị trí được nhìn; vạch trắng tách \texttt{<bos>}, vạch xanh đánh dấu cuối prompt. Phải: lift của prompt theo lớp cho nhóm đạt và không đạt (1 là mức chia đều).}
+\label{fig:attention}
+\end{figure*}
+
 \section{Kết luận}
 Trên thiết kế v2-grouped đã khóa, neural LM cải thiện PPL so với bigram và GPT sâu hơn có NLL trung bình thấp hơn trong ba cấu hình khảo sát. Pipeline bảo toàn số target, truy vết nguồn, phát hiện vấn đề resume và công bố mọi seed. Hướng cải thiện có giá trị nhất là mở rộng corpus có kiểm soát chất lượng, đánh giá trùng lặp ngữ nghĩa, khảo sát nhiều seed/ngân sách và đo chất lượng sinh bằng đánh giá con người. Các bước đó cần thiết trước khi nâng mục tiêu từ demo nghiên cứu lên ứng dụng phục vụ người dùng thực tế.
 
 \section*{Limitations}
-Corpus v2 nhỏ, thiên lệch lấy mẫu; nhóm khuôn câu không loại hết tương đồng ngữ nghĩa. Chỉ ba seed, không tuning rộng/đo FLOPs; cùng token không cùng chi phí. Văn bản còn lặp, đổi chủ đề và sai kiến thức; ít lặp/PPL thấp không chứng minh hội thoại tốt. Khảo sát cũ chỉ bốn prompt; đợt cân bằng mới có 12 prompt, một seed sampling mỗi prompt, chưa phải mẫu đại diện. Bộ đọc 24 mẫu chưa được đánh giá độc lập. V3 chỉ một nhánh tiếp tục học; v5 dùng development nhiều lần, cần nghiệm thu độc lập trước khi thay mô hình. Kiểm thử phần mềm không thay thử nghiệm người dùng; chưa nghiệm thu macOS hoặc dịch vụ nhiều người dùng.
+Corpus v2 nhỏ, thiên lệch lấy mẫu; nhóm khuôn câu không loại hết tương đồng ngữ nghĩa. Chỉ ba seed, không tuning rộng/đo FLOPs; cùng token không cùng chi phí. Văn bản còn lặp, đổi chủ đề và sai kiến thức; ít lặp/PPL thấp không chứng minh hội thoại tốt. Khảo sát cũ chỉ bốn prompt; đợt cân bằng mới có 12 prompt, một seed sampling mỗi prompt, chưa phải mẫu đại diện. Bộ đọc 24 mẫu chưa được đánh giá độc lập. V3 chỉ một nhánh tiếp tục học; v5 dùng development nhiều lần, cần nghiệm thu độc lập trước khi thay mô hình. Đối chứng văn kể chỉ thử một liều nhỏ, hai pool lệch chuyên mục và ngày đăng, và chưa có hai người chấm độc lập như thiết kế yêu cầu. Kiểm thử phần mềm không thay thử nghiệm người dùng; chưa nghiệm thu macOS hoặc dịch vụ nhiều người dùng.
 
 \section*{Đóng góp của thành viên}
 Nguyễn Đức Mạnh (24022394, A) phụ trách dữ liệu, tokenizer, Dataset/DataLoader và baseline. Tống Quang Thái (24022450, B) phụ trách LSTM/GPT. Nguyễn Thiên Trường (24022480, C) phụ trách tích hợp, kiểm tra, split v2, trainer/evaluator, thí nghiệm và báo cáo. Theo phân bổ nhóm xác nhận ngày 29/11, mỗi người đóng góp $1/3$ (xấp xỉ 33,33\%).
