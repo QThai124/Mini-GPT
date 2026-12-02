@@ -170,5 +170,33 @@ class InferenceTests(unittest.TestCase):
         self.assertFalse(result['text'].startswith('Hà Nội là  '))
 
 
+    def scripted(self, prompt, text, **settings):
+        """Generate greedily while the model is forced to spell ``text``."""
+        engine = InferenceEngine(self.bundle, use_kv_cache=False)
+        script = engine.tokenizer.encode(text, add_special_tokens=False).ids
+        start = 1 + len(engine.tokenizer.encode(prompt, add_special_tokens=False).ids)
+        def forward(inputs):
+            logits = torch.zeros(*inputs.shape, 8192)
+            logits[..., script[min(inputs.shape[1] - start, len(script) - 1)]] = 10
+            return logits
+        engine.model.forward = forward
+        return engine.complete(prompt, GenerationConfig(max_new_tokens=len(script), greedy=True,
+                                                        context_length=128, **settings))
+
+    def test_stop_at_sentence_end(self):
+        result = self.scripted('Hà Nội', ' có giá 3.5 triệu. Sau đó', stop_at_sentence_end=True)
+        self.assertEqual(result['stop'], 'sentence_end')
+        self.assertEqual(result['continuation'], ' có giá 3.5 triệu.')
+        quoted = self.scripted('Hà Nội', ' nói "đúng vậy!" rồi đi', stop_at_sentence_end=True, valid_utf8=True)
+        self.assertEqual(quoted['continuation'], ' nói "đúng vậy!"')
+        line = self.scripted('Hà Nội', ' là thủ đô\nViệt Nam', stop_at_sentence_end=True)
+        self.assertEqual((line['continuation'], line['stop']), (' là thủ đô', 'sentence_end'))
+        plain = self.scripted('Hà Nội', ' có giá 3.5 triệu. Sau đó')
+        self.assertEqual(plain['stop'], 'max_new_tokens')
+        self.assertEqual(plain['continuation'], ' có giá 3.5 triệu. Sau đó')
+        with self.assertRaises(ValueError):
+            GenerationConfig(stop_at_sentence_end=1)
+
+
 if __name__ == "__main__":
     unittest.main()
