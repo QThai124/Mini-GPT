@@ -1,0 +1,20 @@
+{
+  "viwikibooks": {
+    "file": "viwikibooks-20261101-pages-articles.xml.bz2",
+    "url": "https://dumps.wikimedia.org/viwikibooks/20261101/viwikibooks-20261101-pages-articles.xml.bz2",
+    "sha256": "450aa160e95a975196dfcff3397733e87c923213ab1a603a5135e2825ef839a1",
+    "last_modified": "Mon, 02 Nov 2026 00:18:19 GMT"
+  },
+  "viwikivoyage": {
+    "file": "viwikivoyage-20261101-pages-articles.xml.bz2",
+    "url": "https://dumps.wikimedia.org/viwikivoyage/20261101/viwikivoyage-20261101-pages-articles.xml.bz2",
+    "sha256": "0351d2c524f4956e7480d116186d1cedeb93de9d004e1c52640d628c0e9602cb",
+    "last_modified": "Sun, 01 Nov 2026 23:42:20 GMT"
+  },
+  "tatoeba": {
+    "file": "vie_sentences_detailed.tsv.bz2",
+    "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences_detailed.tsv.bz2",
+    "sha256": "aadd1bd368886313e3581e84cf83ad0af679bf51b2c21b6281d4228fcfe4b866",
+    "last_modified": "Sat, 28 Nov 2026 06:37:09 GMT"
+  }
+}

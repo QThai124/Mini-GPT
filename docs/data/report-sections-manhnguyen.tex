@@ -1,0 +1,25 @@
+\section{Giới thiệu}
+Mô hình ngôn ngữ nhỏ tạo điều kiện khảo sát trực tiếp cách biểu diễn văn bản, học phụ thuộc giữa các token và ảnh hưởng của kiến trúc đến hàm mất mát. Trong bài toán tiếng Việt, một quy trình thực nghiệm có thể kiểm chứng cần theo dõi nguồn văn bản, cách chia tập, đơn vị token và ngân sách target hợp lệ. Chất lượng viết tiếp còn đòi hỏi đoạn sinh giữ được chủ thể, các thực thể và quan hệ giữa sự kiện.
+
+Đầu vào huấn luyện là corpus tiếng Việt; đầu vào suy luận là đoạn mở đầu do người dùng cung cấp. Mô hình dự đoán phân phối xác suất token tiếp theo và sinh tiếp văn bản theo kiểu tự hồi quy. Dự án sử dụng n-gram và LSTM làm baseline, cùng GPT decoder nhỏ do nhóm triển khai, để khảo sát perplexity, chất lượng văn bản sinh và tác động của kích thước mô hình trong phạm vi đề tài.
+
+Phần chuẩn bị dữ liệu cung cấp corpus có nguồn và checksum, tokenizer BPE đóng băng, Dataset/DataLoader giữ ranh giới tài liệu và hồ sơ thống kê target. Đợt bổ sung gồm một kho tiếng Việt gần 100 triệu token và một lô văn kể được đọc toàn văn, có quyết định nhận, giữ chờ hoặc loại theo từng tác phẩm. Lô văn kể hỗ trợ xây dựng đối chứng về tính liên tục của nhân vật và diễn biến. Kết quả của thí nghiệm dùng dữ liệu mới được báo cáo sau khi nhóm khóa thiết kế, checkpoint và cách đánh giá.
+
+\section{Dữ liệu và tiền xử lý bổ sung}
+\subsection{Nguồn và thống kê}
+Kho nguồn nền có 410.888 đoạn hoặc câu, tương ứng 99.999.991 target gồm EOS và loại padding. Wikipedia tiếng Việt đóng góp khoảng 96,83\% số token; các nguồn bổ sung gồm Wikibooks, Wikivoyage, Tatoeba, văn bản dân sự Wikisource và truyện dịch Global African Storybook. Manifest lưu phiên bản nguồn, đường dẫn, checksum của từng tập và tokenizer. Mỗi dòng dữ liệu lưu URL nguồn và các trường truy vết tương ứng. Nhãn chủ đề của phần Wikipedia được ước lượng bằng từ khóa ở nhan đề và đầu bài, có giữ nhãn chưa phân loại khi thiếu dấu hiệu.
+
+Lô văn kể khảo sát 25 truyện CC BY được chọn từ mục lục cố định trước khi đọc thân bài. Sau đọc và đối chiếu, lô nhận có 12 truyện, 6.060 target và 12 nhóm cốt truyện quan sát được; bốn truyện giữ chờ, chín truyện loại khỏi lô hiện tại. Tỷ lệ nhận, giữ chờ và loại lần lượt là 48\%, 16\% và 36\%. Truyện được nhận có tối thiểu 82, trung vị 296,5 và tối đa 1.299 target. Các lý do giữ chờ gồm mâu thuẫn nhan đề hoặc vật được nhắc trong bản dịch và xung đột với chỉ mục prompt công khai.
+
+\subsection{Giữ nội dung và chống trùng}
+Văn nguồn được giữ thứ tự trang và đoạn. Lời thoại và xuống dòng trong thân truyện được bảo toàn, các lỗi chữ nhẹ được ghi cờ trong hồ sơ đọc. Tệp raw, tác giả, người dịch, giấy phép, URL và hash cho phép đối chiếu nội dung trước và sau trích xuất. Các mốc xuất bản chưa có trong metadata nguồn được ghi trạng thái rõ.
+
+Đối chiếu sử dụng ID, hash văn bản chuẩn hóa, đoạn từ trùng, tên thực thể và kiểm cốt truyện theo các trường hợp cụ thể. Truyện về Wangari Maathai được nhận diện cùng họ với các đoạn tiểu sử đã có trong train. Những tên trùng như Khalai và Apiyo được xem xét theo vai trò và diễn biến để quyết định quan hệ. Các kiểm công khai bao phủ tham chiếu v1/v2/v3, kho 100 triệu và chỉ mục prompt của nhóm. Các họ nội dung trong tập nghiệm thu riêng cần người quản lý tập đó xác nhận thêm.
+
+\subsection{Tokenizer, chia tập và hợp đồng batch}
+Tokenizer byte-level BPE dùng vocab 8.192, BOS=0, EOS=1 và PAD=2. Hash tokenizer giữ đúng bản đã đóng băng của nhóm. Mã hóa kiểm round-trip; các literal điều khiển trong thân bài được xử lý như văn bản. Val/test v3 giữ nguyên byte để duy trì mốc đánh giá hiện hành.
+
+Dataset tạo cửa sổ theo từng tài liệu với context 256; target dịch đúng một token, đệm phải ở input và giá trị $-100$ tại target padding. Kho nền tạo 604.603 cửa sổ và 410.888 EOS. Lô 12 truyện tạo 31 cửa sổ, giữ đủ 6.060 target và 12 EOS, với 1.876 vị trí padding bị bỏ qua trong loss. Trước khi dùng packing hoặc thay tỷ lệ trộn, nhóm cần đếm lại target và mức lặp theo loader của thí nghiệm được chốt.
+
+\subsection{Bằng chứng tái tạo và giới hạn}
+Gói nén nguồn nền được khôi phục và kiểm SHA-256 từng phần cũng như từng tệp đầu ra. Lô văn kể dựng lại được từ raw và hồ sơ quyết định có trong repo. Kiểm Dataset/DataLoader bao phủ toàn bộ lô nhận; batch thực được thử với giao diện GPT của nhóm. Những phép kiểm này xác minh cơ chế nạp dữ liệu và tính nhất quán của target. Chất lượng văn bản sinh được đánh giá bằng các thí nghiệm và mẫu đầu ra riêng sau huấn luyện.
