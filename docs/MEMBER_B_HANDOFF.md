@@ -2,6 +2,8 @@
 
 Phạm vi: phần B trên nhánh `thai`, từ bản tích hợp `0bb7ad3`. Bản sửa runner cần C review trước khi ghép vào phiên bản chạy thí nghiệm. Không đổi kiến trúc, tokenizer, dữ liệu hoặc tiêu chí chấm.
 
+Bổ sung theo danh sách thiếu ngày 02/12: [chẩn đoán 28 ca và kết luận phía model](MEMBER_B_ERROR_ANALYSIS.md), [patch riêng hai file và lệnh kiểm](../outputs/member-b-runner-patch-20261202/README.md). Kiểm CPU hoàn tất; exact replay CUDA và xác nhận review của C còn mở.
+
 ## Model và giao diện
 
 | Thành phần | Cấu hình |
@@ -81,6 +83,8 @@ Config thực tế sau nạp nằm trong `outputs/member-b-integration-20261202/
 ## Đầu vào còn thiếu cho thí nghiệm và nghiệm thu
 
 Lô A mới là Global African Storybook, không phải cặp VnExpress văn kể/thuyết minh của thiết kế C hiện hành. Packing1 có 23 block/5.888 target, chưa đạt 128 block/32.768 target mỗi pool theo giới hạn hai lượt/block của quality run. Corpus100M được phát hành riêng và không tự trở thành control phù hợp. Manifest lô A còn chờ đối chiếu tham chiếu riêng và xác nhận nhận dữ liệu của nhóm.
+
+Cập nhật sau khi nhận `5d021ba` của A: repo đã có mã dựng và hồ sơ hai pool VnExpress, 32 bài văn kể và 28 bài control. A ghi mỗi pool 128 block/32.768 target. Đã đối chiếu hash tokenizer, selection, sources, review và reference audit của cả hai manifest. Phép đếm target và kiểm batch thật chưa được thực hiện do thiếu ZIP nguồn và hai tệp `train.jsonl`. Hai manifest vẫn đặt `experiment_ready=false`; C còn phải kiểm tham chiếu riêng và nhóm xác nhận nhận dữ liệu. Lô 12 truyện phía trên giữ vai trò nguồn phụ.
 
 C cần review patch, chốt design cùng A, khóa parent/source/data/evaluation hashes và chạy pilot trên runtime đích khi được phép. Sau đối chứng, A/B chấm riêng toàn bộ đầu ra theo ba tiêu chí bám prompt/giữ chủ thể/mạch lạc, mỗi mục 0–2; đạt khi tổng ≥5 và không có điểm0. Giữ bất đồng và lý do; không điền sẵn nhãn người chấm bằng kết quả kiểm phần mềm.
 

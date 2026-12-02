@@ -1,0 +1,629 @@
+{
+  "id": "d01",
+  "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "predicate_mismatch",
+    "tags": [
+      "entity_type",
+      "numeric_relation"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      24
+    ],
+    "evidence_excerpt": "vào khoảng hai giờ sáng",
+    "diagnostic_note": "Sau “việc đầu tiên tôi làm là” lại nối thời điểm thay cho hành động; tiếp đó người kể thành khách sạn và xuất hiện giờ25h.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+    "normalized_prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      453,
+      739,
+      645,
+      1405,
+      908,
+      14,
+      409,
+      674,
+      74,
+      2375,
+      468,
+      1977,
+      74,
+      16,
+      5347,
+      340,
+      1384,
+      420,
+      346,
+      1558,
+      4584,
+      940,
+      701,
+      14,
+      760,
+      438,
+      341,
+      1887,
+      5484,
+      751,
+      847,
+      1867,
+      1398,
+      1284,
+      974,
+      346,
+      1261,
+      276,
+      2792,
+      1075,
+      433,
+      970,
+      16,
+      877,
+      534,
+      438,
+      341,
+      8127
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " vào khoảng hai giờ sáng, từ 18h30 đến 25h. Tôi được xem như một khách sạn bình thường, nhưng không có gì ngạc nhiên vì tôi chưa từng thấy một phòng trệt nào ở đây. Trong nhà không có bếp",
+    "text": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là vào khoảng hai giờ sáng, từ 18h30 đến 25h. Tôi được xem như một khách sạn bình thường, nhưng không có gì ngạc nhiên vì tôi chưa từng thấy một phòng trệt nào ở đây. Trong nhà không có bếp",
+    "id": "d01",
+    "group": "first_person"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "historical_next_piece": "ĠvÃło",
+      "raw": {
+        "chosen_id": 453,
+        "chosen_probability": 0.009974981658160686,
+        "chosen_rank": 18,
+        "entropy_nats": 5.425821304321289,
+        "top5": [
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.05930286645889282
+          },
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.031762462109327316
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.03160220384597778
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.030478646978735924
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.02758604846894741
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 453,
+        "chosen_probability": 0.02146293595433235,
+        "chosen_rank": 15,
+        "entropy_nats": 3.1182525157928467,
+        "top5": [
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.09129393100738525
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.09071851521730423
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.08670491725206375
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.07654396444559097
+          },
+          {
+            "id": 433,
+            "piece": "Ġá»Ł",
+            "decoded_alone": " ở",
+            "probability": 0.07426244020462036
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 453,
+        "chosen_probability": 0.018017956987023354,
+        "chosen_rank": 18,
+        "entropy_nats": 3.026535987854004,
+        "top5": [
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.16726690530776978
+          },
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.07664050161838531
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.07615744322538376
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.0727880597114563
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.06425803154706955
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        602
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": -6.92763535425911e-09,
+      "saved_history_prefix": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "free_running_prefix": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 453,
+        "chosen_probability": 0.009974979795515537,
+        "chosen_rank": 18,
+        "entropy_nats": 5.425821304321289,
+        "top5": [
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.059302687644958496
+          },
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.03176254779100418
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.03160222992300987
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.030478673055768013
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.027586018666625023
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 453,
+        "chosen_probability": 0.009974981658160686,
+        "chosen_rank": 18,
+        "entropy_nats": 5.425821304321289,
+        "top5": [
+          {
+            "id": 602,
+            "piece": "ĠlÃłm",
+            "decoded_alone": " làm",
+            "probability": 0.05930286645889282
+          },
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.031762462109327316
+          },
+          {
+            "id": 742,
+            "piece": "Ġpháº£i",
+            "decoded_alone": " phải",
+            "probability": 0.03160220384597778
+          },
+          {
+            "id": 1273,
+            "piece": "ĠtÃ¬m",
+            "decoded_alone": " tìm",
+            "probability": 0.030478646978735924
+          },
+          {
+            "id": 889,
+            "piece": "ĠÄĳi",
+            "decoded_alone": " đi",
+            "probability": 0.02758604846894741
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "normalized_prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        4313,
+        14,
+        2168,
+        505,
+        433,
+        1269,
+        869,
+        1867,
+        742,
+        1942,
+        1085,
+        4313,
+        534,
+        297,
+        341,
+        464,
+        1117,
+        2015,
+        583,
+        410,
+        611,
+        559,
+        14,
+        606,
+        467,
+        1326,
+        823,
+        1230,
+        320,
+        729,
+        927,
+        1200,
+        1655,
+        420,
+        809,
+        2246,
+        14,
+        712,
+        1358,
+        501,
+        1704,
+        889,
+        586,
+        16,
+        201,
+        36,
+        532
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết",
+      "text": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết"
+    },
+    "manual_cached": {
+      "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "normalized_prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        4313,
+        14,
+        2168,
+        505,
+        433,
+        1269,
+        869,
+        1867,
+        742,
+        1942,
+        1085,
+        4313,
+        534,
+        297,
+        341,
+        464,
+        1117,
+        2015,
+        583,
+        410,
+        611,
+        559,
+        14,
+        606,
+        467,
+        1326,
+        823,
+        1230,
+        320,
+        729,
+        927,
+        1200,
+        1655,
+        420,
+        809,
+        2246,
+        14,
+        712,
+        1358,
+        501,
+        1704,
+        889,
+        586,
+        16,
+        201,
+        36,
+        532
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết",
+      "text": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết"
+    },
+    "sdpa_full": {
+      "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "normalized_prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        4313,
+        14,
+        2168,
+        505,
+        433,
+        1269,
+        869,
+        1867,
+        742,
+        1942,
+        1085,
+        4313,
+        534,
+        297,
+        341,
+        464,
+        1117,
+        2015,
+        583,
+        410,
+        611,
+        559,
+        14,
+        606,
+        467,
+        1326,
+        823,
+        1230,
+        320,
+        729,
+        927,
+        1200,
+        1655,
+        420,
+        809,
+        2246,
+        14,
+        712,
+        1358,
+        501,
+        1704,
+        889,
+        586,
+        16,
+        201,
+        36,
+        532
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết",
+      "text": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết"
+    },
+    "sdpa_cached": {
+      "prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "normalized_prompt": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        889,
+        4313,
+        14,
+        2168,
+        505,
+        433,
+        1269,
+        869,
+        1867,
+        742,
+        1942,
+        1085,
+        4313,
+        534,
+        297,
+        341,
+        464,
+        1117,
+        2015,
+        583,
+        410,
+        611,
+        559,
+        14,
+        606,
+        467,
+        1326,
+        823,
+        1230,
+        320,
+        729,
+        927,
+        1200,
+        1655,
+        420,
+        809,
+        2246,
+        14,
+        712,
+        1358,
+        501,
+        1704,
+        889,
+        586,
+        16,
+        201,
+        36,
+        532
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết",
+      "text": "Tôi vừa chuyển đến một căn phòng trọ mới. Việc đầu tiên tôi làm là đi thuê, mua đồ ở riêng nên tôi phải trả tiền thuê nhà và có thu nhập ổn định cho cả tháng, sau đó bán hàng sang các trung tâm thương mại như Mỹ Đình, Hà Nội để tiện đi lại.\nBiết"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

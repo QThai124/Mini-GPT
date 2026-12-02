@@ -1,0 +1,603 @@
+{
+  "id": "d15",
+  "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "participant_drift",
+    "tags": [
+      "event_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      41
+    ],
+    "evidence_excerpt": "chàng rể hỏi: - Các chị gái của họ sẽ đi",
+    "diagnostic_note": "Nhân vật mới riêng lẻ chưa phải lỗi; ở đây quan hệ chàng rể/các chị gái/của họ không rõ, lời hỏi thành lời khẳng định rồi chuỗi đại từ tiếp tục rời tình huống thả diều.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+    "normalized_prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      278,
+      592,
+      7497,
+      2084,
+      28,
+      628,
+      715,
+      1500,
+      2541,
+      314,
+      376,
+      832,
+      889,
+      16,
+      324,
+      3268,
+      728,
+      420,
+      543,
+      416,
+      758,
+      5270,
+      941,
+      410,
+      382,
+      517,
+      1107,
+      456,
+      382,
+      2532,
+      414,
+      341,
+      542,
+      1933,
+      1500,
+      1784,
+      16,
+      1448,
+      416,
+      1759,
+      1887,
+      1634,
+      33
+    ],
+    "stop": "eos",
+    "continuation": " chàng rể hỏi: - Các chị gái của họ sẽ đi. Hãy cứ như thế này thì hãy nói cho người khác biết những người kia đã có nhiều anh chị em. Người này muốn gì nữa?",
+    "text": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên, chàng rể hỏi: - Các chị gái của họ sẽ đi. Hãy cứ như thế này thì hãy nói cho người khác biết những người kia đã có nhiều anh chị em. Người này muốn gì nữa?",
+    "id": "d15",
+    "group": "story"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "historical_next_piece": "Ġch",
+      "raw": {
+        "chosen_id": 278,
+        "chosen_probability": 0.008795132860541344,
+        "chosen_rank": 21,
+        "entropy_nats": 4.981593132019043,
+        "top5": [
+          {
+            "id": 1500,
+            "piece": "Ġchá»ĭ",
+            "decoded_alone": " chị",
+            "probability": 0.09204768389463425
+          },
+          {
+            "id": 645,
+            "piece": "Ġhai",
+            "decoded_alone": " hai",
+            "probability": 0.07255355268716812
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.0647224560379982
+          },
+          {
+            "id": 1933,
+            "piece": "Ġanh",
+            "decoded_alone": " anh",
+            "probability": 0.051973648369312286
+          },
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.02991298958659172
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 278,
+        "chosen_probability": 0.013235713355243206,
+        "chosen_rank": 17,
+        "entropy_nats": 2.6341326236724854,
+        "top5": [
+          {
+            "id": 645,
+            "piece": "Ġhai",
+            "decoded_alone": " hai",
+            "probability": 0.18504098057746887
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.16042163968086243
+          },
+          {
+            "id": 1933,
+            "piece": "Ġanh",
+            "decoded_alone": " anh",
+            "probability": 0.12194763869047165
+          },
+          {
+            "id": 1500,
+            "piece": "Ġchá»ĭ",
+            "decoded_alone": " chị",
+            "probability": 0.0630573108792305
+          },
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.06113210693001747
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 278,
+        "chosen_probability": 0.0,
+        "chosen_rank": 21,
+        "entropy_nats": 2.6005136966705322,
+        "top5": [
+          {
+            "id": 1500,
+            "piece": "Ġchá»ĭ",
+            "decoded_alone": " chị",
+            "probability": 0.1992008537054062
+          },
+          {
+            "id": 645,
+            "piece": "Ġhai",
+            "decoded_alone": " hai",
+            "probability": 0.14794445037841797
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.12826073169708252
+          },
+          {
+            "id": 1933,
+            "piece": "Ġanh",
+            "decoded_alone": " anh",
+            "probability": 0.09749989956617355
+          },
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.048876501619815826
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": [
+        1500
+      ]
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 4.280117593680188e-08,
+      "saved_history_prefix": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "free_running_prefix": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 278,
+        "chosen_probability": 0.008795108646154404,
+        "chosen_rank": 21,
+        "entropy_nats": 4.981592178344727,
+        "top5": [
+          {
+            "id": 1500,
+            "piece": "Ġchá»ĭ",
+            "decoded_alone": " chị",
+            "probability": 0.09204773604869843
+          },
+          {
+            "id": 645,
+            "piece": "Ġhai",
+            "decoded_alone": " hai",
+            "probability": 0.07255345582962036
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.06472242623567581
+          },
+          {
+            "id": 1933,
+            "piece": "Ġanh",
+            "decoded_alone": " anh",
+            "probability": 0.051973652094602585
+          },
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.029913006350398064
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 278,
+        "chosen_probability": 0.008795132860541344,
+        "chosen_rank": 21,
+        "entropy_nats": 4.981593132019043,
+        "top5": [
+          {
+            "id": 1500,
+            "piece": "Ġchá»ĭ",
+            "decoded_alone": " chị",
+            "probability": 0.09204768389463425
+          },
+          {
+            "id": 645,
+            "piece": "Ġhai",
+            "decoded_alone": " hai",
+            "probability": 0.07255355268716812
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.0647224560379982
+          },
+          {
+            "id": 1933,
+            "piece": "Ġanh",
+            "decoded_alone": " anh",
+            "probability": 0.051973648369312286
+          },
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.02991298958659172
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "normalized_prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        4095,
+        2541,
+        314,
+        1883,
+        4095,
+        414,
+        564,
+        262,
+        515,
+        4384,
+        16,
+        1338,
+        1883,
+        414,
+        299,
+        1770,
+        2021,
+        3977,
+        4151,
+        371,
+        1773,
+        1681,
+        14,
+        1537,
+        586,
+        3674,
+        1147,
+        87,
+        14,
+        320,
+        1500,
+        742,
+        2197,
+        2712,
+        1016,
+        501,
+        3204,
+        889,
+        1422,
+        3308,
+        2142,
+        598,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn.",
+      "text": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên, bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn."
+    },
+    "manual_cached": {
+      "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "normalized_prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        4095,
+        2541,
+        314,
+        1883,
+        4095,
+        414,
+        564,
+        262,
+        515,
+        4384,
+        16,
+        1338,
+        1883,
+        414,
+        299,
+        1770,
+        2021,
+        3977,
+        4151,
+        371,
+        1773,
+        1681,
+        14,
+        1537,
+        586,
+        3674,
+        1147,
+        87,
+        14,
+        320,
+        1500,
+        742,
+        2197,
+        2712,
+        1016,
+        501,
+        3204,
+        889,
+        1422,
+        3308,
+        2142,
+        598,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn.",
+      "text": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên, bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn."
+    },
+    "sdpa_full": {
+      "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "normalized_prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        4095,
+        2541,
+        314,
+        1883,
+        4095,
+        414,
+        564,
+        262,
+        515,
+        4384,
+        16,
+        1338,
+        1883,
+        414,
+        299,
+        1770,
+        2021,
+        3977,
+        4151,
+        371,
+        1773,
+        1681,
+        14,
+        1537,
+        586,
+        3674,
+        1147,
+        87,
+        14,
+        320,
+        1500,
+        742,
+        2197,
+        2712,
+        1016,
+        501,
+        3204,
+        889,
+        1422,
+        3308,
+        2142,
+        598,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn.",
+      "text": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên, bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn."
+    },
+    "sdpa_cached": {
+      "prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "normalized_prompt": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên,",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        4095,
+        2541,
+        314,
+        1883,
+        4095,
+        414,
+        564,
+        262,
+        515,
+        4384,
+        16,
+        1338,
+        1883,
+        414,
+        299,
+        1770,
+        2021,
+        3977,
+        4151,
+        371,
+        1773,
+        1681,
+        14,
+        1537,
+        586,
+        3674,
+        1147,
+        87,
+        14,
+        320,
+        1500,
+        742,
+        2197,
+        2712,
+        1016,
+        501,
+        3204,
+        889,
+        1422,
+        3308,
+        2142,
+        598,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn.",
+      "text": "Hai chị em cùng làm một con diều giấy. Khi diều vừa bay lên, bé gái của mẹ bé đã bị té ngã. Ba mẹ đã khóc suốt mấy chục năm trời rồi, lúc lại đau đáu, các chị phải nhờ vợ bảo để cháu đi lấy chồng sớm hơn."
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}

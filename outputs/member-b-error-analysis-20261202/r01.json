@@ -1,0 +1,533 @@
+{
+  "id": "r01",
+  "prompt": "tôi là",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "self_reference",
+    "tags": [
+      "participant_drift"
+    ],
+    "onset_bucket": "opening_sentence",
+    "evidence_span_characters": [
+      1,
+      18
+    ],
+    "evidence_excerpt": "người bạn của tôi",
+    "diagnostic_note": "“Tôi là người bạn của tôi” tạo tự quy chiếu không hợp lý trong đoạn này; tiếp đó đổi quan hệ anh/những người kia/chúng ta.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "tôi là",
+    "normalized_prompt": "tôi là",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      382,
+      2394,
+      314,
+      1867,
+      14,
+      346,
+      2642,
+      2541,
+      1050,
+      7879,
+      350,
+      1602,
+      376,
+      16,
+      5347,
+      438,
+      341,
+      346,
+      1788,
+      1167,
+      1075,
+      388,
+      1933,
+      14,
+      760,
+      594,
+      341,
+      456,
+      382,
+      2532,
+      414,
+      1578,
+      791,
+      420,
+      812,
+      1114,
+      16,
+      1448,
+      416,
+      1792,
+      1578,
+      1103,
+      297,
+      1839,
+      974,
+      875,
+      4840,
+      3436
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " người bạn của tôi, một cô gái nhỏ nhắn trong dòng họ. Tôi không có một mối tình nào với anh, nhưng chỉ có những người kia đã yêu nhau như chúng ta. Người này luôn yêu mình và cảm thấy rất hạnh phúc",
+    "text": "tôi là người bạn của tôi, một cô gái nhỏ nhắn trong dòng họ. Tôi không có một mối tình nào với anh, nhưng chỉ có những người kia đã yêu nhau như chúng ta. Người này luôn yêu mình và cảm thấy rất hạnh phúc",
+    "id": "r01"
+  },
+  "historical_onset_token_zero_based": 0,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 5.7220458984375e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "tôi là",
+      "historical_next_piece": "ĠngÆ°á»Ŀi",
+      "raw": {
+        "chosen_id": 382,
+        "chosen_probability": 0.2144990861415863,
+        "chosen_rank": 1,
+        "entropy_nats": 4.734493255615234,
+        "top5": [
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.2144990861415863
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.14891992509365082
+          },
+          {
+            "id": 783,
+            "piece": "Ġcon",
+            "decoded_alone": " con",
+            "probability": 0.03374127298593521
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.018321296200156212
+          },
+          {
+            "id": 525,
+            "piece": "ĠdÃ¢n",
+            "decoded_alone": " dân",
+            "probability": 0.013245293870568275
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 382,
+        "chosen_probability": 0.5081533789634705,
+        "chosen_rank": 1,
+        "entropy_nats": 1.389312505722046,
+        "top5": [
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.5081533789634705
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.3220355212688446
+          },
+          {
+            "id": 783,
+            "piece": "Ġcon",
+            "decoded_alone": " con",
+            "probability": 0.0503402017056942
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.023464323952794075
+          },
+          {
+            "id": 525,
+            "piece": "ĠdÃ¢n",
+            "decoded_alone": " dân",
+            "probability": 0.015641912817955017
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 382,
+        "chosen_probability": 0.5081533789634705,
+        "chosen_rank": 1,
+        "entropy_nats": 1.389312505722046,
+        "top5": [
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.5081533789634705
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.3220355212688446
+          },
+          {
+            "id": 783,
+            "piece": "Ġcon",
+            "decoded_alone": " con",
+            "probability": 0.0503402017056942
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.023464323952794075
+          },
+          {
+            "id": 525,
+            "piece": "ĠdÃ¢n",
+            "decoded_alone": " dân",
+            "probability": 0.015641912817955017
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 3.9662282347308064e-09,
+      "saved_history_prefix": "tôi là",
+      "free_running_prefix": "tôi là",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 382,
+        "chosen_probability": 0.21449953317642212,
+        "chosen_rank": 1,
+        "entropy_nats": 4.734493255615234,
+        "top5": [
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.21449953317642212
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.14891965687274933
+          },
+          {
+            "id": 783,
+            "piece": "Ġcon",
+            "decoded_alone": " con",
+            "probability": 0.03374124690890312
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.018321283161640167
+          },
+          {
+            "id": 525,
+            "piece": "ĠdÃ¢n",
+            "decoded_alone": " dân",
+            "probability": 0.01324527058750391
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 382,
+        "chosen_probability": 0.2144990861415863,
+        "chosen_rank": 1,
+        "entropy_nats": 4.734493255615234,
+        "top5": [
+          {
+            "id": 382,
+            "piece": "ĠngÆ°á»Ŀi",
+            "decoded_alone": " người",
+            "probability": 0.2144990861415863
+          },
+          {
+            "id": 346,
+            "piece": "Ġmá»Ļt",
+            "decoded_alone": " một",
+            "probability": 0.14891992509365082
+          },
+          {
+            "id": 783,
+            "piece": "Ġcon",
+            "decoded_alone": " con",
+            "probability": 0.03374127298593521
+          },
+          {
+            "id": 456,
+            "piece": "Ġnhá»¯ng",
+            "decoded_alone": " những",
+            "probability": 0.018321296200156212
+          },
+          {
+            "id": 525,
+            "piece": "ĠdÃ¢n",
+            "decoded_alone": " dân",
+            "probability": 0.013245293870568275
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "tôi là",
+      "normalized_prompt": "tôi là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        382,
+        2220,
+        2159,
+        350,
+        556,
+        1287,
+        341,
+        755,
+        629,
+        5137,
+        423,
+        14,
+        4566,
+        4719,
+        297,
+        341,
+        611,
+        533,
+        626,
+        546,
+        904,
+        350,
+        781,
+        903,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống.",
+      "text": "tôi là người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống."
+    },
+    "manual_cached": {
+      "prompt": "tôi là",
+      "normalized_prompt": "tôi là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        382,
+        2220,
+        2159,
+        350,
+        556,
+        1287,
+        341,
+        755,
+        629,
+        5137,
+        423,
+        14,
+        4566,
+        4719,
+        297,
+        341,
+        611,
+        533,
+        626,
+        546,
+        904,
+        350,
+        781,
+        903,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống.",
+      "text": "tôi là người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống."
+    },
+    "sdpa_full": {
+      "prompt": "tôi là",
+      "normalized_prompt": "tôi là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        382,
+        2220,
+        2159,
+        350,
+        556,
+        1287,
+        341,
+        755,
+        629,
+        5137,
+        423,
+        14,
+        4566,
+        4719,
+        297,
+        341,
+        611,
+        533,
+        626,
+        546,
+        904,
+        350,
+        781,
+        903,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống.",
+      "text": "tôi là người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống."
+    },
+    "sdpa_cached": {
+      "prompt": "tôi là",
+      "normalized_prompt": "tôi là",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        382,
+        2220,
+        2159,
+        350,
+        556,
+        1287,
+        341,
+        755,
+        629,
+        5137,
+        423,
+        14,
+        4566,
+        4719,
+        297,
+        341,
+        611,
+        533,
+        626,
+        546,
+        904,
+        350,
+        781,
+        903,
+        16
+      ],
+      "stop": "eos",
+      "continuation": " người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống.",
+      "text": "tôi là người đàn bà trong gia đình có truyền thống hiếu học, giỏi giang và có cả công việc quan trọng trong cuộc sống."
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 1,
+  "all_numerical_checks_passed": true
+}

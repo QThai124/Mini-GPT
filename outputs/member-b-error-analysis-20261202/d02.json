@@ -1,0 +1,833 @@
+{
+  "id": "d02",
+  "prompt": "Tôi thích đi bộ vào buổi tối vì",
+  "generation_config": {
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "top_k": 40,
+    "top_p": 0.9,
+    "seed": 42,
+    "greedy": false,
+    "context_length": 256,
+    "repetition_penalty": 1.15,
+    "no_repeat_ngram_size": 3,
+    "valid_utf8": true,
+    "use_kv_cache": false,
+    "heal_trailing_space": false
+  },
+  "historical_failure": {
+    "primary": "self_reference",
+    "tags": [
+      "discourse_drift"
+    ],
+    "onset_bucket": "later_sentence",
+    "evidence_span_characters": [
+      61,
+      105
+    ],
+    "evidence_excerpt": "tôi được xem như một người bạn thân của mình",
+    "diagnostic_note": "Lý do đi bộ để tham gia giải chạy còn có thể hiểu; câu sau tự gọi mình là bạn thân của mình rồi chuyển sang giọng trích dẫn.",
+    "label_source": "C error-analysis-v2; not new independent human grading"
+  },
+  "historical_sample": {
+    "prompt": "Tôi thích đi bộ vào buổi tối vì",
+    "normalized_prompt": "Tôi thích đi bộ vào buổi tối vì",
+    "config": {
+      "max_new_tokens": 48,
+      "temperature": 0.8,
+      "top_k": 40,
+      "top_p": 0.9,
+      "seed": 42,
+      "greedy": false,
+      "context_length": 256,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true,
+      "use_kv_cache": false
+    },
+    "new_token_ids": [
+      1759,
+      1168,
+      556,
+      542,
+      917,
+      1582,
+      507,
+      646,
+      720,
+      16,
+      1829,
+      561,
+      807,
+      14,
+      1867,
+      340,
+      1384,
+      420,
+      346,
+      382,
+      2394,
+      1492,
+      314,
+      1103,
+      16,
+      5347,
+      341,
+      456,
+      382,
+      2394,
+      414,
+      2164,
+      722,
+      1637,
+      1218,
+      1859,
+      2699,
+      350,
+      555,
+      648,
+      467,
+      1041,
+      201,
+      733,
+      75,
+      703,
+      409,
+      712
+    ],
+    "stop": "max_new_tokens",
+    "continuation": " muốn tham gia nhiều giải chạy tại địa phương. Có thời điểm, tôi được xem như một người bạn thân của mình. Tôi có những người bạn đã trải qua giai đoạn khó khăn trong hành trình đó\".\nĐi bộ từ Hà",
+    "text": "Tôi thích đi bộ vào buổi tối vì muốn tham gia nhiều giải chạy tại địa phương. Có thời điểm, tôi được xem như một người bạn thân của mình. Tôi có những người bạn đã trải qua giai đoạn khó khăn trong hành trình đó\".\nĐi bộ từ Hà",
+    "id": "d02",
+    "group": "first_person"
+  },
+  "historical_onset_token_zero_based": 14,
+  "fixed_history_numerical_checks": {
+    "manual_vs_sdpa_fixed_history": {
+      "max_abs": 5.0067901611328125e-06,
+      "within_tolerance": true
+    },
+    "manual_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "sdpa_cache_vs_full_fixed_history": {
+      "max_abs": 7.62939453125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_0": {
+      "max_abs": 4.76837158203125e-06,
+      "within_tolerance": true
+    },
+    "causal_prefix_step_14": {
+      "max_abs": 8.58306884765625e-06,
+      "within_tolerance": true
+    }
+  },
+  "distribution_probes": [
+    {
+      "step_zero_based": 0,
+      "saved_prefix": "Tôi thích đi bộ vào buổi tối vì",
+      "historical_next_piece": "Ġmuá»ĳn",
+      "raw": {
+        "chosen_id": 1759,
+        "chosen_probability": 0.04287886619567871,
+        "chosen_rank": 3,
+        "entropy_nats": 5.304536819458008,
+        "top5": [
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.0726514384150505
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.05465806648135185
+          },
+          {
+            "id": 1759,
+            "piece": "Ġmuá»ĳn",
+            "decoded_alone": " muốn",
+            "probability": 0.04287886619567871
+          },
+          {
+            "id": 974,
+            "piece": "Ġtháº¥y",
+            "decoded_alone": " thấy",
+            "probability": 0.03444066643714905
+          },
+          {
+            "id": 3180,
+            "piece": "Ġsá»£",
+            "decoded_alone": " sợ",
+            "probability": 0.025536786764860153
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1759,
+        "chosen_probability": 0.10314297676086426,
+        "chosen_rank": 3,
+        "entropy_nats": 2.7837677001953125,
+        "top5": [
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.19938424229621887
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.1397022306919098
+          },
+          {
+            "id": 1759,
+            "piece": "Ġmuá»ĳn",
+            "decoded_alone": " muốn",
+            "probability": 0.10314297676086426
+          },
+          {
+            "id": 974,
+            "piece": "Ġtháº¥y",
+            "decoded_alone": " thấy",
+            "probability": 0.0784287303686142
+          },
+          {
+            "id": 3180,
+            "piece": "Ġsá»£",
+            "decoded_alone": " sợ",
+            "probability": 0.05396268516778946
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1759,
+        "chosen_probability": 0.09863191097974777,
+        "chosen_rank": 3,
+        "entropy_nats": 2.8288583755493164,
+        "top5": [
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.19066396355628967
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.13359221816062927
+          },
+          {
+            "id": 1759,
+            "piece": "Ġmuá»ĳn",
+            "decoded_alone": " muốn",
+            "probability": 0.09863191097974777
+          },
+          {
+            "id": 974,
+            "piece": "Ġtháº¥y",
+            "decoded_alone": " thấy",
+            "probability": 0.07499857246875763
+          },
+          {
+            "id": 3180,
+            "piece": "Ġsá»£",
+            "decoded_alone": " sợ",
+            "probability": 0.051602572202682495
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    },
+    {
+      "step_zero_based": 14,
+      "saved_prefix": "Tôi thích đi bộ vào buổi tối vì muốn tham gia nhiều giải chạy tại địa phương. Có thời điểm,",
+      "historical_next_piece": "ĠtÃ´i",
+      "raw": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.5085738301277161,
+        "chosen_rank": 1,
+        "entropy_nats": 3.346109390258789,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.5085738301277161
+          },
+          {
+            "id": 2394,
+            "piece": "Ġbáº¡n",
+            "decoded_alone": " bạn",
+            "probability": 0.026277074590325356
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.022219492122530937
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.017722493037581444
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.015771951526403427
+          }
+        ]
+      },
+      "locked_decoder": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.9322459101676941,
+        "chosen_rank": 1,
+        "entropy_nats": 0.33965134620666504,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.9322459101676941
+          },
+          {
+            "id": 2394,
+            "piece": "Ġbáº¡n",
+            "decoded_alone": " bạn",
+            "probability": 0.02296461910009384
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.018621115013957024
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.014036022126674652
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.012132345698773861
+          }
+        ]
+      },
+      "without_repetition_penalty_distribution_only": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.9218279123306274,
+        "chosen_rank": 1,
+        "entropy_nats": 0.3971903324127197,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.9218279123306274
+          },
+          {
+            "id": 2394,
+            "piece": "Ġbáº¡n",
+            "decoded_alone": " bạn",
+            "probability": 0.02270798571407795
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.01841302029788494
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.013879166916012764
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.011996764689683914
+          }
+        ]
+      },
+      "prompt_token_penalized_ids": []
+    }
+  ],
+  "teacher_forced_saved_vs_free_prefix": [
+    {
+      "step_zero_based": 0,
+      "prefixes_equal": true,
+      "js_divergence_nats": 2.1224558111043734e-08,
+      "saved_history_prefix": "Tôi thích đi bộ vào buổi tối vì",
+      "free_running_prefix": "Tôi thích đi bộ vào buổi tối vì",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1759,
+        "chosen_probability": 0.042878832668066025,
+        "chosen_rank": 3,
+        "entropy_nats": 5.304536819458008,
+        "top5": [
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.07265152037143707
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.05465802177786827
+          },
+          {
+            "id": 1759,
+            "piece": "Ġmuá»ĳn",
+            "decoded_alone": " muốn",
+            "probability": 0.042878832668066025
+          },
+          {
+            "id": 974,
+            "piece": "Ġtháº¥y",
+            "decoded_alone": " thấy",
+            "probability": 0.03444073721766472
+          },
+          {
+            "id": 3180,
+            "piece": "Ġsá»£",
+            "decoded_alone": " sợ",
+            "probability": 0.025536764413118362
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1759,
+        "chosen_probability": 0.04287886619567871,
+        "chosen_rank": 3,
+        "entropy_nats": 5.304536819458008,
+        "top5": [
+          {
+            "id": 341,
+            "piece": "ĠcÃ³",
+            "decoded_alone": " có",
+            "probability": 0.0726514384150505
+          },
+          {
+            "id": 438,
+            "piece": "ĠkhÃ´ng",
+            "decoded_alone": " không",
+            "probability": 0.05465806648135185
+          },
+          {
+            "id": 1759,
+            "piece": "Ġmuá»ĳn",
+            "decoded_alone": " muốn",
+            "probability": 0.04287886619567871
+          },
+          {
+            "id": 974,
+            "piece": "Ġtháº¥y",
+            "decoded_alone": " thấy",
+            "probability": 0.03444066643714905
+          },
+          {
+            "id": 3180,
+            "piece": "Ġsá»£",
+            "decoded_alone": " sợ",
+            "probability": 0.025536786764860153
+          }
+        ]
+      }
+    },
+    {
+      "step_zero_based": 14,
+      "prefixes_equal": false,
+      "js_divergence_nats": 0.5394043922424316,
+      "saved_history_prefix": "Tôi thích đi bộ vào buổi tối vì muốn tham gia nhiều giải chạy tại địa phương. Có thời điểm,",
+      "free_running_prefix": "Tôi thích đi bộ vào buổi tối vì đã quen với việc chạy marathon. Tôi muốn dành thời gian",
+      "historical_token_under_saved_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.5085735321044922,
+        "chosen_rank": 1,
+        "entropy_nats": 3.3461108207702637,
+        "top5": [
+          {
+            "id": 1867,
+            "piece": "ĠtÃ´i",
+            "decoded_alone": " tôi",
+            "probability": 0.5085735321044922
+          },
+          {
+            "id": 2394,
+            "piece": "Ġbáº¡n",
+            "decoded_alone": " bạn",
+            "probability": 0.026277057826519012
+          },
+          {
+            "id": 320,
+            "piece": "ĠcÃ¡c",
+            "decoded_alone": " các",
+            "probability": 0.02221948839724064
+          },
+          {
+            "id": 812,
+            "piece": "ĠchÃºng",
+            "decoded_alone": " chúng",
+            "probability": 0.017722507938742638
+          },
+          {
+            "id": 376,
+            "piece": "Ġhá»į",
+            "decoded_alone": " họ",
+            "probability": 0.01577194221317768
+          }
+        ]
+      },
+      "historical_token_under_free_prefix": {
+        "chosen_id": 1867,
+        "chosen_probability": 0.00014091435878071934,
+        "chosen_rank": 266,
+        "entropy_nats": 3.4772233963012695,
+        "top5": [
+          {
+            "id": 410,
+            "piece": "Ġcho",
+            "decoded_alone": " cho",
+            "probability": 0.3408534824848175
+          },
+          {
+            "id": 501,
+            "piece": "ĠÄĳá»ĥ",
+            "decoded_alone": " để",
+            "probability": 0.1132885292172432
+          },
+          {
+            "id": 2742,
+            "piece": "Ġnghá»ī",
+            "decoded_alone": " nghỉ",
+            "probability": 0.04590918496251106
+          },
+          {
+            "id": 955,
+            "piece": "ĠtáºŃp",
+            "decoded_alone": " tập",
+            "probability": 0.031538933515548706
+          },
+          {
+            "id": 1582,
+            "piece": "Ġcháº¡y",
+            "decoded_alone": " chạy",
+            "probability": 0.02856782265007496
+          }
+        ]
+      }
+    }
+  ],
+  "gold_continuation_available": false,
+  "cpu_outputs": {
+    "manual_full": {
+      "prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "normalized_prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        3678,
+        388,
+        626,
+        1582,
+        8128,
+        2044,
+        392,
+        16,
+        5347,
+        1759,
+        2113,
+        561,
+        825,
+        410,
+        1582,
+        703,
+        314,
+        1103,
+        14,
+        847,
+        970,
+        306,
+        621,
+        1867,
+        341,
+        455,
+        602,
+        512,
+        1109,
+        955,
+        3064,
+        16,
+        2637,
+        467,
+        1867,
+        950,
+        1398,
+        974,
+        610,
+        1492,
+        742,
+        3862,
+        586,
+        433,
+        467,
+        711,
+        438
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không",
+      "text": "Tôi thích đi bộ vào buổi tối vì đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không"
+    },
+    "manual_cached": {
+      "prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "normalized_prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        3678,
+        388,
+        626,
+        1582,
+        8128,
+        2044,
+        392,
+        16,
+        5347,
+        1759,
+        2113,
+        561,
+        825,
+        410,
+        1582,
+        703,
+        314,
+        1103,
+        14,
+        847,
+        970,
+        306,
+        621,
+        1867,
+        341,
+        455,
+        602,
+        512,
+        1109,
+        955,
+        3064,
+        16,
+        2637,
+        467,
+        1867,
+        950,
+        1398,
+        974,
+        610,
+        1492,
+        742,
+        3862,
+        586,
+        433,
+        467,
+        711,
+        438
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không",
+      "text": "Tôi thích đi bộ vào buổi tối vì đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không"
+    },
+    "sdpa_full": {
+      "prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "normalized_prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": false,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        3678,
+        388,
+        626,
+        1582,
+        8128,
+        2044,
+        392,
+        16,
+        5347,
+        1759,
+        2113,
+        561,
+        825,
+        410,
+        1582,
+        703,
+        314,
+        1103,
+        14,
+        847,
+        970,
+        306,
+        621,
+        1867,
+        341,
+        455,
+        602,
+        512,
+        1109,
+        955,
+        3064,
+        16,
+        2637,
+        467,
+        1867,
+        950,
+        1398,
+        974,
+        610,
+        1492,
+        742,
+        3862,
+        586,
+        433,
+        467,
+        711,
+        438
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không",
+      "text": "Tôi thích đi bộ vào buổi tối vì đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không"
+    },
+    "sdpa_cached": {
+      "prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "normalized_prompt": "Tôi thích đi bộ vào buổi tối vì",
+      "config": {
+        "max_new_tokens": 48,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "seed": 42,
+        "greedy": false,
+        "context_length": 256,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3,
+        "valid_utf8": true,
+        "use_kv_cache": true,
+        "heal_trailing_space": false
+      },
+      "new_token_ids": [
+        414,
+        3678,
+        388,
+        626,
+        1582,
+        8128,
+        2044,
+        392,
+        16,
+        5347,
+        1759,
+        2113,
+        561,
+        825,
+        410,
+        1582,
+        703,
+        314,
+        1103,
+        14,
+        847,
+        970,
+        306,
+        621,
+        1867,
+        341,
+        455,
+        602,
+        512,
+        1109,
+        955,
+        3064,
+        16,
+        2637,
+        467,
+        1867,
+        950,
+        1398,
+        974,
+        610,
+        1492,
+        742,
+        3862,
+        586,
+        433,
+        467,
+        711,
+        438
+      ],
+      "stop": "max_new_tokens",
+      "continuation": " đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không",
+      "text": "Tôi thích đi bộ vào buổi tối vì đã quen với việc chạy marathon. Tôi muốn dành thời gian cho chạy bộ của mình, vì đây là cách tôi có thể làm khi đang tập luyện. Trước đó tôi vẫn chưa thấy bản thân phải dừng lại ở đó hay không"
+    }
+  },
+  "cpu_modes_match": {
+    "manual_full": true,
+    "manual_cached": true,
+    "sdpa_full": true,
+    "sdpa_cached": true
+  },
+  "cpu_matches_historical_cuda_tokens": false,
+  "common_prefix_tokens_with_historical": 0,
+  "all_numerical_checks_passed": true
+}
