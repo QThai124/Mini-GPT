@@ -162,7 +162,8 @@ class DemoApp:
                 settings = GenerationConfig(max_new_tokens=int(self.tokens.get()), temperature=float(self.temperature.get()),
                     top_k=40 if constrained else 0, top_p=0.9 if constrained else 1.0, seed=int(self.seed.get()),
                     greedy=self.mode.get() == "Greedy", repetition_penalty=1.15 if constrained else 1.0,
-                    no_repeat_ngram_size=3 if constrained else 0, valid_utf8=constrained,context_length=context)
+                    no_repeat_ngram_size=3 if constrained else 0, valid_utf8=constrained,context_length=context,
+                    heal_trailing_space=True)
             if settings.max_new_tokens > 256:
                 raise ValueError("Chọn tối đa 256 token mới.")
             if len(prompt) > 8000:

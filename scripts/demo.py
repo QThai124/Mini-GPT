@@ -31,7 +31,7 @@ def main():
         settings = GenerationConfig(max_new_tokens=args.tokens, temperature=args.temperature, top_k=args.top_k,
             top_p=args.top_p, seed=args.seed, greedy=args.greedy, repetition_penalty=1.0 if args.raw else 1.15,
             no_repeat_ngram_size=0 if args.raw else 3, valid_utf8=not args.raw,
-            context_length=engine.manifest['batch_contract']['context_length'])
+            context_length=engine.manifest['batch_contract']['context_length'], heal_trailing_space=True)
         result = engine.complete(args.prompt, settings)
     except (ValueError, OSError, RuntimeError) as error:
         parser.exit(2, f"Không thể sinh văn bản: {error}\n")

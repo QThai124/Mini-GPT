@@ -150,6 +150,25 @@ class InferenceTests(unittest.TestCase):
         self.assertEqual(result["new_token_ids"], [])
         self.assertEqual(result["text"], "Tiếng Việt")
 
+    def test_default_continuation_heals_trailing_space(self):
+        from evaluate.utf8 import byte_level_tokens
+        engine = InferenceEngine(self.bundle, use_kv_cache=False)
+        raw = byte_level_tokens(engine.tokenizer)
+        glued = engine.tokenizer.encode('a', add_special_tokens=False).ids[0]
+        def prefers_glued(inputs):
+            logits = torch.zeros(*inputs.shape, 8192)
+            logits[..., glued] = 10
+            return logits
+        engine.model.forward = prefers_glued
+        plain = engine.complete('Hà Nội là ', GenerationConfig(max_new_tokens=2, greedy=True))
+        self.assertEqual(plain['new_token_ids'][0], glued)
+        result = engine.complete('Hà Nội là ')
+        self.assertEqual(result['prompt_boundary']['healed_ascii_spaces'], 1)
+        first = result['new_token_ids'][0]
+        self.assertTrue(raw[first].startswith(b' ') or first == engine.manifest['tokenizer']['special_token_ids']['<eos>'])
+        self.assertTrue(result['text'].startswith('Hà Nội là '))
+        self.assertFalse(result['text'].startswith('Hà Nội là  '))
+
 
 if __name__ == "__main__":
     unittest.main()

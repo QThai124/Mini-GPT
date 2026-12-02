@@ -58,7 +58,7 @@ class InferenceEngine:
         settings = config or GenerationConfig(temperature=0.8, top_k=40, top_p=0.9,
                                               repetition_penalty=1.15, no_repeat_ngram_size=3, valid_utf8=True,
                                               context_length=self.manifest['batch_contract']['context_length'],
-                                              use_kv_cache=self.use_kv_cache)
+                                              use_kv_cache=self.use_kv_cache, heal_trailing_space=True)
         if settings.max_new_tokens > 256:
             raise ValueError("Local demo allows at most 256 generated tokens per request")
         with self._lock:
