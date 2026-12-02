@@ -64,6 +64,11 @@ def load_contract(root, path):
     for record in [contract['parent'], contract['replay_manifest'], contract['design'],
                    *contract['source_manifests'].values(), *contract['evaluation'].values()]:
         checked_file(root, record)
+    design = read_json(checked_file(root, contract['design']))
+    validate_design(contract, settings, design)
+    manifests = checked_manifests(root, contract)
+    if manifests['replay']['tokenizer']['sha256'] != design['tokenizer_sha256']:
+        raise ValueError('Replay tokenizer differs from the locked design')
     actual = source_provenance(root, schema=2)
     if actual['source_sha256'] != contract['source_sha256']:
         raise ValueError('Executable source differs from locked snapshot')
@@ -82,8 +87,71 @@ def load_contract(root, path):
     return contract, settings, actual
 
 
+def validate_design(contract, settings, design):
+    """Bind runtime settings to the reviewed design; a pilot is not a quality run."""
+    common = design.get('common_settings', {})
+
+    def require(name, actual, expected):
+        if actual != expected or (isinstance(actual, bool) != isinstance(expected, bool)):
+            raise ValueError('Run differs from locked design: ' + name)
+
+    for name in ('learning_rate', 'warmup_steps', 'min_lr_ratio', 'weight_decay',
+                 'clip_norm', 'batch_size', 'grad_accumulation', 'epochs', 'deterministic'):
+        require(name, getattr(settings, name), common.get(name))
+    require('betas', [settings.adam_beta1, settings.adam_beta2], common.get('betas'))
+    require('tf32', settings.allow_tf32, common.get('tf32'))
+    require('source_every', contract['source_every'], common.get('source_every'))
+    require('data_selection_seed', contract['data_selection_seed'], common.get('data_selection_seed'))
+    seeds = [common.get('training_seed')]
+    if 'second_training_seed' in common:
+        seeds.append(common['second_training_seed'])
+    if type(settings.seed) is not int or settings.seed not in seeds:
+        raise ValueError('Run differs from locked design: training_seed')
+    require('model', contract['model'], design.get('model'))
+    require('context', contract['model']['context_length'], common.get('context'))
+    require('dropout', contract['model'].get('dropout'), common.get('dropout'))
+    require('optimizer', 'AdamW', common.get('optimizer'))
+    require('post_initialization_seed_offset', 1, common.get('post_initialization_seed_offset'))
+    require('fresh_optimizer_for_both', True, common.get('fresh_optimizer_for_both'))
+    require('parent_weights_identical', True, common.get('parent_weights_identical'))
+    # CPU/FP32 is a mechanism check only; GPU pilots keep the design precision.
+    cpu_pilot = contract['mode'] == 'mechanism_pilot' and settings.device == 'cpu'
+    require('precision', settings.precision, 'fp32' if cpu_pilot else common.get('precision'))
+    require('updates', 128, common.get('updates'))
+    total = common['updates'] * settings.batch_size * contract['model']['context_length']
+    require('total_target_presentations_per_arm', total, common.get('total_target_presentations_per_arm'))
+    source = total // contract['source_every']
+    require('source_target_presentations_per_arm', source, common.get('source_target_presentations_per_arm'))
+    require('replay_target_presentations_per_arm', total - source, common.get('replay_target_presentations_per_arm'))
+    if contract['mode'] == 'quality_run':
+        require('launch_allowed', True, design.get('launch_allowed'))
+
+
+def checked_manifests(root, contract):
+    """Check tokenizer identity before materializing any training pool."""
+    records = {'replay': contract['replay_manifest'], **contract['source_manifests']}
+    manifests = {name: read_json(checked_file(root, record)) for name, record in records.items()}
+    replay = manifests['replay']['tokenizer']
+    for name, manifest in manifests.items():
+        tokenizer = manifest['tokenizer']
+        for key in ('sha256', 'vocab_size', 'special_token_ids'):
+            if tokenizer[key] != replay[key]:
+                raise ValueError(f'{name} tokenizer differs from replay: {key}')
+        checked_file(root, {'path': tokenizer['file'], 'sha256': tokenizer['sha256']})
+        batch = manifest['batch_contract']
+        if (batch['context_length'] != contract['model']['context_length']
+                or batch['target_ignore_index'] != -100
+                or batch.get('padding_side', 'right') != 'right'):
+            raise ValueError(f'{name} batch contract differs from model')
+        if (tokenizer['vocab_size'] != contract['model']['vocab_size']
+                or tokenizer['special_token_ids'].get('<pad>') != contract['model']['pad_token_id']):
+            raise ValueError(f'{name} tokenizer dimensions differ from model')
+    return manifests
+
+
 def paired_data(root, contract, cache=None):
     settings = validate_contract(contract)
+    checked_manifests(root, contract)
     replay = PackedContinuationDataset(project_root=root, manifest_path=contract['replay_manifest']['path'],
                                        full_batch_size=1, token_cache_directory=cache)
     arms = {}

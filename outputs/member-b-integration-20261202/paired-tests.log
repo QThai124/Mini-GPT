@@ -1,0 +1,23 @@
+test_bad_learning_rate_stops_run_before_parent_load (tests.test_paired_inputs.PairedInputTests.test_bad_learning_rate_stops_run_before_parent_load) ... ok
+test_changed_token_ids_rejected_before_dataset_construction (tests.test_paired_inputs.PairedInputTests.test_changed_token_ids_rejected_before_dataset_construction) ... ok
+test_changed_training_settings_rejected_despite_valid_design_hash (tests.test_paired_inputs.PairedInputTests.test_changed_training_settings_rejected_despite_valid_design_hash) ... ok
+test_cpu_pilot_and_both_quality_seeds_accept_locked_settings (tests.test_paired_inputs.PairedInputTests.test_cpu_pilot_and_both_quality_seeds_accept_locked_settings) ... ok
+test_design_checks_model_selection_seed_and_complete_budget (tests.test_paired_inputs.PairedInputTests.test_design_checks_model_selection_seed_and_complete_budget) ... ok
+test_invalid_batch_contract_or_model_dimensions_are_rejected (tests.test_paired_inputs.PairedInputTests.test_invalid_batch_contract_or_model_dimensions_are_rejected) ... ok
+test_mutated_manifest_or_tokenizer_file_is_rejected (tests.test_paired_inputs.PairedInputTests.test_mutated_manifest_or_tokenizer_file_is_rejected) ... ok
+test_quality_rejects_unapproved_design_and_pilot_keeps_eight_updates (tests.test_paired_inputs.PairedInputTests.test_quality_rejects_unapproved_design_and_pilot_keeps_eight_updates) ... ok
+test_same_tokenizer_bytes_at_another_path_are_allowed (tests.test_paired_inputs.PairedInputTests.test_same_tokenizer_bytes_at_another_path_are_allowed) ... ok
+test_explicit_source_ratio_and_complete_budget_required (tests.test_paired_continuation.PairedContinuationTests.test_explicit_source_ratio_and_complete_budget_required) ... ok
+test_locked_files_reject_mutation (tests.test_paired_continuation.PairedContinuationTests.test_locked_files_reject_mutation) ... ok
+test_partial_accounting_and_resume_match_full_training (tests.test_paired_continuation.PairedContinuationTests.test_partial_accounting_and_resume_match_full_training) ... ok
+test_pilot_cannot_silently_become_quality_training (tests.test_paired_continuation.PairedContinuationTests.test_pilot_cannot_silently_become_quality_training) ... ok
+test_sixteenth_source_dose_and_actual_order_with_unequal_pools (tests.test_paired_continuation.PairedContinuationTests.test_sixteenth_source_dose_and_actual_order_with_unequal_pools) ... ok
+test_all_scores_and_unfilled_values (tests.test_paired_review.PairedReviewTests.test_all_scores_and_unfilled_values) ... ok
+test_changed_prompt_or_sampling_rejected (tests.test_paired_review.PairedReviewTests.test_changed_prompt_or_sampling_rejected) ... ok
+test_export_has_all_outputs_and_only_blank_labels (tests.test_paired_review.PairedReviewTests.test_export_has_all_outputs_and_only_blank_labels) ... ok
+test_incomplete_labels_rejected_and_disagreement_preserved (tests.test_paired_review.PairedReviewTests.test_incomplete_labels_rejected_and_disagreement_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.379s
+
+OK
