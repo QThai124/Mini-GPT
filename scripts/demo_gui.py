@@ -1,6 +1,7 @@
 """Native offline demo: no web server, account, API key or corpus required."""
 
 import argparse
+from dataclasses import replace
 from pathlib import Path
 import queue
 import threading
@@ -33,7 +34,7 @@ class DemoApp:
         if course:
             self.bundles = {name: path for name, path in self.bundles.items()
                             if name in ('lstm-v2', 'gpt-small-v2', 'gpt-medium-v2',
-                                        'gpt-large-v2', 'gpt-quality-v3')}
+                                        'gpt-large-v2', 'gpt-quality-v3', 'gpt-continuation-6x512')}
         if not self.bundles:
             raise FileNotFoundError(f"Không tìm thấy mô hình trong {model_dir}. Xem START_HERE.md.")
         self.engines, self.result = {}, None
@@ -112,7 +113,8 @@ class DemoApp:
         self.start.pack(side="right")
         self.stop = ttk.Button(controls, text="Dừng", command=self.cancel.set, state="disabled")
         self.stop.pack(side="right", padx=10)
-        ttk.Label(body, text="Văn bản sinh", font=("Segoe UI", 12, "bold")).pack(anchor="w", pady=(3, 7))
+        self.output_label = ttk.Label(body, text="Văn bản sinh", font=("Segoe UI", 12, "bold"))
+        self.output_label.pack(anchor="w", pady=(3, 7))
         self.output = tk.Text(body, height=10, font=("Segoe UI", 12), wrap="word", padx=14, pady=12,
                               relief="solid", bd=1, bg="white", state="disabled")
         self.status = tk.StringVar(value="Sẵn sàng. Mô hình viết tiếp văn bản, không trả lời theo chỉ dẫn như chatbot.")
@@ -220,9 +222,13 @@ class DemoApp:
                 begin=time.perf_counter()
                 if model not in self.engines:
                     self.engines[model]=InferenceEngine(self.bundles[model])
+                # Respect the engine's measured device default (CPU cache on,
+                # CUDA off). Supplying an explicit GenerationConfig otherwise
+                # silently disables the cache even though the engine enables it.
+                runtime_settings = replace(settings, use_kv_cache=self.engines[model].use_kv_cache)
                 result = (answer_question(self.engines[model], prompt, context=supplied_context, max_new_tokens=settings.max_new_tokens,
                             seed=settings.seed, cancel_event=self.cancel) if instruction else
-                          self.engines[model].complete(prompt, settings, cancel_event=self.cancel))
+                          self.engines[model].complete(prompt, runtime_settings, cancel_event=self.cancel))
                 self.events.put(("result", result, time.perf_counter()-begin))
             except Exception as error:
                 self.events.put(("error", str(error), 0))
@@ -240,6 +246,9 @@ class DemoApp:
                 messagebox.showerror("Lỗi", value)
             else:
                 self.result=value
+                # Keep the output's origin visible even after the selector is
+                # changed for the next request. Saving still uses this result.
+                self.output_label.configure(text=f"Văn bản sinh · {value.get('bundle', self.model.get())}")
                 self.output.configure(state="normal"); self.output.delete("1.0", "end")
                 self.output.insert("1.0", value.get('answer', value["text"])); self.output.configure(state="disabled")
                 note=f" · dùng {value['config']['context_length']} token cuối của prompt" if value["context_truncated"] else ""

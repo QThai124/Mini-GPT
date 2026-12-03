@@ -12,13 +12,27 @@ from inference.engine import InferenceEngine
 MODELS={'lstm-v2':'lstm','gpt-small-v2':'gpt_small','gpt-medium-v2':'gpt_medium','gpt-large-v2':'gpt_large','gpt-quality-v3':None}
 
 
+def reference_path(root, name, stem, reference_dir=None):
+    if reference_dir is not None:
+        candidates = [Path(reference_dir) / (name + '.json')]
+    elif stem is not None:
+        candidates = [Path(root) / f'outputs/multiseed-5090/{stem}-seed42/validation.json']
+    else:
+        suffix = Path('runs/quality-v3-plateau/phase-8-context-256/validation-matched-batch.json')
+        candidates = [Path(root) / suffix, Path(root) / 'outputs/quality-v3/evidence' / suffix]
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise FileNotFoundError(f'Validation reference missing for {name}: {candidates}')
+
+
 def run(root,output,reference_dir=None):
     root,output=Path(root),Path(output)
     if output.exists():raise FileExistsError('Use a new validation output directory')
     output.mkdir(parents=True);(output/'expected').mkdir()
     results=[]
     for name,stem in MODELS.items():
-        reference=(Path(reference_dir)/(name+'.json') if reference_dir else root/('outputs/multiseed-5090/'+stem+'-seed42/validation.json' if stem else 'runs/quality-v3-plateau/phase-8-context-256/validation-matched-batch.json'))
+        reference=reference_path(root,name,stem,reference_dir)
         expected=json.loads(reference.read_text(encoding='utf-8'))
         (output/'expected'/(name+'.json')).write_bytes(reference.read_bytes())
         engine=InferenceEngine(root/'artifacts/models'/name,device='cpu',use_kv_cache=False)

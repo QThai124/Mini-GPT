@@ -1,0 +1,35 @@
+{
+  "scope": "Validation only; not a test gate",
+  "lstm": [
+    {
+      "seed": 1201,
+      "val_ppl_training_runtime": 109.11510994074422,
+      "best_step": 246,
+      "sampling": {
+        "samples": 471,
+        "primary_count": 5,
+        "primary_rate": 0.010615711252653927,
+        "passed_count": 12,
+        "copied_count": 29,
+        "malformed_syllables": 0
+      }
+    },
+    {
+      "seed": 1202,
+      "val_ppl_training_runtime": 107.32021407605797,
+      "best_step": 246,
+      "sampling": {
+        "samples": 471,
+        "primary_count": 25,
+        "primary_rate": 0.053078556263269634,
+        "passed_count": 25,
+        "copied_count": 0,
+        "malformed_syllables": 0
+      }
+    }
+  ],
+  "primary_average_across_seeds": 0.03184713375796178,
+  "real_val_passed": 0.9299363057324841,
+  "ngram_primary": 0.0,
+  "test_opened": false
+}

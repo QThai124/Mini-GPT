@@ -1,0 +1,25 @@
+{
+  "status": "AB_W2_training_and_validation_complete_pending_C_GPT_for_joint_test",
+  "formal_lstm_runs": 4,
+  "targets_per_run": 558600,
+  "updates_per_run": 1640,
+  "chosen_learning_rate": 0.003,
+  "selected_seeds": [
+    1201,
+    1202
+  ],
+  "test_opened": false,
+  "report_or_slides_changed": false,
+  "cpu_tests": {
+    "run": 444,
+    "passed": 440,
+    "skipped_cuda": 4
+  },
+  "cuda_lstm_tests": {
+    "run": 32,
+    "passed": 32
+  },
+  "cuda_general_limitations": "Windows cu118 build lacks GPT Flash Attention kernels; initial broad CUDA log preserved; not a GPU GPT environment certification",
+  "model_quality": "Validation primary 5/471 and 25/471; no claim of adequate poetry quality",
+  "next": "Receive C GPT run receipts, selected checkpoints and validation outputs; then one joint test stage."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "device": "cuda",
+  "precision": "bf16",
+  "python": "3.13.7",
+  "torch": "2.7.1+cu118",
+  "numpy": "2.3.3",
+  "threads": 2,
+  "interop_threads": 8,
+  "deterministic": true,
+  "matmul_precision": "highest",
+  "matmul_tf32": false,
+  "cudnn_tf32": false,
+  "cudnn_enabled": false,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "cuda": "11.8",
+  "cudnn_version": 90100,
+  "cublas_workspace_config": ":4096:8",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "gpu_capability": [
+    8,
+    6
+  ],
+  "visible_gpus": 1
+}

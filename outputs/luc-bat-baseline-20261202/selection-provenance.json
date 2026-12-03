@@ -1,0 +1,17 @@
+{
+  "data_version": "luc-bat-kieu-20261202-v1",
+  "manifest_sha256": "aa394b9766f97779ae8e47767719511c17df9e16fc0432bb3534c167e8a389c6",
+  "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "split_sha256": {
+    "train": "7ee876b734962874d54fb564e453b36ae19da3d096fe3744da6e24661ba2901a",
+    "val": "c45ec5fc78904d54dfe488d22544b0633d0b93192de94189e571aaed57578537",
+    "test": "2fb6cea9ea375028ce23e183e762003d920faf13f71dd4880b414f3fabf73e09"
+  },
+  "seed": 42,
+  "batch_size": 64,
+  "context_length": 128,
+  "model_sha256": "78099a87a05defc5d3d0570c2ccfcf258d764ea4aa66cf435b79e1c7d5a25089",
+  "scope": "Train fit and validation-only smoothing selection; no test scoring or generation.",
+  "train_scored_targets": 27930,
+  "distinct_train_pairs": 15820
+}

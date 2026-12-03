@@ -1,0 +1,17 @@
+{
+  "evidence_sha256": "79808502e592c2e2ce446daba29150dbd5d2271185b1a6478d79b7eb73cc8de4",
+  "summary_recomputed_from_supplied_rows": true,
+  "raw_news_validation_available": false,
+  "independent_raw_reproduction": false,
+  "summary": {
+    "source": "outputs/continuation-news-v4b/splits/val.jsonl",
+    "records": 1151,
+    "pairs": 5170,
+    "length_ok": 1.0,
+    "tones_ok": 0.006769825918762089,
+    "rhyme_strict": 0.02572533849129594,
+    "rhyme_lenient": 0.06885880077369438,
+    "passed": 0.0005802707930367504,
+    "copied": 0.0
+  }
+}

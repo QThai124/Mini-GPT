@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "state": {
+    "epoch": 20,
+    "sample_offset": 0,
+    "step": 1640,
+    "tokens_seen": 558600,
+    "best_val_loss": 4.726441724372632,
+    "elapsed_seconds": 132.91203109999998
+  },
+  "last_validation": {
+    "sum_nll": 18061.873046875,
+    "n_scored_tokens": 3300,
+    "mean_nll": 5.473294862689394,
+    "perplexity": 238.2438818555052
+  },
+  "provenance": {
+    "data_version": "luc-bat-kieu-20261202-v1",
+    "manifest_path": "datasets\\luc-bat-20261202\\prepared\\manifest.json",
+    "manifest_sha256": "aa394b9766f97779ae8e47767719511c17df9e16fc0432bb3534c167e8a389c6",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "7ee876b734962874d54fb564e453b36ae19da3d096fe3744da6e24661ba2901a",
+      "val": "c45ec5fc78904d54dfe488d22544b0633d0b93192de94189e571aaed57578537",
+      "test": "2fb6cea9ea375028ce23e183e762003d920faf13f71dd4880b414f3fabf73e09"
+    },
+    "context_length": 128,
+    "commit": "820f028042385bcb495e9efb55817a679b5ab25d",
+    "dirty": true,
+    "source_sha256": "6748617ce59523dd804bd54719bc9e455e8cc05fd26ae1cfc9dc178a0a1b6b2c",
+    "source_hash_schema": 2,
+    "purpose": "w2_lstm_finetune",
+    "initialization": "Weights only; fresh optimizer/RNG/schedule",
+    "initialization_checkpoint_sha256": "fc5d9e4a98ff962a54723cb52b120faa6cd568881f538af6aa27599e4f4a0f44",
+    "initialization_weights_sha256": "c32b7e9219e1faa4dcad6c8b612b6560ce8835deab1f459a2532b406ec0a44dc",
+    "w2_design_sha256": "debfefd744b73ff43674478820fdd5480367f62d9b400c7dcb5bf62bd1337bbd",
+    "w2_metric_sha256": "23f058d766b5b60ece732ca8303cb2e89b9385aa0dc54c4442612d67435211d1",
+    "target_budget": 558600,
+    "update_budget": 1640,
+    "test_opened": false
+  }
+}

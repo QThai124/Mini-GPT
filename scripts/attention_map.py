@@ -122,13 +122,27 @@ def spearman(x, y):
 
 def review_labels(packet, mapping, reviews, arm):
     """Map original sample ids of one arm to the two reviewers' scores."""
+    if len(reviews) != 2 or {r.get('reviewer_slot') for r in reviews} != {'A', 'B'}:
+        raise ValueError('Exactly two review slots A and B are required')
+    identities = [r.get('reviewer', '').strip().casefold() for r in reviews
+                  if isinstance(r.get('reviewer'), str)]
+    if len(identities) != 2 or not all(identities) or identities[0] == identities[1]:
+        raise ValueError('Two distinct reviewer identities are required; identities do not prove independence')
     arms = {row['sample_id']: (row['original_id'], row['arm']) for row in mapping}
+    if len(arms) != len(mapping) or len(set(arms.values())) != len(mapping):
+        raise ValueError('Duplicate sample or original arm in mapping')
+    if arm not in {value[1] for value in arms.values()}:
+        raise ValueError('Requested arm is absent from mapping')
     labels = {}
     for review in reviews:
         if review['packet_sha256'] != packet:
             raise ValueError('Review does not belong to this packet')
         slot = review['reviewer_slot']
+        seen = set()
         for row in review['rows']:
+            if row['sample_id'] in seen or row['sample_id'] not in arms:
+                raise ValueError('Duplicate or foreign review row')
+            seen.add(row['sample_id'])
             original, row_arm = arms[row['sample_id']]
             if row_arm == arm:
                 labels.setdefault(original, {})[slot] = score(row['scores'])
@@ -141,6 +155,26 @@ def review_labels(packet, mapping, reviews, arm):
     return result
 
 
+def validate_packet_samples(packet, mapping, samples, arm):
+    """Prevent a valid review hash from labelling unrelated model outputs."""
+    pairs = {row['pair_id']: row for row in packet['pairs']}
+    if len(pairs) != len(packet['pairs']):
+        raise ValueError('Duplicate pair in packet')
+    expected = {ident + '-' + side for ident in pairs for side in ('X', 'Y')}
+    if len(mapping) != len(expected) or {r['sample_id'] for r in mapping} != expected:
+        raise ValueError('Mapping does not cover the packet exactly')
+    by_id = {row['id']: row for row in samples}
+    selected = [row for row in mapping if row['arm'] == arm]
+    if (not samples or len(by_id) != len(samples) or len(selected) != len(samples)
+            or {r['original_id'] for r in selected} != set(by_id)):
+        raise ValueError('Samples must cover the selected arm exactly, without duplicates')
+    for row in selected:
+        pair_id, side = row['sample_id'].rsplit('-', 1)
+        sample, pair = by_id[row['original_id']], pairs[pair_id]
+        if sample['prompt'] != pair['prompt'] or sample['continuation'] != pair[side]:
+            raise ValueError(f"Saved sample {sample['id']} differs from reviewed packet")
+
+
 def token_labels(tokenizer, ids):
     raw = byte_level_tokens(tokenizer)
     return [raw[i].decode('utf-8', 'replace') for i in ids]
@@ -150,10 +184,32 @@ def analyse(engine, samples, labels):
     bos = engine.manifest['tokenizer']['special_token_ids']['<bos>']
     rows, maps, worst = [], {}, 0.0
     for sample in samples:
+        if sample['id'] in maps:
+            raise ValueError('Duplicate sample id')
+        # A single teacher-forced pass cannot reproduce sliding-window or
+        # healed-prompt generation. Reject those inputs rather than drawing a
+        # plausible map of a different sequence.
+        core = sample['prompt'].rstrip(' ')
+        healed = (sample.get('config', {}).get('heal_trailing_space') and core
+                  and not core[-1].isspace() and sample['prompt'].endswith(' '))
+        if sample.get('prompt_boundary') or healed:
+            raise ValueError('Healed prompt samples require their original model sequence; unsupported here')
+        for field, expected in (
+                ('model_checkpoint_sha256', engine.info['checkpoint_sha256']),
+                ('tokenizer_sha256', engine.info['files']['tokenizer.json'])):
+            if field in sample and sample[field] != expected:
+                raise ValueError(f'Sample/bundle mismatch: {field}')
         prompt_ids = engine.tokenizer.encode(sample['prompt'], add_special_tokens=False).ids
         sequence = [bos, *prompt_ids, *sample['new_token_ids']]
-        if len(sequence) > engine.model.config.context_length:
+        limit = min(engine.model.config.context_length,
+                    sample.get('config', {}).get('context_length', engine.model.config.context_length))
+        if len(sequence) > limit or sample.get('context_truncated'):
             raise ValueError(f"{sample['id']} exceeds the context window")
+        decoded_prompt = engine.tokenizer.decode(prompt_ids)
+        decoded_text = engine.tokenizer.decode(prompt_ids + sample['new_token_ids'])
+        if (not decoded_text.startswith(decoded_prompt)
+                or decoded_text[len(decoded_prompt):] != sample['continuation']):
+            raise ValueError(f"{sample['id']} token IDs do not reproduce the reviewed continuation")
         weights, difference = capture_attention(engine.model, torch.tensor([sequence]))
         worst = max(worst, difference)
         layers = [region_shares(w, len(prompt_ids)) for w in weights]
@@ -167,6 +223,8 @@ def analyse(engine, samples, labels):
 
 def summarise(rows, n_layer):
     scored = [r for r in rows if 'score' in r]
+    if not scored:
+        raise ValueError('No samples have complete scores from both reviewers')
     summary = {'samples': len(rows), 'scored': len(scored),
                'passed': sum(r['passed'] for r in scored), 'layers': []}
     for layer in range(n_layer):
@@ -236,7 +294,9 @@ def main():
     samples = read_json(args.samples)
     packet = file_hash(args.packet)
     reviews = [read_json(p) for p in args.reviews]
-    labels = review_labels(packet, read_json(args.mapping), reviews, args.arm)
+    mapping = read_json(args.mapping)
+    validate_packet_samples(read_json(args.packet), mapping, samples, args.arm)
+    labels = review_labels(packet, mapping, reviews, args.arm)
     rows, maps, worst = analyse(engine, samples, labels)
     summary = summarise(rows, engine.model.config.n_layer)
     cases = pick_cases(rows)
@@ -252,6 +312,8 @@ def main():
         'bundle': str(args.bundle), 'checkpoint_sha256': engine.info['checkpoint_sha256'],
         'samples': str(args.samples), 'samples_sha256': file_hash(args.samples),
         'packet_sha256': packet, 'reviews_sha256': [file_hash(p) for p in args.reviews],
+        'mapping_sha256': file_hash(args.mapping),
+        'reviewers': [{'slot': r['reviewer_slot'], 'identity': r['reviewer']} for r in reviews],
         'arm': args.arm, 'max_recompute_difference': worst,
         'cases': {'highest': cases[0], 'lowest': cases[1]},
         'case_tokens': tokens, 'summary': summary, 'per_sample': rows})

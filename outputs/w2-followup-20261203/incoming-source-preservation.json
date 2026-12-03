@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "scripts/luc_bat_generate.py",
+      "same_bytes_as_received": true,
+      "sha256": "6d71560893268e455ae6137575bffff1931ac74b6acb4462ebe27d9e018bd9a4"
+    },
+    {
+      "path": "tests/test_luc_bat_generate.py",
+      "same_bytes_as_received": true,
+      "sha256": "acb1fb646204b02f39b14df726d1a7570b78cf50d01306946d3367b3a264c8a5"
+    },
+    {
+      "path": "evaluate/luc_bat.py",
+      "same_bytes_as_received": true,
+      "sha256": "23f058d766b5b60ece732ca8303cb2e89b9385aa0dc54c4442612d67435211d1"
+    },
+    {
+      "path": "scripts/luc_bat_prose_floor.py",
+      "same_bytes_as_received": true,
+      "sha256": "4f3412e6087041305976bc61b59717daa66c5b8ddd7656ddf1a91422569baa2d"
+    },
+    {
+      "path": "tests/test_luc_bat.py",
+      "same_bytes_as_received": true,
+      "sha256": "783a7350dc6e61b13a73c7916a3a6d1d02fc819e036cafd17f407ee21fad1ce9"
+    }
+  ],
+  "design_unchanged": true
+}

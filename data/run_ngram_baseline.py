@@ -56,6 +56,8 @@ def main():
     parser.add_argument("--project-root", type=Path, default=Path("."))
     parser.add_argument("--manifest", type=Path, default=Path("outputs/ngay-2/manifest-v1.json"))
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument('--validation-only', action='store_true',
+                        help='Fit and select smoothing on validation; do not access test or generate samples')
     args = parser.parse_args()
     root = args.project_root
     manifest_bytes = (root / args.manifest).read_bytes()
@@ -65,6 +67,8 @@ def main():
             parser.error("Use --output-dir for a new data version to preserve the v1 baseline")
         args.output_dir = Path("outputs/ngram-v1")
     out = args.output_dir
+    if args.validation_only and out.exists():
+        raise FileExistsError('Use a new output directory for validation-only evidence')
     out.mkdir(parents=True, exist_ok=True)
     config = manifest["tokenizer"]
     provenance = {"data_version": manifest["version"], "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
@@ -91,6 +95,12 @@ def main():
     if saved_provenance != provenance or reloaded.score(val) != model.score(val):
         raise ValueError("Reloaded model differs from selected model")
     print(f"Selected k={chosen} on validation and saved model", flush=True)
+    if args.validation_only:
+        write_json(out / 'selection-provenance.json', {
+            **provenance, 'model_sha256': hashlib.sha256(model_path.read_bytes()).hexdigest(),
+            'scope': 'Train fit and validation-only smoothing selection; no test scoring or generation.',
+            'train_scored_targets': train.total(), 'distinct_train_pairs': len(train)})
+        return
 
     start = perf_counter()
     test = read_counts("test", root, args.manifest)

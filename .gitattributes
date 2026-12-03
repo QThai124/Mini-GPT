@@ -1,8 +1,11 @@
 # Keep the original bytes of the tokenizer, manifests and benchmark artifacts.
-/outputs/**/*.json -text
-/outputs/**/*.jsonl -text
+/outputs/**/*.json -text whitespace=cr-at-eol
+/outputs/**/*.jsonl -text whitespace=cr-at-eol
 /outputs/**/*.csv -text
 /outputs/**/*.patch -text
 /datasets/** -text whitespace=cr-at-eol
 # Preserve Markdown spacing from the pinned original source files.
 /datasets/reviewed-narrative-20261202/raw/*.md -text -whitespace
+# These two W2 files are checked by their exact frozen SHA-256 at runtime.
+/evaluate/luc_bat.py -text
+/docs/w2/W2_DESIGN.md -text

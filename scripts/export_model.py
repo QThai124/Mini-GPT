@@ -37,7 +37,7 @@ def export_model(checkpoint, manifest_path, output, *, root=Path("."), name=None
             "checkpoint_sha256": file_hash(checkpoint), "source": saved["provenance"],
             "files": {filename: file_hash(staging / filename) for filename in ("model.pt", "tokenizer.json", "manifest.json")},
             "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
-            "limitations": ["Wikipedia text only; may not generalize", "May repeat or invent facts",
+            "limitations": ["Limited to the training sources recorded in the manifest; may not generalize", "May repeat or invent facts",
                             f"Context limited to {actual['context_length']} tokens"]}
         if manifest.get('task') == 'answer_only_instruction':
             descriptor['task'] = manifest.get('inference_task', 'definition_instruction')

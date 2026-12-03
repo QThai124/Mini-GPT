@@ -1,0 +1,11 @@
+{
+  "seed": 1201,
+  "split": "val",
+  "checkpoint_sha256": "9c98ec8e2684eda5f494ecde7af5b1034e619c1cc1e2c4a37c9a3aea135e5e62",
+  "cuda_cpu_nll_absolute_difference": 1.8865411934854137e-06,
+  "torch": "2.13.0+cpu",
+  "sum_nll": 15484.924926757812,
+  "n_scored_tokens": 3300,
+  "mean_nll": 4.692401492956913,
+  "perplexity": 109.11490409078866
+}
