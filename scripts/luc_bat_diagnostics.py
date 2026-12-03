@@ -7,7 +7,14 @@
   overall and per checked position, for real and generated lines.
 * Partial copying: share of generated lines with a run of four syllables that
   also occurs in a training line. Exact copies are counted by the scorer.
+* Prompt dependence: within one sampling seed, the share of distinct
+  8-syllable lines over prompts, the share of samples whose line is also
+  produced for another prompt, and the share of passing samples among those.
+  A model that ignores the prompt repeats lines and passes only where the
+  prompt happens to rhyme with them.
 * Stop reasons of the generation.
+
+These are post-hoc diagnostics; the primary score and the gates are unchanged.
 """
 import argparse
 from collections import Counter
@@ -15,7 +22,7 @@ import json
 from pathlib import Path
 import random
 
-from evaluate.luc_bat import EIGHT_RULE, check_couplet, level, syllables
+from evaluate.luc_bat import EIGHT_RULE, check_couplet, level, normalize_line, syllables
 
 PERMUTATIONS = 20
 RUN = 4
@@ -66,6 +73,23 @@ def shared_run_rate(lines, training_lines, size=RUN):
     return sum(shares(line) for line in lines) / len(lines)
 
 
+def prompt_dependence(rows):
+    """Repetition of generated lines across prompts within each sampling seed."""
+    lines = [normalize_line(row['generated_eight']) for row in rows]
+    groups = {}
+    for index, row in enumerate(rows):
+        groups.setdefault(row['sample_seed'], []).append(index)
+    distinct, repeated = [], set()
+    for indices in groups.values():
+        counts = Counter(lines[i] for i in indices)
+        distinct.append(len(counts) / len(indices))
+        repeated.update(i for i in indices if counts[lines[i]] > 1)
+    passing = [i for i, row in enumerate(rows) if row['primary']]
+    return {'distinct_share': sum(distinct) / len(distinct), 'repeated_share': len(repeated) / len(rows),
+            'primary_samples': len(passing),
+            'primary_from_repeated': sum(i in repeated for i in passing) / len(passing) if passing else None}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--split', type=Path, required=True, help='Stanza JSONL used for the chance level')
@@ -84,7 +108,8 @@ def main():
         lines = [row['generated_eight'] for row in rows]
         report['runs'][path.as_posix()] = {
             'samples': len(rows), 'stop': dict(Counter(row['stop'] for row in rows)),
-            'eight_tones': eight_tones(lines), f'shares_{RUN}_syllable_run_with_train': shared_run_rate(lines, training_lines)}
+            'eight_tones': eight_tones(lines), f'shares_{RUN}_syllable_run_with_train': shared_run_rate(lines, training_lines),
+            'prompt_dependence': prompt_dependence(rows)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
