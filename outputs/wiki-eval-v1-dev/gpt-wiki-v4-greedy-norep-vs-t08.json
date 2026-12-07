@@ -1,0 +1,65 @@
+{
+  "bundle": "GPT wiki v4",
+  "split": "dev",
+  "data_sha256": "bb2c46665d8b555c3a8ba6787452b4e32b26cd2d0b68c24ec2426671b7d41ed6",
+  "subset": null,
+  "first": [
+    "greedy-norep"
+  ],
+  "second": [
+    "t08-s42",
+    "t08-s43",
+    "t08-s44"
+  ],
+  "off_template_rate_by_profile": {
+    "greedy-norep": 0.2,
+    "t08-s42": 0.4,
+    "t08-s43": 0.4666666666666667,
+    "t08-s44": 0.2
+  },
+  "off_template_by_prompt": {
+    "difference": -0.15555555555555553,
+    "low": -0.27777777777777773,
+    "high": -0.03333333333333331,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first lower",
+  "mean_repeated_4gram_ratio_by_profile": {
+    "greedy-norep": 0.0,
+    "t08-s42": 0.0,
+    "t08-s43": 0.0,
+    "t08-s44": 0.0
+  },
+  "repeated_4gram_by_prompt": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "repeated_4gram_verdict": "no clear difference",
+  "kind_hit_rate_by_profile": {
+    "greedy-norep": 0.41379310344827586,
+    "t08-s42": 0.20689655172413793,
+    "t08-s43": 0.27586206896551724,
+    "t08-s44": 0.3103448275862069
+  },
+  "kind_hit_by_prompt": {
+    "difference": 0.14942528735632185,
+    "low": 1.5313421029312504e-17,
+    "high": 0.3103448275862069,
+    "keys": 29,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "kind_hit_verdict": "first higher",
+  "outputs_with_junk_symbols_by_profile": {
+    "greedy-norep": 0,
+    "t08-s42": 0,
+    "t08-s43": 0,
+    "t08-s44": 0
+  }
+}

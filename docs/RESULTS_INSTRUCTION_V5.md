@@ -1,6 +1,6 @@
 # Kết quả hỏi đáp v5 — tinh chỉnh từ gpt-wiki-v4
 
-`gpt-instruction-v5` là mô hình hỏi đáp mặc định của ứng dụng đầy đủ và của `scripts.answer` khi bundle có trong `artifacts/models/`.
+`gpt-instruction-v5` là mô hình hỏi đáp mặc định của CLI `scripts.answer` khi bundle có trong `artifacts/models/`. Đây là thí nghiệm riêng; ứng dụng giao diện chỉ có chế độ viết tiếp và không mở mô hình này.
 - **Nguồn gốc:** tinh chỉnh từ `gpt-wiki-v4` bằng đúng dữ liệu, cách chấm và driver của vòng robust v4. Không dùng trọng số pretrained bên ngoài.
 - **Kiến trúc:** 27.684.096 tham số, context 256, tokenizer BPE 8.192, giống `gpt-instruction-v4`.
 - **Khác `gpt-instruction-v4` ở base:** v4 tinh chỉnh từ GPT-L v3; v5 tinh chỉnh từ `gpt-wiki-v4`.
@@ -31,7 +31,7 @@ Hai kiểm định được khóa trước khi sinh câu trả lời. Kiểm đ�
   - Đi qua ba lượt: LR 3e-4, rồi 5e-5, rồi 2e-5, mỗi lượt 2 epoch.
   - Tổng 55.499.856 answer target, 22.314 update, khoảng 26 phút trên RTX 5090 (bf16).
   - SHA-256 của checkpoint huấn luyện: `04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc`.
-  - Mã huấn luyện chạy từ bản `git archive` của commit `2a5b6d5`. Bản này không có thư mục `.git`, nên trường `commit` trong khóa thiết kế để trống. Hash nguồn `ff154383…` khớp với bản xuất của commit đó.
+  - Mã huấn luyện chạy từ bản `git archive` của commit `2a5b6d5`. Bản này không có thư mục `.git`, nên trường `commit` trong khóa thiết kế để trống. Hash nguồn `ff154383…` khớp với bản xuất của commit đó. Commit này là commit phát triển trước khi lịch sử nhánh được gộp, nên không có trong lịch sử chung.
 - **Luật chọn bản triển khai:** chọn A2 vì điểm validation cao hơn. Luật này được khóa trước khi mở bất kỳ test nào.
 
 ## Kiểm định w4: không đạt
@@ -133,14 +133,11 @@ Câu hỏi của w5: ứng dụng dùng một bundle cho cả câu hỏi có đo
 | Thủ đô của Việt Nam là thành phố nào? | — | **Sai:** "Thủ đô của Việt Nam là thành phố ở phía đông quốc gia Việt Nam…", không nêu tên thành phố. |
 | Phở là gì? | "Phở là một món ăn truyền thống của Việt Nam, gồm bánh phở, nước dùng và thịt bò hoặc gà." | Chép đúng câu của đoạn. |
 
-Với cùng ví dụ đọc đoạn có sẵn của giao diện, `gpt-instruction-v4` trả "Hà Nội là thủ đô của Việt Nam là hành tinh thứ tư tính từ Mặt Trời.". Đây là lỗi trộn hai thực thể đã ghi ở [RESULTS_V4](RESULTS_V4.md); v5 không mắc lỗi này ở ví dụ đó.
-
-**Giao diện:** khởi tạo ẩn với thư mục `artifacts/models` thì chọn sẵn `gpt-instruction-v5`, ô nhập là "Câu hỏi" và tùy chọn kèm đoạn văn bật được. Chưa thao tác bấm nút trên cửa sổ thật.
+Với ví dụ đọc đoạn về Hà Nội và Sao Hỏa, `gpt-instruction-v4` trả "Hà Nội là thủ đô của Việt Nam là hành tinh thứ tư tính từ Mặt Trời.". Đây là lỗi trộn hai thực thể đã ghi ở [RESULTS_V4](RESULTS_V4.md); v5 không mắc lỗi này ở ví dụ đó.
 
 ## Cách dùng
 
-- **Ứng dụng đầy đủ** (`RUN_DEMO.cmd` hoặc `.venv\Scripts\python.exe -m scripts.demo_gui`) mở `gpt-instruction-v5` nếu bundle có mặt. `gpt-instruction-v4` vẫn chọn được trong danh sách.
-- **Dòng lệnh:**
+Mô hình hỏi đáp chỉ chạy bằng dòng lệnh; ứng dụng giao diện không liệt kê bundle hỏi đáp.
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.answer "Hà Nội là gì?"

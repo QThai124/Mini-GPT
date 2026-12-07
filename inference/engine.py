@@ -87,20 +87,24 @@ class InferenceEngine:
                                context_length=self.manifest["batch_contract"]["context_length"])
         return judge(score, self.prompt_thresholds, prompt)
 
-    def complete(self, prompt, config=None, *, cancel_event=None):
+    def complete(self, prompt, config=None, *, cancel_event=None, context=None):
+        """Continue ``prompt``; ``context`` is text read before it and left out of the result text."""
         if not isinstance(prompt, str) or len(prompt) > 8000:
             raise ValueError("Prompt must be text with at most 8000 characters")
+        if context is not None and (not isinstance(context, str) or len(context) > 8000):
+            raise ValueError("Context must be text with at most 8000 characters")
         settings = config or self.default_settings()
         if settings.max_new_tokens > 256:
             raise ValueError("Local demo allows at most 256 generated tokens per request")
         with self._lock:
             result = generate(self.model, self.tokenizer, prompt, settings,
                               special_ids=self.manifest["tokenizer"]["special_token_ids"], device=self.device,
-                              cancel_event=cancel_event)
+                              cancel_event=cancel_event, context=context)
         result["bundle"] = self.info["name"]
         result['model_checkpoint_sha256']=self.info['checkpoint_sha256']
         result['weights_sha256']=self.info['files']['model.pt']
         result['tokenizer_sha256']=self.info['files']['tokenizer.json']
         result['manifest_sha256']=self.info['files']['manifest.json']
-        result["context_truncated"] = 1 + len(self.tokenizer.encode(prompt, add_special_tokens=False).ids) > settings.context_length
+        read = len(self.tokenizer.encode(prompt, add_special_tokens=False).ids) + result.get("context_tokens", 0)
+        result["context_truncated"] = 1 + read > settings.context_length
         return result

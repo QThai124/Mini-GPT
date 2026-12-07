@@ -161,5 +161,41 @@ class LockedTestSetV2Tests(unittest.TestCase):
                 self.assertEqual(sorted(row["candidates"]), sorted(answers), name)
 
 
+class LockedTestSetV3Tests(LockedTestSetV2Tests):
+    """configs/wiki-eval-v3-test: a third test set, with every subject of v1 and v2 left out."""
+
+    directory = Path(__file__).resolve().parents[1] / "configs" / "wiki-eval-v3-test"
+    v2 = directory.parent / "wiki-eval-v2-test"
+
+    def test_files_match_the_recorded_hashes(self):
+        for name, digest in self.summary["outputs_sha256"].items():
+            self.assertEqual(self.digest(self.directory / name), digest, name)
+        self.assertEqual(self.digest(self.directory / "review.json"),
+                         self.summary["inputs_sha256"]["configs/wiki-eval-v3-test/review.json"])
+        self.assertEqual(json.loads((self.directory / "prompt-halves.json").read_text(encoding="utf-8"))
+                         ["prompts_sha256"], self.summary["outputs_sha256"]["prompts.jsonl"])
+
+    def test_no_subject_of_v2_returns(self):
+        review = json.loads((self.directory / "review.json").read_text(encoding="utf-8"))
+        v2_subjects = ({row["subject"] for row in read_jsonl(self.v2 / "cloze.jsonl")}
+                       | {row["source"]["title"] for row in read_jsonl(self.v2 / "prompts.jsonl")}
+                       | set(json.loads((self.v2 / "review.json").read_text(encoding="utf-8"))["subjects"]))
+        self.assertLessEqual(v2_subjects, set(review["subjects"]))
+
+    def test_prompt_halves_follow_the_rule(self):
+        halves = json.loads((self.directory / "prompt-halves.json").read_text(encoding="utf-8"))
+        salt = "wiki-eval-v3-test-halves"
+        self.assertIn(salt, halves["rule"])
+        expected = {"A": [], "B": []}
+        for group in sorted({row["group"] for row in self.prompts}):
+            rows = sorted((row for row in self.prompts if row["group"] == group),
+                          key=lambda row: hashlib.sha256(f"{salt}:{row['id']}".encode()).hexdigest())
+            expected["A"] += [row["id"] for row in rows[:len(rows) // 2]]
+            expected["B"] += [row["id"] for row in rows[len(rows) // 2:]]
+        self.assertEqual({key: halves[key] for key in "AB"}, expected)
+        self.assertEqual(len(halves["A"]), 60)
+        self.assertFalse(set(halves["A"]) & set(halves["B"]))
+
+
 if __name__ == "__main__":
     unittest.main()

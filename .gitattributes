@@ -12,3 +12,5 @@
 /configs/wiki-core-val-v1/** -text
 /configs/instruction-eval-w4/** -text
 /configs/instruction-eval-w5/** -text
+/configs/wiki-eval-v3-test/** -text
+/configs/wiki-eval-v4-test/** -text

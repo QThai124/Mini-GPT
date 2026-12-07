@@ -31,7 +31,7 @@ def collect_files():
         selected.update(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix in ('.json', '.jsonl', '.csv', '.md', '.png', '.gz'))
     for model in ('lstm-v2', 'gpt-small-v2', 'gpt-medium-v2', 'gpt-large-v2', 'gpt-quality-v3'):
         selected.update(Path('artifacts/models', model) / n for n in ('bundle.json', 'manifest.json', 'model.pt', 'tokenizer.json'))
-    selected.update(Path(n) for n in ('README.md', 'START_HERE.md', 'README-manhnguyen.md', 'RUN_COURSE_DEMO.cmd',
+    selected.update(Path(n) for n in ('README.md', 'START_HERE.md', 'README-manhnguyen.md',
                                      'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml', 'requirements.txt',
                                      'requirements-report.txt', 'requirements-cpu.txt', 'output/pdf/Nhom14_DeTai09.pdf',
                                      'output/presentation/Nhom14_DeTai09-research.pptx',

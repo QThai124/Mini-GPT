@@ -195,6 +195,20 @@ class ContinuationCheckTests(unittest.TestCase):
         summary = summarize_continuations(rows)
         self.assertEqual(summary["off_template_rate"], 0.5)
         self.assertEqual(summary["outputs_with_replacement_characters"], 1)
+        self.assertIsNone(summary["kind_hit_rate"])
+
+    def test_kind_hit_reads_the_first_sentence(self):
+        check = lambda continuation, kind: continuation_checks("Simona Halep là", continuation, "person", kind)
+        self.assertTrue(check(" một Vận động viên quần vợt.", "vận động viên")["kind_hit"])
+        self.assertFalse(check(" một ca sĩ. Bà cũng là vận động viên.", "vận động viên")["kind_hit"])
+        self.assertIsNone(check(" một ca sĩ.", "khác")["kind_hit"])
+        self.assertIsNone(check(" một ca sĩ.", None)["kind_hit"])
+        rows = [check(" một vận động viên.", "vận động viên"), check(" một ca sĩ.", "vận động viên"),
+                check(" một ca sĩ <ref>.", "khác")]
+        summary = summarize_continuations(rows)
+        self.assertEqual((summary["outputs_with_kind"], summary["kind_hit_rate"]), (2, 0.5))
+        self.assertEqual(rows[2]["junk_symbols"], 2)
+        self.assertEqual(summary["outputs_with_junk_symbols"], 1)
 
 
 class ScriptTests(unittest.TestCase):
@@ -222,6 +236,19 @@ class ScriptTests(unittest.TestCase):
             self.assertEqual((c.max_new_tokens, c.context_length, c.heal_trailing_space, c.stop_at_sentence_end),
                              (48, 256, True, True))
 
+
+    def test_subset_keeps_listed_ids_in_file_order(self):
+        from scripts.wiki_eval import select_subset
+        rows = [{"id": name} for name in "abcd"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "halves.json"
+            path.write_text('{"A": ["c", "a"], "B": ["b", "x"], "C": ["a", "a"]}', encoding="utf-8")
+            chosen, subset = select_subset(rows, path, "A")
+            self.assertEqual([r["id"] for r in chosen], ["a", "c"])
+            self.assertEqual((subset["key"], subset["rows"]), ("A", 2))
+            for key in ("B", "C"):
+                with self.assertRaises(SystemExit):
+                    select_subset(rows, path, key)
 
     def test_custom_profiles_keep_the_fixed_settings(self):
         from scripts.wiki_eval import custom_profiles
@@ -276,9 +303,41 @@ class CompareTests(unittest.TestCase):
         short["profiles"] = {"greedy": {"context_length": 128}, "seed42": {"context_length": 128}}
         long["profiles"] = {"greedy": {"context_length": 256}, "seed42": {"context_length": 256}}
         self.assertEqual(compare_reports(short, long)["verdict"], "no clear difference")
-        long["profiles"]["seed42"]["temperature"] = 0.5
+        # A report written before a setting existed has that setting's default.
+        long["profiles"]["seed42"]["subject_contrast"] = 0.0
+        self.assertEqual(compare_reports(short, long)["verdict"], "no clear difference")
+        long["profiles"]["seed42"]["subject_contrast"] = 1.0
         with self.assertRaises(ValueError):
             compare_reports(short, long)
+        long["profiles"]["seed42"] = {"context_length": 256, "temperature": 0.5}
+        with self.assertRaises(ValueError):
+            compare_reports(short, long)
+        half = {"file": "h.json", "sha256": "s", "key": "A", "rows": 2}
+        with self.assertRaises(ValueError):
+            compare_reports({**report([0, 0, 0, 0]), "subset": half}, report([0, 0, 0, 0]))
+        self.assertEqual(compare_reports({**report([0, 0, 0, 0]), "subset": half},
+                                         {**report([0, 0, 0, 0]), "subset": {**half, "file": "./h.json"}})["verdict"],
+                         "no clear difference")
+
+    def test_generate_compares_repetition_and_kind_hit_when_recorded(self):
+        from evaluate.wiki_eval import compare_reports
+
+        def report(hits, ratio):
+            outputs = [{"id": f"p{n}", "profile": "greedy", "off_template": [], "kind_hit": hit,
+                        "repeated_4gram_ratio": ratio} for n, hit in enumerate(hits)]
+            return {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "test", "limit": None,
+                    "profiles": {"greedy": {}}, "outputs": outputs}
+
+        result = compare_reports(report([True, True, True, None], 0.0), report([False, False, False, None], 0.2))
+        self.assertEqual(result["kind_hit_by_prompt"]["keys"], 3)
+        self.assertEqual(result["kind_hit_verdict"], "first higher")
+        self.assertAlmostEqual(result["repeated_4gram_by_prompt"]["difference"], -0.2)
+        self.assertEqual(result["repeated_4gram_verdict"], "first lower")
+        self.assertEqual(result["verdict"], "no clear difference")
+        old = report([False] * 4, 0.0)
+        for row in old["outputs"]:
+            del row["kind_hit"]
+        self.assertNotIn("kind_hit_by_prompt", compare_reports(report([True] * 4, 0.0), old))
 
     def test_profile_groups_of_one_report(self):
         from evaluate.wiki_eval import compare_profiles
@@ -294,6 +353,26 @@ class CompareTests(unittest.TestCase):
         for first, second in ((["hot-s1"], ["hot-s1"]), (["hot-s1"], ["warm"]), ([], ["cold-s1"])):
             with self.assertRaises(ValueError):
                 compare_profiles(report, first, second)
+        self.assertNotIn("kind_hit_by_prompt", result)
+
+    def test_profile_groups_compare_kind_hits_repetition_and_junk(self):
+        from evaluate.wiki_eval import compare_profiles
+        # Prompt p2 has no kind; p0 and p1 hit their kind under "new" only.
+        outputs = []
+        for name, hits in (("new", [True, True, None]), ("old", [False, False, None])):
+            for n, hit in enumerate(hits):
+                outputs.append({"id": f"p{n}", "profile": name, "off_template": [], "kind_hit": hit,
+                                "repeated_4gram_ratio": 0.1 * n, "junk_symbols": int(name == "new" and n == 2)})
+        report = {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "test", "limit": None,
+                  "profiles": {"new": {}, "old": {}}, "outputs": outputs}
+        result = compare_profiles(report, ["new"], ["old"])
+        self.assertEqual(result["kind_hit_by_prompt"]["keys"], 2)
+        self.assertEqual(result["kind_hit_by_prompt"]["difference"], 1.0)
+        self.assertEqual(result["kind_hit_verdict"], "first higher")
+        self.assertEqual(result["kind_hit_rate_by_profile"], {"new": 1.0, "old": 0.0})
+        self.assertEqual(result["repeated_4gram_verdict"], "no clear difference")
+        self.assertEqual(result["outputs_with_junk_symbols_by_profile"], {"new": 1, "old": 0})
+        self.assertEqual(result["verdict"], "no clear difference")
 
 
 if __name__ == "__main__":

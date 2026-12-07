@@ -89,7 +89,7 @@ Chưa xác minh hủy giữa lúc GUI đang sinh hoặc giao diện Linux. API h
 - `outputs/instruction-v4-results/bundle-validation.json`: kiểm logits checkpoint/export, giới hạn ngữ cảnh, greedy, hủy và không gọi tra cứu.
 - `outputs/instruction-v4-results/qualitative-review-robust.json`: toàn bộ câu thử và nhận xét; `diverse-round/` giữ kết quả cũ.
 
-Mở `RUN_DEMO.cmd`, chọn **gpt-instruction-v4** ở tab **Thử mô hình tự huấn luyện**. Có thể hỏi định nghĩa hoặc cung cấp đoạn ngắn; nút ví dụ điền đoạn công khai trước khi bạn bấm trả lời. Tab tra cứu có nguồn là chức năng độc lập; không được dùng để tạo điểm test hoặc thay đầu ra của model.
+Chạy bằng `python -m scripts.answer --bundle artifacts/models/gpt-instruction-v4`. Có thể hỏi định nghĩa hoặc cung cấp đoạn ngắn bằng `--context`; ứng dụng giao diện chỉ có chế độ viết tiếp. Tab tra cứu có nguồn là chức năng độc lập; không được dùng để tạo điểm test hoặc thay đầu ra của model.
 
 V4 chưa phải trợ lý hội thoại tổng quát: không có đủ dữ liệu hội thoại, toán, suy luận nhiều bước hoặc cập nhật sau 2023; có thể bịa định nghĩa và chưa biết từ chối đáng tin cậy. Đầu ra dài/tên riêng và cách hỏi ngoài miền còn dễ lỗi. Cải thiện tiếp cần bộ instruction đa dạng có kiểm chất lượng và một vòng đánh giá mới; chỉ lặp thêm dữ liệu định nghĩa hiện tại không chứng minh sẽ giải quyết các năng lực còn thiếu. Giữ mô hình và kết quả cũ để so sánh, chưa đủ điều kiện triển khai chatbot tổng quát.
 
