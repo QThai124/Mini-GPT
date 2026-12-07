@@ -1,27 +1,12 @@
-"""The demos prefer gpt-wiki-v4 for continuation and fall back to the course bundles without it."""
+"""The demos prefer gpt-wiki-v4 for continuation (v3, then v2, without it) and decode greedily."""
 
+from dataclasses import asdict
 from pathlib import Path
 import tempfile
 import unittest
 
-from inference.defaults import CONTINUATION_ORDER, GUI_ORDER, default_continuation_bundle, first_available
+from inference.defaults import app_settings, default_continuation_bundle
 from train.common import write_json
-
-
-class FirstAvailableTests(unittest.TestCase):
-    def test_follows_the_order(self):
-        names = ['gpt-large-v2', 'gpt-quality-v3', 'gpt-wiki-v4']
-        self.assertEqual(first_available(names, CONTINUATION_ORDER), 'gpt-wiki-v4')
-        self.assertEqual(first_available(names[:2], CONTINUATION_ORDER), 'gpt-quality-v3')
-
-    def test_instruction_bundles_open_first_in_the_gui(self):
-        names = ['gpt-instruction-v4', 'gpt-quality-v3', 'gpt-wiki-v4']
-        self.assertEqual(first_available(names, GUI_ORDER), 'gpt-instruction-v4')
-        self.assertEqual(first_available(names[1:], GUI_ORDER), 'gpt-wiki-v4')
-
-    def test_unknown_names_keep_the_first_one(self):
-        self.assertEqual(first_available(['lstm-v2', 'other'], GUI_ORDER), 'lstm-v2')
-        self.assertIsNone(first_available([], GUI_ORDER))
 
 
 class DefaultBundleTests(unittest.TestCase):
@@ -46,6 +31,23 @@ class DefaultBundleTests(unittest.TestCase):
 
     def test_without_any_bundle_names_the_last_fallback(self):
         self.assertEqual(default_continuation_bundle(self.models), self.models / 'gpt-large-v2')
+
+
+class AppSettingsTests(unittest.TestCase):
+    def test_matches_the_profile_chosen_on_dev(self):
+        # The "greedy-norep" profile measured on the wiki-eval-v1 dev prompts with gpt-wiki-v4.
+        measured = {"max_new_tokens": 48, "temperature": 0.8, "top_k": 0, "top_p": 1.0, "greedy": True,
+                    "context_length": 256, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3,
+                    "valid_utf8": True, "heal_trailing_space": True, "repetition_scope": "sequence",
+                    "stop_at_sentence_end": True, "subject_contrast": 0.0}
+        settings = asdict(app_settings(256))
+        self.assertEqual({key: settings[key] for key in measured}, measured)
+
+    def test_options(self):
+        settings = app_settings(128, max_new_tokens=20, stop_at_sentence_end=False, use_kv_cache=True)
+        self.assertEqual((settings.context_length, settings.max_new_tokens), (128, 20))
+        self.assertFalse(settings.stop_at_sentence_end)
+        self.assertTrue(settings.use_kv_cache and settings.greedy)
 
 
 if __name__ == '__main__':

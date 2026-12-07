@@ -1,0 +1,4 @@
+{"base": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true},
+ "K": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_claims": true},
+ "W": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_number_words": true},
+ "KW": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_claims": true, "passage_number_words": true}}

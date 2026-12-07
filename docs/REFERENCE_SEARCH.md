@@ -1,8 +1,8 @@
 # Tra cứu có nguồn ngoại tuyến
 
-Phần **Tra cứu có nguồn** trả đoạn nguyên văn cùng tên bài và URL Wikipedia. Nó không gọi mô hình để viết lại hoặc suy đoán câu trả lời. Phần **Viết tiếp bằng mô hình** vẫn là mô hình ngôn ngữ độc lập; kết quả tra cứu không được đưa ngầm vào prompt hoặc dùng chấm perplexity.
+Công cụ dòng lệnh `scripts.ask` trả đoạn nguyên văn cùng tên bài và URL Wikipedia. Nó không gọi mô hình để viết lại hoặc suy đoán câu trả lời. Có thể dùng công cụ này để đối chiếu câu mô hình sinh với đoạn nguồn.
 
-Trong `scripts.demo_gui` (không có `--course`), khi kho có `index.json`, khung viết tiếp có nút **Đối chiếu Wikipedia**. Nút lấy phần đứng trước chữ "là" đầu tiên của đoạn mở đầu (cả đoạn nếu không có "là"), chuyển sang thẻ **Tra cứu có nguồn** và tìm với chuỗi đó. Đoạn trích hiện ra để đặt cạnh văn bản mô hình vừa sinh; văn bản sinh và prompt không bị thay đổi.
+Ứng dụng viết tiếp dùng cùng kho theo cách khác: tìm bài của chủ thể trong đoạn mở đầu theo tên bài, tên ngắn, tên gọi khác ở câu đầu bài hoặc tên không dấu, rồi đặt đoạn đầu bài trước đoạn mở đầu (`inference/grounding.py`). Thanh trạng thái và tệp kết quả ghi tên bài, URL đã dùng. Kho không dùng để train hoặc chấm perplexity. Cách làm, kết quả trên dev và trên bộ test thứ ba ở [RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#đọc-đoạn-mở-đầu-bài-wikipedia-trước-prompt); cách tra tên và kết quả đo ở [mục tra tên chủ thể](RESULTS_WIKI_EVAL.md#tra-tên-chủ-thể-gõ-tự-nhiên).
 
 ## Kho tài liệu
 
@@ -10,7 +10,7 @@ Kho gồm phần giới thiệu của 226.145 bài, 596.919 đoạn. Nguồn là
 
 `scripts.prepare_reference_corpus` trích tối đa ba đoạn văn xuôi đầu, bỏ phần tham khảo và các dòng quá ngắn/thiếu chữ. Kho tham khảo loại 947 ID validation/test v3. Kho này không dùng để huấn luyện mô hình. Bài có thể không nằm trong kho nếu ngắn, bị lọc hoặc nằm trong holdout v3. Đoạn dẫn không bao phủ toàn bộ bài.
 
-Kho sử dụng SQLite FTS5, ưu tiên tên bài chính xác, sau đó tên đồng nghĩa ghi rõ ở đầu bài và đoạn có từ khóa liền nhau. Truy vấn không dấu có thể khớp nhiều tên khác nhau; ứng dụng hiển thị tên có dấu để người dùng phân biệt. Kho mở chỉ đọc sau khi kiểm SHA-256. Không có truy vấn mạng tự động; bấm URL mới mở trình duyệt.
+Kho sử dụng SQLite FTS5, ưu tiên tên bài chính xác, sau đó tên đồng nghĩa ghi rõ ở đầu bài và đoạn có từ khóa liền nhau. Truy vấn không dấu có thể khớp nhiều tên khác nhau; kết quả ghi tên có dấu để người dùng phân biệt. Kho mở chỉ đọc sau khi kiểm SHA-256. Không có truy vấn mạng tự động.
 
 ## Bằng chứng kiểm tra
 

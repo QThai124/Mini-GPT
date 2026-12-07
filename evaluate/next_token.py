@@ -1,8 +1,8 @@
 """Next-token distribution under the same logit processing as generation.
 
 ``next_token_probabilities`` repeats the first step of
-``evaluate.generation.generate``: trailing-space healing, the repetition
-penalty, the n-gram ban, the BOS/PAD masks, the word-separator mask, the UTF-8
+``evaluate.generation.generate``: trailing-space healing, subject contrast,
+the repetition penalty, the n-gram ban, the BOS/PAD masks, the word-separator mask, the UTF-8
 constraint, then temperature, top-k and top-p. Tests compare it with
 ``generate`` so the two cannot drift apart silently.
 """
@@ -11,7 +11,7 @@ from dataclasses import asdict
 
 import torch
 
-from .generation import filter_logits, repetition_logits
+from .generation import contrast_ids, filter_logits, repetition_logits, subject_contrast_scores
 from .utf8 import UTF8Constraint, byte_level_tokens
 
 
@@ -43,6 +43,7 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
     model_context = getattr(getattr(model, "config", None), "context_length", config.context_length)
     if config.context_length > model_context:
         raise ValueError("Generation context exceeds model context")
+    null_ids = contrast_ids(tokenizer, model_prompt, config, (bos, eos, pad))
     sequence = [bos, *prompt_ids]
     window = sequence[-config.context_length:]
     was_training = model.training
@@ -57,6 +58,13 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
         if not torch.isfinite(logits).all():
             raise ValueError("Non-finite generation logits")
         raw = torch.softmax(logits, dim=-1)
+        if null_ids is not None:
+            null = torch.tensor([[bos, *null_ids][-config.context_length:]], dtype=torch.long, device=device)
+            null_logits = model(null)[0, -1].float()
+            if not torch.isfinite(null_logits).all():
+                raise ValueError("Non-finite generation logits")
+            logits = subject_contrast_scores(logits, null_logits, config.subject_contrast,
+                                             config.subject_contrast_floor)
         # No token has been generated yet, so a "generated" scope penalises nothing.
         values = repetition_logits(logits, sequence[1:], config,
                                    [] if config.repetition_scope == "generated" else None)

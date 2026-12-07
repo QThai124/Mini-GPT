@@ -12,7 +12,7 @@ PRODUCT_DOCS = frozenset({
 })
 ROOT_FILES = frozenset({
     'README.md', 'START_HERE.md', 'README-manhnguyen.md', 'BAO_CAO_THANH_VIEN_B.md',
-    'RUN_COURSE_DEMO.cmd', 'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml',
+    'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml',
     'requirements.txt', 'requirements-report.txt', 'requirements-cpu.txt',
 })
 CODE_FOLDERS = frozenset({'data', 'models', 'train', 'evaluate', 'inference', 'scripts', 'tests'})

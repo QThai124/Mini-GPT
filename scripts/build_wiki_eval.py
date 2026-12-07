@@ -348,7 +348,8 @@ def assign_split(rows, key, unit, dev_share, *, stratum=lambda row: 0, forced=fr
             row["split"] = "dev" if unit(row) in dev else "test"
 
 
-def build(pools, groups, popularity, frequency, excluded, *, per_relation, per_group, dev_only=frozenset()):
+def build(pools, groups, popularity, frequency, excluded, *, per_relation, per_group, dev_only=frozenset(),
+          min_prompt_popularity=MIN_PROMPT_POPULARITY):
     def ranked(items):
         return sorted((i for i in items if i["title"] not in excluded),
                       key=lambda i: (-popularity.get(i["title"], 0), h(i["title"])))
@@ -376,7 +377,7 @@ def build(pools, groups, popularity, frequency, excluded, *, per_relation, per_g
     # Continuation prompts take the most mentioned subjects first, round-robin over
     # kinds; up to half of each group mentions Việt Nam (outside parentheses).
     for group in PROMPT_GROUPS:
-        ordered = [g for g in ranked(groups[group]) if popularity.get(g["title"], 0) >= MIN_PROMPT_POPULARITY
+        ordered = [g for g in ranked(groups[group]) if popularity.get(g["title"], 0) >= min_prompt_popularity
                    and not (group != "city" and ADMINISTRATIVE.search(without_parentheses(g["sentence"])))]
         about_vietnam = [bool(VIETNAM.search(without_parentheses(g["sentence"]))) for g in ordered]
         local = diverse([g for g, flag in zip(ordered, about_vietnam) if flag], per_group // 2)
@@ -486,6 +487,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--per-relation", type=int, default=50)
     parser.add_argument("--per-group", type=int, default=10)
+    parser.add_argument("--min-prompt-popularity", type=int, default=MIN_PROMPT_POPULARITY,
+                        help="fewest articles that must mention a prompt subject (default %(default)s)")
     parser.add_argument("--all-test", action="store_true",
                         help="put every item and prompt in test: a further test set, with dev kept from an earlier set")
     args = parser.parse_args()
@@ -497,7 +500,7 @@ def main():
     pools, groups, popularity, frequency = read_database(args.database)
     items, prompts, nationality_pool = build(pools, groups, popularity, frequency, excluded,
                                              per_relation=args.per_relation, per_group=args.per_group,
-                                             dev_only=set(dev_only))
+                                             dev_only=set(dev_only), min_prompt_popularity=args.min_prompt_popularity)
     if args.all_test:
         if dev_only:
             raise SystemExit("--all-test has no dev split: list subjects seen while building under \"subjects\"")
@@ -515,6 +518,8 @@ def main():
                "vietnam_related_prompts": Counter(p["group"] for p in prompts if p["vietnam_related"]),
                "excluded": len(excluded), "exclusions_matching_no_candidate": sorted(set(excluded) - known),
                **({"all_test": True} if args.all_test else {}),
+               **({"min_prompt_popularity": args.min_prompt_popularity}
+                  if args.min_prompt_popularity != MIN_PROMPT_POPULARITY else {}),
                "inputs_sha256": {shown(path): sha256(path) for path in
                                  (args.database, args.train, Path(__file__), *([args.exclude] if args.exclude else []))},
                "outputs_sha256": {name: sha256(args.out / name) for name in ("cloze.jsonl", "prompts.jsonl")}}

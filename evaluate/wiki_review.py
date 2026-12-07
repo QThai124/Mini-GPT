@@ -35,8 +35,16 @@ def digest(*parts):
 
 
 def decoding_profiles(report):
-    """A generate report's decoding settings without the context length, which belongs to each model."""
-    return {name: {k: v for k, v in fields.items() if k != "context_length"}
+    """A generate report's decoding settings without the context length, which belongs to each model.
+
+    A setting added to GenerationConfig after the report was written takes its
+    default, which keeps the earlier behaviour.
+    """
+    from dataclasses import fields as config_fields
+    from evaluate.generation import GenerationConfig
+
+    defaults = {field.name: field.default for field in config_fields(GenerationConfig)}
+    return {name: {k: v for k, v in {**defaults, **fields}.items() if k != "context_length"}
             for name, fields in report["profiles"].items()}
 
 

@@ -12,6 +12,8 @@ import unicodedata
 
 import torch
 
+from evaluate.generation import NOT_SUPERLATIVE, number_words
+
 
 def _logits(model, ids, device):
     out = model(torch.tensor([ids], dtype=torch.long, device=device))
@@ -152,19 +154,107 @@ def repeated_ngram_ratio(text, n=4):
     return repeated / len(grams)
 
 
+# Symbols that encyclopedic prose rarely uses; markup or code fragments show up here.
+JUNK_SYMBOLS = re.compile(r"[<>#=%{}\[\]|@^~\\]")
+
+
+def kind_hit(continuation, kind):
+    """Whether the first sentence names the subject's kind, read from its source sentence.
+
+    None when the prompt has no kind or only "khác" (other).
+    """
+    if not kind or kind == "khác":
+        return None
+    sentence = unicodedata.normalize("NFC", first_sentence(continuation)).lower()
+    return unicodedata.normalize("NFC", kind).lower() in sentence
+
+
 def continuation_checks(prompt, continuation, group, kind=None):
     # Prompts end in "là", so the stub pattern spans prompt and continuation.
     return {"off_template": off_template(prompt + continuation, group, kind),
             "repeated_4gram_ratio": repeated_ngram_ratio(prompt + continuation),
-            "replacement_characters": continuation.count("�")}
+            "replacement_characters": continuation.count("�"),
+            "kind_hit": kind_hit(continuation, kind),
+            "junk_symbols": len(JUNK_SYMBOLS.findall(continuation))}
+
+
+# Details a reader can check against the passage. "<word> nhất" is a superlative ("lớn nhất", "nổi tiếng nhất"),
+# except where "nhất" belongs to another word ("thống nhất", "nhất định", ", nhất là").
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+_SUPERLATIVE = re.compile(r"(?<!\w)(\w+) nhất(?!\w)(?! (?:định|quán|trí|thời|loạt|thiết)(?!\w))")
+# A number left out where the sentence needs one: "diện tích khoảng .", "khoảng  và".
+_NUMBER_GAP = re.compile(r"\S {2,}\S|(?<!\w)(?:khoảng|đạt|cộng) ?[.,;:)]")
+_FIRST = re.compile(r"(?<!\w)đầu tiên(?!\w)")
+ONE_OF = "một trong những"
+
+
+def _digits(text):
+    return [re.sub(r"\D", "", number) for number in _NUMBER.findall(text)]
+
+
+def _contains(text, phrase):
+    return re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text) is not None
+
+
+def passage_details(continuation, passage, prompt=""):
+    """Numbers, superlatives and "một trong những" in ``continuation`` that ``passage`` does not have.
+
+    Numbers are compared by their digits ("1.000" is "1000") and may also come
+    from the prompt. ``unsupported_detail`` is whether any of the three is
+    missing from the passage; without a passage there is nothing to check
+    against and it is False. A number the passage has, but never after the
+    word it follows here ("thế kỷ 1756" from "năm 1756"), is also listed as
+    misplaced; that list is reported, not counted in ``unsupported_detail``.
+    """
+    if not passage:
+        return {"details": None, "unsupported_detail": False}
+    text = unicodedata.normalize("NFC", continuation).lower()
+    source = unicodedata.normalize("NFC", passage).lower()
+    known = set(_digits(source)) | set(_digits(unicodedata.normalize("NFC", prompt)))
+    numbers = _digits(text)
+    pairs = {(word, re.sub(r"\D", "", number)) for word, number in number_words(source)}
+    placed = [(word, re.sub(r"\D", "", number)) for word, number in number_words(text)]
+    superlatives = [f"{m.group(1)} nhất" for m in _SUPERLATIVE.finditer(text) if m.group(1) not in NOT_SUPERLATIVE]
+    superlatives += ["đầu tiên"] * len(_FIRST.findall(text))
+    details = {"numbers": numbers, "unsupported_numbers": [n for n in numbers if n not in known],
+               "superlatives": superlatives,
+               "unsupported_superlatives": [w for w in superlatives if not _contains(source, w)],
+               "one_of": ONE_OF in text,
+               "unsupported_one_of": ONE_OF in text and ONE_OF not in source and "một trong các" not in source,
+               "misplaced_numbers": [n for word, n in placed
+                                     if n in {m for _, m in pairs} and (word, n) not in pairs],
+               "number_gaps": len(_NUMBER_GAP.findall(continuation))}
+    unsupported = bool(details["unsupported_numbers"] or details["unsupported_superlatives"]
+                       or details["unsupported_one_of"])
+    return {"details": details, "unsupported_detail": unsupported}
 
 
 def summarize_continuations(rows):
     n = len(rows)
+    hits = [r["kind_hit"] for r in rows if r.get("kind_hit") is not None]
     return {"outputs": n,
             "off_template_rate": sum(bool(r["off_template"]) for r in rows) / n,
             "mean_repeated_4gram_ratio": sum(r["repeated_4gram_ratio"] for r in rows) / n,
-            "outputs_with_replacement_characters": sum(r["replacement_characters"] > 0 for r in rows)}
+            "outputs_with_replacement_characters": sum(r["replacement_characters"] > 0 for r in rows),
+            "outputs_with_kind": len(hits), "kind_hit_rate": sum(hits) / len(hits) if hits else None,
+            "outputs_with_junk_symbols": sum(r.get("junk_symbols", 0) > 0 for r in rows),
+            **(detail_summary(rows) if all("unsupported_detail" in r for r in rows) else {})}
+
+
+def detail_summary(rows):
+    """Counts of ``passage_details`` over outputs that had a passage."""
+    checked = [r["details"] for r in rows if r["details"] is not None]
+    return {"outputs_with_passage": len(checked),
+            "outputs_with_unsupported_detail": sum(r["unsupported_detail"] for r in rows),
+            "outputs_with_unsupported_number": sum(bool(d["unsupported_numbers"]) for d in checked),
+            "outputs_with_unsupported_superlative": sum(bool(d["unsupported_superlatives"]) for d in checked),
+            "outputs_with_unsupported_one_of": sum(d["unsupported_one_of"] for d in checked),
+            "outputs_with_misplaced_number": sum(bool(d.get("misplaced_numbers")) for d in checked),
+            "outputs_with_number_gap": sum(d.get("number_gaps", 0) > 0 for d in checked),
+            "numbers": sum(len(d["numbers"]) for d in checked),
+            "unsupported_numbers": sum(len(d["unsupported_numbers"]) for d in checked),
+            "superlatives": sum(len(d["superlatives"]) for d in checked),
+            "unsupported_superlatives": sum(len(d["unsupported_superlatives"]) for d in checked)}
 
 
 def mean_by(values, groups):
@@ -189,14 +279,19 @@ def compare_reports(first, second, *, scoring="raw", resamples=10000, seed=0):
 
     Cloze: accuracy by item and by block (items of a block share candidates);
     greedy top-1 for the raw scoring. Generate: off-template rate by prompt, each
-    prompt the mean over its decoding profiles (lower is better). A difference is
-    called clear only when every interval of the metric lies on one side of zero.
+    prompt the mean over its decoding profiles (lower is better); when both
+    reports have them, also the repeated 4-gram ratio and the kind hit (prompts
+    with a known kind only), each with its own verdict. A difference is called
+    clear only when every interval of the metric lies on one side of zero.
     """
     from evaluate.wiki_review import decoding_profiles, paired_bootstrap
 
     for key in ("task", "data_sha256", "split"):
         if first[key] != second[key]:
             raise ValueError(f"Reports differ in {key}")
+    subset = lambda report: report.get("subset") and (report["subset"]["sha256"], report["subset"]["key"])
+    if subset(first) != subset(second):
+        raise ValueError("Reports cover different prompt subsets")
     if first.get("limit") is not None or second.get("limit") is not None:
         raise ValueError("Compare full runs only")
 
@@ -226,6 +321,22 @@ def compare_reports(first, second, *, scoring="raw", resamples=10000, seed=0):
         prompt_of = {key: key[0] for key in a}
         out["off_template_by_prompt"] = paired_bootstrap(mean_by(a, prompt_of), mean_by(b, prompt_of), resamples, seed)
         out["verdict"] = verdict([out["off_template_by_prompt"]])
+        rows = first["outputs"] + second["outputs"]
+
+        def means(report, value, keep=lambda o: True):
+            values = {(o["id"], o["profile"]): value(o) for o in report["outputs"] if keep(o)}
+            return mean_by(values, {key: key[0] for key in values})
+
+        if all("repeated_4gram_ratio" in o for o in rows):
+            repeated = lambda o: o["repeated_4gram_ratio"]
+            out["repeated_4gram_by_prompt"] = paired_bootstrap(means(first, repeated), means(second, repeated),
+                                                               resamples, seed)
+            out["repeated_4gram_verdict"] = verdict([out["repeated_4gram_by_prompt"]])
+        if all("kind_hit" in o for o in rows) and any(o["kind_hit"] is not None for o in rows):
+            known, hit = (lambda o: o["kind_hit"] is not None), (lambda o: float(o["kind_hit"]))
+            out["kind_hit_by_prompt"] = paired_bootstrap(means(first, hit, known), means(second, hit, known),
+                                                         resamples, seed)
+            out["kind_hit_verdict"] = verdict([out["kind_hit_by_prompt"]])
     return out
 
 
@@ -234,6 +345,9 @@ def compare_profiles(report, first, second, *, resamples=10000, seed=0):
 
     Each prompt counts once: its off-template rate is the mean over the group's
     profiles (for example three seeds of one setting). Paired bootstrap by prompt.
+    The repeated 4-gram ratio is compared the same way, and, when the report has
+    them, the kind hit (prompts with a known kind only) and outputs with junk symbols.
+    ``verdict`` stays the off-template verdict.
     """
     from evaluate.wiki_review import paired_bootstrap
 
@@ -244,18 +358,47 @@ def compare_profiles(report, first, second, *, resamples=10000, seed=0):
     if missing or not first or not second or set(first) & set(second):
         raise ValueError(f"Profiles must be two disjoint, non-empty groups of the report's profiles: {missing}")
 
-    def rates(names):
-        values = {(o["id"], o["profile"]): float(bool(o["off_template"]))
-                  for o in report["outputs"] if o["profile"] in names}
+    def by_prompt(names, value, keep=lambda o: True):
+        values = {(o["id"], o["profile"]): value(o) for o in report["outputs"] if o["profile"] in names and keep(o)}
         return mean_by(values, {key: key[0] for key in values})
 
-    a, b = rates(first), rates(second)
-    per_profile = {}
-    for name in first + second:
-        rows = [o for o in report["outputs"] if o["profile"] == name]
-        per_profile[name] = sum(bool(o["off_template"]) for o in rows) / len(rows)
+    def by_profile(value, keep=lambda o: True):
+        result = {}
+        for name in first + second:
+            rows = [value(o) for o in report["outputs"] if o["profile"] == name and keep(o)]
+            result[name] = sum(rows) / len(rows) if rows else None
+        return result
+
+    def contrast(value, keep=lambda o: True):
+        return paired_bootstrap(by_prompt(first, value, keep), by_prompt(second, value, keep), resamples, seed)
+
+    off = lambda o: float(bool(o["off_template"]))
     out = {"bundle": report["bundle"], "split": report["split"], "data_sha256": report["data_sha256"],
-           "first": first, "second": second, "off_template_rate_by_profile": per_profile,
-           "off_template_by_prompt": paired_bootstrap(a, b, resamples, seed)}
+           "subset": report.get("subset"), "first": first, "second": second,
+           "off_template_rate_by_profile": by_profile(off), "off_template_by_prompt": contrast(off)}
     out["verdict"] = verdict([out["off_template_by_prompt"]])
+    rows = [o for o in report["outputs"] if o["profile"] in first + second]
+    if all("repeated_4gram_ratio" in o for o in rows):
+        repeated = lambda o: o["repeated_4gram_ratio"]
+        out["mean_repeated_4gram_ratio_by_profile"] = by_profile(repeated)
+        out["repeated_4gram_by_prompt"] = contrast(repeated)
+        out["repeated_4gram_verdict"] = verdict([out["repeated_4gram_by_prompt"]])
+    if all("kind_hit" in o for o in rows):
+        known = lambda o: o["kind_hit"] is not None
+        hit = lambda o: float(o["kind_hit"])
+        out["kind_hit_rate_by_profile"] = by_profile(hit, known)
+        if any(known(o) for o in rows):
+            out["kind_hit_by_prompt"] = contrast(hit, known)
+            out["kind_hit_verdict"] = verdict([out["kind_hit_by_prompt"]])
+    if all("junk_symbols" in o for o in rows):
+        out["outputs_with_junk_symbols_by_profile"] = {
+            name: sum(o["junk_symbols"] > 0 for o in rows if o["profile"] == name) for name in first + second}
+    if all("replacement_characters" in o for o in rows):
+        out["outputs_with_replacement_characters_by_profile"] = {
+            name: sum(o["replacement_characters"] > 0 for o in rows if o["profile"] == name) for name in first + second}
+    if all("unsupported_detail" in o for o in rows):
+        detail = lambda o: float(o["unsupported_detail"])
+        out["unsupported_detail_rate_by_profile"] = by_profile(detail)
+        out["unsupported_detail_by_prompt"] = contrast(detail)
+        out["unsupported_detail_verdict"] = verdict([out["unsupported_detail_by_prompt"]])
     return out

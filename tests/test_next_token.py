@@ -39,6 +39,10 @@ CONFIGS = {
     "ngram-only": GenerationConfig(context_length=32, no_repeat_ngram_size=2),
     "utf8-one-token": GenerationConfig(context_length=32, valid_utf8=True, max_new_tokens=1),
     "heal-only": GenerationConfig(context_length=32, heal_trailing_space=True),
+    # Subject contrast changes the first tokens of "<subject> là" prompts only.
+    "contrast": replace(GUI, subject_contrast=1.0),
+    "contrast-cache": replace(GUI, subject_contrast=1.0, use_kv_cache=True),
+    "contrast-only": GenerationConfig(context_length=32, subject_contrast=1.0),
 }
 PROMPTS = ["Hà Nội là", "Hà Nội là ", "Sông Hồng là con sông con sông con sông", "Ngày xửa ngày xưa,", ""]
 
@@ -130,7 +134,7 @@ class NextTokenTests(unittest.TestCase):
     def test_each_processing_step_changes_the_distribution(self):
         # Guards against a fixture where the steps above never matter.
         raw = self.probabilities("Sông Hồng là con sông con sông con sông", CONFIGS["raw"])["processed"]
-        for name in ("penalty-only", "ngram-only", "utf8-one-token"):
+        for name in ("penalty-only", "ngram-only", "utf8-one-token", "contrast-only"):
             with self.subTest(config=name):
                 changed = self.probabilities("Sông Hồng là con sông con sông con sông", CONFIGS[name])["processed"]
                 self.assertFalse(torch.equal(raw, changed))

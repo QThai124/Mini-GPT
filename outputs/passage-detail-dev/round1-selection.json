@@ -1,0 +1,179 @@
+{
+ "prompts": 240,
+ "table": {
+  "base": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 191,
+   "unsupported_number": 66,
+   "unsupported_superlative": 126,
+   "unsupported_one_of": 137,
+   "numbers": 131,
+   "superlatives": 163,
+   "kind_hit": 165,
+   "known": 232,
+   "off_template": 1,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 16.7625,
+   "number_bans": 0,
+   "stops": {
+    "sentence_end": 238,
+    "max_new_tokens": 2,
+    "eos": 0
+   }
+  },
+  "N": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 177,
+   "unsupported_number": 0,
+   "unsupported_superlative": 132,
+   "unsupported_one_of": 137,
+   "numbers": 80,
+   "superlatives": 170,
+   "kind_hit": 165,
+   "known": 232,
+   "off_template": 1,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 16.604166666666668,
+   "number_bans": 170,
+   "stops": {
+    "sentence_end": 238,
+    "max_new_tokens": 2,
+    "eos": 0
+   },
+   "guards": {
+    "kind_hit": true,
+    "off_template": true,
+    "junk": true,
+    "rep4": true
+   }
+  },
+  "C05": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 128,
+   "unsupported_number": 35,
+   "unsupported_superlative": 111,
+   "unsupported_one_of": 52,
+   "numbers": 47,
+   "superlatives": 137,
+   "kind_hit": 137,
+   "known": 232,
+   "off_template": 2,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 14.6625,
+   "number_bans": 0,
+   "stops": {
+    "sentence_end": 192,
+    "max_new_tokens": 1,
+    "eos": 47
+   },
+   "guards": {
+    "kind_hit": false,
+    "off_template": true,
+    "junk": true,
+    "rep4": true
+   }
+  },
+  "C10": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 119,
+   "unsupported_number": 25,
+   "unsupported_superlative": 102,
+   "unsupported_one_of": 22,
+   "numbers": 37,
+   "superlatives": 128,
+   "kind_hit": 112,
+   "known": 232,
+   "off_template": 1,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 14.1125,
+   "number_bans": 0,
+   "stops": {
+    "sentence_end": 198,
+    "max_new_tokens": 2,
+    "eos": 40
+   },
+   "guards": {
+    "kind_hit": false,
+    "off_template": true,
+    "junk": true,
+    "rep4": true
+   }
+  },
+  "NC05": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 120,
+   "unsupported_number": 0,
+   "unsupported_superlative": 111,
+   "unsupported_one_of": 52,
+   "numbers": 33,
+   "superlatives": 137,
+   "kind_hit": 136,
+   "known": 232,
+   "off_template": 2,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 14.383333333333333,
+   "number_bans": 71,
+   "stops": {
+    "sentence_end": 180,
+    "max_new_tokens": 1,
+    "eos": 59
+   },
+   "guards": {
+    "kind_hit": false,
+    "off_template": true,
+    "junk": true,
+    "rep4": true
+   }
+  },
+  "NC10": {
+   "outputs": 240,
+   "with_passage": 239,
+   "unsupported_detail": 109,
+   "unsupported_number": 0,
+   "unsupported_superlative": 102,
+   "unsupported_one_of": 22,
+   "numbers": 28,
+   "superlatives": 128,
+   "kind_hit": 112,
+   "known": 232,
+   "off_template": 1,
+   "junk": 0,
+   "fffd": 0,
+   "rep4": 0.0,
+   "mean_words": 13.8875,
+   "number_bans": 52,
+   "stops": {
+    "sentence_end": 188,
+    "max_new_tokens": 2,
+    "eos": 50
+   },
+   "guards": {
+    "kind_hit": false,
+    "off_template": true,
+    "junk": true,
+    "rep4": true
+   }
+  }
+ },
+ "qualified": {
+  "N": 0.7375
+ },
+ "winner": "N",
+ "gain_points": 0.05833333333333324,
+ "opens_test": true
+}

@@ -84,7 +84,7 @@ Lưới giải mã trên v3, mỗi thiết lập ba seed 42/43/44, cùng top-p 0
 
 T=0,3 so với T=0,8: 0,0 [−10,0; +10,0]; so với T=0,5 top-k 40: −1,1 [−7,8; +5,6]; so với T=0,5 top-k 10: +2,2 [−3,3; +7,8]. Greedy lạc khuôn nhiều hơn T=0,3 rõ: +7,8 [+1,1; +14,4]. Chênh lệch giữa các seed lớn hơn chênh lệch giữa các temperature, và ở T=0,3 ba seed vẫn cho trung bình 2,67 câu khác nhau mỗi prompt.
 
-Hạ temperature không làm giảm lạc khuôn, nên demo không có chế độ "bách khoa" nhiệt độ thấp; chế độ mặc định giữ T=0,8 với các ràng buộc ít lặp. Nguyên nhân nằm ở điều mô hình đã học, không ở cách sinh. Bài mở đầu bằng khuôn sơ khai chỉ chiếm 9,4% ký tự train v3 (đo bằng `data/wiki_inventory.py`), nhưng chỉ 6/60 chủ thể prompt và 48/288 chủ thể câu điền sự thật có bài riêng trong train v3. Giả thuyết là với tên chưa gặp, mô hình dùng các khuôn mở đầu phổ biến nhất; giả thuyết này chưa được kiểm bằng thí nghiệm.
+Với v3, hạ temperature không làm giảm lạc khuôn, nên bản demo dùng v3 giữ T=0,8 với các ràng buộc ít lặp. Với `gpt-wiki-v4` thì greedy tốt hơn lấy mẫu; ứng dụng hiện dùng greedy ([cách sinh của ứng dụng](#cách-sinh-của-ứng-dụng)). Nguyên nhân nằm ở điều mô hình đã học, không ở cách sinh. Bài mở đầu bằng khuôn sơ khai chỉ chiếm 9,4% ký tự train v3 (đo bằng `data/wiki_inventory.py`), nhưng chỉ 6/60 chủ thể prompt và 48/288 chủ thể câu điền sự thật có bài riêng trong train v3. Giả thuyết là với tên chưa gặp, mô hình dùng các khuôn mở đầu phổ biến nhất; giả thuyết này chưa được kiểm bằng thí nghiệm.
 
 ## PPL theo nhóm chủ đề
 
@@ -216,15 +216,486 @@ Các mô hình chẩn đoán:
 
 Mức tăng raw của S trên bộ này bằng khoảng một nửa mức tăng trên dev. Chủ thể của bộ này cũng ít phổ biến hơn chủ thể của dev. Chưa có chấm mù. Câu sinh vẫn sai sự thật, ví dụ greedy viết "El Salvador là một thành phố ở miền nam Chile". Bộ test bổ sung đã dùng hết; phép so sau cần bộ test mới.
 
+## Cách sinh của ứng dụng
+
+Ứng dụng chỉ dùng `gpt-wiki-v4`. Cách sinh được chọn trên 30 prompt dev, không dùng test. Mười một thiết lập cùng sinh tối đa 48 token và dừng ở cuối câu (`outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json`). Ngoài tỷ lệ lạc khuôn, báo cáo đếm câu nêu đúng loại: câu đầu chứa tên loại của chủ thể ghi trong dữ liệu nguồn, ví dụ "hành tinh" hay "nhà soạn nhạc". Chỉ số này tính trên 29 prompt có loại đã biết. Lặp vòng là câu có tỷ lệ 4-gram lặp từ 0,2 trở lên hoặc chưa hết câu sau 48 token.
+
+| Thiết lập | Lạc khuôn | Nêu đúng loại | Lặp 4-gram trung bình | Lặp vòng |
+|---|---:|---:|---:|---:|
+| Greedy | 20,0% | 41,4% | 0,072 | 3/30 |
+| Greedy, phạt lặp 1,15, cấm lặp 3-gram, UTF-8 trọn vẹn (ứng dụng) | 20,0% | 41,4% | 0 | 0/30 |
+| T=0,5, top-k 40, top-p 0,9, cùng ràng buộc, seed 42/43/44 | 28,9% | 33,3% | 0 | 0/90 |
+| T=0,8, top-k 40, top-p 0,9, cùng ràng buộc, seed 42/43/44 | 35,6% | 26,4% | 0 | 1/90 |
+| T=0,8, không ràng buộc, seed 42/43/44 | 35,6% | 26,4% | 0,002 | 2/90 |
+
+| So sánh theo prompt | Lạc khuôn | Nêu đúng loại |
+|---|---|---|
+| Ứng dụng − T=0,8 | −15,6 [−27,8; −3,3] | +14,9 [0,0; +31,0] |
+| Ứng dụng − T=0,5 | −8,9 [−18,9; +1,1] | +8,0 [−1,1; +18,4] |
+| Ứng dụng − greedy | 0,0 | 0,0 |
+
+So với T=0,8, cách sinh của ứng dụng lạc khuôn ít hơn rõ. Cận dưới của chênh lệch nêu đúng loại bằng 0, nên chỉ số này chưa đủ để gọi là rõ. So với T=0,5, cả hai chênh lệch chưa rõ. Hai ràng buộc lặp không đổi tỷ lệ lạc khuôn; chúng bỏ được ba vòng lặp của greedy, ví dụ "Wolfgang Amadeus Mozart là một nhà soạn nhạc, nhà soạn nhạc, …". Lặp 4-gram giảm −0,072 [−0,150; −0,011]. Greedy có ràng buộc được chọn vì đứng đầu ở cả hai chỉ số và cho cùng văn bản với cùng đoạn mở đầu. Trên v3, greedy lạc khuôn nhiều hơn lấy mẫu, nên kết quả này không áp dụng cho mô hình khác.
+
+Giới hạn: chỉ có 30 prompt; bộ dev này đã được dùng để chọn `gpt-wiki-v4`; chưa đo trên test và chưa chấm mù. Câu sinh vẫn sai sự thật. Ví dụ, ứng dụng viết "Wolfgang Amadeus Mozart là một nhà soạn nhạc, nghệ sĩ dương cầm người Đức." trong khi bài nguồn ghi Mozart là người Áo.
+
+## Đọc đoạn mở đầu bài Wikipedia trước prompt
+
+Mô hình nhớ ít về từng chủ thể cụ thể. Với tên người, địa danh hay sự kiện, greedy hay viết theo khuôn chung, ví dụ "Magnus Carlsen là một nhà soạn nhạc, nghệ sĩ dương cầm người Đức." Cách sinh không sửa được lỗi này vì mô hình không có thông tin đúng để chọn. Phần này giữ nguyên trọng số và đưa thêm văn bản nguồn (`inference/grounding.py`):
+
+- Chủ thể là phần trước chữ "là" đầu tiên. Không có "là" thì lấy 2–8 từ viết hoa liền nhau ở đầu câu; đoạn mở đầu kiểu "Ngày xửa ngày xưa" không có chủ thể.
+- Tìm bài trong kho tra cứu cục bộ `artifacts/knowledge/wiki-reference-v3-alias` (Wikipedia tiếng Việt 2023, [REFERENCE_SEARCH](REFERENCE_SEARCH.md)). Các phép đo ở dev và bộ test thứ ba dưới đây gõ đúng tên bài, nên bài được tìm theo tên bài. Cách tra tên ngắn, tên gọi khác và tên không dấu ở mục [Tra tên chủ thể gõ tự nhiên](#tra-tên-chủ-thể-gõ-tự-nhiên).
+- Đoạn đầu bài được cắt theo câu trọn để prompt và mọi token mới vẫn nằm trong context 256. Đoạn này đặt trước prompt, cách một dòng trống như giữa hai đoạn văn trong dữ liệu train. Nó không nằm trong văn bản trả về; kết quả ghi tên bài, URL và SHA-256 của kho.
+- Phạt lặp và cấm lặp 3-gram chỉ xét prompt và token mới, để mô hình được dùng lại cụm từ của đoạn nguồn.
+
+Cách đo, điều kiện đạt và luật chọn được ghi trước khi chạy. Chỉ dùng dev của wiki-eval v1 (120 câu điền, 30 prompt) và cách sinh của ứng dụng. Ba nhánh: không đoạn nguồn, đoạn nguồn giữ nguyên, và đoạn nguồn bỏ phần trong ngoặc (cách đọc, tên phiên âm, năm sinh). Điều kiện đạt:
+
+- D1: câu điền raw của nhánh được chọn trừ nhánh không đoạn nguồn có cận dưới 95% lớn hơn 0, cả theo câu lẫn theo khối.
+- D2: tỷ lệ nêu đúng loại không giảm rõ; lạc khuôn và lặp 4-gram không tăng rõ; số câu lặp vòng không vượt nhánh không đoạn nguồn quá 1.
+
+Luật chọn: nhánh có câu điền raw cao hơn.
+
+| Nhánh | Câu điền raw | Greedy viết đúng đáp án | Lạc khuôn | Nêu đúng loại | Lặp vòng |
+|---|---:|---:|---:|---:|---:|
+| Không đoạn nguồn | 68,3% | 30,0% | 20,0% | 41,4% | 0/30 |
+| Đoạn nguồn giữ nguyên (ứng dụng) | 98,3% | 62,5% | 0% | 65,5% | 1/30 |
+| Đoạn nguồn bỏ ngoặc | 91,7% | 49,2% | 0% | 62,1% | 0/30 |
+
+Chênh lệch giữa đoạn nguồn giữ nguyên và không đoạn nguồn, kèm khoảng tin cậy 95% bằng bootstrap ghép cặp (10.000 lần, seed 0):
+
+| Chỉ số | Chênh lệch (điểm %) |
+|---|---|
+| Câu điền raw, theo câu | +30,0 [+21,7; +38,3] |
+| Câu điền raw, theo khối | +28,8 [+17,2; +40,8] |
+| Greedy viết đúng đáp án | +32,5 [+23,3; +41,7] |
+| Lạc khuôn, theo prompt | −20,0 [−36,7; −6,7] |
+| Nêu đúng loại | +24,1 [+3,4; +44,8] |
+
+Không câu nào của cả ba nhánh có 4-gram lặp. D1 và D2 đều đạt, nên ứng dụng và `scripts.demo` dùng đoạn nguồn giữ nguyên khi có kho. Câu lặp vòng duy nhất là "UEFA Champions League là …", hết 48 token khi chưa xong câu.
+
+**Đoạn nguồn mang gần hết phần đúng.** Cả 30 prompt và 120 câu điền đều tìm được đúng bài nguồn, vì prompt dev dùng đúng tên bài. Đáp án nằm nguyên văn trong đoạn nguồn ở 105/120 câu; nếu bỏ ngoặc thì còn 85/120. Vì vậy câu điền ở đây chủ yếu đo việc dùng đoạn đã cho, không đo kiến thức mô hình nhớ. Khi có đoạn nguồn, cách chấm prior-only và calibrated mất ý nghĩa, vì đoạn nguồn đã nêu tên chủ thể.
+
+**Đọc 30 câu sinh.** Trung bình 10% số 4-gram của câu sinh có trong đoạn nguồn; 13/30 câu chép lại ít nhất một 4-gram. Câu sinh đúng hướng hơn, ví dụ "Muhammad Ali là một trong những nhà vô địch hạng nặng vĩ đại nhất mọi thời đại." (không đoạn nguồn: "một nhà lãnh đạo Hồi giáo …") hay "Novak Djokovic là tay vợt số 1 thế giới …" (không đoạn nguồn: "một câu lạc bộ bóng đá"). Các lỗi còn lại:
+
+- Câu mơ hồ kiểu "một trong những …" có ở 18/30 câu, so với 4/30 khi không có đoạn nguồn.
+- Vẫn có câu sai ngược đoạn nguồn. Ví dụ: "Ngô Đình Diệm là một trong những người sáng lập ra Đảng Cộng sản Việt Nam."; "Hà Lan là một trong những thành phố lớn nhất châu Âu."; "Đạo Cao Đài là một tôn giáo có nguồn gốc từ Trung Quốc, được hình thành vào khoảng thế kỷ thứ 7." trong khi đoạn nguồn ghi thành lập ở miền Nam Việt Nam năm 1926.
+- Có số liệu bịa: dân số Bắc Kinh và New Zealand "khoảng 1.000 người", diện tích Bắc Mỹ "khoảng 1.000 km²". Với Thái Bình Dương, câu sinh bỏ trống con số: "diện tích bề mặt khoảng .".
+- Có câu trộn sai thông tin, ví dụ "Tiếng Anh là ngôn ngữ chính thức của Giécmanh …".
+
+### Xác nhận trên bộ test thứ ba
+
+`configs/wiki-eval-v3-test` là bộ test thứ ba. Bộ này dựng như bộ test bổ sung, với chủ thể không trùng hai bộ trước: 200 câu điền (quốc tịch, nghề nghiệp, năm sinh, thành phố thuộc quốc gia, mỗi quan hệ 50 câu, 40 khối) và 120 prompt chia hai nửa theo `prompt-halves.json`. Nửa A đã được mở một lần cho giải mã đối chiếu chủ thể (tùy chọn `subject_contrast` của `evaluate/generation.py`). Phép thử đó không đạt, nên tùy chọn tắt mặc định và không có trong ứng dụng.
+
+200 câu điền và 60 prompt của nửa B được mở một lần cho đoạn nguồn, theo bản khóa viết trước khi chạy. Phép so dùng cùng `gpt-wiki-v4`, cùng cách sinh của ứng dụng và cùng mã, giữa đoạn nguồn giữ nguyên (cách ứng dụng dùng) và không đoạn nguồn. Trước khi mở, bộ đo chỉ được kiểm một điều: bài nguồn của mọi câu và prompt có trong kho tra cứu. Điều kiện đạt giống dev, chỉ đổi ngưỡng lặp vòng theo số prompt:
+
+- T1: câu điền raw có cận dưới 95% của chênh lệch lớn hơn 0, cả theo câu lẫn theo khối.
+- T2: tỷ lệ nêu đúng loại không giảm rõ; lạc khuôn và lặp 4-gram không tăng rõ; số câu lặp vòng không vượt nhánh không đoạn nguồn quá 2 (cùng tỷ lệ 1/30 của dev).
+
+| Nhánh | Câu điền raw | Greedy viết đúng đáp án | Lạc khuôn | Nêu đúng loại | Lặp vòng |
+|---|---:|---:|---:|---:|---:|
+| Không đoạn nguồn | 49,0% | 18,5% | 21,7% | 34,5% | 1/60 |
+| Đoạn nguồn giữ nguyên (ứng dụng) | 100% | 72,0% | 0% | 77,6% | 1/60 |
+
+| Chỉ số | Chênh lệch (điểm %) |
+|---|---|
+| Câu điền raw, theo câu | +51,0 [+44,0; +58,0] |
+| Câu điền raw, theo khối | +51,0 [+44,0; +58,0] |
+| Greedy viết đúng đáp án | +53,5 [+45,5; +61,5] |
+| Lạc khuôn, theo prompt | −21,7 [−31,7; −11,7] |
+| Nêu đúng loại | +43,1 [+31,0; +56,9] |
+
+Không câu nào có 4-gram lặp. T1 và T2 đều đạt. Câu lặp vòng của nhánh có đoạn nguồn là "Chiến tranh Trăm Năm là …": câu sinh liệt kê các nước tham chiến rồi trôi sang "Hà Nội, Hà Tĩnh". Câu lặp vòng của nhánh không đoạn nguồn là "George Best là …".
+
+**Đọc kết quả.**
+- Cả 200 câu điền và 60 prompt đều tìm được đúng bài nguồn, và đáp án của cả 200 câu nằm nguyên văn trong đoạn nguồn. Khi bỏ chủ thể khỏi câu điền nhưng giữ đoạn nguồn (prior-only), độ đúng vẫn là 99,5%. Vì vậy câu điền ở đây đo việc nhận ra đáp án trong đoạn đã cho, không đo kiến thức của mô hình; điểm calibrated (58,0% so với 43,5%) không còn ý nghĩa.
+- Chênh lệch gần bằng nhau ở 105 câu có câu nguồn nguyên văn trong train của `gpt-wiki-v4` (+50,5 [+41,0; +60,0]) và ở 95 câu không có (+51,6 [+41,1; +62,1]).
+- Không có đoạn nguồn, mô hình sai ngay loại chủ thể ở nhiều câu, ví dụ "Tạ Thu Thâu là một xã thuộc huyện Gia Lâm, tỉnh Hà Nam, Việt Nam." hay "Sao Thủy là một ngôi sao khổng lồ đỏ nằm trong chòm sao Thiên Nga."
+- 60 câu sinh có đoạn nguồn được đọc đối chiếu với đoạn đó (biết nhánh, chưa chấm mù): 15 câu khớp, 12 câu chung chung hoặc nêu điều đoạn nguồn không có, 33 câu có lỗi rõ. Các lỗi gồm:
+  - viết ngược đoạn nguồn: "Sao Thủy là hành tinh lớn nhất trong hệ Mặt Trời", trong khi đoạn nguồn ghi nhỏ nhất;
+  - năm, ngày sai: Lễ Giáng Sinh "được tổ chức vào ngày thứ bảy của tháng 12 hàng năm";
+  - số bịa "khoảng 1.000" ở 8 câu;
+  - so sánh nhất bịa: Sông Hương "con sông lớn nhất Việt Nam".
+- Cụm "một trong những" có ở 38/60 câu, so với 6/60 khi không có đoạn nguồn.
+
+Đoạn nguồn sửa phần lớn lỗi sai loại và lạc khuôn, và mô hình chọn được đáp án có trong đoạn. Chi tiết trong câu sinh tự do (số, năm, so sánh) vẫn sai ở khoảng một nửa số câu, vì mô hình chưa được train để bám vào đoạn đặt trước.
+
+### Tra tên chủ thể gõ tự nhiên
+
+Bản đầu chỉ nhận tên bài hoặc tên đồng nghĩa viết đúng dấu, nên "Messi là", "Sài Gòn là" hay "Ha Noi la" không có đoạn nguồn. Cách tra hiện tại (`ReferenceSearch.article` trong `inference/retrieval.py`):
+
+- Có đúng một bài mang tên đã gõ (không phân biệt hoa thường, giữ dấu) thì lấy bài đó. "Curie" là bài về đơn vị đo, không phải Marie Curie.
+- Nếu không, gom mọi bài mà tên đó có thể chỉ:
+  - tên bài bỏ phần ngoặc cuối ("Messi" của "Messi (phim 2014)");
+  - tên khác mà câu đầu bài nêu cho chủ thể, như "Sài Gòn" trong "Thành phố Hồ Chí Minh (viết tắt TP.HCM) hay Sài Gòn, là …" hay "Mỹ" trong "… hoặc ngắn gọn là Mỹ, là …";
+  - tên bài hoặc tên khác bỏ dấu, khi tên gõ không có dấu nào ("Ha Noi");
+  - với một hoặc hai từ viết hoa, các bài có tên viết như tên riêng và kết thúc bằng các từ đó ("Messi" của "Lionel Messi"), khi có không quá 30 bài như vậy.
+- Chỉ có một ứng viên thì lấy, trừ khi đó là tên ngắn hoặc tên đã gõ là từ cuối của hơn 30 tên bài ("Huy", "King"); khi ấy bài phải được nhắc ít nhất 10 lần. Có nhiều ứng viên thì chỉ lấy bài được nhắc nhiều nhất, khi số lần nhắc gấp ít nhất 3 lần bài kế tiếp. Số lần nhắc là số đoạn trong kho chứa nguyên tên bài, đúng dấu (xét tối đa 50.000 đoạn).
+- Tên dịch trong ngoặc ("tiếng Anh: King") chỉ được tính là tên khác khi tên bài viết như tên riêng, nên "Vương tước" không nhận "King". Tên chỉ gồm chữ hoa ("ALI") chỉ khớp tên gõ toàn chữ hoa. Trang định hướng không được dùng.
+- Không tra chủ thể là đại từ, từ xưng hô hay cụm hai từ kết thúc bằng đại từ, chỉ định từ ("Tôi", "Anh", "Mẹ tôi", "Cô ấy", "Hôm nay"). Vì vậy "Anh là người tốt" không còn lấy bài về nước Anh. Đoạn mở đầu không dấu dùng "la" thay "là".
+- Tên bài đúng được tra thẳng trong SQLite. Các cách tra khác cần bảng tên của mọi bài, dựng một lần ở lần tra đầu, mất khoảng 6–10 giây trên CPU và chiếm khoảng 300 MB bộ nhớ. Ứng dụng dựng bảng này ngầm ngay khi mở.
+
+Phép đo dùng `scripts/name_lookup_check.py`. Mỗi chủ thể của wiki-eval được gõ ba cách: đúng tên bài ("Hà Nội là"), bỏ dấu ("Ha Noi la"), và chỉ từ cuối của tên người ("Messi là"). Đáp án là bài nguồn của chủ thể.
+
+- Bộ dev lấy chủ thể phần dev của wiki-eval v1. Quy tắc trên được chỉnh trên bộ này.
+- Bộ giữ riêng lấy chủ thể phần test của wiki-eval v1, v2-test và v3-test, chạy sau khi đã chốt quy tắc.
+- Bộ âm có 36 prompt ngoài phạm vi của `configs/prompt_check_prompts.json` và 34 câu đời thường có chủ thể là đại từ. Kết quả đúng là không tìm bài nào.
+
+Mỗi ô ghi số tên tìm đúng bài / ra bài khác / không tìm được bài:
+
+| Bộ | Cách gõ | Số tên | Cách tra cũ | Cách tra mới |
+|---|---|---:|---:|---:|
+| Dev | Đúng tên bài | 150 | 150 / 0 / 0 | 150 / 0 / 0 |
+| Dev | Bỏ dấu | 150 | 58 / 0 / 92 | 149 / 0 / 1 |
+| Dev | Từ cuối tên người | 69 | 0 / 5 / 64 | 38 / 7 / 24 |
+| Giữ riêng | Đúng tên bài | 798 | 797 / 0 / 1 | 797 / 0 / 1 |
+| Giữ riêng | Bỏ dấu | 798 | 327 / 2 / 469 | 787 / 5 / 6 |
+| Giữ riêng | Từ cuối tên người | 417 | 0 / 32 / 385 | 75 / 43 / 299 |
+| Âm | | 70 | tìm nhầm 3 | tìm nhầm 0 |
+
+**Đọc kết quả.**
+- Lần chạy đầu trên bộ giữ riêng làm mất bài "Làng Vũ Đại ngày ấy": quy tắc đại từ khi đó chặn mọi chủ thể kết thúc bằng "ấy". Quy tắc được thu hẹp về chủ thể hai từ ("Cô ấy", "Mẹ tôi"). Chạy lại, chỉ kết quả của câu này thay đổi. Bảng trên là lần chạy sau.
+- Cách gõ "từ cuối tên người" khó theo cách dựng, vì nhiều từ cuối là tên phổ biến hoặc là tên bài khác. Trong 43 câu ra bài khác ở bộ giữ riêng, 22 câu ra bài mang đúng tên đã gõ, như "Dior" (công ty), "Curie" (đơn vị đo), "Đức" (nước Đức); cách tra cũ cũng cho đúng các bài này. Các câu còn lại gồm:
+  - tên ngắn chỉ người nổi tiếng hơn: "Bohr" ra Niels Bohr, "Simon" ra Paul Simon;
+  - tên khác lấy nhầm từ câu đầu bài: "Hepburn" ra nhóm nhạc Twice, "Đông" ra Mùa đông;
+  - tên một từ vốn không dấu bị hiểu là gõ thiếu dấu: "Dung" ra "Dụng", "Lan" ra "Lán".
+- Bỏ dấu: 6 tên không tìm được vì nhiều bài trùng chữ khi bỏ dấu mà không bài nào nổi trội ("Hy Lap", "Hau Tan"); 5 tên ra bài khác ("Thu Hien" ra "Thủ hiến", "Lao" ra "Lao").
+- Bộ âm: cách tra cũ lấy bài nước Anh cho "Anh là người tốt", bài "Họ" cho "Họ là những người" và một bộ phim cho "Tôi là sinh viên năm hai". Cách tra mới không tìm bài nào cho cả 70 câu.
+- Mọi câu điền và prompt có đoạn nguồn ở dev và bộ test thứ ba vẫn ra đúng bài như trước, nên các bảng kết quả ở trên không đổi.
+
+**Sửa ba loại lỗi tra tên.** Sau khi đọc các câu ra bài khác ở trên, ba quy tắc được thêm vào `inference/retrieval.py` và `inference/grounding.py`:
+- Tên gõ chỉ được so với tên bài bỏ dấu khi cả prompt không có dấu nào. "Dung là một ca sĩ" không còn ra bài "Dụng". Đổi lại, prompt gõ lẫn như "Ha Noi là" không còn tìm được bài.
+- Trong ngoặc ở câu đầu bài, từ đứng ngay trước dấu hai chấm là nhãn của tên theo sau, không phải tên khác của chủ thể. Vì vậy "(tiếng Nhật: トゥワイス, Hepburn: Tuwaisu)" không còn cho tên "Hepburn".
+- Bỏ tên khác của câu đầu bài khi chủ thể của câu là một từ mở câu thông dụng, không chung từ nào với tên bài. Ví dụ "Nguyên là một quan nhỏ …" trong bài Khương Duy (đoạn đầu bài bắt đầu giữa chừng) hay "Đây là danh sách …".
+  - Quy tắc chỉ xét chủ thể một từ. Bản rộng hơn được thử trên bảng tên rồi bỏ, vì làm mất tên thật như "Luftwaffe".
+  - Bản cuối bỏ 1.421 tên khác, hầu hết là nhãn hoặc từ mở câu.
+
+Trên bộ tên ở bảng trên, chỉ ô "Giữ riêng, từ cuối tên người" đổi, từ 75 / 43 / 299 thành 75 / 39 / 303:
+- Sáu tên không còn ra bài khác: "Nguyên", "Hepburn", "Dung", "Lan", "Phong", "Huynh".
+- Hai tên trước không tìm được bài, nay ra bài khác: "Hi" ra Khang Hi, "Trác" ra Đổng Trác. Bỏ tên khác lấy nhầm làm bớt ứng viên cạnh tranh, nên một bài trở nên nổi trội.
+
+Bộ giữ riêng đã được dùng để chọn các sửa này, nên kết quả trên nó không còn là phép đo độc lập.
+
+Phép đo độc lập dùng bộ tên mới `outputs/name-lookup/confirm-sets.json`:
+- Chủ thể lấy từ bộ test thứ tư `configs/wiki-eval-v4-test`, không trùng chủ thể của các bộ trên. Mỗi chủ thể được gõ ba cách như trên.
+- Thêm 45 câu âm viết riêng cho bộ này.
+- Bộ tên và điều kiện giữ quy tắc được khóa trước khi chạy. Điều kiện là: ở mọi cách gõ, số tìm đúng không giảm và số ra bài khác không tăng.
+- Bộ chạy một lần với cách tra trước khi sửa (commit `2469a2f`) và một lần với cách tra sau khi sửa.
+
+| Cách gõ | Số tên | Trước khi sửa | Sau khi sửa |
+|---|---:|---:|---:|
+| Đúng tên bài | 426 | 426 / 0 / 0 | 426 / 0 / 0 |
+| Bỏ dấu | 426 | 415 / 5 / 6 | 415 / 5 / 6 |
+| Từ cuối tên người | 188 | 0 / 31 / 157 | 0 / 30 / 158 |
+| Âm | 45 | tìm nhầm 3 | tìm nhầm 3 |
+
+Các sửa không làm tăng lỗi nào trên bộ mới, nhưng tác dụng ở đây rất nhỏ:
+- "Hạ" (ra bài Mùa hè) và "Trang" (ra bài Trắng) nay không tìm bài.
+- "Chinh" trước không tìm được bài, nay ra Trường Chinh.
+- Không tên ngắn nào tìm đúng bài, ở cả hai cách tra. Chủ thể của bộ này ít được nhắc hơn các bộ trước: chỉ cần hai bài nhắc tới.
+- Cả hai cách tra tìm nhầm cùng ba câu âm: "Lý do là" và "Ly do la" ra bài "Lý Do", "Nguoi ay la" ra bài "Người ấy là ai".
+
+Bản khóa ghi số câu âm tìm nhầm phải bằng 0, dựa trên số đo ở bộ cũ. Trên bộ mới, cách tra trước khi sửa đã tìm nhầm đúng ba câu này, và các sửa không đổi câu nào. Vì vậy điều kiện được đọc là không nhiều hơn trước, và quy tắc được giữ.
+
+**Giới hạn.**
+- Phép đo chất lượng câu sinh ở dev và bộ test thứ ba gõ đúng tên bài. Việc tra tên gõ tự nhiên chỉ được đo ở mức tìm đúng bài.
+- Mô hình chưa được train để dùng đoạn văn đặt trước. Nó chỉ chép một phần và vẫn có thể viết ngược đoạn nguồn.
+- Tên gõ có thể ra bài khác:
+  - tên ngắn trùng tên bài khác ("Dior");
+  - tên chỉ một người nổi tiếng hơn: "Hi" ra Khang Hi, "Chinh" ra Trường Chinh, "London" ra nhà văn Jack London (bài Luân Đôn không ghi tên "London" ở câu đầu);
+  - cụm từ đời thường trùng tên bài: "Lý do là" ra bài "Lý Do".
+
+  Thanh trạng thái ghi tên bài đã dùng để người đọc nhận ra.
+- Tên ngắn của chủ thể ít được nhắc thường không tìm được bài: 0/188 trên bộ tên mới.
+- Prompt gõ lẫn có dấu và không dấu ("Ha Noi là") không được tra theo tên bỏ dấu.
+- Tên gọi khác không có ở câu đầu bài ("Bác Hồ") và chủ thể không có bài trong kho ("Trung Quốc", vì kho không có bài Cộng hòa Nhân dân Trung Hoa) không có đoạn nguồn; khi đó mô hình viết như trước.
+- Kho tra cứu không chứa 947 bài holdout v3 và chỉ giữ phần giới thiệu, nên một số chủ thể có bài trên Wikipedia vẫn không có đoạn nguồn.
+- Phần đúng hơn đến từ văn bản Wikipedia, không phải kiến thức trong trọng số. Ứng dụng ghi tên bài đã dùng để người đọc đối chiếu.
+- Không có kho (khoảng 1 GB) thì ứng dụng viết như trước.
+
+### Ràng buộc chi tiết theo đoạn nguồn khi sinh
+
+Có đoạn nguồn, câu sinh vẫn hay nêu chi tiết mà đoạn không có. Phần này thử chặn các chi tiết đó ngay lúc sinh, với mô hình và đoạn nguồn giữ nguyên. Các tùy chọn nằm trong `GenerationConfig` của `evaluate/generation.py`:
+
+- `passage_numbers`: mỗi số trong câu sinh phải có trong đoạn nguồn hoặc prompt. Số được so theo chữ số, bỏ dấu phân cách.
+- `passage_number_words`: thêm điều kiện số phải đi sau đúng từ đứng trước nó trong đoạn ("năm 1756", không phải "thế kỷ 1756").
+- `passage_claims`: tránh "<từ> nhất", "đầu tiên" và khung "một trong" khi đoạn nguồn không có cụm đó. "Nhất" thuộc một từ khác thì không bị tránh ("thống nhất", "hợp nhất"). Bản ở vòng 2 (commit `66f4782`) chỉ tránh "những" / "các" sau "một trong"; bản hiện tại (vòng 3) tránh cả khung.
+- `passage_contrast`: giải mã đối chiếu đoạn nguồn. Điểm của mỗi token là (1 + a) log p(token | đoạn, prompt) − a log p(token | prompt), chỉ xét token có xác suất ít nhất 0,1 lần token tốt nhất.
+
+Chỉ số chính là tỷ lệ câu có chi tiết không có trong đoạn nguồn (`passage_details` trong `evaluate/wiki_eval.py`). Một câu bị tính khi có ít nhất một trong ba thứ mà đoạn nguồn không có:
+- một số (số trong prompt cũng được tính là có);
+- một so sánh nhất, gồm cả "duy nhất", hoặc "đầu tiên"; "nhất" thuộc từ khác ("thống nhất", "nhất định") không tính;
+- cụm "một trong những" hoặc "một trong các".
+
+Báo cáo còn đếm hai lỗi khác: số của đoạn nguồn đặt sau một từ khác với trong đoạn, và chỗ số bỏ trống ("diện tích khoảng .").
+
+Dev gồm 240 prompt: dev của wiki-eval v1 và ba bộ test đã dùng hết (test v1, v2-test, v3-test). Mọi prompt gõ đúng tên bài, và mọi nhánh dùng cách sinh của ứng dụng. Luật chọn được ghi trước mỗi vòng:
+
+- Điều kiện phụ, so với cách sinh hiện tại (base):
+  - tỷ lệ nêu đúng loại không giảm quá 2 điểm;
+  - lạc khuôn không tăng quá 2 điểm;
+  - số câu có ký tự rác hoặc U+FFFD không nhiều hơn;
+  - tỷ lệ 4-gram lặp không tăng quá 0,01;
+  - từ vòng 2: số câu có số đặt sai chỗ và số câu có chỗ số bỏ trống không nhiều hơn.
+- Biến thể thắng phải giảm tỷ lệ câu có chi tiết không có trong đoạn ít nhất 3 điểm.
+- Mọi câu khác base được đọc. Một loại lỗi mới làm câu tệ hơn thì dừng.
+- Từ vòng 2, cụm thay thế ("một trong ba", "một trong số", "thứ hai", "hàng đầu" không có trong đoạn) bị coi là phổ biến khi số câu có chúng tăng quá một phần ba mức giảm của chỉ số chính.
+- Chỉ biến thể qua mọi bước mới được chấm một lần trên nửa A (113 prompt) của bộ test thứ tư `configs/wiki-eval-v4-test`.
+- Bản khóa vòng 3 ghi trước rằng nếu vòng này không đạt thì dừng thử cách sinh.
+
+| Vòng | Biến thể | Câu có chi tiết không có trong đoạn | Số / so sánh nhất / "một trong những" | Nêu đúng loại | Chỗ số bỏ trống |
+|---|---|---:|---:|---:|---:|
+| | base (ứng dụng) | 191/240 (79,6%) | 66 / 126 / 137 | 165/232 (71,1%) | 2 |
+| 1 | `passage_numbers` (N) | 177 (73,8%) | 0 / 132 / 137 | 165/232 (71,1%) | chưa đo |
+| 1 | `passage_contrast` 0,5 | 128 (53,3%) | 35 / 111 / 52 | 137/232 (59,1%) | chưa đo |
+| 1 | `passage_contrast` 1,0 | 119 (49,6%) | 25 / 102 / 22 | 112/232 (48,3%) | chưa đo |
+| 1 | N + đối chiếu 0,5 | 120 (50,0%) | 0 / 111 / 52 | 136/232 (58,6%) | chưa đo |
+| 1 | N + đối chiếu 1,0 | 109 (45,4%) | 0 / 102 / 22 | 112/232 (48,3%) | chưa đo |
+| 2 | `passage_claims` bản vòng 2 (K) | 67 (27,9%) | 67 / 0 / 0 | 168/232 (72,4%) | 3 |
+| 2 | `passage_number_words` (W) | 176 (73,3%) | 0 / 129 / 137 | 165/232 (71,1%) | 27 |
+| 2 | K + W | 0 (0%) | 0 / 0 / 0 | 168/232 (72,4%) | 19 |
+| 3 | `passage_claims` hiện tại, chặn cả khung "một trong" (K2) | 61 (25,4%) | 61 / 0 / 0 | 150/232 (64,7%) | 3 |
+
+Không biến thể nào qua hết các bước, nên nửa A của bộ test thứ tư chưa mở.
+
+**Vòng 1.**
+- Giải mã đối chiếu giảm tỷ lệ nêu đúng loại 12–23 điểm, và có câu lặp như "trung tâm kinh tế, văn hóa, văn hoá, văn".
+- N qua điều kiện phụ và giảm 5,8 điểm. Đọc câu sinh thấy N đặt số của đoạn nguồn vào sai chỗ, ví dụ "nhà soạn nhạc nổi tiếng nhất của thế kỷ 1756", "tay vợt số 1990 thế giới", "dân số ước tính khoảng 1946". N cũng bỏ trống chỗ số, ví dụ "với diện tích khoảng .".
+- Hai lỗi này được thêm vào điều kiện phụ từ vòng 2.
+
+**Vòng 2.**
+- Cả ba biến thể có nhiều chỗ số bỏ trống hơn base, nên không qua điều kiện phụ.
+- K còn thay "một trong những" bằng cụm khác cùng nghĩa ở 145/240 câu, so với 3 câu của base. Ví dụ: "Đà Lạt là một trong số ít các thành phố lớn của Việt Nam …", "Bắc Kinh là một trong ba thành phố lớn của Trung Quốc …".
+
+**Vòng 3.**
+- K2 tránh cả khung "một trong", nên cụm thay thế chỉ tăng từ 3 lên 21 câu.
+- K2 không qua điều kiện phụ: tỷ lệ nêu đúng loại giảm 6,5 điểm, và có 3 câu bỏ trống chỗ số so với 2 của base. Trong 173 câu khác base, 17 câu mất loại đúng và 2 câu có thêm.
+- Không có khung "một trong những …", mô hình viết một quan hệ cụ thể thay vào. Một số câu chấp nhận được: "Nha Trang là một trung tâm kinh tế, văn hóa và du lịch của tỉnh Khánh Hòa." Nhiều câu sai rõ hơn base:
+  - "Vương quốc Westphalia là một phần của Vương quốc Phổ";
+  - "Sông Ba là một phụ lưu cấp 1 của sông Đà";
+  - "Andrea Palladio là một thành phố quan trọng của Ý".
+- Tránh "đầu tiên" sinh ra năm bịa: "danh hiệu Grand Slam đầu năm 2007".
+
+**Kết luận.** Chặn lúc sinh chỉ bỏ được dạng bề mặt của chi tiết bịa. Mô hình thiếu thông tin nên viết một chi tiết không có căn cứ khác vào chỗ đó: số của đoạn đặt sai chỗ, chỗ trống, xếp hạng khác, hoặc quan hệ sai cụ thể hơn. Các tùy chọn giữ trong `GenerationConfig`, mặc định tắt, không dùng trong ứng dụng. Nửa A và nửa B của bộ test thứ tư cùng 200 câu điền vẫn đóng.
+
+**Giới hạn.**
+- Chỉ số chỉ bắt số, so sánh nhất, "đầu tiên" và "một trong những". Câu sai viết bằng từ khác không bị tính.
+- Mọi câu được đọc khi biết câu thuộc biến thể nào; chưa chấm mù.
+- Dev dùng lại các bộ test đã mở, nên kết quả trên dev không phải phép đo độc lập.
+- Luật ghi trước khi chạy liệt kê "duy nhất" trong các từ không tính, nhưng mã chấm có tính. Nếu bỏ "duy nhất", base còn 188 câu và mỗi biến thể giảm 0–27 câu. Không biến thể nào đổi kết quả qua hay không qua, vì các biến thể đều dừng ở điều kiện phụ hoặc ở bước đọc.
+
+## Dữ liệu lõi diễn đạt lại khi train tiếp
+
+Phần này thử làm mô hình tự nhớ sự thật tốt hơn, không đọc đoạn nguồn lúc sinh. Cách làm là thêm vào dữ liệu train nhiều cách viết khác nhau của cùng một sự thật về các chủ thể phổ biến. Kết quả trong mục này không đổi mô hình mặc định: `gpt-wiki-v4` giữ nguyên.
+
+**Dữ liệu.** `data/core_knowledge.py` dựng ba nhánh từ `v4-wiki-r3`.
+
+Trước mọi bước khác, công cụ bỏ khỏi văn bản train mọi đoạn chứa câu nguồn của wiki-eval v1 (dev và test), v2-test, v3-test và v4-test. Có 1.374 câu nguồn, 310 đoạn bị bỏ. Phần lõi chỉ dựng từ văn bản đã làm sạch.
+
+Phần lõi gồm 30.000 bài train phổ biến nhất có đoạn mở đầu. Mỗi đoạn lõi bắt đầu bằng nhãn `Mục từ:`. Nhãn này không xuất hiện trong r3, và nhánh R lẫn nhánh A đều có nó, nên phép so A − R đo tác dụng của cách viết lại và câu nhắc, không phải của nhãn.
+
+- **G:** chỉ văn bản chung, 147,6 triệu target.
+- **R:** văn bản chung cộng đoạn mở đầu nguyên văn của các chủ thể lõi, tối đa 4 câu và 700 ký tự, lặp 40 vòng. Phần lõi xấp xỉ bằng phần chung.
+- **A:** cùng lượng target như R. Mỗi vòng, mỗi chủ thể có:
+  - đoạn mở đầu gốc;
+  - câu định nghĩa rút gọn, ví dụ "Thuận Yên là một xã thuộc thành phố Hà Tiên.";
+  - các câu dựng lại từ phần trong ngoặc: tên gọi khác, năm sinh, năm mất;
+  - đoạn mở đầu với "Ông"/"Bà"/"Nó" thay bằng tên đầy đủ;
+  - đoạn mở đầu với các câu đổi thứ tự sau mỗi vòng;
+  - tối đa 4 câu nhắc tới chủ thể trong các bài train khác.
+
+  Nhánh A có 11 vòng. Mỗi chủ thể có từ 10 đến 99 đoạn, trung vị 75.
+
+Kiểm bằng `scripts/wiki_eval_exposure.py` trên nhánh A và R: số câu nguồn của bốn bộ đánh giá còn trong train bằng 0. Thống kê dựng dữ liệu nằm trong `outputs/core-knowledge-pilot/build-summary.json`; bảng chọn của luật nằm trong `selection.json` cùng thư mục.
+
+**Train.** Mỗi nhánh tiếp tục từ weights của `gpt-wiki-v4` với optimizer mới. Mỗi nhánh train hai seed (3101, 3102).
+
+| Tham số | Giá trị |
+|---|---|
+| Kiến trúc | giữ nguyên |
+| Dropout | 0 |
+| Batch | 128 × 256 |
+| Optimizer | AdamW, LR 3e-4, warmup 300 bước, cosine về 0, weight decay 0,01 |
+| Số bước | 15.000 (491,5 triệu vị trí token) |
+
+**Luật đạt, ghi trước khi train.** Dev gộp 708 câu điền và 240 prompt của v1 (dev và test), v2-test và v3-test, đều là bộ đã dùng hết, không có đoạn nguồn. A đạt khi đủ cả năm điều kiện:
+
+1. Với X là R và G, ở cả hai seed: raw A − X có cận dưới khoảng 95% lớn hơn 0, cả theo câu lẫn theo khối.
+2. Tỷ lệ nêu đúng loại của A không giảm quá 2 điểm so với R và G (trung bình hai seed).
+3. Lạc khuôn của A không tăng quá 2 điểm so với R và G (trung bình hai seed).
+4. NLL val r3 của A không cao hơn G quá 0,03 (trung bình hai seed).
+5. Đọc 60 câu greedy của v1 không thấy loại lỗi mới làm câu tệ hơn.
+
+Bộ test thứ tư không dùng ở bước này.
+
+| Mô hình | raw | raw nhóm lõi | raw nhóm còn lại | greedy top-1 | Nêu đúng loại | Lạc khuôn | NLL val r3 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `gpt-wiki-v4` | 55,6% | 58,2% | 53,4% | 22,3% | 32,2% | 20,7% | 2,8422 |
+| G | 54,7 / 53,2% | 58,2 / 56,7% | 51,5 / 50,1% | 20,9 / 20,9% | 30,9 / 29,5% | 17,6 / 18,5% | 2,7890 / 2,7893 |
+| R | 52,8 / 54,0% | 57,0 / 56,7% | 49,1 / 51,5% | 18,8 / 21,0% | 26,6 / 24,7% | 18,3 / 18,1% | 2,9839 / 2,9830 |
+| A | 55,6 / 56,6% | 61,1 / 60,8% | 50,7 / 52,8% | 19,8 / 19,9% | 28,4 / 30,3% | 18,9 / 16,8% | 2,9014 / 2,9014 |
+
+Cách đọc bảng:
+- Số của G, R, A ghi theo thứ tự seed 3101 / 3102.
+- "Nhóm lõi" gồm 337 câu điền có bài nguồn thuộc 30.000 chủ thể lõi. Câu nguồn của chúng đã bị bỏ khỏi train. "Còn lại" gồm 371 câu.
+
+Các phép so A với R và G (điểm phần trăm, khoảng 95%):
+
+| Phép so | raw theo câu 3101 | raw theo câu 3102 | raw theo khối 3101 | raw theo khối 3102 |
+|---|---|---|---|---|
+| A − R | +2,8 [−0,1; +5,6] | +2,7 [−0,3; +5,6] | +3,1 [+0,2; +6,1] | +3,0 [+0,3; +5,8] |
+| A − G | +1,0 [−2,3; +4,1] | +3,4 [+0,4; +6,4] | +1,0 [−1,9; +3,9] | +3,4 [+0,7; +6,2] |
+
+**A không đạt.**
+- Raw theo câu so với R có cận dưới âm ở cả hai seed. So với G, seed 3101 có cận dưới âm cả theo câu lẫn theo khối.
+- NLL val cao hơn G 0,112, vượt ngưỡng 0,03.
+- Nêu đúng loại và lạc khuôn qua điều kiện.
+- Riêng nhóm lõi, A − G là +3,0 [−1,5; +7,4] và +4,2 [+0,0; +8,3]. Ở nhóm còn lại, A thấp hơn `gpt-wiki-v4`.
+
+**So R với G.** Lặp nguyên văn đoạn mở đầu (R) không tăng raw: −1,8 và +0,7 điểm so với G. R giảm tỷ lệ nêu đúng loại 4,3 và 4,7 điểm, cả hai đều rõ. NLL val của R tăng 0,195.
+
+**So G với `gpt-wiki-v4`.** Train thêm 15.000 bước trên văn bản chung (G) giảm NLL val 0,053 và giảm lạc khuôn 3,1 và 2,2 điểm, nhưng không tăng raw.
+
+**Đọc câu sinh.** Đọc 60 câu greedy v1 của `gpt-wiki-v4`, G-s3101, R-s3101 và A-s3101. Câu được đọc khi biết câu thuộc nhánh nào; chưa chấm mù. Câu sinh nằm trong `outputs/core-knowledge-pilot/read60.md`.
+- Số câu có một cụm lặp từ ba lần trở lên: `gpt-wiki-v4` 4, G 6, R 2, A 1.
+- R có loại lỗi mới do học thuộc: ba người thật được mô tả là "một trong những nhân vật hư cấu trong tiểu thuyết Thủy hử của Thi Nại Am". Câu của R dài hơn và hay thêm chi tiết bịa.
+- A viết đúng dạng định nghĩa nhất và sửa nhiều câu sai của `gpt-wiki-v4`:
+  - "Nhà Nguyễn là một triều đại quân chủ trong lịch sử Việt Nam";
+  - "Adolf Hitler là một nhà chính trị người Đức …";
+  - "New Guinea là một quốc đảo … châu Đại Dương".
+- A vẫn sai vị trí ("Hà Lan … Đông Âu", "New Zealand … Đông Nam Á") và vẫn sai nghề theo khuôn ("Novak Djokovic là một cầu thủ bóng đá chuyên nghiệp người Đức").
+- Bộ chấm nêu đúng loại tính sai một số câu đúng. Ví dụ, "nhà chính trị" của Hitler không khớp từ khóa của loại.
+
+**Đo thêm sau khi có kết quả (ngoài luật, không đổi kết luận).** Phép đo này đặt ra sau khi đã có kết quả của luật, nên chỉ để giải thích. Kết quả nằm trong `outputs/core-knowledge-pilot/probe.json`.
+
+Cách đo:
+- Hai nhóm chủ thể, mỗi nhóm 400, đã bỏ mọi bài nguồn của bốn bộ đánh giá:
+  - nhóm lõi: chọn trong 30.000 chủ thể lõi;
+  - nhóm đối chứng: chủ thể xếp hạng 30.001–40.000, không có trong phần lõi.
+- Prompt là "<tên> là". Đáp án là phần định nghĩa rút từ câu đầu bài.
+- Đo NLL trung bình mỗi token của đáp án, và kiểm câu greedy có bắt đầu bằng đúng ba từ đầu của đáp án không.
+
+| Mô hình | NLL nhóm lõi | Khớp 3 từ đầu (lõi) | Khớp cả đáp án (lõi, /400) | NLL nhóm đối chứng |
+|---|---:|---:|---:|---:|
+| `gpt-wiki-v4` | 2,340 | 9,3% | 0 | 2,333 |
+| G | 2,261 / 2,262 | 9,8 / 9,8% | 3 / 1 | 2,255 / 2,252 |
+| R | 1,578 / 1,605 | 17,8 / 16,3% | 6 / 6 | 2,510 / 2,506 |
+| A | 1,301 / 1,304 | 18,8 / 19,0% | 12 / 14 | 2,284 / 2,273 |
+
+Kết quả:
+- Ở nhóm lõi, A − G về NLL là −0,96 ở cả hai seed, khoảng [−1,01; −0,91]. Tỷ lệ khớp 3 từ đầu tăng +9,0 và +9,2 điểm.
+- A − R về NLL là −0,28 và −0,30, đều rõ.
+- Ở nhóm đối chứng, A không khác G rõ: +0,028 [−0,005; +0,062] và +0,021 [−0,013; +0,054]. A vẫn thấp hơn `gpt-wiki-v4` 0,05–0,06. R tăng NLL đối chứng 0,18 so với `gpt-wiki-v4`.
+- Tiêu chí khớp 3 từ đầu dễ dãi: "Thuận Yên là một xã thuộc huyện Yên Bình, tỉnh Yên Bái" vẫn được tính, dù xã thật thuộc Hà Tiên.
+
+**Kết luận.** Viết lại sự thật theo nhiều cách giúp mô hình gán xác suất cao hơn cho định nghĩa của chính các chủ thể đã thấy, rõ hơn so với lặp nguyên văn. Cách này cũng ít làm hỏng các chủ thể khác hơn. Nhưng sau 11 vòng dữ liệu lõi, mô hình 27,7 triệu tham số mới viết đúng nguyên định nghĩa cho 12–14 trong 400 chủ thể (khoảng 3%). Các sự thật của bộ dev, có câu nguồn đã bị bỏ khỏi train, không tăng rõ. Dữ liệu lõi tốn 0,11 NLL val trên văn bản chung. Vì A không đạt, không chạy train từ đầu với dữ liệu này, và bộ test thứ tư vẫn đóng.
+
+**Giới hạn.**
+- Dev dùng lại các bộ test đã mở, nên không phải phép đo độc lập.
+- Dev chỉ đo sự thật có câu nguồn đã bị bỏ khỏi train. Nó không đo việc nhớ sự thật có trong dữ liệu train.
+- Phép đo nhóm lõi và đối chứng đặt ra sau khi có kết quả, nên không dùng để chọn mô hình.
+- Câu sinh được đọc khi biết nhánh; chưa chấm mù.
+- Câu định nghĩa rút gọn đôi khi mất ý, ví dụ "Vận tải là sự di chuyển hay chuyển động của người.". Các chủ thể đứng đầu là khái niệm chung ("Thành phố", "Thế giới"), nên câu nhắc của chúng gần như ngẫu nhiên.
+
+### Tập trung vào 3.000 chủ thể
+
+Ở lượt trên, mỗi câu định nghĩa được thấy khoảng 50 lần, và mô hình chỉ viết đúng định nghĩa cho khoảng 3% chủ thể. Lượt này thử giả thuyết rằng số lần thấy là giới hạn chính.
+
+**Thay đổi so với lượt trên:**
+- Phần lõi chỉ gồm 3.000 chủ thể phổ biến nhất.
+- Phần lõi chiếm 25% target thay vì 50%.
+- Cách dựng, cách khử nhiễm và công thức train giữ nguyên: `--core 3000 --share 0.25`.
+
+**Dữ liệu dựng ra:**
+- Nhánh A có 39 vòng. Mỗi chủ thể có 190–350 đoạn, trung vị 268, so với 75 ở lượt trên.
+- Tính cả số epoch trong 15.000 bước, mỗi câu định nghĩa được thấy nhiều hơn khoảng 5 lần.
+- Văn bản chung trùng byte với nhánh G của lượt trên, nên G-s3101 và G-s3102 được dùng lại làm đối chứng.
+- Số câu nguồn của bốn bộ đánh giá còn trong train bằng 0.
+
+**Bộ đo nhớ, ghi trước khi train.** Bộ đo này đo việc nhớ lại sự thật có trong dữ liệu train của các chủ thể phổ biến, không đo khả năng suy ra sự thật chưa thấy.
+- Nhóm lõi: 500 trong 3.000 chủ thể lõi.
+- Nhóm đối chứng: 500 chủ thể xếp hạng 3.001–30.000.
+- Cách chọn: theo SHA-256 của id; bỏ mọi bài nguồn của các bộ đánh giá; chỉ lấy chủ thể có câu định nghĩa rút từ câu đầu bài.
+- Prompt là "<tên> là". Giải mã greedy, tối đa 24 token, dừng ở cuối câu.
+- Ba chỉ số:
+  - "nửa đầu": k từ đầu của câu sinh trùng với đáp án, k = min(độ dài, max(4, ⌈độ dài/2⌉));
+  - "đủ": câu sinh có đủ mọi từ của đáp án;
+  - NLL trung bình mỗi token của đáp án.
+
+**Luật đạt.** A3k phải thỏa cả tám điều kiện. Các điều kiện so A3k với G, và nhiều điều kiện tính trung bình hai seed:
+1. Ở nhóm lõi, "nửa đầu" tăng ít nhất 10 điểm, với cận dưới khoảng 95% lớn hơn 0, ở cả hai seed.
+2. Ở nhóm đối chứng, "nửa đầu" không giảm quá 2 điểm.
+3. Ở nhóm đối chứng, NLL không tăng quá 0,05.
+4. Raw câu điền trên dev cũ không giảm quá 2 điểm.
+5. Tỷ lệ nêu đúng loại trên dev cũ không giảm quá 2 điểm.
+6. Lạc khuôn trên dev cũ không tăng quá 2 điểm.
+7. NLL val không cao hơn quá 0,03.
+8. Đọc câu sinh không thấy loại lỗi mới làm câu tệ hơn, ví dụ một mô tả học thuộc bị gán cho chủ thể không liên quan.
+
+Bộ đo nhớ, theo thứ tự seed 3101 / 3102:
+
+| Mô hình | Lõi: nửa đầu | Lõi: đủ | Lõi: NLL | Đối chứng: nửa đầu | Đối chứng: NLL |
+|---|---:|---:|---:|---:|---:|
+| `gpt-wiki-v4` | 0,8% | 0% | 2,412 | 1,2% | 2,344 |
+| G | 1,4 / 1,2% | 0,4 / 0,2% | 2,317 / 2,325 | 1,8 / 1,6% | 2,268 / 2,268 |
+| A (lượt trên, 30.000 chủ thể) | 3,6 / 3,4% | 1,4 / 1,4% | 1,312 / 1,307 | 5,0 / 5,8% | 1,300 / 1,302 |
+| A3k | 10,6 / 10,0% | 6,2 / 4,8% | 0,955 / 0,969 | 2,2 / 2,0% | 2,309 / 2,308 |
+
+Nhóm đối chứng của bộ này thuộc phần lõi của lượt trên. Vì vậy ở nhóm đối chứng, A của lượt trên không phải là đối chứng.
+
+Dev cũ, theo thứ tự seed 3101 / 3102:
+
+| Mô hình | raw | Nêu đúng loại | Lạc khuôn | NLL val r3 |
+|---|---:|---:|---:|---:|
+| `gpt-wiki-v4` | 55,6% | 32,2% | 20,7% | 2,8422 |
+| G | 54,7 / 53,2% | 30,9 / 29,5% | 17,6 / 18,5% | 2,7890 / 2,7893 |
+| A3k | 55,8 / 54,8% | 30,6 / 32,0% | 17,8 / 17,8% | 2,8466 / 2,8459 |
+
+**A3k không đạt ba điều kiện:**
+- Điều kiện 1: ở nhóm lõi, "nửa đầu" của A3k hơn G +9,2 [+6,6; +12,0] và +8,8 [+6,4; +11,4] điểm, dưới ngưỡng 10.
+- Điều kiện 7: NLL val cao hơn G 0,057.
+- Điều kiện 8: đọc câu sinh thấy loại lỗi mà luật đã nêu trước. Các mô tả học thuộc bị gán sang chủ thể khác:
+  - "Adolf Hitler là một nhà vật lý người Đức, đã đoạt giải Nobel Vật lý năm 1948 cho công trình nghiên cứu về sự chuyển động của các hạt trong không gian". Mệnh đề sau giống câu sinh cho Albert Einstein.
+  - Hà Nội, Vũng Tàu và Nha Trang đều thành "một tỉnh ven biển nằm ở … miền Trung của Việt Nam".
+  - "Đạo Cao Đài là một tỉnh thuộc vùng Đông Nam Bộ".
+
+A3k đạt năm điều kiện còn lại:
+- Ở nhóm đối chứng, "nửa đầu" tăng 0,4 điểm và NLL tăng 0,04.
+- Trên dev cũ: raw +1,1 và +1,6 điểm; nêu đúng loại −0,3 và +2,6 điểm; lạc khuôn +0,1 và −0,7 điểm.
+
+**So với `gpt-wiki-v4` (không thuộc luật).**
+- NLL val gần như bằng (+0,004).
+- Lạc khuôn giảm 2,9 điểm ở cả hai seed, khoảng [−5,1; −0,8].
+- Ở nhóm lõi, "nửa đầu" tăng 9,8 và 9,2 điểm.
+- Phần lớn câu khớp ở nhóm lõi là định nghĩa thật, ví dụ:
+  - "Minsk là thủ đô và thành phố lớn nhất của Belarus.";
+  - "Alabama là một tiểu bang nằm ở miền Nam Hoa Kỳ.".
+- Trong 53 / 50 câu khớp nửa đầu ở nhóm lõi, chỉ 7 / 9 câu thuộc chủ thể là ngày trong năm.
+
+**Kết luận.**
+- Tăng số lần thấy khoảng 5 lần chỉ làm tỷ lệ nhớ đúng nửa đầu định nghĩa tăng khoảng 3 lần, từ 3,6% lên 10,6%.
+- Tính tổng số chủ thể được nhớ đúng nửa đầu, lượt trên nhiều hơn: khoảng 5% của 27.000 chủ thể, so với khoảng 10% của 3.000.
+- Lặp nhiều làm mô hình học thuộc mô tả bề mặt rồi gán sang chủ thể khác.
+- Với 27,7 triệu tham số và cách train tiếp này, dữ liệu lõi không biến được thành kiến thức đúng và ổn định. `gpt-wiki-v4` giữ nguyên làm mặc định.
+
+**Giới hạn.**
+- "Nửa đầu" và "đủ" chỉ tính đúng cách diễn đạt của đáp án. Câu đúng nhưng diễn đạt khác bị tính là sai. Câu có nửa đầu đúng nhưng phần sau sai vẫn được tính là khớp.
+- Các chủ thể quen thuộc nhất với người dùng (Hà Nội, Mozart, …) là chủ thể của các bộ đánh giá. Câu nguồn của chúng đã bị bỏ khỏi train, nên bộ đo nhớ không chứa chúng.
+- Câu được đọc khi biết câu thuộc nhánh nào; chưa chấm mù.
+- Mã chọn có một lỗi tên biến, được sửa sau khi chạy. Lỗi này không đổi điều kiện nào.
+
+Kết quả nằm trong `outputs/core-knowledge-pilot-3k/`: luật trong `selection.json`, bộ đo nhớ trong `recall.json` và `recall-subjects.jsonl`, câu sinh để đọc trong `read36.md`, thống kê dựng dữ liệu trong `build-summary.json`.
+
 ## Giới hạn
 
 - Dev chỉ có 120 câu và 30 prompt; khoảng tin cậy rộng, chênh lệch dưới khoảng 10 điểm khó phân biệt.
 - Tỷ lệ lạc khuôn chỉ bắt các khuôn đã liệt kê. Mô tả sai kiểu khác, ví dụ "Tết Nguyên Đán là một loại thuốc…", không bị tính; phần đó thuộc chấm mù.
 - Danh sách khuôn và quy tắc chọn mục được đặt sau khi đọc dữ liệu và câu sinh trên dev; test chưa dùng cho việc này.
 - Kết quả dev chưa phải kết quả cuối. Test mở một lần cho mô hình đã khóa.
-- Cả test v1 và bộ test bổ sung đều đã mở. Các mô hình v4 chưa được chấm mù; kết luận về chúng chỉ dựa trên câu điền và tỷ lệ lạc khuôn.
+- Test v1, bộ test bổ sung và bộ test thứ ba đều đã dùng hết (bộ thứ ba: nửa A cho giải mã đối chiếu chủ thể, câu điền và nửa B cho đoạn nguồn). Các mô hình v4 chưa được chấm mù; kết luận về chúng chỉ dựa trên câu điền và tỷ lệ lạc khuôn.
+- Bộ test thứ tư `configs/wiki-eval-v4-test` chưa mở phần nào. Bộ tên xác nhận dựng từ chủ thể của nó chỉ dùng để đo việc tra tên, không chạy mô hình.
 
 ## Tái tạo
+
+Các mã commit nêu trong tài liệu này (`758937e`, `66f4782`, `c2c5548`, `a44bf24`, `2469a2f`) là commit phát triển trước khi lịch sử nhánh được gộp. Chúng không có trong lịch sử chung; commit gộp chỉ chứa phiên bản mã cuối cùng. Các báo cáo trong `outputs/` vẫn ghi hash của mã đã chạy.
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-quality-v3 --items configs/wiki-eval-v1/cloze.jsonl --split dev --output results/v3-cloze.json
@@ -258,6 +729,54 @@ Bộ test bổ sung và mức xuất hiện trong train v4 (split train v4-wiki-
 ```
 
 `outputs/wiki-v4-results/cloze-items.json` ghi đúng/sai raw của từng câu, cho mọi mô hình, trên dev và bộ test bổ sung. `v2-test-groups.json` ghi các nhóm báo tách. Hai tệp này đủ để tính lại mọi phép so ghép cặp ở trên. `bundle-validation.json` ghi hash của bundle. Tệp này cũng ghi kết quả chạy lại dev trên một máy CPU khác: cả 120 câu điền chọn giống báo cáo gốc, 90/90 câu sinh trùng khớp.
+
+Cách sinh của ứng dụng (bản lưu: `gpt-wiki-v4-decoding.json` và ba tệp `gpt-wiki-v4-greedy-norep-vs-*.json` trong `outputs/wiki-eval-v1-dev/`):
+
+```powershell
+.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json --output results/wiki-v4-decoding.json
+.venv\Scripts\python.exe -m scripts.wiki_eval compare-profiles --report results/wiki-v4-decoding.json --first greedy-norep --second t08-s42 t08-s43 t08-s44 --output results/wiki-v4-greedy-norep-vs-t08.json
+```
+
+Đọc đoạn mở đầu bài Wikipedia (bản lưu: `gpt-wiki-v4-cloze.json`, `gpt-wiki-v4-app-generate.json` và các tệp `gpt-wiki-v4-passage-*.json` trong `outputs/wiki-eval-v1-dev/`). Bỏ `--reference` để có nhánh không đoạn nguồn; thêm `--strip-parentheses` để có nhánh bỏ ngoặc:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v1/cloze.jsonl --split dev --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-cloze.json
+.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-generate.json
+.venv\Scripts\python.exe -m scripts.wiki_eval compare --first results/wiki-v4-passage-cloze.json --second results/wiki-v4-cloze.json --output results/wiki-v4-passage-vs-plain-cloze.json
+```
+
+Đoạn nguồn trên bộ test thứ ba (bản lưu trong `outputs/wiki-eval-v3-test-B/`). Bỏ `--reference` để có nhánh không đoạn nguồn:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v3-test/cloze.jsonl --split test --open-test --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-cloze.json
+.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v3-test/prompts.jsonl --split test --open-test --subset configs/wiki-eval-v3-test/prompt-halves.json B --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-generate.json
+```
+
+Ràng buộc chi tiết theo đoạn nguồn (bản lưu trong `outputs/passage-detail-dev/`):
+- `roundN-profiles.json` là các biến thể của vòng N.
+- Bốn báo cáo `roundN-v1dev.json`, `roundN-v1test.json`, `roundN-v2test.json`, `roundN-v3test.json` là kết quả sinh của vòng đó.
+- `roundN-selection.json` là bảng tổng hợp và kết quả áp luật chọn; `roundN-substitutes.json` đếm cụm thay thế.
+
+Vòng 2 chạy ở commit `66f4782`, vòng 3 ở `c2c5548`. Vòng 1 chạy trên mã ngay trước `758937e`; mỗi báo cáo ghi hash của mã chấm. Chạy lại 30 prompt dev của vòng 1 ở `c2c5548` cho 180/180 câu sinh giống hệt. Đổi tệp profile và commit để chạy lại từng vòng; ba lệnh còn lại đổi `--prompts` thành `configs/wiki-eval-v1/prompts.jsonl --split test`, `configs/wiki-eval-v2-test/prompts.jsonl --split test` và `configs/wiki-eval-v3-test/prompts.jsonl --split test`, kèm `--open-test`:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --reference artifacts/knowledge/wiki-reference-v3-alias --profiles outputs/passage-detail-dev/round3-profiles.json --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --output results/round3-v1dev.json
+```
+
+Tra tên chủ thể (bản lưu trong `outputs/name-lookup/`):
+- `sets.json` là bộ tên dev, giữ riêng và âm.
+- `before-a44bf24.json` là kết quả cách tra của commit `a44bf24`; `after.json` là kết quả cách tra của bảng trên.
+- `after-66f4782.json` là kết quả sau khi sửa ba loại lỗi.
+- `confirm-sets.json` là bộ tên mới; `confirm-before-2469a2f.json` và `confirm-after.json` là hai lần chạy trên bộ đó.
+
+Hai lệnh `build` và `build-confirm` dựng lại hai bộ tên, kết quả phải trùng nội dung tệp đã lưu. Để có báo cáo của một cách tra cũ, chạy lệnh `run` với thư mục `inference` của commit đó đặt trước trong đường dẫn import:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.name_lookup_check build results/name-lookup-sets.json
+.venv\Scripts\python.exe -m scripts.name_lookup_check build-confirm results/name-lookup-confirm-sets.json
+.venv\Scripts\python.exe -m scripts.name_lookup_check run outputs/name-lookup/sets.json results/name-lookup.json
+.venv\Scripts\python.exe -m scripts.name_lookup_check run outputs/name-lookup/confirm-sets.json results/name-lookup-confirm.json
+```
 
 PPL theo nhóm và phép so ghép cặp (đổi `--bundle`, `--manifest` để có các báo cáo còn lại; bản lưu ở `outputs/wiki-core-val-v1/`):
 

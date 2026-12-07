@@ -9,7 +9,8 @@ others report the false-positive rate. configs/prompt_check_prompts.json holds
 prompts written for this check: out-of-domain text (chat, requests, dialogue,
 English, code, verse, text without accents) and short encyclopedic prompts as
 typed in the demo. The everyday development prompts of
-configs/continuation_eval.json and the demo presets are reported as well.
+configs/continuation_eval.json and the former demo presets (PROMPT_PRESETS) are
+reported as well.
 
 The thresholds file keeps one entry per model, keyed by the weights SHA-256;
 running this script replaces only that model's entry.
@@ -29,6 +30,19 @@ from train.common import file_hash, write_json
 ROOT = Path(__file__).resolve().parents[1]
 WORDS = (2, 3, 4, 6, 8, 12, 16, 24, 32)
 STATISTIC = "mean NLL of prompt tokens after <bos>, nats per token, trailing spaces removed"
+# Prompt presets of the earlier desktop app, kept so the calibration report stays comparable.
+PROMPT_PRESETS = {
+    'Bách khoa: Hà Nội là…': 'Hà Nội là',
+    'Bách khoa: Sông Hồng là…': 'Sông Hồng là con sông',
+    'Bách khoa: Hải Phòng là…': 'Hải Phòng là một thành phố',
+    'Bách khoa: Sao Thổ là…': 'Sao Thổ là hành tinh',
+    'Bách khoa: Nhà Hán là…': 'Nhà Hán là',
+    'Bách khoa: Vật lý học là…': 'Vật lý học là',
+    'Bách khoa: Phở là…': 'Phở là một món ăn',
+    'Tin tức: Theo Sở Y tế…': 'Theo Sở Y tế Hà Nội,',
+    'Tin tức: Sáng 2/12, tại TP HCM…': 'Sáng 2/12, tại TP HCM,',
+    'Truyện: Ngày xửa ngày xưa…': 'Ngày xửa ngày xưa, có hai anh em',
+}
 
 
 def digest(*parts):
@@ -122,7 +136,6 @@ def main():
 
     check = json.loads((ROOT / "configs/prompt_check_prompts.json").read_text(encoding="utf-8"))
     everyday_config = json.loads((ROOT / "configs/continuation_eval.json").read_text(encoding="utf-8"))
-    from scripts.demo_gui import PROMPT_PRESETS
     sets = {"out_of_domain": [dict(p) for p in check["out_of_domain"]],
             "typed_in_domain": [dict(p) for p in check["in_domain"]],
             "everyday_development": [{"id": p["id"], "prompt": p["prompt"]}

@@ -43,4 +43,4 @@ if ($LASTEXITCODE -ne 0) { throw "PyTorch installation failed" }
 if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
 & $venvPython -m scripts.doctor --require-gui
 if ($LASTEXITCODE -ne 0) { throw "Environment check failed; read the diagnostic above" }
-Write-Host "Ready. Open RUN_COURSE_DEMO.cmd for topic 9, or RUN_DEMO.cmd for the general demo."
+Write-Host "Ready. Open RUN_DEMO.cmd."

@@ -1,0 +1,33 @@
+{
+  "first": "GPT wiki v4",
+  "second": "GPT wiki v4",
+  "split": "test",
+  "task": "generate",
+  "off_template_by_prompt": {
+    "difference": -0.21666666666666667,
+    "low": -0.31666666666666665,
+    "high": -0.11666666666666667,
+    "keys": 60,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first lower",
+  "repeated_4gram_by_prompt": {
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "keys": 60,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "repeated_4gram_verdict": "no clear difference",
+  "kind_hit_by_prompt": {
+    "difference": 0.43103448275862066,
+    "low": 0.3103448275862069,
+    "high": 0.5689655172413793,
+    "keys": 58,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "kind_hit_verdict": "first higher"
+}

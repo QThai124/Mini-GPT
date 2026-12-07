@@ -1,0 +1,11 @@
+{"greedy": {"greedy": true, "temperature": 0.8},
+ "greedy-norep": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true},
+ "t08-s42": {"temperature": 0.8, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 42},
+ "t08-s43": {"temperature": 0.8, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 43},
+ "t08-s44": {"temperature": 0.8, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 44},
+ "t05-s42": {"temperature": 0.5, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 42},
+ "t05-s43": {"temperature": 0.5, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 43},
+ "t05-s44": {"temperature": 0.5, "top_k": 40, "top_p": 0.9, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "seed": 44},
+ "raw-s42": {"temperature": 0.8, "seed": 42},
+ "raw-s43": {"temperature": 0.8, "seed": 43},
+ "raw-s44": {"temperature": 0.8, "seed": 44}}
