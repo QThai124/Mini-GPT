@@ -132,6 +132,78 @@ class InferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checksum mismatch: tokenizer"):
             InferenceEngine(self.bundle)
 
+    def _bundle_with_absolute_manifest_path(self):
+        """A bundle as exported on a training machine whose manifest names an absolute path."""
+        import hashlib
+        import json
+        manifest_path, descriptor_path = self.bundle / "manifest.json", self.bundle / "bundle.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["selection"] = {"eval": "/home/user/work/run/src/configs/wiki-eval-v1", "files": {"a/b.jsonl": "x"}}
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        saved = torch.load(self.bundle / "model.pt", map_location="cpu", weights_only=True)
+        saved["provenance"]["manifest_sha256"] = digest
+        torch.save(saved, self.bundle / "model.pt")
+        descriptor = read_json(descriptor_path)
+        descriptor["files"]["manifest.json"] = digest
+        descriptor["files"]["model.pt"] = hashlib.sha256((self.bundle / "model.pt").read_bytes()).hexdigest()
+        write_json(descriptor_path, descriptor)
+        InferenceEngine(self.bundle)
+        return digest
+
+    def test_distributed_manifest_replaces_absolute_paths_and_keeps_training_hash(self):
+        from scripts.build_course_package import relative_bundle_manifest
+        self.assertIsNone(relative_bundle_manifest(self.bundle, ROOT))
+        original = self._bundle_with_absolute_manifest_path()
+        record = relative_bundle_manifest(self.bundle, ROOT)
+        self.assertEqual(record["original_sha256"], original)
+        self.assertEqual([(c["pointer"], c["value"]) for c in record["changes"]],
+                         [("/selection/eval", "configs/wiki-eval-v1")])
+        self.assertNotIn("/home/", (self.bundle / "manifest.json").read_text(encoding="utf-8"))
+        engine = InferenceEngine(self.bundle)
+        self.assertEqual(engine.manifest["selection"]["eval"], "configs/wiki-eval-v1")
+        self.assertNotEqual(engine.info["files"]["manifest.json"], original)
+        before = (self.bundle / "bundle.json").read_bytes()
+        self.assertIsNone(relative_bundle_manifest(self.bundle, ROOT))
+        self.assertEqual(before, (self.bundle / "bundle.json").read_bytes())
+
+    def test_manifest_edit_record_must_match_manifest_and_weights(self):
+        import hashlib
+        from scripts.build_course_package import relative_bundle_manifest
+        self._bundle_with_absolute_manifest_path()
+        relative_bundle_manifest(self.bundle, ROOT)
+        descriptor_path, manifest_path = self.bundle / "bundle.json", self.bundle / "manifest.json"
+        edited = read_json(descriptor_path)
+        wrong = dict(edited, manifest_edits=dict(edited["manifest_edits"], original_sha256="0" * 64))
+        write_json(descriptor_path, wrong)
+        with self.assertRaisesRegex(ValueError, "dataset manifest do not match"):
+            InferenceEngine(self.bundle)
+        write_json(descriptor_path, dict(edited, manifest_edits={"original_sha256": "0" * 64}))
+        with self.assertRaisesRegex(ValueError, "Invalid manifest edit record"):
+            InferenceEngine(self.bundle)
+        manifest_path.write_text(manifest_path.read_text(encoding="utf-8").replace(
+            '"configs/wiki-eval-v1"', '"configs/other"'), encoding="utf-8")
+        edited["files"]["manifest.json"] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        write_json(descriptor_path, edited)
+        with self.assertRaisesRegex(ValueError, "does not match manifest.json"):
+            InferenceEngine(self.bundle)
+
+    def test_absolute_path_without_repository_match_is_refused(self):
+        import hashlib
+        import json
+        from scripts.build_course_package import relative_bundle_manifest
+        manifest_path, descriptor_path = self.bundle / "manifest.json", self.bundle / "bundle.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["eval"] = "/home/user/private/notes"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        descriptor = read_json(descriptor_path)
+        descriptor["files"]["manifest.json"] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        write_json(descriptor_path, descriptor)
+        before = manifest_path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "no unique repository path"):
+            relative_bundle_manifest(self.bundle, ROOT)
+        self.assertEqual(before, manifest_path.read_bytes())
+
     def test_export_never_overwrites_bundle(self):
         original = (self.bundle / "model.pt").read_bytes()
         with self.assertRaises(FileExistsError):
