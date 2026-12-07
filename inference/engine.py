@@ -12,6 +12,31 @@ from inference.prompt_check import judge, load_thresholds, prompt_nll
 from train.common import create_model, file_hash, read_json, resolve_device
 
 
+def original_manifest_sha256(edits, manifest):
+    """Training-manifest hash of a bundle whose manifest copy has recorded value edits.
+
+    A distributed bundle may replace absolute paths of the training machine in manifest.json.
+    bundle.json then lists the new file hash and keeps the hash the weights were trained with.
+    """
+    if (not isinstance(edits, dict) or set(edits) != {"original_sha256", "changes"}
+            or not isinstance(edits["original_sha256"], str) or not isinstance(edits["changes"], list)
+            or not edits["changes"]):
+        raise ValueError("Invalid manifest edit record")
+    for change in edits["changes"]:
+        if not isinstance(change, dict) or not isinstance(change.get("pointer"), str) or "value" not in change:
+            raise ValueError("Invalid manifest edit record")
+        node = manifest
+        try:
+            for key in change["pointer"].split("/")[1:]:
+                key = key.replace("~1", "/").replace("~0", "~")
+                node = node[int(key)] if isinstance(node, list) else node[key]
+        except (KeyError, IndexError, ValueError, TypeError):
+            raise ValueError("Manifest edit record does not match manifest.json") from None
+        if node != change["value"]:
+            raise ValueError("Manifest edit record does not match manifest.json")
+    return edits["original_sha256"]
+
+
 class InferenceEngine:
     def __init__(self, bundle, *, device="cpu", threads=2, use_kv_cache=None):
         self.root = Path(bundle).resolve()
@@ -35,7 +60,10 @@ class InferenceEngine:
         self.manifest = read_json(self.root / "manifest.json")
         if saved["provenance"]["tokenizer_sha256"] != descriptor["files"]["tokenizer.json"]:
             raise ValueError("Model and tokenizer do not match")
-        if saved["provenance"]["manifest_sha256"] != descriptor["files"]["manifest.json"]:
+        manifest_sha256 = descriptor["files"]["manifest.json"]
+        if "manifest_edits" in descriptor:
+            manifest_sha256 = original_manifest_sha256(descriptor["manifest_edits"], self.manifest)
+        if saved["provenance"]["manifest_sha256"] != manifest_sha256:
             raise ValueError("Model and dataset manifest do not match")
         config = saved["model_config"]
         if use_kv_cache is None:
