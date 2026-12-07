@@ -23,6 +23,25 @@
   ]
  ],
  "models": {
+  "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de": {
+   "bundle": "GPT wiki v4",
+   "val_file": "outputs/v4-wiki-r3/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": true,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    7.2072,
+    6.5575,
+    5.6897,
+    4.8043,
+    4.348
+   ],
+   "holdout_false_positive_rate": 0.0719,
+   "out_of_domain_flag_rate": 0.8333,
+   "typed_in_domain_flag_rate": 0.0
+  },
   "25ae4af1f381456a8e55839baa25d2e3fa19599eeb62bf1cb4393d0cc6075150": {
    "bundle": "GPT-L",
    "val_file": "outputs/v3-expanded/splits/val.jsonl",

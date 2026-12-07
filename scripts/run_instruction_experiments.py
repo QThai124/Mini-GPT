@@ -25,6 +25,8 @@ def main():
     p.add_argument('--continuation-rates', type=float, nargs='+', default=[0.00005, 0.00002, 0.00001])
     p.add_argument('--seed-base', type=int, default=3101)
     p.add_argument('--output', type=Path, default=Path('runs/instruction-v4'))
+    p.add_argument('--no-test', action='store_true',
+                   help='Stop after the selection lock: no test generation and no export, for comparisons whose test is opened later')
     a = p.parse_args(); out = a.output
     out.mkdir(parents=True, exist_ok=False)
     base = read_json(a.config)
@@ -42,7 +44,8 @@ def main():
         'stop_absolute_validation_score_gain_below': 0.005,
         'selection': 'Mean of known-fact held-out-question F1 and held-out-article reading F1; evaluate best-NLL and last checkpoints',
         'promotion': f'Known-fact F1 improves >=0.02 over {a.baseline_label} and reading F1 does not regress >0.005',
-        'test_policy': 'Do not generate test until final checkpoint hashes are locked; baseline and final only',
+        'test_policy': ('No test in this run; test is opened separately after every compared checkpoint is locked'
+                        if a.no_test else 'Do not generate test until final checkpoint hashes are locked; baseline and final only'),
         'limits': 'Template-derived definitions; lexical overlap is not factual accuracy. Known facts are in training.'}
     write_json(out / 'design-lock.json', design)
 
@@ -130,6 +133,9 @@ def main():
             'test_checkpoint_sha256': [selected['sha256'], baseline_hash], 'stop_reason': reason,
             'validation_promotion_passed': promoted, 'selection_without_test': True}
         write_json(out / 'selection-lock.json', lock)
+        if a.no_test:
+            progress('completed', selected=selected['label'], stop_reason=reason, validation_promotion_passed=promoted, test='not run')
+            return
         progress('final_test', selected=selected['label'])
         evaluate(a.baseline_label, baseline_path, 'test')
         evaluate('selected', Path(selected['checkpoint']), 'test')

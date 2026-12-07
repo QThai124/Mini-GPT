@@ -1,0 +1,29 @@
+{
+  "created": "2026-12-05T10:49:55.514512+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "ff154383320e6b8526a4ff9127dee57e0641e2fe65623e04eb4aa2484387402a"
+  },
+  "manifest_path": "outputs/instruction-wiki-v4/manifest.json",
+  "manifest_sha256": "62b9c45e587e834e4e4b12b5ddf12a8bcd513fc93002896765162ccade539462",
+  "initialization_checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+  "baseline_checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+  "baseline_label": "base-wiki-v4",
+  "initial_learning_rates": [
+    0.0003,
+    0.0001
+  ],
+  "epochs_per_run": 2,
+  "continuation_learning_rates": [
+    5e-05,
+    2e-05,
+    1e-05
+  ],
+  "seed_base": 3102,
+  "stop_absolute_validation_score_gain_below": 0.005,
+  "selection": "Mean of known-fact held-out-question F1 and held-out-article reading F1; evaluate best-NLL and last checkpoints",
+  "promotion": "Known-fact F1 improves >=0.02 over base-wiki-v4 and reading F1 does not regress >0.005",
+  "test_policy": "No test in this run; test is opened separately after every compared checkpoint is locked",
+  "limits": "Template-derived definitions; lexical overlap is not factual accuracy. Known facts are in training."
+}

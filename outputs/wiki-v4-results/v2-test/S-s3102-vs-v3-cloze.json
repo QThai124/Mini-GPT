@@ -1,0 +1,32 @@
+{
+  "first": "S-s3102",
+  "second": "v3",
+  "split": "test",
+  "task": "cloze",
+  "scoring": "raw",
+  "accuracy_by_item": {
+    "difference": 0.12272727272727273,
+    "low": 0.05,
+    "high": 0.19545454545454546,
+    "keys": 220,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "accuracy_by_block": {
+    "difference": 0.12444444444444444,
+    "low": 0.05333333333333333,
+    "high": 0.19444444444444445,
+    "keys": 45,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher",
+  "greedy_top1_by_item": {
+    "difference": 0.1,
+    "low": 0.05454545454545454,
+    "high": 0.14545454545454545,
+    "keys": 220,
+    "resamples": 10000,
+    "seed": 0
+  }
+}

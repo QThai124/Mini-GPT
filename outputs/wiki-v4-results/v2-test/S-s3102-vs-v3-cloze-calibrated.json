@@ -1,0 +1,24 @@
+{
+  "first": "S-s3102",
+  "second": "v3",
+  "split": "test",
+  "task": "cloze",
+  "scoring": "calibrated",
+  "accuracy_by_item": {
+    "difference": 0.1590909090909091,
+    "low": 0.08636363636363636,
+    "high": 0.2318181818181818,
+    "keys": 220,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "accuracy_by_block": {
+    "difference": 0.16555555555555557,
+    "low": 0.09111111111111113,
+    "high": 0.24222222222222223,
+    "keys": 45,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher"
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "article_id": "15164084",
+    "title": "France Prešeren",
+    "url": "https://vi.wikipedia.org/wiki/France%20Pre%C5%A1eren",
+    "group": "f51b02d5cb3aed2b9dc1991fed8dcad0c2c89589fb87aa6c4eda6bb39f76c1a0",
+    "category": "people",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tối cao Pháp viện Việt Nam Cộng hòa là cơ quan tư pháp đứng đầu ngành tư pháp của chính phủ Việt Nam Cộng hòa. Chủ nghĩa dân tộc da trắng là một dạng của Chủ nghĩa dân tộc mà giữ niềm tin rằng người da trắng là một chủng tộc và tìm cách phát triển, phát huy, bảo tồn, và duy trì một bản sắc dân tộc da trắng.\nCâu hỏi: Bạn giải thích France Prešeren là gì được không?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "644226",
+      "11133980"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "511330",
+    "title": "Chiến dịch tấn công hữu ngạn Dniepr",
+    "url": "https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn%20d%E1%BB%8Bch%20t%E1%BA%A5n%20c%C3%B4ng%20h%E1%BB%AFu%20ng%E1%BA%A1n%20Dniepr",
+    "group": "92f2e8b4b0de968afce30f346ddc43945dcf7f073ffcf1c829dea98cd2feacad",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Antôn Nguyễn Ngọc Sơn là một linh mục của Giáo hội Công giáo Rôma. Động cơ điện một chiều là động cơ điện hoạt động với dòng điện một chiều.\nCâu hỏi: Chiến dịch tấn công hữu ngạn Dniepr nghĩa là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "3403421",
+      "75503"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "1296699",
+    "title": "Melwood",
+    "url": "https://vi.wikipedia.org/wiki/Melwood",
+    "group": "15a739d17d46442ff30c4ce2a0d97f687c17f3b80bdb0d9211184fb21a0e5e45",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Mắm rươi là một loại mắm làm từ rươi, một trong những loại mắm ngon nổi tiếng của người dân vùng ven biển Việt Nam và cả thị dân Hà Nội một thời, thường dùng để chấm các món ăn như các loại rau, thịt ba chỉ luộc, tôm he, ruốc bông. Theerathon Bunmathan, còn được biết đến với tên đơn giản Aum, là một cầu thủ bóng đá chuyên nghiệp người Thái Lan thi đấu ở vị trí hậu vệ cánh trái cho câu lạc bộ Buriram United ở Thai League và đội tuyển quốc gia Thái Lan.\nCâu hỏi: Tôi chưa rõ Melwood là gì, bạn nói giúp.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "86697",
+      "14236095"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "15054584",
+    "title": "Famotidine",
+    "url": "https://vi.wikipedia.org/wiki/Famotidine",
+    "group": "2120c87ef866078b088c71aea9626435a271fbcc4a41771b1f032537ddf5dc75",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Gà Hồ là một giống gà quý ở Việt Nam, nuôi sống chủ yếu ở làng Lạc Thổ, thị trấn Hồ, huyện Thuận Thành, tỉnh Bắc Ninh. Micrelenchus là một chi ốc biển có vỏ và có xà cừ bên trong.\nCâu hỏi: Hỏi nhanh: Famotidine là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "2219419",
+      "791212"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "19520950",
+    "title": "Phố Ngọc Hà",
+    "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91%20Ng%E1%BB%8Dc%20H%C3%A0",
+    "group": "144ca0df44192797af81078c538c92fe8f481ca0e12c57116422d7304a827f6a",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sự kiện Phụng Thiên hay còn gọi là sự kiện Mãn Châu hoặc sự cố 9.18 là một sự kiện cờ giả do quân đội Nhật Bản sắp đặt để lấy cớ xâm lược đông bắc Trung Quốc năm 1931. Books LLC là nhà xuất bản và câu lạc bộ bán sách của Mỹ có trụ sở tại Memphis, Tennessee.\nCâu hỏi: Thông tin cơ bản về Phố Ngọc Hà là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "2222151",
+      "19782418"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "14535445",
+    "title": "Trương Tri Trúc Diễm",
+    "url": "https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng%20Tri%20Tr%C3%BAc%20Di%E1%BB%85m",
+    "group": "8009558e1fb722d9d1f99c34ac726ec65b52ead93d0cff7d98e206a81d3bec5c",
+    "category": "people",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Arab al-Mulk là một ngôi làng ven biển ở phía tây bắc Syria, một phần hành chính của quận Jableh ở tỉnh Latakia, nằm ở phía nam Latakia. Huỳnh Minh là một nhà biên khảo chuyên viết sách về thể loại lịch sử và văn hóa của vùng đất Nam Bộ Việt Nam, đồng thời còn là một thầy thuốc Đông y.\nCâu hỏi: Bạn mô tả ngắn Trương Tri Trúc Diễm giúp tôi nhé.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "15103323",
+      "1656753"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "14824877",
+    "title": "Sông phân dòng",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%B4ng%20ph%C3%A2n%20d%C3%B2ng",
+    "group": "d47b464a4f6f80cf57f87de4b9ad1029d9ec24d50c955adabdbffd315e633d62",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sargocentron ensifer là một loài cá biển thuộc chi Sargocentron trong họ Cá sơn đá. Watchara Sukchum hay còn được biết đến nhiều hơn với cái tên Jennie Panhan là một diễn viên và MC người Thái Lan.\nCâu hỏi: Định nghĩa Sông phân dòng như thế nào?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "19794723",
+      "19673632"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "146869",
+    "title": "Thực vật có phôi",
+    "url": "https://vi.wikipedia.org/wiki/Th%E1%BB%B1c%20v%E1%BA%ADt%20c%C3%B3%20ph%C3%B4i",
+    "group": "fd56414a86ec4cd6790f2922e21cbe5928357607d0baf9e7d045b6983cec7a4e",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Adriano Leite Ribeiro, được biết đến nhiều nhất với tên Adriano, là một cựu cầu thủ bóng đá chuyên nghiệp người Brasil gốc Cabo Verde. Chính quyền địa phương ở Việt Nam là một bộ phận hợp thành của chính quyền nhà nước, thực hiện các chức năng quản lý và quyết định các biện pháp thực hiện nhiệm vụ của địa phương theo quy định của pháp luật, bảo đảm kết hợp hài hòa giữa lợi ích của nhân dân địa phương với lợi ích chung của cả nước.\nCâu hỏi: Xin cho biết Thực vật có phôi là gì.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "25902",
+      "62685"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "1022895",
+    "title": "Đình Kính",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh%20K%C3%ADnh",
+    "group": "51e9264a2c099f7170395aa5de86b60cd858d5e08ee016c4664d6df9d54fcb64",
+    "category": "people",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đường cao tốc Đà Nẵng – Quảng Ngãi là một đoạn đường cao tốc thuộc hệ thống đường cao tốc Bắc – Nam phía Đông qua địa phận 3 tỉnh và thành phố Đà Nẵng, Quảng Nam và Quảng Ngãi. Điểu thú nhân vật hý họa hay gọi tắt là \"điểu thú hý họa\" là tên một bộ tranh cuộn được chỉ định là quốc bảo Nhật Bản ở chùa Kōzan-ji thuộc quận Ukyō, Kyōto.\nCâu hỏi: Bạn giải thích Đình Kính là gì được không?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "3373037",
+      "2439071"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "14456276",
+    "title": "Kháng chiến Pháp",
+    "url": "https://vi.wikipedia.org/wiki/Kh%C3%A1ng%20chi%E1%BA%BFn%20Ph%C3%A1p",
+    "group": "f027df40d67e63edb041e53460b901c66ae092b0b54a0d8cdc0f4001b17ab7f9",
+    "category": "places",
+    "kind": "unanswerable_reading",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Cù lao Thới Sơn còn gọi là cồn Thới Sơn hay cồn Lân, về mặt hành chính thuộc xã Thới Sơn, thành phố Mỹ Tho, tỉnh Tiền Giang, Việt Nam. Phạm Hòa Bình là một sĩ quan cao cấp của Quân đội nhân dân Việt Nam, hàm Thiếu tướng, nguyên Phó giám đốc Bệnh viện Trung ương Quân đội 108.\nCâu hỏi: Kháng chiến Pháp nghĩa là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "2419013",
+      "19616066"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "349451",
+    "title": "Lê Ngọc Bình",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%AA%20Ng%E1%BB%8Dc%20B%C3%ACnh",
+    "group": "d9bbac4d0505115889ff593ea72e751fb817372af27763d80d42e984d96f93f4",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Mặt trận dân chủ chống độc tài là một phong trào chính trị ở Thái Lan. Chứng nhiễm hắc tố hay nhiễm sắc tố melanin hay hội chứng hắc tố là thuật ngữ dùng để chỉ sắc tố đen chỉ về sự phát triển gia tăng của sắc tố melanin-còn gọi là hắc tố có màu sẫm ở da hoặc tóc từ đó những cá thể bị chứng này cho ra kiểu hình bên ngoài có màu đen bất thường so với đồng loại hoặc dòng, giống của chúng.\nCâu hỏi: Tôi chưa rõ Lê Ngọc Bình là gì, bạn nói giúp.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "488983",
+      "17156518"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "19695119",
+    "title": "Bích Chiêu",
+    "url": "https://vi.wikipedia.org/wiki/B%C3%ADch%20Chi%C3%AAu",
+    "group": "48bd02882692c54beae347f2d4cfa5e5bf63237e7f435777b5d229b74ae2d584",
+    "category": "people",
+    "kind": "unanswerable_reading",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Các tháp chuông của Bỉ và Pháp là một nhóm gồm 56 tháp chuông lịch sử đã được UNESCO công nhận là Di sản thế giới như là một biểu hiện kiến trúc mới nổi độc lập trước những ảnh hưởng phong kiến và tôn giáo ở khu vực lịch sử Flanders và khu vực lân cận lãnh địa công tước Burgundy. Quy tắc Gloger là một quy tắc trong sinh thái học nói rằng các loài động vật hằng nhiệt sống trong môi trường nóng ẩm, ví dụ như gần xích đạo, có xu hướng có nhiều sắc tố trên cơ thể hơn các họ hàng của chúng ở vùng lạnh và khô.\nCâu hỏi: Hỏi nhanh: Bích Chiêu là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "273369",
+      "13361032"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "104456",
+    "title": "Đội tuyển bóng đá quốc gia Hàn Quốc",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%99i%20tuy%E1%BB%83n%20b%C3%B3ng%20%C4%91%C3%A1%20qu%E1%BB%91c%20gia%20H%C3%A0n%20Qu%E1%BB%91c",
+    "group": "808ea95cddd2b0f65d2bb1e57a78d745dc372cdd535623dbaae3fa806188f236",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Người Do Thái theo Phật giáo là những người Do Thái thực hành đức tin của Phật Giáo và những lời dạy, triết học, tư tưởng của nhà Phật. Chuột dũi trụi lông hay còn gọi là chuột dũi không lông hay chuột dũi hoang mạc là một loài chuột dũi châu Phi không có lông, phân bố ở vùng Đông của Châu Phi đây là loài chuột hầu như không có biểu hiện của sự lão hóa.\nCâu hỏi: Thông tin cơ bản về Đội tuyển bóng đá quốc gia Hàn Quốc là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "10572563",
+      "803275"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "422045",
+    "title": "Huỳnh Kesley Alves",
+    "url": "https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh%20Kesley%20Alves",
+    "group": "30885fbd69659ac1747ef72e9edbe5202f5216a0097bbc947bbbb45cd47c4707",
+    "category": "people",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Susana Calandrelli là một nhà văn và giáo viên người Argentina. Vaccinium ovalifolium là một loài thuộc chi Việt quất, phát triển mạnh mẽ ở các vùng phía bắc, bao gồm cả vùng cận Bắc cực.\nCâu hỏi: Bạn mô tả ngắn Huỳnh Kesley Alves giúp tôi nhé.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "13870639",
+      "13505109"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "7558842",
+    "title": "Trí Môn Quang Tộ",
+    "url": "https://vi.wikipedia.org/wiki/Tr%C3%AD%20M%C3%B4n%20Quang%20T%E1%BB%99",
+    "group": "321f8620c6f84bde6484dec686e7bde8f6dc0c777ec8eaa4afbacb2475c353ad",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Quảng Xương là một huyện đồng bằng ven biển thuộc tỉnh Thanh Hóa, vùng Bắc Trung Bộ, Việt Nam. Lửa là quá trình oxy hóa khử nhanh chóng của một vật liệu trong phản ứng cháy, giải phóng ra nhiệt, ánh sáng, và các sản phẩm phản ứng khác; trong đó các chất kết hợp với oxy từ không khí thường phát ra ánh sáng, nhiệt và khói.\nCâu hỏi: Định nghĩa Trí Môn Quang Tộ như thế nào?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "96430",
+      "45588"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "811883",
+    "title": "Valerius Valens",
+    "url": "https://vi.wikipedia.org/wiki/Valerius%20Valens",
+    "group": "a7c39fa31f3e086bdbd7a6da45423e335aecd6320200a159ffb0f368004d4602",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Offer Shlomi, được biết đến nhiều hơn với cái tên Vince Offer, Vince Shlomi, \"The ShamWow Guy\" hay \"The Slap Chop Guy\" là một người bán hàng, đạo diễn, nhà văn và nhà hài kịch người Mỹ gốc Israel. Liên mạng là hai hay nhiều mạng máy tính nối với nhau bằng các thiết bị Gateway cung cấp một phương thức phổ thông để định tuyến các gói thông tin giữa các mạng.\nCâu hỏi: Xin cho biết Valerius Valens là gì.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "14570186",
+      "23693"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "76088",
+    "title": "Hoa hậu Hoàn vũ",
+    "url": "https://vi.wikipedia.org/wiki/Hoa%20h%E1%BA%ADu%20Ho%C3%A0n%20v%C5%A9",
+    "group": "82b81dd6f057ae455bac2d0ef80fed3dd46b62213074000333741da0be6476c9",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Động vật móng guốc hay còn gọi là thú móng guốc là một nhóm đa dạng của các động vật có vú lớn. Panama, tên gọi chính thức là nước Cộng hoà Panama, là một quốc gia tại Trung Mỹ.\nCâu hỏi: Bạn giải thích Hoa hậu Hoàn vũ là gì được không?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "3241463",
+      "38299"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "210786",
+    "title": "Nước dưới đất",
+    "url": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc%20d%C6%B0%E1%BB%9Bi%20%C4%91%E1%BA%A5t",
+    "group": "254a084395aa83382dc181ea1128adbf3f94becf01737d2ee9a1315cabfd6839",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hwang Hee-chan là một cầu thủ bóng đá chuyên nghiệp người Hàn Quốc chơi ở vị trí tiền đạo cánh cho câu lạc bộ Wolverhampton Wanderers tại Premier League và Đội tuyển bóng đá quốc gia Hàn Quốc. Nhà biểu diễn nhạc Walt Disney là một sảnh hòa nhạc ở số 111 Nam Grand Avenue Los Angeles, California, Hoa Kỳ.\nCâu hỏi: Nước dưới đất nghĩa là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "19650857",
+      "821514"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "2496834",
+    "title": "Lộc pín",
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%99c%20p%C3%ADn",
+    "group": "606f5160e6bb8159db5277020a44069c96d4a57ae570f6925d7bf9f6d7301e37",
+    "category": "species",
+    "kind": "unanswerable_reading",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nguyễn Huy Chương, bí danh Kim Anh, là một sĩ quan cao cấp trong Quân đội nhân dân Việt Nam, hàm Trung tướng, nguyên Ủy viên Trung ương Đảng khóa VI, nguyên Phó Tư lệnh Chính trị kiêm Bí thư Quân khu ủy Quân khu 5. Friends Arena, cũng được gọi là Nationalarenan, là một sân vận động đa năng có mái che có thể thu vào ở Stockholm, Thụy Điển.\nCâu hỏi: Tôi chưa rõ Lộc pín là gì, bạn nói giúp.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "3163493",
+      "16586903"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "1643418",
+    "title": "Vệ thúc Vũ",
+    "url": "https://vi.wikipedia.org/wiki/V%E1%BB%87%20th%C3%BAc%20V%C5%A9",
+    "group": "3f6b9d8a6187316137457f78027950aede12a016ad3f339e6b885289a822da69",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hữu Mân là tên 1 quốc gia bộ lạc - một nước chư hầu của nhà Hạ - từng tồn tại ở khu vực tỉnh Sơn Đông trước khi nhà Thương được thành lập, trong lịch sử nước này chỉ thấy nhắc đến trong thời kỳ Thương Thang cách mạng. Giang Brothers hay Giang Brothers Việt Nam là tên nhóm xiếc của hai anh em Nghệ sĩ ưu tú Giang Quốc Cơ và Giang Quốc Nghiệp.\nCâu hỏi: Hỏi nhanh: Vệ thúc Vũ là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "1738892",
+      "13504930"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "240361",
+    "title": "Chi Ác là",
+    "url": "https://vi.wikipedia.org/wiki/Chi%20%C3%81c%20l%C3%A0",
+    "group": "c07110c079c17842d10cacbec91ae96fce9218e97548414986a772c2314f2063",
+    "category": "species",
+    "kind": "unanswerable_reading",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Calvin Harris là DJ, ca sĩ, người viết bài hát và nhà sản xuất thu âm người Scotland. EMI Group Limited là một tập đoàn xuyên quốc gia của Anh được thành lập vào tháng 3 năm 1931 tại London.\nCâu hỏi: Thông tin cơ bản về Chi Ác là là gì?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "1000827",
+      "19352265"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "19764034",
+    "title": "Lô tô",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%B4%20t%C3%B4",
+    "group": "84a271d9dfb293acfa840f16342ce107734543f2477f8cd8ea88ffc8cdda0bd0",
+    "category": "media",
+    "kind": "unanswerable_reading",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ivan Aleksandrovich Serov là lãnh đạo nổi bật của các cơ quan an ninh và tình báo Xô viết, người đứng đầu KGB từ tháng 3 năm 1954 đến tháng 12 năm 1958. Otfried Höffe là một triết gia Đức, người trở nên nổi tiếng với công trình về đề tài đạo đức, Aristoteles và Immanuel Kant.\nCâu hỏi: Bạn mô tả ngắn Lô tô giúp tôi nhé.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "13916519",
+      "7577535"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "197268",
+    "title": "Thanh truyền",
+    "url": "https://vi.wikipedia.org/wiki/Thanh%20truy%E1%BB%81n",
+    "group": "46002a9784144e005747692c6b5826346d6bf24c3b9edc5ed9a9198779de1879",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lille là tỉnh lỵ của tỉnh Nord, thuộc vùng hành chính Hauts-de-France của nước Pháp, có dân số là 184.657 người. Văn Dĩ Thành là tướng khởi nghĩa chống quân Minh xâm lược nước Đại Việt trong những năm đầu thế kỷ 15.\nCâu hỏi: Định nghĩa Thanh truyền như thế nào?\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "71515",
+      "2444593"
+    ],
+    "passage": "pair_without_target"
+  },
+  {
+    "article_id": "3425129",
+    "title": "Hạc đỉnh hồng",
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BA%A1c%20%C4%91%E1%BB%89nh%20h%E1%BB%93ng",
+    "group": "0a12dba9a029d58e0d2c2f8d3ded044124c8f582b4190e15f9d21c1ffc7eeb87",
+    "category": "general",
+    "kind": "unanswerable_reading",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lưỡng tính sóng–hạt là một thuộc tính cơ bản của vật chất, thể hiện ở điểm mọi đối tượng vật chất di chuyển trong không gian đều có tính chất như là sự lan truyền của sóng tương ứng với vật chất đó, đồng thời cũng có tính chất của các hạt chuyển động. Đồ họa độc lập, hay còn gọi là Đồ họa giá vẽ, là một trong những bộ môn nghệ thuật tạo hình kinh viện.\nCâu hỏi: Xin cho biết Hạc đỉnh hồng là gì.\nTrả lời:",
+    "response": null,
+    "context_article_ids": [
+      "66704",
+      "13213"
+    ],
+    "passage": "pair_without_target"
+  }
+]

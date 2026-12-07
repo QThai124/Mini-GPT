@@ -7,7 +7,8 @@ PRODUCT_DOCS = frozenset({
     'DEMO.md', 'ENVIRONMENT.md', 'TRAINING_GUIDE.md', 'GPU_TRAINING.md',
     'GROUPED_SPLIT.md', 'RESULTS_MULTISEED.md', 'RESULTS_5090.md',
     'SAMPLING_STUDY.md', 'RESULTS_V3.md', 'RESULTS_V4.md', 'MODEL_CARD.md',
-    'REFERENCE_SEARCH.md', 'COURSE_TECHNICAL.md',
+    'REFERENCE_SEARCH.md', 'COURSE_TECHNICAL.md', 'RESULTS_PAIRED_NEWS.md',
+    'RESULTS_WIKI_EVAL.md', 'RESULTS_INSTRUCTION_V5.md',
 })
 ROOT_FILES = frozenset({
     'README.md', 'START_HERE.md', 'README-manhnguyen.md', 'BAO_CAO_THANH_VIEN_B.md',
@@ -28,9 +29,9 @@ def is_product_source(name):
     if folder == 'docs':
         return len(path.parts) == 2 and path.name in PRODUCT_DOCS
     if folder in CODE_FOLDERS:
-        return path.suffix == '.py' and '__pycache__' not in path.parts
+        return path.suffix in {'.py', '.json'} and '__pycache__' not in path.parts
     if folder == 'configs':
-        return path.suffix == '.json'
+        return path.suffix in {'.json', '.jsonl'}
     if folder == 'report':
         return len(path.parts) == 2 and path.suffix in {'.tex', '.bib', '.bst', '.sty', '.md'}
     return False

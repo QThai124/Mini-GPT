@@ -15,7 +15,10 @@ def collect_files():
     selected = {Path(name) for name in tracked if name and is_product_source(name) and (root / name).is_file()}
     for folder in ('outputs/course-training-analysis-20261129-r2',
                    'outputs/course-decoding-balanced-20261129',
-                   'outputs/course-bundle-validation-20261129'):
+                   'outputs/course-bundle-validation-20261129',
+                   'outputs/member-c-attention-20261202',
+                   'outputs/wiki-v4-results',
+                   'outputs/instruction-v5-results'):
         selected.update(p for p in Path(folder).rglob('*') if p.is_file())
     selected.update(Path(p) for p in ('outputs/v3-expanded/manifest-256.json',
                                       'outputs/v3-expanded/splits/val.jsonl'))
@@ -53,8 +56,10 @@ def build(destination):
         with dest.open('rb') as f:
             digest = hashlib.file_digest(f, 'sha256').hexdigest()
         manifest[p.as_posix()] = dict(sha256=digest, bytes=dest.stat().st_size)
-    record = dict(version='1.2.1-course', files=manifest,
-                  scope='Topic9 LM demo, source, v2 data, saved results, report and group-14 slides. Five LM bundles; no instruction model or reference database. Not an exact-resume training checkpoint package.')
+    record = dict(version='1.3.1-course', files=manifest,
+                  scope='Topic9 LM demo, source, v2 data, saved results, report and group-14 slides. Five LM bundles; '
+                        'no gpt-wiki-v4, instruction model or reference database. Saved wiki-eval, attention and '
+                        'instruction-model results back the report. Not an exact-resume training checkpoint package.')
     (target / 'RELEASE_MANIFEST.json').write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')
     return dict(path=str(target), files=len(manifest), bytes=sum(r['bytes'] for r in manifest.values()))
 

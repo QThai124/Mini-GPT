@@ -1,0 +1,202 @@
+[
+  {
+    "label": "candidate-1-best",
+    "checkpoint": "runs/instr-w4/A-s3102/candidate-1/best.pt",
+    "sha256": "f0a9370f508c399ca6e878d12dcd0a515e84c59e7190d02f3f291886837a8d8c",
+    "score": 0.5832574656789136,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.3221109273520137,
+        "word_trigram_repeat": 0.13694331280138275,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.84375
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.5833333333333334,
+        "token_f1": 0.8444040040058134,
+        "word_trigram_repeat": 0.08765560596253219,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.8854166666666666
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/candidate-1-best-val.json"
+  },
+  {
+    "label": "candidate-1-last",
+    "checkpoint": "runs/instr-w4/A-s3102/candidate-1/last.pt",
+    "sha256": "776d2b5ac589337408a9b02e826d1166334ccae7c5932ed14cf74415bfec8224",
+    "score": 0.851030503214361,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.59375,
+        "token_f1": 0.7581310392327913,
+        "word_trigram_repeat": 0.02915077045200541,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.78125,
+        "token_f1": 0.9439299671959306,
+        "word_trigram_repeat": 0.0303690794499618,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.96875
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/candidate-1-last-val.json"
+  },
+  {
+    "label": "candidate-2-best",
+    "checkpoint": "runs/instr-w4/A-s3102/candidate-2/best.pt",
+    "sha256": "58516ac8051a123f726425dfc04db8e36c26f53e45001fdc36989c82896bffca",
+    "score": 0.6112951754294458,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.33815251787504114,
+        "word_trigram_repeat": 0.16182387441080578,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.84375
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.7291666666666666,
+        "token_f1": 0.8844378329838505,
+        "word_trigram_repeat": 0.0712283435095382,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.90625
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/candidate-2-best-val.json"
+  },
+  {
+    "label": "candidate-2-last",
+    "checkpoint": "runs/instr-w4/A-s3102/candidate-2/last.pt",
+    "sha256": "9103162e7c5a9e7ea37bd11a0fcb93f1cde43b6ecf61dd9ed84f386f58c7f4c9",
+    "score": 0.6620045540612071,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.010416666666666666,
+        "token_f1": 0.39317909768256104,
+        "word_trigram_repeat": 0.08454139403057813,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9479166666666666
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.8125,
+        "token_f1": 0.9308300104398531,
+        "word_trigram_repeat": 0.027510263159448187,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9791666666666666
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/candidate-2-last-val.json"
+  },
+  {
+    "label": "phase-2-best",
+    "checkpoint": "runs/instr-w4/A-s3102/phase-2/best.pt",
+    "sha256": "e070ba75ead3a5e451e54b4d0c30420449c54251285e2e8efbb87cbbac1a0b21",
+    "score": 0.853437834546068,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.5625,
+        "token_f1": 0.7479169656517222,
+        "word_trigram_repeat": 0.028416826890252243,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.8229166666666666,
+        "token_f1": 0.9589587034404138,
+        "word_trigram_repeat": 0.02522477576870166,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9791666666666666
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/phase-2-best-val.json"
+  },
+  {
+    "label": "phase-2-last",
+    "checkpoint": "runs/instr-w4/A-s3102/phase-2/last.pt",
+    "sha256": "17ae89179a497cd102ea52492451688ad1451d84b9cf2d82f2dd1665931ac159",
+    "score": 0.8583758252416349,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.6041666666666666,
+        "token_f1": 0.7763915985074532,
+        "word_trigram_repeat": 0.018077795480286915,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.7916666666666666,
+        "token_f1": 0.9403600519758165,
+        "word_trigram_repeat": 0.020258597060384586,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/phase-2-last-val.json"
+  },
+  {
+    "label": "phase-3-best",
+    "checkpoint": "runs/instr-w4/A-s3102/phase-3/best.pt",
+    "sha256": "e0e55a25c2970ba4b953f42f1b0df683c3c9f4fe3f81ea5f9afd3d3e439fb8d9",
+    "score": 0.8575612655902691,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.5833333333333334,
+        "token_f1": 0.7725435798055845,
+        "word_trigram_repeat": 0.028457621232466253,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.7916666666666666,
+        "token_f1": 0.9425789513749536,
+        "word_trigram_repeat": 0.017668209053329914,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/phase-3-best-val.json"
+  },
+  {
+    "label": "phase-3-last",
+    "checkpoint": "runs/instr-w4/A-s3102/phase-3/last.pt",
+    "sha256": "04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc",
+    "score": 0.8612569712644316,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.5625,
+        "token_f1": 0.7840890202694605,
+        "word_trigram_repeat": 0.019333155841482486,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.7916666666666666,
+        "token_f1": 0.9384249222594027,
+        "word_trigram_repeat": 0.02096180147400381,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3102/phase-3-last-val.json"
+  }
+]

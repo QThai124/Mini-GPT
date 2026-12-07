@@ -1,0 +1,2702 @@
+[
+  {
+    "article_id": "3147464",
+    "title": "Hươu Barbary",
+    "url": "https://vi.wikipedia.org/wiki/H%C6%B0%C6%A1u%20Barbary",
+    "group": "2d904b48d86af30c7424fada5f89798681433b183c3692c0ee611730acd57869",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hươu Barbary hay Hươu Atlas (Danh pháp khoa học: Cervus elaphus barbarus) là một phân loài hươu đỏ có nguồn gốc từ Bắc Phi. Những con hươu Barbary có ngoại hình nhỏ hơn hươu đỏ một cách đặc trưng. Cơ thể của nó có màu nâu sẫm với một số đốm trắng trên vai và lưng. Các cái gạc hươu thiếu nhiều nhánh. Những con hươu Barbary có hoặc đã có động vật ăn thịt như sư tử Barbary, gấu Atlas, beo Barbary, nhưng chúng đã có thể bị tuyệt chủng hoặc có nguy cơ tuyệt chủng.\nCâu hỏi: Bạn giải thích Hươu Barbary là gì được không?\nTrả lời:",
+    "response": " Hươu Barbary hay Hươu Atlas là một phân loài hươu đỏ có nguồn gốc từ Bắc Phi.",
+    "context_article_ids": [
+      "3147464"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "2322745",
+    "title": "Nguyễn Thái Đễ",
+    "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n%20Th%C3%A1i%20%C4%90%E1%BB%85",
+    "group": "013725df5f579ec5b4ef87fc83cf4127cc7e4851abd663fdd40985a5bc348000",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nguyễn Thái Đễ (chữ Hán: 阮太悌; 1803 - 1856), hiệu Văn Sơn, là một vị đậu đại khoa của đất Đô Lương, Nghệ An vào triều Nguyễn.\nCâu hỏi: Nguyễn Thái Đễ nghĩa là gì?\nTrả lời:",
+    "response": " Nguyễn Thái Đễ, hiệu Văn Sơn, là một vị đậu đại khoa của đất Đô Lương, Nghệ An vào triều Nguyễn.",
+    "context_article_ids": [
+      "2322745"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "275545",
+    "title": "Nyord",
+    "url": "https://vi.wikipedia.org/wiki/Nyord",
+    "group": "e6353fa03337b4c22cb93a42322fdb1979f09a40943d7612fce8511b288746bf",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nyord là 1 đảo nhỏ của Đan Mạch nằm trong Biển Baltic, ngay phía bắc đảo Møn và phía đông nam đảo Zealand. Nyord có diện tích khoảng 5 km², nhưng chỉ 1.2 km² là đất băng tích có thể cày cấy được, phần 4 km² là đất mặn có cỏ mọc, dùng để thả gia súc trong mùa hè, còn mùa đông thì thường bị ngập. Vùng đầm lầy này cũng là nơi cư trú của các loài ngỗng, vịt hoang cùng các loại chim biển khác. Có 1 tháp dành cho người quan sát chim.\nCâu hỏi: Tôi chưa rõ Nyord là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Nyord là 1 đảo nhỏ của Đan Mạch nằm trong Biển Baltic, ngay phía bắc đảo Møn và phía đông nam đảo Zealand.",
+    "context_article_ids": [
+      "275545"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19358604",
+    "title": "Eric Maxim Choupo-Moting",
+    "url": "https://vi.wikipedia.org/wiki/Eric%20Maxim%20Choupo-Moting",
+    "group": "8d162a2e11df51ee4f9c0a1f1bc29a1cbb1b90973caae4d958b8513c8e7f3fc6",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Jean-Eric Maxim Choupo-Moting (; sinh ngày 23 tháng 3 năm 1989) là một cầu thủ bóng đá chuyên nghiệp thi đấu ở vị trí tiền đạo cho câu lạc bộ Bundesliga Bayern Munich. Sinh ra ở Đức, anh thi đấu cho đội tuyển quốc gia Cameroon.\nCâu hỏi: Hỏi nhanh: Eric Maxim Choupo-Moting là gì?\nTrả lời:",
+    "response": " Jean-Eric Maxim Choupo-Moting là một cầu thủ bóng đá chuyên nghiệp thi đấu ở vị trí tiền đạo cho câu lạc bộ Bundesliga Bayern Munich.",
+    "context_article_ids": [
+      "19358604"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3692632",
+    "title": "Chi ngôn ngữ German phía Bắc",
+    "url": "https://vi.wikipedia.org/wiki/Chi%20ng%C3%B4n%20ng%E1%BB%AF%20German%20ph%C3%ADa%20B%E1%BA%AFc",
+    "group": "6c3feae8bf403206f878e549c09ec26ba9a83b5285895f1aed892138f940c78b",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Chi ngôn ngữ German phía Bắc là một trong ba nhánh của ngữ tộc German thuộc ngữ hệ Ấn-Âu, cùng với Chi ngôn ngữ German phía Tây và Chi ngôn ngữ German phía Đông đã tuyệt chủng. Nhóm này có khi cũng được gọi là \"Chi ngôn ngữ Bắc Âu\", xuất phát từ cách gọi trực tiếp trong tiếng Đan Mạch (Nordiske sprog), tiếng Thụy Điển (Nordiska språk) và tiếng Na Uy (Nordiske språk trong Bokmål).\nCâu hỏi: Thông tin cơ bản về Chi ngôn ngữ German phía Bắc là gì?\nTrả lời:",
+    "response": " Chi ngôn ngữ German phía Bắc là một trong ba nhánh của ngữ tộc German thuộc ngữ hệ Ấn-Âu, cùng với Chi ngôn ngữ German phía Tây và Chi ngôn ngữ German phía Đông đã tuyệt chủng.",
+    "context_article_ids": [
+      "3692632"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13194716",
+    "title": "Insaniquarium",
+    "url": "https://vi.wikipedia.org/wiki/Insaniquarium",
+    "group": "43a1d4cc123cd4dca9be0596b2ecc7671bc949357aa6686a14edf9fbe600eb26",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Insaniquarium là trò chơi được phát triển bởi 2 hãng Flying Bear Entertainment và PopCap Games, được thiết kế bởi George Fan. Trò chơi lần đầu tiên ra mắt trực tuyến vào ngày 2 tháng 5 năm 2002, được xây dựng trên nền tảng Java. Hai năm sau đó, Insaniquarium Deluxe ra đời với phiên bản dành cho máy tính.\nCâu hỏi: Bạn mô tả ngắn Insaniquarium giúp tôi nhé.\nTrả lời:",
+    "response": " Insaniquarium là trò chơi được phát triển bởi 2 hãng Flying Bear Entertainment và PopCap Games, được thiết kế bởi George Fan.",
+    "context_article_ids": [
+      "13194716"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "5573",
+    "title": "Neon",
+    "url": "https://vi.wikipedia.org/wiki/Neon",
+    "group": "812e14b1ef04271b94e3afdb67a5c48d445d1f597c17de0c9f8d58335aaeb9e1",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Neon là nguyên tố hóa học trong bảng tuần hoàn nguyên tố có ký hiệu Ne và số nguyên tử bằng 10, nguyên tử khối bằng 20. Là một khí hiếm không màu, gần như trơ, neon tạo ra ánh sáng màu đỏ khi sử dụng trong các ống phóng điện chân không và đèn neon, nó có trong không khí với một lượng rất nhỏ.\nCâu hỏi: Định nghĩa Neon như thế nào?\nTrả lời:",
+    "response": " Neon là nguyên tố hóa học trong bảng tuần hoàn nguyên tố có ký hiệu Ne và số nguyên tử bằng 10, nguyên tử khối bằng 20.",
+    "context_article_ids": [
+      "5573"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3368600",
+    "title": "Loài ăn đêm",
+    "url": "https://vi.wikipedia.org/wiki/Lo%C3%A0i%20%C4%83n%20%C4%91%C3%AAm",
+    "group": "272b6c10cd6270e71a64caaa40642a0e8f6606f36200eed13e2ae1e8e1041ca5",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Loài ăn đêm (nocturnal) là một hành vi của động vật đặc trưng bởi việc hoạt động vào ban đêm, chủ yếu là ngủ vào ban ngày vì như thế sẽ giảm nguy cơ bị ăn thịt, hoặc do nhiệt độ ban ngày quá nóng và sự cạnh tranh của các loài động vật khác. Các loài động vật sống về đêm thường có các giác quan phát triển cao đối với thính giác, khứu giác, thị giác, xúc giác và đặc biệt là khả năng cảm nhận, đặc điểm này có thể giúp loài vật có thể lẩn tránh kẻ thù.\nCâu hỏi: Xin cho biết Loài ăn đêm là gì.\nTrả lời:",
+    "response": " Loài ăn đêm là một hành vi của động vật đặc trưng bởi việc hoạt động vào ban đêm, chủ yếu là ngủ vào ban ngày vì như thế sẽ giảm nguy cơ bị ăn thịt, hoặc do nhiệt độ ban ngày quá nóng và sự cạnh tranh của các loài động vật khác.",
+    "context_article_ids": [
+      "3368600"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13632408",
+    "title": "Scarlet Ortiz",
+    "url": "https://vi.wikipedia.org/wiki/Scarlet%20Ortiz",
+    "group": "c547326b321d837be3b9280a2d0b35f24651f180b8a34a8f1d0faa7c7d3ddebf",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Scarlet Ortiz (tên khai sinh Hevis Scarlet Ortiz Pacheco; Caracas, Venezuela; ngày 12 tháng 3 năm 1974) là một nữ diễn viên Venezuela được biết đến với các vai diễn trong các telenovela.\nCâu hỏi: Bạn giải thích Scarlet Ortiz là gì được không?\nTrả lời:",
+    "response": " Scarlet Ortiz là một nữ diễn viên Venezuela được biết đến với các vai diễn trong các telenovela.",
+    "context_article_ids": [
+      "13632408"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19625913",
+    "title": "Trần Bảo Ngọc",
+    "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n%20B%E1%BA%A3o%20Ng%E1%BB%8Dc",
+    "group": "21448af2f9b75fd8e6ad092b49fbe5c72649967e1d613e94726224b79ebf7381",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trần Bảo Ngọc sinh năm 1978 tại Hà Nội được biết đến là người đã đoạt giải Hoa Hậu Phụ Nữ Việt Nam qua ảnh vào năm 2000, bên cạnh đó cô còn nổi tiếng là một trong những người mẫu kỳ cựu trong làng thời trang Việt. Là người nổi danh trên sàn catwalk trong 15 năm đã gặt hái nhiều thành công trong sự nghiệp người mẫu đó là cô đã giành giải nhất người mẫu Việt Nam năm 1995. Hiện nay, cô rất ít tham gia vào các hoạt động nghệ thuật mà tập trung vào việc kinh doanh thương hiệu thời trang riêng của mình.\nCâu hỏi: Trần Bảo Ngọc nghĩa là gì?\nTrả lời:",
+    "response": " Trần Bảo Ngọc sinh năm 1978 tại Hà Nội được biết đến là người đã đoạt giải Hoa Hậu Phụ Nữ Việt Nam qua ảnh vào năm 2000, bên cạnh đó cô còn nổi tiếng là một trong những người mẫu kỳ cựu trong làng thời trang Việt.",
+    "context_article_ids": [
+      "19625913"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15128404",
+    "title": "Florence Mumba",
+    "url": "https://vi.wikipedia.org/wiki/Florence%20Mumba",
+    "group": "9ce5fdf8c2cb35c73f3fc667d9451487ae1f064bca65bb460f73cdce580ef044",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Florence Ndepele Mwachande Mumba (sinh tại Mazabuka, Zambia năm 1948), thường được gọi là Florence Mumba, là một thẩm phán người Zambia tại Tòa án phi thường ở Tòa án Campuchia, còn được gọi là Tòa án Khmer Đỏ hoặc Tòa án Campuchia. Bà cũng đã từng phục vụ trong Tòa án Hình sự Quốc tế cho Nam Tư cũ, Tòa án Hình sự Quốc tế cho Rwanda và cũng như một Thẩm phán Tòa án Tối cao ở Zambia.\nCâu hỏi: Tôi chưa rõ Florence Mumba là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Florence Ndepele Mwachande Mumba, thường được gọi là Florence Mumba, là một thẩm phán người Zambia tại Tòa án phi thường ở Tòa án Campuchia, còn được gọi là Tòa án Khmer Đỏ hoặc Tòa án Campuchia.",
+    "context_article_ids": [
+      "15128404"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13813419",
+    "title": "TunnelBear",
+    "url": "https://vi.wikipedia.org/wiki/TunnelBear",
+    "group": "ad9d9a1468e36c5548cbcd5e2a5c95818833a1cdd92976946d08ace40e1b5e35",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: TunnelBear (còn được gọi là TunnelBear VPN) là một dịch vụ mạng riêng ảo (VPN) công khai có trụ sở tại Toronto, Canada. Công ty được thành lập bởi Daniel Kaldor và Ryan Dochuk vào năm 2011. Vào tháng 3 năm 2018, TunnelBear đã được mua lại bởi McAfee.\nCâu hỏi: Hỏi nhanh: TunnelBear là gì?\nTrả lời:",
+    "response": " TunnelBear là một dịch vụ mạng riêng ảo công khai có trụ sở tại Toronto, Canada.",
+    "context_article_ids": [
+      "13813419"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "191565",
+    "title": "Bateau-Lavoir",
+    "url": "https://vi.wikipedia.org/wiki/Bateau-Lavoir",
+    "group": "6ddd52aaf5bd97b92d6f94f8e53fe1d8a4a629ac9581f06d964edc6373670283",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bateau-Lavoir là một tòa nhà nằm ở khu phố Montmartre, thuộc Quận 18 thành phố Paris. Ngôi nhà này được biết đến nhờ trong thế kỷ 20, rất nhiều họa sĩ và nhà văn nổi tiếng đã tụ họp về đây.\nCâu hỏi: Thông tin cơ bản về Bateau-Lavoir là gì?\nTrả lời:",
+    "response": " Bateau-Lavoir là một tòa nhà nằm ở khu phố Montmartre, thuộc Quận 18 thành phố Paris.",
+    "context_article_ids": [
+      "191565"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "66026",
+    "title": "Sân bay quốc tế Bandaranaike",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20qu%E1%BB%91c%20t%E1%BA%BF%20Bandaranaike",
+    "group": "2a990772cea9338ae40653c12b3d3c4a2febe2d3d9b683d4b17b891796124111",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sân bay Quốc tế Bandaranaike (Airport codes|CMB|VCBI) là một trong hai cảng hàng không quốc tế của Sri Lanka. Sân bay này nằm tại Katunayaka, cách thủ đô Colombo 35 km về phía bắc. Sân bay này do công ty dịch vụ hàng không và sân bay Sri Lanka quản lý. Sân bay có một đường băng dài 3350 m.\nCâu hỏi: Bạn mô tả ngắn Sân bay quốc tế Bandaranaike giúp tôi nhé.\nTrả lời:",
+    "response": " Sân bay Quốc tế Bandaranaike là một trong hai cảng hàng không quốc tế của Sri Lanka.",
+    "context_article_ids": [
+      "66026"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "366676",
+    "title": "Kristen Stewart",
+    "url": "https://vi.wikipedia.org/wiki/Kristen%20Stewart",
+    "group": "399eb27f214964fa7f5aa79cc53d2f2916654a31e64f0bd9f4b196317ff97ffd",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Kristen Stewart (sinh ngày 9 tháng 4 năm 1990) là một nữ diễn viên, người mẫu và nhà làm phim người Mỹ. Kristen bắt đầu đóng phim từ năm cô 8 tuổi. Cô nổi tiếng nhất với vai chính Bella Swan trong loạt phim điện ảnh ăn khách The Twilight Saga. Cô cũng từng tham gia trong các phim như Panic Room (2002), Speak (2004), Into the Wild (2007), The Messengers (2007), Adventure Land (2009), The Runaways (2010), Snow White and the Huntsman (2012), On the Road (2012) và Charlie's Angels (2019) ...\nCâu hỏi: Định nghĩa Kristen Stewart như thế nào?\nTrả lời:",
+    "response": " Kristen Stewart là một nữ diễn viên, người mẫu và nhà làm phim người Mỹ.",
+    "context_article_ids": [
+      "366676"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "16514782",
+    "title": "Osmundaceae",
+    "url": "https://vi.wikipedia.org/wiki/Osmundaceae",
+    "group": "e012ac773eeb126252a1da9246b3d2654abedd241adb419ba1997b148869f767",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Osmundaceae là một họ gồm bốn đến sáu chi còn tồn tại và 18 - 25 loài đã được biết đến. Đây là họ dương xỉ duy nhất của bộ Osmundales - một bộ trong lớp Polypodiopsida (dương xỉ) hoặc trong một số phân loại thứ tự duy nhất trong lớp Osmundopsida. Đây là một nhóm cổ đại (được biết đến từ Upper Permian) và nhóm khá cô lập thường được gọi là \"dương xỉ ra hoa\" vì khía cạnh nổi bật của bào tử chín ở Claytosmunda, Osmunda, Osmundastrum và Plensium. Trong các chi này, túi bào tử được sinh ra trần trụi trên các pinn không phải là laminar, trong khi Todea và Leptopteris mang sporangia trần truồng trên các lá chét. Dương xỉ trong họ này lớn hơn hầu hết các dương xỉ khác.\nCâu hỏi: Xin cho biết Osmundaceae là gì.\nTrả lời:",
+    "response": " Osmundaceae là một họ gồm bốn đến sáu chi còn tồn tại và 18 - 25 loài đã được biết đến.",
+    "context_article_ids": [
+      "16514782"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "194373",
+    "title": "Trương Quyền",
+    "url": "https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng%20Quy%E1%BB%81n",
+    "group": "15f8d35447a2c9d64022467d4288a6489100880b4070accbef50582b654cddd5",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trương Quyền (1844-1871), còn có tên Trương Huệ hay Trương Tuệ, là một thủ lĩnh trong phong trào kháng Pháp ở nửa sau thế kỷ 19 tại Nam Kỳ, Việt Nam. Ông được người dân suy tôn Bình Tây Nhị lang Nguyên soái.\nCâu hỏi: Bạn giải thích Trương Quyền là gì được không?\nTrả lời:",
+    "response": " Trương Quyền, còn có tên Trương Huệ hay Trương Tuệ, là một thủ lĩnh trong phong trào kháng Pháp ở nửa sau thế kỷ 19 tại Nam Kỳ, Việt Nam.",
+    "context_article_ids": [
+      "194373"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "5636",
+    "title": "Địa chấn phản xạ",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Ba%20ch%E1%BA%A5n%20ph%E1%BA%A3n%20x%E1%BA%A1",
+    "group": "4e25f00f981ccfdffc52a570a549b5d4f76ad5c7148e7a38a1be3ac9c0df476c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Thăm dò Địa chấn phản xạ (Seismic Reflection), là một phương pháp của địa vật lý thăm dò, phát sóng đàn hồi vào môi trường và bố trí thu trên mặt các sóng phản xạ từ các ranh giới địa chấn ở các tầng trầm tích dưới sâu. Giải đoàn tài liệu sẽ xác định được các ranh giới kết hợp với xem xét định tính đặc trưng động lực của sóng cho phép xác lập cấu trúc địa chất của vùng và định vị đối tượng quan tâm, như các tầng chứa khoáng sản, đứt gãy,...\nCâu hỏi: Địa chấn phản xạ nghĩa là gì?\nTrả lời:",
+    "response": " Thăm dò Địa chấn phản xạ, là một phương pháp của địa vật lý thăm dò, phát sóng đàn hồi vào môi trường và bố trí thu trên mặt các sóng phản xạ từ các ranh giới địa chấn ở các tầng trầm tích dưới sâu.",
+    "context_article_ids": [
+      "5636"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1644370",
+    "title": "Rau dớn",
+    "url": "https://vi.wikipedia.org/wiki/Rau%20d%E1%BB%9Bn",
+    "group": "ad359d728d8a63751ee803c74034b59be3a8ae54de59ab49d5cdb07bd7a527a7",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Rau dớn hay còn gọi là ráng song quần rau, dớn rừng, rau dớn rừng, thái quyết (danh pháp khoa học: Diplazium esculentum) là một loài thực vật hoang dại thuộc họ Rau dớn (Athyriaceae) có hình dáng gần giống cây dương xỉ. Loại rau này có giá trị sử dụng trong y học và được chế biến thành nhiều món ăn đặc sản.\nCâu hỏi: Tôi chưa rõ Rau dớn là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Rau dớn hay còn gọi là ráng song quần rau, dớn rừng, rau dớn rừng, thái quyết là một loài thực vật hoang dại thuộc họ Rau dớn có hình dáng gần giống cây dương xỉ.",
+    "context_article_ids": [
+      "1644370"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "823468",
+    "title": "Sân vận động Nef",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20v%E1%BA%ADn%20%C4%91%E1%BB%99ng%20Nef",
+    "group": "569455706daf0c7e70781acc1d22a9f9eb86b84555a2c11106aca09371d10a30",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sân vận động Nef, tên chính thức là Khu liên hợp thể thao Ali Sami Yen - Sân vận động Nef (), là một sân vận động bóng đá nằm ở khu Seyrantepe của quận Sarıyer, ở phía châu Âu của Istanbul, Thổ Nhĩ Kỳ. Đây là sân nhà của câu lạc bộ Süper Lig Galatasaray SK. Sân là sân vận động toàn chỗ ngồi và có sức chứa 52.223 khán giả trong các trận đấu bóng đá. Sân vận động là một phần của Khu liên hợp thể thao Ali Sami Yen.\nCâu hỏi: Hỏi nhanh: Sân vận động Nef là gì?\nTrả lời:",
+    "response": " Sân vận động Nef, tên chính thức là Khu liên hợp thể thao Ali Sami Yen - Sân vận động Nef, là một sân vận động bóng đá nằm ở khu Seyrantepe của quận Sarıyer, ở phía châu Âu của Istanbul, Thổ Nhĩ Kỳ.",
+    "context_article_ids": [
+      "823468"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3520113",
+    "title": "Samsung Galaxy S III Mini",
+    "url": "https://vi.wikipedia.org/wiki/Samsung%20Galaxy%20S%20III%20Mini",
+    "group": "3729028b31ff28f00a319e47c45545deb8d2b3144148d7fb1bb3f50473e0f79d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Samsung Galaxy S III Mini (mã GT-I8190) là một điện thoại thông minh màn hình cảm ứng dạng thanh được thiết kế và sản xuất bởi Samsung. Nó được công bố vào tháng 10 năm 2012 và phát hành vào tháng 11 cùng năm. Thông số kĩ thuật của Galaxy S III Mini gồm màn hình Super AMOLED 4-inch, bộ xử lý hai nhân tốc độ 1 GHz với bộ nhớ RAM 1 GB, máy ảnh trước 5-megapixel cùng máy ảnh sau VGA để gọi video hay chụp ảnh selfie.\nCâu hỏi: Thông tin cơ bản về Samsung Galaxy S III Mini là gì?\nTrả lời:",
+    "response": " Samsung Galaxy S III Mini là một điện thoại thông minh màn hình cảm ứng dạng thanh được thiết kế và sản xuất bởi Samsung.",
+    "context_article_ids": [
+      "3520113"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "292783",
+    "title": "Lý Nhân Nghĩa",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%BD%20Nh%C3%A2n%20Ngh%C4%A9a",
+    "group": "5a17e89e831b2a994f6cdd24a28c05a8810c5a197758428cdfb34a5fb2211886",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lý Nhân Nghĩa (chữ Hán: 李仁義 ?-?) là một đại thần nhà Lý trong lịch sử Việt Nam. Ông có công phò tá Thái tử Lý Phật Mã (Lý Thái Tông) lên ngôi, trấn áp loạn tam vương.\nCâu hỏi: Bạn mô tả ngắn Lý Nhân Nghĩa giúp tôi nhé.\nTrả lời:",
+    "response": " Lý Nhân Nghĩa là một đại thần nhà Lý trong lịch sử Việt Nam.",
+    "context_article_ids": [
+      "292783"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "27789",
+    "title": "Ludwig Mies van der Rohe",
+    "url": "https://vi.wikipedia.org/wiki/Ludwig%20Mies%20van%20der%20Rohe",
+    "group": "4617dcaec463eefad29d675a51ad68a886a0539547b6a17b60d3c9f64d68392d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ludwig Mies van der Rohe (27 tháng 3 năm 1886 – 19 tháng 8 năm 1969) là một kiến trúc sư nổi tiếng thế giới người Đức. Ông là một trong những người đặt nền móng cho sự phát triển của trào lưu Kiến trúc hiện đại của thế kỉ 20 và được xem như cha đẻ của phong cách Kiến trúc tối thiểu (Minimalism).\nCâu hỏi: Định nghĩa Ludwig Mies van der Rohe như thế nào?\nTrả lời:",
+    "response": " Ludwig Mies van der Rohe là một kiến trúc sư nổi tiếng thế giới người Đức.",
+    "context_article_ids": [
+      "27789"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19683820",
+    "title": "Medusoid",
+    "url": "https://vi.wikipedia.org/wiki/Medusoid",
+    "group": "67c9b016fe02f69e0e922206fd7ccbf45092872331a99be11b1673d4fe7580e7",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Medusoids hay discoids là những sinh vật đã tuyệt chủng, bề ngoài tương tự như sứa. Sống vào cuối kỷ Precambri, kỷ Ediacara và đầu kỷ Cambri. Người ta tin rằng chúng là một trong những động vật lâu đời nhất, cùng với các loài Petalonamae, do phát hiện ra hóa thạch của ngành Medusoid từ khoảng 580 triệu năm trước. Chúng là một ngành động vật sống của động vật Ediacara.\nCâu hỏi: Xin cho biết Medusoid là gì.\nTrả lời:",
+    "response": " Medusoids hay discoids là những sinh vật đã tuyệt chủng, bề ngoài tương tự như sứa.",
+    "context_article_ids": [
+      "19683820"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "365484",
+    "title": "Elisa di Rivombrosa",
+    "url": "https://vi.wikipedia.org/wiki/Elisa%20di%20Rivombrosa",
+    "group": "14a7ece30addf7275f8cf0c194169851f80a207d3d329009a28dc56513cf95f6",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Elisa di Rivombrosa là một bộ phim Ý chuyển thể từ một tiểu thuyết bằng thư (Pamela) nổi tiếng của nhà văn Anh Samuel Richardson, xuất bản lần đầu năm 1740, nói về chuyện tình giữa cô hầu gái Elisa và ông chủ Fabrizio. Tiểu thuyết này có tính chất tư tưởng và phong cách giống cuốn Nỗi đau của chàng Werther của Goethe hay Julie hay nàng Héloise mới của Rousseau.\nCâu hỏi: Bạn giải thích Elisa di Rivombrosa là gì được không?\nTrả lời:",
+    "response": " Elisa di Rivombrosa là một bộ phim Ý chuyển thể từ một tiểu thuyết bằng thư nổi tiếng của nhà văn Anh Samuel Richardson, xuất bản lần đầu năm 1740, nói về chuyện tình giữa cô hầu gái Elisa và ông chủ Fabrizio.",
+    "context_article_ids": [
+      "365484"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15150851",
+    "title": "Spektr-RG",
+    "url": "https://vi.wikipedia.org/wiki/Spektr-RG",
+    "group": "490efa52e1c639af45181aaf2b2439a816afbd82be6ce517fe5c442e44488114",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Spektr-RG (tiếng Nga: Спектр-РГ, phổ + Röntgen + Gamma; cũng gọi là Spectrum-X-Gamma, SRG, SXG) là một đài quan sát vũ trụ vật lý thiên văn năng lượng cao Nga-Đức được phóng đi vào ngày 13 tháng 7 năm 2019. Nó xuất phát từ kính viễn vọng vệ tinh Spektr-R được phóng vào năm 2011.\nCâu hỏi: Spektr-RG nghĩa là gì?\nTrả lời:",
+    "response": " Spektr-RG là một đài quan sát vũ trụ vật lý thiên văn năng lượng cao Nga-Đức được phóng đi vào ngày 13 tháng 7 năm 2019.",
+    "context_article_ids": [
+      "15150851"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "11863341",
+    "title": "Sobekemsaf II",
+    "url": "https://vi.wikipedia.org/wiki/Sobekemsaf%20II",
+    "group": "c193268d584aad3114a413bae69f73fba0617ce942e47bbf34dd507d363002c9",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sobekemsaf II (đầy đủ hơn là Sekhemre Shedtawy Sobekemsaf) là một vị vua thuộc Thời kỳ Chuyển tiếp thứ Hai của Vương triều thứ 17. Ông cai trị Ai Cập vào những năm 1570 TCN, khi một phần Ai Cập bị người Hyksos chiếm giữ.\nCâu hỏi: Tôi chưa rõ Sobekemsaf II là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Sobekemsaf II là một vị vua thuộc Thời kỳ Chuyển tiếp thứ Hai của Vương triều thứ 17.",
+    "context_article_ids": [
+      "11863341"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19833036",
+    "title": "Kem thịt lợn muối xông khói",
+    "url": "https://vi.wikipedia.org/wiki/Kem%20th%E1%BB%8Bt%20l%E1%BB%A3n%20mu%E1%BB%91i%20x%C3%B4ng%20kh%C3%B3i",
+    "group": "4364c5dd83265ee0891e2d7e5a121b4c2faa8fedbcda8262d71a917cdf2bcabe",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Kem thịt lợn muối xông khói (hoặc kem thịt lợn muối xông khói và trứng) là một loại kem thường được tạo ra bằng cách thêm thịt lợn muối xông khói vào sữa trứng và làm đông lạnh hỗn hợp. Khái niệm kem thịt lợn muối xông khói bắt nguồn từ một bản phác thảo năm 1973 trên loạt phim hài The Two Ronnies của Anh dưới dạng trò đùa cợt; sau cùng món này được một tiệm kem ở New York tạo ra dành cho ngày Cá tháng Tư năm 1982. Vào thập niên 2000, đầu bếp người Anh Heston Blumenthal đã thử nghiệm kem, làm một loại sữa trứng tương tự như trứng bác và thêm thịt lợn muối xông khói để tạo ra một trong những món ăn đặc trưng của ông. Bây giờ nó xuất hiện trên thực đơn tráng miệng ở các nhà hàng khác.\nCâu hỏi: Hỏi nhanh: Kem thịt lợn muối xông khói là gì?\nTrả lời:",
+    "response": " Kem thịt lợn muối xông khói là một loại kem thường được tạo ra bằng cách thêm thịt lợn muối xông khói vào sữa trứng và làm đông lạnh hỗn hợp.",
+    "context_article_ids": [
+      "19833036"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "94400",
+    "title": "Mizuki Ichirō",
+    "url": "https://vi.wikipedia.org/wiki/Mizuki%20Ichir%C5%8D",
+    "group": "fd0233ae552cbc9bd77ca50ee3efbc5bb0e7b4588d0793abd58bc62ee93be542",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Mizuki Ichirō (Kanji: 水木一郎, Hán-Việt: Thủy Mộc Nhất Lang; sinh ngày 7 tháng 1 năm 1948) là một ca sĩ, nhà soạn nhạc kiêm diễn viên người Nhật xuất thân từ Tokyo, tên thật là Hayakawa Toshio (Kanji: 早川俊夫), được giới chuộng âm nhạc công nhận là nhân vật có nhiều ảnh hưởng với lĩnh vực âm nhạc trong anime của thế kỷ 20. Các fan hâm mộ cũng như mọi người tại quê nhà thường gọi ông một cách thân mật là Aniki theo tên hồi nhỏ mà mẹ ông thường gọi.\nCâu hỏi: Thông tin cơ bản về Mizuki Ichirō là gì?\nTrả lời:",
+    "response": " Mizuki Ichirō là một ca sĩ, nhà soạn nhạc kiêm diễn viên người Nhật xuất thân từ Tokyo, tên thật là Hayakawa Toshio, được giới chuộng âm nhạc công nhận là nhân vật có nhiều ảnh hưởng với lĩnh vực âm nhạc trong anime của thế kỷ 20.",
+    "context_article_ids": [
+      "94400"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14325163",
+    "title": "Môi trường không gian",
+    "url": "https://vi.wikipedia.org/wiki/M%C3%B4i%20tr%C6%B0%E1%BB%9Dng%20kh%C3%B4ng%20gian",
+    "group": "6c448392bb7325d9fc3ebe14ca5111d62823b3ef3c8ecee44254c760142fea47",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Môi trường không gian là một nhánh của ngành du hành vũ trụ, kỹ thuật hàng không vũ trụ và vật lý không gian tìm cách hiểu và giải quyết các điều kiện tồn tại trong không gian ảnh hưởng đến việc thiết kế và vận hành tàu vũ trụ. Một chủ đề liên quan là thời tiết không gian, liên quan đến các quá trình động trong hệ mặt trời có thể gây ra hiệu ứng trên tàu vũ trụ, nhưng điều đó cũng có thể ảnh hưởng đến bầu khí quyển, tầng điện ly và trường địa từ, tạo ra một số loại hiệu ứng khác đối với công nghệ của con người.\nCâu hỏi: Bạn mô tả ngắn Môi trường không gian giúp tôi nhé.\nTrả lời:",
+    "response": " Môi trường không gian là một nhánh của ngành du hành vũ trụ, kỹ thuật hàng không vũ trụ và vật lý không gian tìm cách hiểu và giải quyết các điều kiện tồn tại trong không gian ảnh hưởng đến việc thiết kế và vận hành tàu vũ trụ.",
+    "context_article_ids": [
+      "14325163"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "796299",
+    "title": "Thuật toán xấp xỉ",
+    "url": "https://vi.wikipedia.org/wiki/Thu%E1%BA%ADt%20to%C3%A1n%20x%E1%BA%A5p%20x%E1%BB%89",
+    "group": "246827c33081b01f4f9b8b80aeb182d011ca460cb7f0d093b88dde776213ee37",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trong khoa học máy tính và vận trù học, thuật toán xấp xỉ là các thuật toán tìm lời giải xấp xỉ cho các bài toán tối ưu hóa. Thuật toán xấp xỉ thường được sử dụng cho các bài toán NP-khó, hoặc các bài toán có thuật toán đa thức nhưng quá chậm cho dữ liệu lớn.\nCâu hỏi: Định nghĩa Thuật toán xấp xỉ như thế nào?\nTrả lời:",
+    "response": " Trong khoa học máy tính và vận trù học, thuật toán xấp xỉ là các thuật toán tìm lời giải xấp xỉ cho các bài toán tối ưu hóa.",
+    "context_article_ids": [
+      "796299"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19760183",
+    "title": "Undeclared Wars with Israel",
+    "url": "https://vi.wikipedia.org/wiki/Undeclared%20Wars%20with%20Israel",
+    "group": "703d199fa99837668da11a7a89eed5697c7d3d1daefcaf96c86c5f1589b4c3b2",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Undeclared Wars with Israel: East Germany and the West German Far Left, 1967–1989 (tạm dịch: Chiến tranh không tuyên bố với Israel: Đông Đức và phe cực tả Tây Đức, 1967-1989) là một cuốn sách của Jeffrey Herf, được xuất bản bởi Nhà xuất bản Đại học Cambridge vào năm 2015. Cuốn sách lập luận rằng Đông Đức nói riêng cực kỳ thù địch với Israel và đã tiến hành \"những cuộc chiến tranh không khai báo\" chống lại đất nước này bằng cách tài trợ cho các nhóm chiến binh Ả Rập và các nhóm chống Israel khác. Cuốn sách nhận được đánh giá tích cực vì được nghiên cứu kỹ lưỡng và đưa ra những thông tin mới về mối quan hệ của Đông Đức với Israel.\nCâu hỏi: Xin cho biết Undeclared Wars with Israel là gì.\nTrả lời:",
+    "response": " Undeclared Wars with Israel: East Germany and the West German Far Left, 1967–1989 là một cuốn sách của Jeffrey Herf, được xuất bản bởi Nhà xuất bản Đại học Cambridge vào năm 2015.",
+    "context_article_ids": [
+      "19760183"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3431971",
+    "title": "Trúc Nhân",
+    "url": "https://vi.wikipedia.org/wiki/Tr%C3%BAc%20Nh%C3%A2n",
+    "group": "c32b5826d50cf274bc281a56d79f5c776ae851b7ea4c95c6981d222e84b4a6f9",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nguyễn Trúc Nhân (sinh ngày 30 tháng 11 năm 1991), thường được biết đến với nghệ danh Trúc Nhân, là một nam ca sĩ người Việt Nam. Anh được biết đến khi tham gia mùa đầu tiên của chương trình Giọng hát Việt. Trong suốt sự nghiệp của mình, anh từng ba lần giành giải Cống hiến.\nCâu hỏi: Bạn giải thích Trúc Nhân là gì được không?\nTrả lời:",
+    "response": " Nguyễn Trúc Nhân, thường được biết đến với nghệ danh Trúc Nhân, là một nam ca sĩ người Việt Nam.",
+    "context_article_ids": [
+      "3431971"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3272210",
+    "title": "Lịch sử người Đức ở Hoa Kỳ",
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%8Bch%20s%E1%BB%AD%20ng%C6%B0%E1%BB%9Di%20%C4%90%E1%BB%A9c%20%E1%BB%9F%20Hoa%20K%E1%BB%B3",
+    "group": "09b8f0b9c26ba1cf7ea0a0314f5884ad8316b6c48bfe7e1142eff5f13030adf4",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lịch sử người Đức ở Hoa Kỳ bắt đầu trong thế kỷ 17 với sự thành lập thuộc địa châu Âu đầu tiên trên lãnh thổ của nước mà sau này gọi là Hoa Kỳ. Tại những chỗ cư trú của người châu Âu ở lục địa Hoa Kỳ ngay từ lúc đầu đã có người Đức sinh sống. Cho tới thế kỷ 20, họ là giống dân châu Âu di cư đông nhất ở đây, sau đó mới tới người Do Thái, người Anh, người Irland và người Ý. Đa số người Đức di cư tới vào khoảng thời kỳ từ cuộc cách mạng Đức 1848/49 cho tới cuối Thế chiến thứ nhất trong những năm giữa 1848 và 1918. Điểm cao của cuộc di dân là vào năm 1882, khi khoảng 250.000 người Đức đã tới Hoa Kỳ lập nghiệp.\nCâu hỏi: Lịch sử người Đức ở Hoa Kỳ nghĩa là gì?\nTrả lời:",
+    "response": " Lịch sử người Đức ở Hoa Kỳ bắt đầu trong thế kỷ 17 với sự thành lập thuộc địa châu Âu đầu tiên trên lãnh thổ của nước mà sau này gọi là Hoa Kỳ.",
+    "context_article_ids": [
+      "3272210"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15556684",
+    "title": "Y tế nhi khoa khẩn cấp",
+    "url": "https://vi.wikipedia.org/wiki/Y%20t%E1%BA%BF%20nhi%20khoa%20kh%E1%BA%A9n%20c%E1%BA%A5p",
+    "group": "4866f2644256cd07afd29493241cdc2200aa738b51d8d1520d6e679b39aad82c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Y tế nhi khoa khẩn cấp (Pediatric emergency medicine - PEM) là một chuyên ngành y tế của cả khoa nhi và y học cấp cứu. Nó liên quan đến việc chăm sóc những đứa trẻ không được phân loại, không cần thiết phải chăm sóc ngay với các bệnh cấp tính hoặc chấn thương mà cần được chăm sóc y tế ngay lập tức. Mặc dù thường không chăm sóc dài hạn hoặc kéo dài cho các bé, các bác sĩ cấp cứu nhi khoa thực hiện các điều tra và can thiệp cần thiết để chẩn đoán có phải bệnh nhân đang trong giai đoạn cấp tính hay không, liên lạc với các bác sĩ từ các chuyên khoa khác, và hồi sức và ổn định cho trẻ em bị bệnh nặng hoặc bị thương. Bác sĩ cấp cứu nhi khoa thường thực hành tại khoa cấp cứu bệnh viện.\nCâu hỏi: Tôi chưa rõ Y tế nhi khoa khẩn cấp là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Y tế nhi khoa khẩn cấp là một chuyên ngành y tế của cả khoa nhi và y học cấp cứu.",
+    "context_article_ids": [
+      "15556684"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15072796",
+    "title": "Lâu đài Łańcut",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%A2u%20%C4%91%C3%A0i%20%C5%81a%C5%84cut",
+    "group": "7961e8212cd63413b5ad2ac6bf1e323603217f075bc7f3ab4a120c328a9966eb",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lâu đài Łańcut là một khu phức hợp các tòa nhà lịch sử nằm ở Łańcut, Ba Lan. Trong lịch sử là nơi cư trú của các gia đình Pilecki, Lubomirski và Potocki, khu phức hợp bao gồm một số tòa nhà và được bao quanh bởi một công viên.\nCâu hỏi: Hỏi nhanh: Lâu đài Łańcut là gì?\nTrả lời:",
+    "response": " Lâu đài Łańcut là một khu phức hợp các tòa nhà lịch sử nằm ở Łańcut, Ba Lan.",
+    "context_article_ids": [
+      "15072796"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19720538",
+    "title": "Enchanté",
+    "url": "https://vi.wikipedia.org/wiki/Enchant%C3%A9",
+    "group": "7c13c7001ae5b3013bc8e07c95a28364e916facde457b0e750e13f33963e237a",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Enchanté (; ; tạm dịch: Ai là... Enchanté?) là một bộ phim truyền hình Thái Lan phát sóng năm 2022 với sự tham gia của Kasidet Plookphol (Book) và Jiratchapong Srisang (Force). Bộ phim dựa trên tiểu thuyết cùng tên của NinePinta.\nCâu hỏi: Thông tin cơ bản về Enchanté là gì?\nTrả lời:",
+    "response": " Enchanté là một bộ phim truyền hình Thái Lan phát sóng năm 2022 với sự tham gia của Kasidet Plookphol và Jiratchapong Srisang.",
+    "context_article_ids": [
+      "19720538"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19637445",
+    "title": "Đảng Quốc gia New Zealand",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A3ng%20Qu%E1%BB%91c%20gia%20New%20Zealand",
+    "group": "bc9a26f93103d106fdc9f17c418fa7748011743cc6277e834e7d215baec1a256",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đảng Quốc gia New Zealand (tiếng Māori: Rōpū Nāhinara o Aotearoa), viết tắt là Đảng Quốc gia (Nāhinara) hoặc Nats, là một đảng chính trị trung hữu ở New Zealand. Đây là một trong hai đảng chính thống trị phần lớn nền chính trị New Zealand đương đại, cùng với đối thủ truyền thống của nó, Đảng Lao động.\nCâu hỏi: Bạn mô tả ngắn Đảng Quốc gia New Zealand giúp tôi nhé.\nTrả lời:",
+    "response": " Đảng Quốc gia New Zealand, viết tắt là Đảng Quốc gia hoặc Nats, là một đảng chính trị trung hữu ở New Zealand.",
+    "context_article_ids": [
+      "19637445"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "30870",
+    "title": "Hawaii",
+    "url": "https://vi.wikipedia.org/wiki/Hawaii",
+    "group": "1807d55581fbb5312b1496c0bd8f70fd1b6b9f84ecea3da80eedd1f5054ba57e",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hawaii (tiếng Hawaii: Hawaii) là tiểu bang Hoa Kỳ nằm hoàn toàn trên quần đảo Hawaii (ngày xưa được gọi quần đảo Sandwich bởi những người Châu Âu), nằm trong Thái Bình Dương cách lục địa khoảng 3.700 kilômét (2.300 dặm). Khi bang được gia nhập Liên bang ngày 21 tháng 8 năm 1959, Hawaii được trở thành tiểu bang thứ 50 của Hoa Kỳ. Tên của tiểu bang trong tiếng Hawaii có dấu okina (), cho nên tiếng Anh chuẩn của Hawaii (thổ ngữ Hawaii) cũng phải được viết với dấu này. Đây là tiểu bang có tỷ lệ cư dân gốc Á cao nhất tại Hoa Kỳ.\nCâu hỏi: Định nghĩa Hawaii như thế nào?\nTrả lời:",
+    "response": " Hawaii là tiểu bang Hoa Kỳ nằm hoàn toàn trên quần đảo Hawaii, nằm trong Thái Bình Dương cách lục địa khoảng 3.700 kilômét.",
+    "context_article_ids": [
+      "30870"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "25043",
+    "title": "Inter Milan",
+    "url": "https://vi.wikipedia.org/wiki/Inter%20Milan",
+    "group": "c68890b24073a6cc34819c3fbf3e30530f9e45e35aa973f281c53233ec5f0a31",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Football Club Internazionale Milano, thường được gọi là Internazionale () hoặc đơn giản là Inter, và thường được gọi là Inter Milan ở các quốc gia nói tiếng Anh, là một câu lạc bộ bóng đá Ý có trụ sở tại Milano, Lombardia. Inter là đội bóng Ý duy nhất luôn thi đấu ở giải đấu hàng đầu của bóng đá Ý kể từ khi ra mắt vào năm 1909.\nCâu hỏi: Xin cho biết Inter Milan là gì.\nTrả lời:",
+    "response": " Football Club Internazionale Milano, thường được gọi là Internazionale hoặc đơn giản là Inter, và thường được gọi là Inter Milan ở các quốc gia nói tiếng Anh, là một câu lạc bộ bóng đá Ý có trụ sở tại Milano, Lombardia.",
+    "context_article_ids": [
+      "25043"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14841632",
+    "title": "Con đường chuột",
+    "url": "https://vi.wikipedia.org/wiki/Con%20%C4%91%C6%B0%E1%BB%9Dng%20chu%E1%BB%99t",
+    "group": "6c98ae1f4d51ef109d124b8ecb9be5e0d7d71ba6b68233ba7900a8c36af99ad8",
+    "category": "places",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Con đường chuột (tiếng Anh: Ratlines, còn có nghĩa là Thang dây) là từ được giới tình báo Mỹ đưa ra để nói về hệ thống các lối trốn chạy cho Đức quốc xã và những tên phát xít cộm cán khác chạy trốn khỏi Châu Âu vào cuối Thế chiến II. Những lối thoát này chủ yếu dẫn đến các thiên đường chạy trốn ở Châu Mỹ Latinh, đặc biệt là Argentina, Chile, Paraguay, Colombia, Brazil, Uruguay, Mexico, Guatemala, Ecuador và Bolivia, cũng như Hoa Kỳ và Thụy Sĩ.\nCâu hỏi: Bạn giải thích Con đường chuột là gì được không?\nTrả lời:",
+    "response": " Con đường chuột là từ được giới tình báo Mỹ đưa ra để nói về hệ thống các lối trốn chạy cho Đức quốc xã và những tên phát xít cộm cán khác chạy trốn khỏi Châu Âu vào cuối Thế chiến II.",
+    "context_article_ids": [
+      "14841632"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "2260567",
+    "title": "Cô vợ hờ",
+    "url": "https://vi.wikipedia.org/wiki/C%C3%B4%20v%E1%BB%A3%20h%E1%BB%9D",
+    "group": "8c4842c1d6f369f6f4ac5124f4db269bada1f60e7c181b10d324d25c9db60118",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Cô vợ hờ (tựa tiếng Anh: Just Go with It) là một bộ phim hài lãng mạn Mỹ công chiếu năm 2011 của đạo diễn Dennis Dugan, với hai diễn viên chính Adam Sandler và Jennifer Aniston. Bộ phim được phát hành vào ngày 11 tháng 2 năm 2011. Nội dung phim được dựa trên bộ phim Cactus Flower (Hoa xương rồng) năm 1969, được chuyển thể từ một vở kịch trước đó ở Nhà hát kịch Broadway biên kịch bởi Abe Burrows, và vở kịch này lại dựa trên vở kịch Pháp Fleur de cactus.\nCâu hỏi: Cô vợ hờ nghĩa là gì?\nTrả lời:",
+    "response": " Cô vợ hờ là một bộ phim hài lãng mạn Mỹ công chiếu năm 2011 của đạo diễn Dennis Dugan, với hai diễn viên chính Adam Sandler và Jennifer Aniston.",
+    "context_article_ids": [
+      "2260567"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "52466",
+    "title": "Julius Caesar",
+    "url": "https://vi.wikipedia.org/wiki/Julius%20Caesar",
+    "group": "5149770358e13c5410b629e12ba1cfb1f4c6f0c7f4f50d120268f6a48d35dd61",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Gaius Julius Caesar viết theo người La Mã là Gaivs Ivlivs Caesar (; 12 tháng 7 năm 100 TCN – 15 tháng 3 năm 44 TCN) là một vị tướng và chính khách người La Mã. Là thành viên của Chế độ tam hùng lần thứ nhất, Caesar đã lãnh đạo quân đội La Mã trong cuộc Chiến tranh xứ Gallia trước khi đánh bại Pompey trong một cuộc nội chiến và cai trị Cộng hòa La Mã với tư cách là nhà độc tài từ năm 49 TCN cho đến khi bị ám sát vào năm 44 TCN. Ông đóng vai trò quan trọng trong các sự kiện dẫn đến sự sụp đổ của Cộng hòa La Mã và sự trỗi dậy của Đế chế La Mã.\nCâu hỏi: Tôi chưa rõ Julius Caesar là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Gaius Julius Caesar viết theo người La Mã là Gaivs Ivlivs Caesar là một vị tướng và chính khách người La Mã.",
+    "context_article_ids": [
+      "52466"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19345301",
+    "title": "Hiệu quả tiếp thị",
+    "url": "https://vi.wikipedia.org/wiki/Hi%E1%BB%87u%20qu%E1%BA%A3%20ti%E1%BA%BFp%20th%E1%BB%8B",
+    "group": "16fe2c1c224d4b83ca65c3256d7366fd32b6371ed1c10b02d2ea02914d3cd758",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hiệu quả tiếp thị (marketing effectiveness) là thước đo mức độ hiệu quả của một chiến dịch tiếp thị nhất định giữa việc đạt được mục tiêu kinh doanh và tối đa hóa chi phí chi tiêu trong tiếp thị trong cả ngắn hạn và dài hạn. Mức độ hiệu quả này cũng liên quan đến lợi tức đầu tư tiếp thị (ROMI).\nCâu hỏi: Hỏi nhanh: Hiệu quả tiếp thị là gì?\nTrả lời:",
+    "response": " Hiệu quả tiếp thị là thước đo mức độ hiệu quả của một chiến dịch tiếp thị nhất định giữa việc đạt được mục tiêu kinh doanh và tối đa hóa chi phí chi tiêu trong tiếp thị trong cả ngắn hạn và dài hạn.",
+    "context_article_ids": [
+      "19345301"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14926",
+    "title": "Khí động lực học",
+    "url": "https://vi.wikipedia.org/wiki/Kh%C3%AD%20%C4%91%E1%BB%99ng%20l%E1%BB%B1c%20h%E1%BB%8Dc",
+    "group": "840050d19a37de8dbd542ead6fc424ef6ca887cfb2806261e2e5cb17317f5d73",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Khí động lực học là môn học nghiên cứu về dòng chảy của chất khí, được nghiên cứu đầu tiên bởi George Cayley vào thập niên 1800. Giải pháp cho các vấn đề khí động lực học dẫn đến các tính toán về tính chất khác nhau của dòng chảy, như vận tốc, áp suất, mật độ và nhiệt độ, như là các hàm của không gian và thời gian. Khi hiểu được các tính chất này của chất khí, người ta có thể tính toán chính xác hay xấp xỉ các lực và các mômen lực lên hệ thống dòng chảy.\nCâu hỏi: Thông tin cơ bản về Khí động lực học là gì?\nTrả lời:",
+    "response": " Khí động lực học là môn học nghiên cứu về dòng chảy của chất khí, được nghiên cứu đầu tiên bởi George Cayley vào thập niên 1800.",
+    "context_article_ids": [
+      "14926"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13585354",
+    "title": "Pyrrolysine",
+    "url": "https://vi.wikipedia.org/wiki/Pyrrolysine",
+    "group": "6391b379101b6612f3921b894ebd6a25da69281ae3548416e5b8be2edcb4aee7",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Pyrrolysine (ký hiệu Pyl hoặc O; được mã hóa bởi \"codon dừng\" hổ phách \"UAG) là một axit ɑ-amin được sử dụng trong quá trình sinh tổng hợp protein trong một số vi khuẩn và vi khuẩn và vi sinh vật cổ sinh mêtan; amino acid này không hiện diện ở người. Nó chứa một nhóm α-amino (ở dạng proton - +NH3 trong điều kiện sinh học), một nhóm axit là carboxyl (ở dạng giảm proton –COO− trong điều kiện sinh học). Chuỗi bên pyrroline của nó tương tự như lysine cơ bản và tích điện dương ở pH trung tính.\nCâu hỏi: Bạn mô tả ngắn Pyrrolysine giúp tôi nhé.\nTrả lời:",
+    "response": " Pyrrolysine là một axit ɑ-amin được sử dụng trong quá trình sinh tổng hợp protein trong một số vi khuẩn và vi khuẩn và vi sinh vật cổ sinh mêtan; amino acid này không hiện diện ở người.",
+    "context_article_ids": [
+      "13585354"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "2413340",
+    "title": "Bún thịt nướng",
+    "url": "https://vi.wikipedia.org/wiki/B%C3%BAn%20th%E1%BB%8Bt%20n%C6%B0%E1%BB%9Bng",
+    "group": "10396eb2dcfd4a456bcdff8f416664e80c9faef6f30d95e21610d29448a2ed78",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bún thịt nướng là một món ăn món ăn có nguồn gốc ở miền Nam Việt Nam, về sau đã phổ biến lan rộng tại nhiều nơi trên cả nước. Mỗi nơi đều có thể có cho mình một hương vị đặc trưng riêng tùy theo khẩu vị từng nơi. Món bún này có thể dùng làm điểm tâm, bữa chính hay bữa phụ đều phù hợp. Yêu cầu của món Bún thịt nướng là thịt được nướng vàng đều, có vị đậm đà cùng hương thơm của sả và vừng; nước mắm chua ngọt vừa ăn; và các loại rau dùng kèm đa dạng.\nCâu hỏi: Định nghĩa Bún thịt nướng như thế nào?\nTrả lời:",
+    "response": " Bún thịt nướng là một món ăn món ăn có nguồn gốc ở miền Nam Việt Nam, về sau đã phổ biến lan rộng tại nhiều nơi trên cả nước.",
+    "context_article_ids": [
+      "2413340"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19613413",
+    "title": "Bảo Thiên Kỳ",
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A3o%20Thi%C3%AAn%20K%E1%BB%B3",
+    "group": "20718e2b88d1f2b2059a02397ce6b1375bdcf600e730b760e086d1403a10316b",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bảo Thiên Kỳ (Tiếng Trung: 鲍天琦, bính âm: Bào tiānqi), sinh ngày 17 tháng 8 năm 1992 tại Bắc Kinh, là một nữ diễn viên người Trung Quốc, tốt nghiệp khóa đại học năm 2010 của Học viện Điện ảnh Bắc Kinh.\nCâu hỏi: Xin cho biết Bảo Thiên Kỳ là gì.\nTrả lời:",
+    "response": " Bảo Thiên Kỳ, sinh ngày 17 tháng 8 năm 1992 tại Bắc Kinh, là một nữ diễn viên người Trung Quốc, tốt nghiệp khóa đại học năm 2010 của Học viện Điện ảnh Bắc Kinh.",
+    "context_article_ids": [
+      "19613413"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "61402",
+    "title": "Đế quốc Đông La Mã",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%BF%20qu%E1%BB%91c%20%C4%90%C3%B4ng%20La%20M%C3%A3",
+    "group": "760ea1c1721d768b80cce14fe6042f7664d776f10eb43c6300c1add0b0b40366",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đế quốc Byzantine, còn được gọi là Đế quốc Đông La Mã, là sự tiếp nối của Đế quốc La Mã ở các tỉnh phía đông trong thời kỳ Hậu Cổ đại và Trung cổ với thủ đô của là Constantinople. Nó tồn tại sau sự chia cắt và sụp đổ của Đế quốc Tây La Mã vào thế kỷ 5 và tiếp tục tồn tại thêm một nghìn năm nữa cho đến khi Constantinople sụp đổ trước Đế quốc Ottoman vào năm 1453. Trong phần lớn thời gian tồn tại, đế chế này vẫn là cường quốc kinh tế mạnh nhất. Lực lượng văn hóa, quân sự trong châu Âu. Các thuật ngữ \"Đế quốc Byzantine\" và \"Đế quốc Đông La Mã\" được đặt ra sau khi vương quốc này kết thúc; các công dân của nó tiếp tục gọi đế chế của họ là Đế quốc La Mã.\nCâu hỏi: Bạn giải thích Đế quốc Đông La Mã là gì được không?\nTrả lời:",
+    "response": " Đế quốc Byzantine, còn được gọi là Đế quốc Đông La Mã, là sự tiếp nối của Đế quốc La Mã ở các tỉnh phía đông trong thời kỳ Hậu Cổ đại và Trung cổ với thủ đô của là Constantinople.",
+    "context_article_ids": [
+      "61402"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13569153",
+    "title": "Ngựa hoang Tây Ban Nha",
+    "url": "https://vi.wikipedia.org/wiki/Ng%E1%BB%B1a%20hoang%20T%C3%A2y%20Ban%20Nha",
+    "group": "158538590b9770f23da6b77e44210a8b212d04969dfb6f242fc2f04bedf59b64",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ngựa hoang Tây Ban Nha hay còn gọi là ngựa Mustang Tây Ban Nha là một giống ngựa ở Mỹ có nguồn gốc từ những con ngựa nhà mang từ Tây Ban Nha đến Mỹ trong cuộc chinh phục châu Mỹ của thực dân Tây Ban Nha. Chúng được phân loại trong một nhóm lớn hơn là những con ngựa Tây Ban Nha thuộc địa, một nhóm giống ngựa mà ngày nay rất hiếm ở Tây Ban Nha.\nCâu hỏi: Ngựa hoang Tây Ban Nha nghĩa là gì?\nTrả lời:",
+    "response": " Ngựa hoang Tây Ban Nha hay còn gọi là ngựa Mustang Tây Ban Nha là một giống ngựa ở Mỹ có nguồn gốc từ những con ngựa nhà mang từ Tây Ban Nha đến Mỹ trong cuộc chinh phục châu Mỹ của thực dân Tây Ban Nha.",
+    "context_article_ids": [
+      "13569153"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19748381",
+    "title": "Pape Ibnou Ba",
+    "url": "https://vi.wikipedia.org/wiki/Pape%20Ibnou%20Ba",
+    "group": "6699d4f4317d89c638bca74ca00fc98d39f294f6e35e5df411401ee2dab3d486",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Pape Ibnou Ba (sinh ngày 5 tháng 1 năm 1993) là một cầu thủ bóng đá chuyên nghiệp thi đấu ở vị trí tiền đạo cho câu lạc bộ Ligue 2 Pau, mượn từ Le Havre. Mặc dù sinh ra ở Sénégal, anh lại thi đấu cho đội tuyển quốc gia Mauritanie.\nCâu hỏi: Tôi chưa rõ Pape Ibnou Ba là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Pape Ibnou Ba là một cầu thủ bóng đá chuyên nghiệp thi đấu ở vị trí tiền đạo cho câu lạc bộ Ligue 2 Pau, mượn từ Le Havre.",
+    "context_article_ids": [
+      "19748381"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1378026",
+    "title": "Bông cải xanh",
+    "url": "https://vi.wikipedia.org/wiki/B%C3%B4ng%20c%E1%BA%A3i%20xanh",
+    "group": "afdeba113490d5d122746d02d1d337766020ec3e233024a0c79dd67cad371db7",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bông cải xanh (hoặc súp lơ xanh, cải bông xanh, Broccoli) là một loại cây thuộc loài Cải bắp dại, có hoa lớn ở đầu, thường được dùng như rau. Bông cải xanh thường được chế biến bằng cách luộc hoặc hấp, nhưng cũng có thể được ăn sống như là rau sống trong những đĩa đồ nguội khai vị.\nCâu hỏi: Hỏi nhanh: Bông cải xanh là gì?\nTrả lời:",
+    "response": " Bông cải xanh là một loại cây thuộc loài Cải bắp dại, có hoa lớn ở đầu, thường được dùng như rau.",
+    "context_article_ids": [
+      "1378026"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "75995",
+    "title": "Kỷ Đệ Tứ",
+    "url": "https://vi.wikipedia.org/wiki/K%E1%BB%B7%20%C4%90%E1%BB%87%20T%E1%BB%A9",
+    "group": "05c38529907e400d017c2a6c3869153bd111b47bd43e3817dc0793dc30d53319",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Kỷ Đệ Tứ, (trước đây gọi là Phân đại Đệ Tứ; tiếng Anh: Quaternary) là một giai đoạn trong niên đại địa chất theo Ủy ban quốc tế về địa tầng học. Theo truyền thống, nó bắt đầu sau khi kết thúc thế Pliocen vào khoảng 1,806 Ma (Mega annum, triệu năm) trước đây. Tuy nhiên, trong phiên bản 2009 về niên đại địa chất thì ICS đã chấp nhận điều chỉnh lại ranh giới bắt đầu của phân đại/kỷ này. Hiện tại (vào năm 2009), nó bắt đầu vào khoảng 2,588±0,005 Ma, khi bắt đầu tầng Gelasia. Phân đại (kỷ) này bao gồm 2 thế—là thế Pleistocen và thế Holocen.\nCâu hỏi: Thông tin cơ bản về Kỷ Đệ Tứ là gì?\nTrả lời:",
+    "response": " Kỷ Đệ Tứ, là một giai đoạn trong niên đại địa chất theo Ủy ban quốc tế về địa tầng học.",
+    "context_article_ids": [
+      "75995"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "64550",
+    "title": "Alessandra Mussolini",
+    "url": "https://vi.wikipedia.org/wiki/Alessandra%20Mussolini",
+    "group": "be6f6c36814d273554289e15ad308e97b1457adcbd5108360a4345fc2ee7a91c",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Alessandra Mussolini (sinh ngày 30 tháng 12 năm 1962 tại Roma) là một chính trị gia người Ý và là nghị viên quốc hội liên hiệp châu Âu. Bà là cháu nội của thủ lĩnh phát xít Ý Benito Mussolini. Dì của bà là diễn viên điện ảnh Ý Sophia Loren.\nCâu hỏi: Bạn mô tả ngắn Alessandra Mussolini giúp tôi nhé.\nTrả lời:",
+    "response": " Alessandra Mussolini là một chính trị gia người Ý và là nghị viên quốc hội liên hiệp châu Âu.",
+    "context_article_ids": [
+      "64550"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "85980",
+    "title": "Khối Schengen",
+    "url": "https://vi.wikipedia.org/wiki/Kh%E1%BB%91i%20Schengen",
+    "group": "506801a33cb82518d64ca065bcc7306a61c384bce87593570b1071ef15925238",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Khối Schengen () là một khu vực gồm 27 quốc gia châu Âu thực hiện chính sách \"Khu vực tự do, an ninh, công lý\" của Liên minh châu Âu. Khu vực này bãi bỏ kiểm soát quản lý biên giới và hộ chiếu tại đường biên giới chung giữa các quốc gia, cho phép các công dân di chuyển tự do giữa các quốc gia thành viên mà không cần thủ tục thị thực. Tên của khu vực này được đặt theo Hiệp ước Schengen được ký năm 1985 tại Schengen, Luxembourg.\nCâu hỏi: Định nghĩa Khối Schengen như thế nào?\nTrả lời:",
+    "response": " Khối Schengen là một khu vực gồm 27 quốc gia châu Âu thực hiện chính sách \"Khu vực tự do, an ninh, công lý\" của Liên minh châu Âu.",
+    "context_article_ids": [
+      "85980"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "349280",
+    "title": "Giấm",
+    "url": "https://vi.wikipedia.org/wiki/Gi%E1%BA%A5m",
+    "group": "2765dc1bf8cdafcb8aa6cf748a4298ba918451f6601cdaf4646ad3d4cf13aa8c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Giấm là một chất lỏng (dung dịch) có vị chua, được hình thành từ sự lên men của rượu etylic. Thành phần chính của giấm là dung dịch acid acetic (CH3COOH) có nồng độ khoảng 2%-5%. Từ xưa, giấm đã là một thành tố quan trọng và được sử dụng nhiều trong các nền ẩm thực châu Á, châu Âu.\nCâu hỏi: Xin cho biết Giấm là gì.\nTrả lời:",
+    "response": " Giấm là một chất lỏng có vị chua, được hình thành từ sự lên men của rượu etylic.",
+    "context_article_ids": [
+      "349280"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "829996",
+    "title": "Đồng hồ đeo tay",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93ng%20h%E1%BB%93%20%C4%91eo%20tay",
+    "group": "4be0d09debe4206b9661473e9487dcdc99954973954a2e407c297c69080de729",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đồng hồ đeo tay là một chiếc đồng hồ được thiết kế để mang hoặc đeo trên người. Nó được thiết kế để tiếp tục hoạt động bất chấp các chuyển động gây ra bởi các hoạt động của người đó. Đồng hồ đeo tay được thiết kế để đeo quanh cổ tay, được gắn bởi dây đeo đồng hồ hoặc loại vòng đeo tay khác. Đồng hồ bỏ túi được thiết kế cho một người để mang trong túi.\nCâu hỏi: Bạn giải thích Đồng hồ đeo tay là gì được không?\nTrả lời:",
+    "response": " Đồng hồ đeo tay là một chiếc đồng hồ được thiết kế để mang hoặc đeo trên người.",
+    "context_article_ids": [
+      "829996"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "9204293",
+    "title": "Người Kurd ở Thổ Nhĩ Kỳ",
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di%20Kurd%20%E1%BB%9F%20Th%E1%BB%95%20Nh%C4%A9%20K%E1%BB%B3",
+    "group": "7eff713ea9be7a932e138c6d2de6641692eb6f82874be3c3233053b546a49744",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Người Kurd ở Thổ Nhĩ Kỳ là dân tộc thiểu số lớn nhất ở Thổ Nhĩ Kỳ. Theo các ước tính khác nhau, họ tạo thành từ 15% đến 20% dân số Thổ Nhĩ Kỳ. Không giống như người Thổ Nhĩ Kỳ, người Kurd nói tiếng Indo-châu Âu. Có người Kurd sống ở các tỉnh khác nhau của Thổ Nhĩ Kỳ, nhưng họ chủ yếu tập trung ở phía đông và đông nam của nước này, trong khu vực được người Kurd coi là miền Bắc Kurdistan.\nCâu hỏi: Người Kurd ở Thổ Nhĩ Kỳ nghĩa là gì?\nTrả lời:",
+    "response": " Người Kurd ở Thổ Nhĩ Kỳ là dân tộc thiểu số lớn nhất ở Thổ Nhĩ Kỳ.",
+    "context_article_ids": [
+      "9204293"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3659161",
+    "title": "Bãi đáp máy bay trực thăng",
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A3i%20%C4%91%C3%A1p%20m%C3%A1y%20bay%20tr%E1%BB%B1c%20th%C4%83ng",
+    "group": "0ea728b6a240349c608c3044688fa43fbd89c08e3ee9d6936602fb29a76dd11d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bãi đáp máy bay trực thăng có thể là một mảnh đất, một kiến trúc được dùng để máy bay trực thăng đáp và cất cánh. Nó cũng có thể có chỗ để châm nhiên liệu hay nhà chứa máy bay. Trong trường hợp sau, trực thăng thường đậu trên một nền có thể di chuyển được để đưa nó vào nhà chứa.\nCâu hỏi: Tôi chưa rõ Bãi đáp máy bay trực thăng là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Bãi đáp máy bay trực thăng có thể là một mảnh đất, một kiến trúc được dùng để máy bay trực thăng đáp và cất cánh.",
+    "context_article_ids": [
+      "3659161"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1338490",
+    "title": "Raspberry ketone",
+    "url": "https://vi.wikipedia.org/wiki/Raspberry%20ketone",
+    "group": "85c62ede6742b39b07f25c719d57ae33117c0eadf604beb54bb41e04d0f1d4db",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Raspberry Ketone [4-(4-hydroxyphenyl) butan-2-one; RK], là một hợp chất phenol tự nhiên có trong trái mâm xôi đỏ (red raspberry, tên khoa học là Rubus idaeus L.). Raspberry Ketone là hợp chất làm nên mùi hương chủ yếu của mâm xôi đỏ.\nCâu hỏi: Hỏi nhanh: Raspberry ketone là gì?\nTrả lời:",
+    "response": " Raspberry Ketone [4- butan-2-one; RK], là một hợp chất phenol tự nhiên có trong trái mâm xôi đỏ.",
+    "context_article_ids": [
+      "1338490"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19685855",
+    "title": "Công tước xứ St Albans",
+    "url": "https://vi.wikipedia.org/wiki/C%C3%B4ng%20t%C6%B0%E1%BB%9Bc%20x%E1%BB%A9%20St%20Albans",
+    "group": "27d0427a197875602ff4feafaa6b63ede1c1a0856262eaee737ac49adc59c044",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Công tước xứ St Albans (tiếng Anh: Duke of St Albans) là một tước vị thuộc Đẳng cấp quý tộc Anh. Nó được Vua Charles II của Anh tạo ra vào năm 1684, để ban cho Charles Beauclerk, Bá tước thứ nhất của Burford, khi đó mới 14 tuổi. Vua Charles II đã công nhận Burford là con trai ngoài giá thú của mình với Nell Gwyn, một nữ diễn viên, và trao cho ông tước vị Công tước. Vua Charles II cũng trao tước vị công tước cho những người con ngoài giá thú khác, bao gồm: Công tước xứ Monmouth, Công tước xứ Southampton, Công tước xứ Grafton, Công tước xứ Northumberland và Công tước xứ Richmond và Lennox.\nCâu hỏi: Thông tin cơ bản về Công tước xứ St Albans là gì?\nTrả lời:",
+    "response": " Công tước xứ St Albans là một tước vị thuộc Đẳng cấp quý tộc Anh.",
+    "context_article_ids": [
+      "19685855"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "16404680",
+    "title": "Tòa án tối cao Hà Lan",
+    "url": "https://vi.wikipedia.org/wiki/T%C3%B2a%20%C3%A1n%20t%E1%BB%91i%20cao%20H%C3%A0%20Lan",
+    "group": "2555ce3e06164ac44f131f0a61dc8334502478826336dd81cdb897d5f768f4b0",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tòa án tối cao Hà Lan ( or simply Hoge Raad), chính thức là Hội đồng cấp cao của Hà Lan, là tòa phúc thẩm cuối cùng trong các vụ án dân sự, hình sự và thuế trong Hà Lan, bao gồm Curaçao, Sint Maarten và Aruba. The Court was established on ngày 1 tháng 10 năm 1838 and is located in The Hague.\nCâu hỏi: Bạn mô tả ngắn Tòa án tối cao Hà Lan giúp tôi nhé.\nTrả lời:",
+    "response": " Tòa án tối cao Hà Lan, chính thức là Hội đồng cấp cao của Hà Lan, là tòa phúc thẩm cuối cùng trong các vụ án dân sự, hình sự và thuế trong Hà Lan, bao gồm Curaçao, Sint Maarten và Aruba.",
+    "context_article_ids": [
+      "16404680"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "753268",
+    "title": "Trận Mobile Bay",
+    "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn%20Mobile%20Bay",
+    "group": "e150ea6a77231b0d83acecf9780add8185f1f716c8e6ea1d2924b0ee42437b50",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trận Mobile Bay, diễn ra ngày 5 tháng 8 năm 1864, là một trận đánh trong Nội chiến Hoa Kỳ, tại đó một hạm đội miền Bắc dưới quyền chỉ huy của Chuẩn Đô đốc David G. Farragut, với sự hỗ trợ của một lực lượng bộ binh, đã tấn công hạm đội miền Nam nhỏ hơn của Đô đốc Franklin Buchanan cùng với 3 đồn quân sự bảo vệ cửa vịnh Mobile.\nCâu hỏi: Định nghĩa Trận Mobile Bay như thế nào?\nTrả lời:",
+    "response": " Trận Mobile Bay, diễn ra ngày 5 tháng 8 năm 1864, là một trận đánh trong Nội chiến Hoa Kỳ, tại đó một hạm đội miền Bắc dưới quyền chỉ huy của Chuẩn Đô đốc David G.",
+    "context_article_ids": [
+      "753268"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "11764465",
+    "title": "Tiếng Lepcha",
+    "url": "https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng%20Lepcha",
+    "group": "ba93b880d804b50117aef7fd2aad4d75a09b88c5bf676544199303dbb4dc07fc",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tiếng Lepcha hay tiếng Róng (chữ Lepcha: ᰛᰩᰵ་ᰛᰧᰶᰵ; Róng ríng) là một ngôn ngữ Hán-Tạng, ngôn ngữ dân tộc của người Lepcha ở Sikkim và rải rác ở Tây Bengal, Nepal và Bhutan.\nCâu hỏi: Xin cho biết Tiếng Lepcha là gì.\nTrả lời:",
+    "response": " Tiếng Lepcha hay tiếng Róng là một ngôn ngữ Hán-Tạng, ngôn ngữ dân tộc của người Lepcha ở Sikkim và rải rác ở Tây Bengal, Nepal và Bhutan.",
+    "context_article_ids": [
+      "11764465"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15114830",
+    "title": "Nelly Weissel",
+    "url": "https://vi.wikipedia.org/wiki/Nelly%20Weissel",
+    "group": "8c1165b52d36981f2996b831b09d8f8f762363a4f21e1e71f93390f20bcc030f",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nelly Weissel (26 tháng 6 năm 1920 – 13 tháng 8 năm 2010) là một nữ diễn viên và đạo diễn người Uruguay. Cô là một thành viên của Comedia Nacional\nCâu hỏi: Bạn giải thích Nelly Weissel là gì được không?\nTrả lời:",
+    "response": " Nelly Weissel là một nữ diễn viên và đạo diễn người Uruguay.",
+    "context_article_ids": [
+      "15114830"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "72031",
+    "title": "Bordeaux",
+    "url": "https://vi.wikipedia.org/wiki/Bordeaux",
+    "group": "77d51e16beac044e3b137a02cc665d98048dbc82152a7328504b5c334b5b9430",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bordeaux (Pháp phát âm: [bɔʁ.do]; Gascon: Bordèu; Basque: Bordele), là một thành phố cảng quan trọng của Pháp, toạ lạc ở hạ nguồn sông Garonne. Vùng đô thị Bordeaux là vùng đô thị lớn thứ năm của Cộng hoà Pháp, với tổng dân số 1.105.000 người. Nó là thủ phủ của vùng Nouvelle-Aquitaine thuộc miền tây nam nước Pháp.\nCâu hỏi: Bordeaux nghĩa là gì?\nTrả lời:",
+    "response": " Bordeaux, là một thành phố cảng quan trọng của Pháp, toạ lạc ở hạ nguồn sông Garonne.",
+    "context_article_ids": [
+      "72031"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3230192",
+    "title": "Larks' Tongues in Aspic",
+    "url": "https://vi.wikipedia.org/wiki/Larks%27%20Tongues%20in%20Aspic",
+    "group": "5ca4c79804282cd6b86f310809cee61be3347753fcfaa04f4441b74465858ed0",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Larks' Tongues in Aspic là album phòng thu thứ năm của ban nhạc progressive rock người Anh King Crimson, phát hành năm 1973. Album này ra mắt \"phiên bản\" thứ ba của King Crimson, gồm tay guitar/trưởng nhóm Robert Fripp và các thành viên mới John Wetton (hát, bass), David Cross (violin, Mellotron), Jamie Muir (bộ gõ), và Bill Bruford (trống). Đây cũng là một album quan trọng cho sự phát triển của ban nhạc, mang đến những ảnh hưởng của nhạc cổ điển Đông Âu và sự ứng tác tự do.\nCâu hỏi: Tôi chưa rõ Larks' Tongues in Aspic là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Larks' Tongues in Aspic là album phòng thu thứ năm của ban nhạc progressive rock người Anh King Crimson, phát hành năm 1973.",
+    "context_article_ids": [
+      "3230192"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "18213953",
+    "title": "NK Rudar Trbovlje",
+    "url": "https://vi.wikipedia.org/wiki/NK%20Rudar%20Trbovlje",
+    "group": "f352179b5fbeb978353be70fc17bf69717257edfd377e4d51ae7e38054bc2756",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nogometni klub Rudar Trbovlje (), thường hay gọi NK Rudar Trbovlje hoặc đơn giản Rudar, là một câu lạc bộ bóng đá Slovenia đến từ Trbovlje, thi đấu ở Regional Ljubljana League, cấp độ 4 của hệ thống giải bóng đá Slovenia. Câu lạc bộ có mối kình địch lâu dài với NK Zagorje, còn được gọi là derby Zasavje.\nCâu hỏi: Hỏi nhanh: NK Rudar Trbovlje là gì?\nTrả lời:",
+    "response": " Nogometni klub Rudar Trbovlje, thường hay gọi NK Rudar Trbovlje hoặc đơn giản Rudar, là một câu lạc bộ bóng đá Slovenia đến từ Trbovlje, thi đấu ở Regional Ljubljana League, cấp độ 4 của hệ thống giải bóng đá Slovenia.",
+    "context_article_ids": [
+      "18213953"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "828482",
+    "title": "Pansori",
+    "url": "https://vi.wikipedia.org/wiki/Pansori",
+    "group": "77078a9f4fb38ce723236047a5c91b2ae942a2dba2811a2456c40fc5cb5435b8",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ả đào Pansori (, phát âm là p'ansori) là một loại hình âm nhạc diễn xướng bằng âm giai nhạc thính phòng truyền thống rất thịnh hành của Triều Tiên. Đó là một buổi biểu diễn hát ả đào và gõ trống (cũng có khi sử dụng nhạc cụ khác như Đàn tranh kéo bằng vĩ ajaeng, đàn tranh gayageum,...), được thực hiện bởi một ca nương gọi là sorikkun () và một kép trống (nhạc công gõ trống) gọi là gosu (trống được gọi là buk ). Từ \"Pansori\" được ghép từ \"pan\" (, có nghĩa là nơi tụ họp của nhiều người) và sori ( nghĩa là âm thanh).\nCâu hỏi: Thông tin cơ bản về Pansori là gì?\nTrả lời:",
+    "response": " Ả đào Pansori là một loại hình âm nhạc diễn xướng bằng âm giai nhạc thính phòng truyền thống rất thịnh hành của Triều Tiên.",
+    "context_article_ids": [
+      "828482"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19163534",
+    "title": "Jerry Buttimer",
+    "url": "https://vi.wikipedia.org/wiki/Jerry%20Buttimer",
+    "group": "86bd4c4185086da1df5fff3b9693d2e499d9725db7cbf52343e69b4a55de05ab",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Jerry Buttimer (sinh ngày 18 tháng 3 năm 1967) là một chính khách Ireland Fine Gael, người đã từng là Lãnh đạo của Seanad Éireann và Lãnh đạo của Fine Gael tại Seanad kể từ tháng 6 năm 2016. Ông đã là Thượng nghị sĩ cho Labour Panel từ năm 2016, trước đó từ năm 2007 đến năm 2011. Ông từng là Teachta Dála (TD) cho khu vực bầu cử Cork South-Central từ 2011 đến 2016.\nCâu hỏi: Bạn mô tả ngắn Jerry Buttimer giúp tôi nhé.\nTrả lời:",
+    "response": " Jerry Buttimer là một chính khách Ireland Fine Gael, người đã từng là Lãnh đạo của Seanad Éireann và Lãnh đạo của Fine Gael tại Seanad kể từ tháng 6 năm 2016.",
+    "context_article_ids": [
+      "19163534"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "572939",
+    "title": "Roseville, Minnesota",
+    "url": "https://vi.wikipedia.org/wiki/Roseville%2C%20Minnesota",
+    "group": "847568ad6d2cfef7b84123fa38492ded65afe65cd2899178b90138a227cf48ed",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Roseville, Minnesota là một thành phố nằm ở quận Ramsey thuộc tiểu bang Minnesota, Hoa Kỳ. Thành phố có diện tích 35,8 km² với diện tích mặt nước là 1,5 km², dân số theo ước tính năm 2000 của Cục điều tra dân số Hoa Kỳ là 33.690 người.\nCâu hỏi: Định nghĩa Roseville, Minnesota như thế nào?\nTrả lời:",
+    "response": " Roseville, Minnesota là một thành phố nằm ở quận Ramsey thuộc tiểu bang Minnesota, Hoa Kỳ.",
+    "context_article_ids": [
+      "572939"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19505879",
+    "title": "Huỳnh Huynh",
+    "url": "https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh%20Huynh",
+    "group": "44dd6b8df110fb1aa24cebab514b5dbb90d55289bc57ff8967a9e558b6fbdaae",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Huỳnh Huynh là là một nhà thống kê học và giáo dục học người Việt, giáo sư emeritus tại Đại học South Carolina, Mỹ. Ông được biết đến rộng rãi trong trong ngành thống kê toán học với \"kiểm định hai nhân tố Huynh-Feldt\" (two-factorial Huynh-Feldt test) và \"chỉnh sửa Huynh-Feldt\" (Huynh-Feldt correction hay Huynh-Feldt epsilon).\nCâu hỏi: Xin cho biết Huỳnh Huynh là gì.\nTrả lời:",
+    "response": " Huỳnh Huynh là là một nhà thống kê học và giáo dục học người Việt, giáo sư emeritus tại Đại học South Carolina, Mỹ.",
+    "context_article_ids": [
+      "19505879"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13806456",
+    "title": "Lê Giản",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%AA%20Gi%E1%BA%A3n",
+    "group": "8fa4a96268a6b1af7969a98e740d44607b97c8262314ab28632b77afc5f145f8",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lê Giản, tên thật là Tô Dĩ (sinh ngày 2 tháng 8 năm 1911, tại thôn Xuân Cầu, xã Nghĩa Trụ, huyện Văn Giang, tỉnh Hưng Yên - mất ngày 20 tháng 10 năm 2003, tại Hà Nội), là một nhà cách mạng và chính khách Việt Nam. Ông là người đứng đầu ngành Công an Việt Nam từ năm 1946 cho đến năm 1952, tương đương với Bộ trưởng Bộ Công an ngày nay. Ngoài ra, ông còn từng giữ các chức vụ Vụ trưởng Vụ Trị an hành chính, Bộ Công an (1955 – 1958), Thẩm phán rồi Phó Chánh án Tòa án nhân dân tối cao (1958 – 1979). Ông được Nhà nước Việt Nam truy tặng Huân chương Hồ Chí Minh năm 2011 vì những đóng góp của mình đối với đất nước.\nCâu hỏi: Bạn giải thích Lê Giản là gì được không?\nTrả lời:",
+    "response": " Lê Giản, tên thật là Tô Dĩ, là một nhà cách mạng và chính khách Việt Nam.",
+    "context_article_ids": [
+      "13806456"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19486312",
+    "title": "Ivan Iosifovich Proskurov",
+    "url": "https://vi.wikipedia.org/wiki/Ivan%20Iosifovich%20Proskurov",
+    "group": "e4714f55685fd000d8b9d8ace49a2772b2b29b56f3923a2f8caf68807987a5d2",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ivan Iosifovich Proskurov (tiếng Nga: Иван Иосифович Проскуров; - 28 tháng 10 năm 1941) là một phi công và Anh hùng Liên Xô. Tuy nhiên, ông được biết đến nhiều nhất với tư cách là Cục trưởng tình báo quân sự, người đã cố gắng cảnh báo Stalin một cách vô vọng rằng Hồng quân đã thiếu chuẩn bị để bảo vệ Liên Xô chống lại một cuộc xâm lược của Đức - lời cảnh báo không được hoan nghênh mà dường như đã khiến ông phải trả giá bằng mạng sống của mình.\nCâu hỏi: Ivan Iosifovich Proskurov nghĩa là gì?\nTrả lời:",
+    "response": " Ivan Iosifovich Proskurov là một phi công và Anh hùng Liên Xô.",
+    "context_article_ids": [
+      "19486312"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19533955",
+    "title": "Ngắt",
+    "url": "https://vi.wikipedia.org/wiki/Ng%E1%BA%AFt",
+    "group": "54687720f11532bbada4291423a41f49b27043806b8d5836a5d83820fa02fda1",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trong máy tính, ngắt (hay còn gọi là bẫy) là một phản ứng của bộ xử lý đối với một sự kiện cần được phần mềm chú ý. Điều kiện ngắt cảnh báo bộ xử lý và phục vụ như một yêu cầu bộ xử lý ngắt đoạn mã đang thực thi khi được phép, để sự kiện có thể được xử lý kịp thời. Nếu yêu cầu được chấp nhận, bộ xử lý sẽ phản hồi bằng cách tạm dừng các hoạt động hiện tại của nó, lưu trạng thái của nó và thực thi một chức năng được gọi là trình xử lý ngắt (hoặc quy trình dịch vụ ngắt, ISR) để đối phó với sự kiện. Sự gián đoạn này là tạm thời và, trừ khi ngắt chỉ ra một lỗi nghiêm trọng, bộ xử lý sẽ tiếp tục các hoạt động bình thường sau khi trình xử lý ngắt kết thúc.\nCâu hỏi: Tôi chưa rõ Ngắt là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Trong máy tính, ngắt là một phản ứng của bộ xử lý đối với một sự kiện cần được phần mềm chú ý.",
+    "context_article_ids": [
+      "19533955"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19795396",
+    "title": "Hiệp hội Kỳ học Bắc Mỹ",
+    "url": "https://vi.wikipedia.org/wiki/Hi%E1%BB%87p%20h%E1%BB%99i%20K%E1%BB%B3%20h%E1%BB%8Dc%20B%E1%BA%AFc%20M%E1%BB%B9",
+    "group": "1846f94b90037a8b9902979f81fdab22f04712f56a825bfdf34704a2ad3814bd",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hiệp hội Kỳ học Bắc Mỹ (NAVA) (tiếng Anh: North American Vexillological Association) là một tổ chức hội viên tập trung vào bộ môn kỳ học, ngành nghiên cứu khoa học về những lá cờ. Thành lập vào năm 1967 bởi nhà kỳ học người Mỹ Whitney Smith (1940–2016), cùng nhiêu người khác. THội có hơn 600 thành viên gồm các học giả, nhà thiết kế, nhà sưu tầm, giáo viên, thương gia, sử gia, chủ các xưởng in và cả những người có đam mê đơn thuần.\nCâu hỏi: Hỏi nhanh: Hiệp hội Kỳ học Bắc Mỹ là gì?\nTrả lời:",
+    "response": " Hiệp hội Kỳ học Bắc Mỹ là một tổ chức hội viên tập trung vào bộ môn kỳ học, ngành nghiên cứu khoa học về những lá cờ.",
+    "context_article_ids": [
+      "19795396"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "469924",
+    "title": "Ruột non",
+    "url": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99t%20non",
+    "group": "8c04c51819e2887cf601c8d31b6be359a4401cb02f9405404856355cd40c557c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ở động vật có xương sống, ruột non hay tiểu tràng là một phần của hệ tiêu hóa sau dạ dày và trước ruột già. Đây là nơi diễn ra quá trình tiêu hóa và hấp thụ chất dinh dưỡng của phần lớn thức ăn được đưa vào cơ thể. Trong những động vật không có xương sống như sâu (hoặc giun), thuật ngữ \"ống tiêu hóa\" thường được dùng để mô tả toàn bộ ruột. Những đặc điểm ruột người cũng thường đúng với phần lớn các động vật có vú. (Một ngoại lệ quan trọng là trâu , bò; thông tin về tiêu hóa ở trâu bò và những động vật tương tự, xem động vật nhai lại.)\nCâu hỏi: Thông tin cơ bản về Ruột non là gì?\nTrả lời:",
+    "response": " Ở động vật có xương sống, ruột non hay tiểu tràng là một phần của hệ tiêu hóa sau dạ dày và trước ruột già.",
+    "context_article_ids": [
+      "469924"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "828661",
+    "title": "Nhà sách Online",
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A0%20s%C3%A1ch%20Online",
+    "group": "1331cfb3ed47686aed672cd31a2dc328261637af073850161d3553d6b3c7daa5",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nhà sách online là loại hình thương mại điện tử mới nở rộ tại Việt Nam trong khoảng 3 năm trở lại đây. Đó là những website kinh doanh trực tuyến nhắm vào lĩnh vực sản phẩm chính là sách. Nhưng về sau này, các website có lượng truy cập cao, khách hàng nhiều đều dần dần mở rộng lĩnh vực sản phẩm của mình ra (như lịch, quà tặng, băng đĩa, sách điện tử, vân vân...), nhắm đến việc trở thành một \"nhà sách\" thực thụ với sản phẩm đa dạng, hấp dẫn.\nCâu hỏi: Bạn mô tả ngắn Nhà sách Online giúp tôi nhé.\nTrả lời:",
+    "response": " Nhà sách online là loại hình thương mại điện tử mới nở rộ tại Việt Nam trong khoảng 3 năm trở lại đây.",
+    "context_article_ids": [
+      "828661"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19532610",
+    "title": "Coinbase",
+    "url": "https://vi.wikipedia.org/wiki/Coinbase",
+    "group": "d379a05d86505f43372f638cdbb68fc1d983fbb39d71b5ae09c64184a0160ea7",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Coinbase là một sàn giao dịch tiền tệ kỹ thuật số có trụ sở chính tại San Francisco, California, Hoa Kỳ. Họ môi giới trao đổi Bitcoin, Bitcoin Cash, Ethereum, Ethereum Classic, Litecoin, Tezos và nhiều loại tiền điện tử khác, với tiền tệ fiat ở khoảng 32 quốc gia, giao dịch và lưu trữ bitcoin ở 190 quốc gia trên toàn thế giới. Coinbase được thành lập vào năm 2012 bởi Brian Armstrong và Fred Ehrsam và nó hiện là sàn giao dịch tiền điện tử lớn nhất ở Hoa Kỳ tính theo khối lượng giao dịch.\nCâu hỏi: Định nghĩa Coinbase như thế nào?\nTrả lời:",
+    "response": " Coinbase là một sàn giao dịch tiền tệ kỹ thuật số có trụ sở chính tại San Francisco, California, Hoa Kỳ.",
+    "context_article_ids": [
+      "19532610"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "334787",
+    "title": "Phineas Flynn",
+    "url": "https://vi.wikipedia.org/wiki/Phineas%20Flynn",
+    "group": "0479875ea178faa17066eb5ba03cbbd72a7be919bb7b7b8bf7b1c2f467762664",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Phineas Flynn là 1 nhân vật hư cấu của loạt phim hoạt hình Phineas and Ferb. Được lồng tiếng bởi Vincent Martella và thiết kế bởi Dan Povenmire.\nCâu hỏi: Xin cho biết Phineas Flynn là gì.\nTrả lời:",
+    "response": " Phineas Flynn là 1 nhân vật hư cấu của loạt phim hoạt hình Phineas and Ferb.",
+    "context_article_ids": [
+      "334787"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "103045",
+    "title": "Đô la Hồng Kông",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%B4%20la%20H%E1%BB%93ng%20K%C3%B4ng",
+    "group": "bfc39d6bb36119e42452cda68ba6f490d16f54844ec29d2fc03ae64c6f68e36c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đô la Hồng Kông (tiếng Trung: 港元; phiên âm Quảng Đông: góng yùn; Hán-Việt: cảng nguyên; ký hiệu: HK$; mã ISO 4217: HKD) là tiền tệ chính thức của Đặc khu Hành chính Hồng Kông. Một đô la được chia làm 100 cents. Cục quản lý tiền tệ Hồng Kông là cơ quan tiền tệ của Chính phủ Hồng Kông, đồng thời là ngân hàng trung ương quản lý Đô la Hồng Kông.\nCâu hỏi: Bạn giải thích Đô la Hồng Kông là gì được không?\nTrả lời:",
+    "response": " Đô la Hồng Kông là tiền tệ chính thức của Đặc khu Hành chính Hồng Kông.",
+    "context_article_ids": [
+      "103045"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19551849",
+    "title": "Đêm trắng ở Apgujeong",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%AAm%20tr%E1%BA%AFng%20%E1%BB%9F%20Apgujeong",
+    "group": "b59914ff057744ed6f6400df70abd63d21fe5f386b582387401381148ba0c96d",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đêm trắng ở Apgujeong (, tiếng Anh: Apgujeong Midnight Sun) là một bộ phim truyền hình Hàn Quốc năm 2014 với sự tham gia của Park Ha-na, Kang Eun-tak, Baek Ok-dam và Song Won-geun. Phim được phát sóng hàng ngày trên MBC từ ngày 6 tháng 10 năm 2014 đến ngày 15 tháng 5 năm 2015 vào thứ Hai đến thứ Sáu lúc 20:55 với 149 tập và công chiếu lần đầu trên kênh VTV3 vào ngày 8 tháng 5 năm 2018 lúc 22h40 từ thứ hai đến thứ năm hàng tuần.\nCâu hỏi: Đêm trắng ở Apgujeong nghĩa là gì?\nTrả lời:",
+    "response": " Đêm trắng ở Apgujeong là một bộ phim truyền hình Hàn Quốc năm 2014 với sự tham gia của Park Ha-na, Kang Eun-tak, Baek Ok-dam và Song Won-geun.",
+    "context_article_ids": [
+      "19551849"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3377094",
+    "title": "Mặt đá nhân tạo",
+    "url": "https://vi.wikipedia.org/wiki/M%E1%BA%B7t%20%C4%91%C3%A1%20nh%C3%A2n%20t%E1%BA%A1o",
+    "group": "f863a58a278d1096e720bc024c5b614613aa7b7d858b50f7131a50ba54b8beac",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Mặt đá nhân tạo là sản phẩm kết hợp từ bột đá, bột nhôm, nhựa (acrylic, epoxy, hoặc nhựa poly) và màu. Solid surface được dùng làm bề mặt các vật dụng cần sự liền mạch nguyên khối.\nCâu hỏi: Tôi chưa rõ Mặt đá nhân tạo là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Mặt đá nhân tạo là sản phẩm kết hợp từ bột đá, bột nhôm, nhựa và màu.",
+    "context_article_ids": [
+      "3377094"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13630977",
+    "title": "María Antonia de Paz y Figueroa",
+    "url": "https://vi.wikipedia.org/wiki/Mar%C3%ADa%20Antonia%20de%20Paz%20y%20Figueroa",
+    "group": "7871ea3bf3842f20f22f556632e632589ea3bf6819676cc93a8b4ce7126efe29",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Chân phước Maria María Antonia de Paz y Figueroa (1730 - 6 tháng 3 năm 1799) là một nữ tu Công giáo Rôma người Argentina sau này đã thành lập các Viện mang tên Các Nữ tu Chúa Cứu Thế. Sau này, bà được gọi là \"Mama Antula\" và lấy tên của mình là \"María Antonia of Saint Joseph\" sau khi tổ chức của bà trở thành một hội công giáo tiến hành được công nhận.\nCâu hỏi: Hỏi nhanh: María Antonia de Paz y Figueroa là gì?\nTrả lời:",
+    "response": " Chân phước Maria María Antonia de Paz y Figueroa là một nữ tu Công giáo Rôma người Argentina sau này đã thành lập các Viện mang tên Các Nữ tu Chúa Cứu Thế.",
+    "context_article_ids": [
+      "13630977"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "75446",
+    "title": "Pan American World Airways",
+    "url": "https://vi.wikipedia.org/wiki/Pan%20American%20World%20Airways",
+    "group": "8bdd76e63910ad3ed8bfc0d1fb879301f8e9930906d723169092d5a0e2b8f683",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Pan American World Airways, thường được biết đến với cái tên Pan Am, là hãng hàng không quốc tế chính của nước Mỹ từ thập niên 1930 cho tới khi Hãng chấm dứt hoạt động vào năm 1991. Được thành lập lần đầu tiên với dịch vụ thủy phi cơ từ Key West, Florida, Hãng đã trở thành công ty lớn được tín nhiệm với rất nhiều sáng kiến đã trở thành chuẩn mực trong ngành công nghiệp hàng không quốc tế, bao gồm việc sử dụng đại trà máy bay phản lực, máy bay lớn chuyên chở hành khách và hệ thống đặt chỗ vi tính. Được biết đến bởi biểu trưng hình quả địa cầu màu xanh dương và sử dụng chữ \"Clipper\" ở mỗi cái tên của chiếc máy bay và tên hiệu của hãng, Pan Am là hình ảnh của văn hóa thế kỷ 20 và cũng là hãng hàng không quốc gia không chính thức của nước Mỹ.\nCâu hỏi: Thông tin cơ bản về Pan American World Airways là gì?\nTrả lời:",
+    "response": " Pan American World Airways, thường được biết đến với cái tên Pan Am, là hãng hàng không quốc tế chính của nước Mỹ từ thập niên 1930 cho tới khi Hãng chấm dứt hoạt động vào năm 1991.",
+    "context_article_ids": [
+      "75446"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1036823",
+    "title": "Sora no Otoshimono",
+    "url": "https://vi.wikipedia.org/wiki/Sora%20no%20Otoshimono",
+    "group": "2ce8a5fcb82e0bbfabb92122b70a7a7f0e1815c95831de38f6715684479a740d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sora no Otoshimono (そらのおとしもの) là loạt manga được thực hiện bởi Minazuki Suu. Loạt manga này bắt đầu đăng trên tạp chí truyện tranh dành cho shōnen là Shōnen Ace của Kadokawa Shoten từ ngày 26 tháng 3 năm 2007 đến ngày 26 tháng 2 năm 2014. Cốt truyện xoay quanh Sakurai Tomoki một anh chàng có đầu óc đen tối đang cố gắng sống một sống yên bình thì một Angeloid tên Ikaros xuất hiện với vai trò là người giúp việc. Cuộc sống của anh chàng vốn đã khó khăn lại còn rối tung lên khi các Angeloid khác xuất hiện với nhiệm vụ triệt hạ anh chàng vì là mối đe dọa tiềm tàng của một thế lực.\nCâu hỏi: Bạn mô tả ngắn Sora no Otoshimono giúp tôi nhé.\nTrả lời:",
+    "response": " Sora no Otoshimono là loạt manga được thực hiện bởi Minazuki Suu.",
+    "context_article_ids": [
+      "1036823"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "58768",
+    "title": "Sông Pechora",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%B4ng%20Pechora",
+    "group": "786225ac72ccafeb082eb5151ad2556803206ebaff6587f354ac552b22512af0",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sông Pechora là một con sông chảy qua nước cộng hòa tự trị Komi và vùng tự trị Nenets của Liên bang Nga. Chiều dài của nó khoảng 1.809 km, diện tích lưu vực khoảng 322.000 km².\nCâu hỏi: Định nghĩa Sông Pechora như thế nào?\nTrả lời:",
+    "response": " Sông Pechora là một con sông chảy qua nước cộng hòa tự trị Komi và vùng tự trị Nenets của Liên bang Nga.",
+    "context_article_ids": [
+      "58768"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19820295",
+    "title": "Tổ chức ca cao thế giới",
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BB%95%20ch%E1%BB%A9c%20ca%20cao%20th%E1%BA%BF%20gi%E1%BB%9Bi",
+    "group": "194d52135d2374dff1e1d9926d2ac619043c1d22f905151a7be1642c9138c6e8",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tổ chức ca cao thế giới (ICCO) là một tổ chức toàn cầu, bao gồm các nước sản xuất và tiêu thụ ca cao. Trụ sở chính tại London, ICCO được thành lập năm 1973 để thực hiện Hiệp định Ca cao Quốc tế lần đầu tiên, được đàm phán tại Geneva trong một Hội nghị Ca cao Quốc tế của Liên Hợp Quốc. Kể từ đó, đã có bảy Hiệp định. Hiệp định Ca cao Quốc tế thứ Bảy được đàm phán tại Geneva vào năm 2010 và có hiệu lực tạm thời vào ngày 1 tháng 10 năm 2012.\nCâu hỏi: Xin cho biết Tổ chức ca cao thế giới là gì.\nTrả lời:",
+    "response": " Tổ chức ca cao thế giới là một tổ chức toàn cầu, bao gồm các nước sản xuất và tiêu thụ ca cao.",
+    "context_article_ids": [
+      "19820295"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "199370",
+    "title": "Thung lũng Tualatin",
+    "url": "https://vi.wikipedia.org/wiki/Thung%20l%C5%A9ng%20Tualatin",
+    "group": "707bc073557bb37c7c138cc540d2943ce5b8878c1a85a8f5b9bcf39a5dc9f3ba",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Thung lũng Tualatin là một vùng nông nghiệp ngoại ô nằm về phía tây nam của Thành phố Portland tiểu bang Oregon, Hoa Kỳ. Thung lũng này được hình thành bởi Sông Tualatin ngoằn ngoèo. Con sông này là một nhánh của Sông Willamette ở gốc tây bắc của Thung lũng Willamette, phía đông của Dãy núi Duyên hải Bắc Oregon. Phần lớn thung lũng nằm trong Quận Washington, ngăn cách với Portland bởi Dãy núi Tualatin. Các cộng đồng trong Thung lũng Tualatin gồm có Forest Grove, Cornelius, Hillsboro, Aloha, Beaverton, Sherwood, Tigard, và Tualatin.\nCâu hỏi: Bạn giải thích Thung lũng Tualatin là gì được không?\nTrả lời:",
+    "response": " Thung lũng Tualatin là một vùng nông nghiệp ngoại ô nằm về phía tây nam của Thành phố Portland tiểu bang Oregon, Hoa Kỳ.",
+    "context_article_ids": [
+      "199370"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19801487",
+    "title": "Wat",
+    "url": "https://vi.wikipedia.org/wiki/Wat",
+    "group": "a9b51c93ea7fcdb7adae6df80b0b013d98306984a9d923c82eaf8b70e8ab46ae",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Wat (, ; , ; , ; ; ) là loại đền tôn giáo Phật giáo và đạo Hindu ở Campuchia, Lào, Tiểu Tân Sơn, Vân Nam, Tỉnh Nam Sri Lanka và Thái Lan. Từ \"wat\" là từ tiếng Thái được mượn từ tiếng Phạn \"vāṭa\" (Devanāgarī: वाट), có nghĩa là 'khuôn viên bao quanh'. Thuật ngữ này có nhiều ý nghĩa khác nhau ở mỗi vùng miền, đôi khi chỉ đề cập đến một loại đền tôn giáo được chính quyền công nhận hoặc đền lớn, đôi khi chỉ đề cập đến bất kỳ đền Phật hoặc Hindu nào.\nCâu hỏi: Wat nghĩa là gì?\nTrả lời:",
+    "response": " Wat là loại đền tôn giáo Phật giáo và đạo Hindu ở Campuchia, Lào, Tiểu Tân Sơn, Vân Nam, Tỉnh Nam Sri Lanka và Thái Lan.",
+    "context_article_ids": [
+      "19801487"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15058950",
+    "title": "Allopregnanolone",
+    "url": "https://vi.wikipedia.org/wiki/Allopregnanolone",
+    "group": "d739152461cef5070b62f815ef8229ac723e521c3ad52517317dffbe98463dad",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Allopregnanolone, còn được gọi là brexanolone, là một loại thuốc và steroid được sản xuất tự nhiên tác động lên não. Là một loại thuốc, nó được bán dưới tên thương hiệu Zulresso và được sử dụng để điều trị trầm cảm sau sinh. Nó được sử dụng bằng cách tiêm vào tĩnh mạch trong khoảng thời gian 60 giờ dưới sự giám sát y tế.\nCâu hỏi: Tôi chưa rõ Allopregnanolone là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Allopregnanolone, còn được gọi là brexanolone, là một loại thuốc và steroid được sản xuất tự nhiên tác động lên não.",
+    "context_article_ids": [
+      "15058950"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14893076",
+    "title": "Concepción Cabrera de Armida",
+    "url": "https://vi.wikipedia.org/wiki/Concepci%C3%B3n%20Cabrera%20de%20Armida",
+    "group": "a8e062e7657df40e5e53b597ecf6c3bbba979731494a56d47189077874b420ab",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Concepción Cabrera de Armida (8 tháng 12 năm 1862-3 tháng 3 năm 1937) là một nhà văn Công giáo người Mexico. Ngày 4 tháng 5 năm 2019 tại Mexico City, bà đã được phong Chân phước của Giáo hội Công giáo Rôma. Bà là người phụ nữ Công giáo thế tục người Mexico đầu tiên được tôn phong Chân phước.\nCâu hỏi: Hỏi nhanh: Concepción Cabrera de Armida là gì?\nTrả lời:",
+    "response": " Concepción Cabrera de Armida là một nhà văn Công giáo người Mexico.",
+    "context_article_ids": [
+      "14893076"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19703544",
+    "title": "Arjun Bijlani",
+    "url": "https://vi.wikipedia.org/wiki/Arjun%20Bijlani",
+    "group": "e88027a144644a23861e2663be4f0063418a33de03c13fcfa3f8160e97818deb",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Arjun Bijlani (sinh ngày 31 tháng 10 năm 1982) là một nam diễn viên truyền hình và điện ảnh người Ấn Độ. Anh chủ yếu hoạt động trong các chương trình truyền hình và thực tế tiếng Hindi. Anh là một trong những diễn viên truyền hình Ấn Độ được yêu thích nhất. Năm 2021, anh trở thành người chiến thắng trong chương trình truyền hình thực tế Fear Factor: Khatron Ke Khiladi 11.\nCâu hỏi: Thông tin cơ bản về Arjun Bijlani là gì?\nTrả lời:",
+    "response": " Arjun Bijlani là một nam diễn viên truyền hình và điện ảnh người Ấn Độ.",
+    "context_article_ids": [
+      "19703544"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "807241",
+    "title": "Kherson",
+    "url": "https://vi.wikipedia.org/wiki/Kherson",
+    "group": "84cbb41b23cf07cb1f40d8406e9b3cbac11c47b0c29e536c9bd8598ca819a200",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Kherson (, ) là một thành phố tại miền nam của Ukraina, là trung tâm hành chính của tỉnh Kherson. Thành phố nằm trên bờ hữu của sông Dnepr (Dnipro), và ở gần cửa sông. Dân số tính đến ngày 1 tháng 1 năm 2022 là 279.131 người. Thành phố Kherson là trung tâm kinh tế quan trọng của miền nam Ukraina, và là một đầu mối đường sắt, cảng biển, cảng sông. Khoảng cách đến thủ đô Kyiv theo đường sắt là 648 km. Kherson có một thành phố vệ tinh là Oleshka.\nCâu hỏi: Bạn mô tả ngắn Kherson giúp tôi nhé.\nTrả lời:",
+    "response": " Kherson là một thành phố tại miền nam của Ukraina, là trung tâm hành chính của tỉnh Kherson.",
+    "context_article_ids": [
+      "807241"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3696925",
+    "title": "Đoàn Thị Hảo",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90o%C3%A0n%20Th%E1%BB%8B%20H%E1%BA%A3o",
+    "group": "74fd2de50ba12be7df0ab8bf2f1dda26927af1aaee328a293f8550840c9c87d6",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đoàn Thị Hảo (sinh ngày 28 tháng 12 năm 1966) là một nữ chính trị gia người Việt Nam, dân tộc Tày. Bà hiện là đại biểu quốc hội Việt Nam khóa XV nhiệm kì 2021-2026, thuộc đoàn đại biểu quốc hội tỉnh Thái Nguyên. Bà đã trúng cử đại biểu quốc hội năm 2016 ở đơn vị bầu cử số 2, tỉnh Thái Nguyên (gồm thành phố Thái Nguyên, huyện Đồng Hỷ, huyện Võ Nhai) được 232.323 phiếu, đạt tỷ lệ 67,03% số phiếu hợp lệ.\nCâu hỏi: Định nghĩa Đoàn Thị Hảo như thế nào?\nTrả lời:",
+    "response": " Đoàn Thị Hảo là một nữ chính trị gia người Việt Nam, dân tộc Tày.",
+    "context_article_ids": [
+      "3696925"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15278640",
+    "title": "Papaverine",
+    "url": "https://vi.wikipedia.org/wiki/Papaverine",
+    "group": "7d0dd6d2ba2b81f3b1754547c4efd9f3f7b3e88fd7fa58602a773264ab46d552",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Papaverine (papaver trong tiếng Latin, \"poppy\") là một loại thuốc chống co thắt opal alkaloid, được sử dụng chủ yếu trong điều trị co thắt nội tạng và co thắt mạch máu (đặc biệt là những thuốc liên quan đến ruột, tim hoặc não), và đôi khi trong điều trị rối loạn cương dương. Nó được sử dụng trong điều trị thiếu máu cục bộ mạc treo cấp tính. Trong khi nó được tìm thấy trong cây thuốc phiện, papaverine khác nhau về cả cấu trúc và tác dụng dược lý so với các thuốc giảm đau dạng thuốc phiện (liên quan đến morphin) (opiates).\nCâu hỏi: Xin cho biết Papaverine là gì.\nTrả lời:",
+    "response": " Papaverine là một loại thuốc chống co thắt opal alkaloid, được sử dụng chủ yếu trong điều trị co thắt nội tạng và co thắt mạch máu, và đôi khi trong điều trị rối loạn cương dương.",
+    "context_article_ids": [
+      "15278640"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15124632",
+    "title": "Dekha Ibrahim Abdi",
+    "url": "https://vi.wikipedia.org/wiki/Dekha%20Ibrahim%20Abdi",
+    "group": "c5b9ee317532828c9e885cbd2bcb79f4a9e91e1ee4cac417b9d7eb6a93cc09f6",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Dekha Ibrahim Abdi (, 1964 – tháng 7 năm 2011) là một nhà hoạt động vì hòa bình Kenya có trụ sở tại Mombasa, Kenya. Cô làm việc như một nhà tư vấn cho chính phủ và các tổ chức xã hội dân sự. Cô ấy là người dân tộc Somali.\nCâu hỏi: Bạn giải thích Dekha Ibrahim Abdi là gì được không?\nTrả lời:",
+    "response": " Dekha Ibrahim Abdi là một nhà hoạt động vì hòa bình Kenya có trụ sở tại Mombasa, Kenya.",
+    "context_article_ids": [
+      "15124632"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "550499",
+    "title": "Mỏ San José",
+    "url": "https://vi.wikipedia.org/wiki/M%E1%BB%8F%20San%20Jos%C3%A9",
+    "group": "3189c63c6534bef087540224faeb8eb59110ba948cb6a60aea1e99f94c45249d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Mỏ San José () là một mỏ đồng-vàng nhỏ nằm ở gần Copiapó, Atacama Region, Chile. Mỏ này được biết đến nhiều nhờ sự kiện tai nạn tại đây năm 2010 làm mắc kẹt 33 thợ mỏ ở độ sâu .\nCâu hỏi: Mỏ San José nghĩa là gì?\nTrả lời:",
+    "response": " Mỏ San José là một mỏ đồng-vàng nhỏ nằm ở gần Copiapó, Atacama Region, Chile.",
+    "context_article_ids": [
+      "550499"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19739319",
+    "title": "Quyết tâm chia tay",
+    "url": "https://vi.wikipedia.org/wiki/Quy%E1%BA%BFt%20t%C3%A2m%20chia%20tay",
+    "group": "e059487145cf1e08606c8c132574cd307fbf7d1aba99f30870e9838f003603ff",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Quyết tâm chia tay (tiếng Anh: Decision to Leave; ; RR: Heeojil gyeolsim; ) là một bộ phim điện ảnh bí ẩn lãng mạn của Hàn Quốc năm 2022 do Park Chan-wook sản xuất, đồng biên kịch và đạo diễn. Phim có sự tham gia diễn xuất của Thang Duy và Park Hae-il. Tháng 4 năm 2022, phim được chọn để tranh giải Cành cọ Vàng tại Liên hoan phim Cannes lần thứ 75, nơi Park Chan-wook đoạt giải Đạo diễn xuất sắc nhất. Phim được phát hành tại rạp chiếu vào ngày 29 tháng 6 năm 2022 ở Hàn Quốc. Phim được chọn là tác phẩm đại diện cho Hàn Quốc trong hạng mục Phim quốc tế xuất sắc nhất tại lễ trao giải Oscar lần thứ 95.\nCâu hỏi: Tôi chưa rõ Quyết tâm chia tay là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Quyết tâm chia tay là một bộ phim điện ảnh bí ẩn lãng mạn của Hàn Quốc năm 2022 do Park Chan-wook sản xuất, đồng biên kịch và đạo diễn.",
+    "context_article_ids": [
+      "19739319"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15436951",
+    "title": "Tính hiếu chiến",
+    "url": "https://vi.wikipedia.org/wiki/T%C3%ADnh%20hi%E1%BA%BFu%20chi%E1%BA%BFn",
+    "group": "a9e3e7d32ed45598222d112d69448ff29876fab60a380ccc06b5209fa20bce83",
+    "category": "places",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tính hiếu chiến (Agonistic) là bất kỳ hành vi xã hội nào liên quan đến chiến đấu hoặc sự sẵn sàng chiến đấu. Thuật ngữ này có ý nghĩa rộng hơn hành vi gây hấn hay hung hăng bởi vì nó bao gồm các mối đe dọa, hù dọa, hăm dọa, rút lui, xoa dịu và hòa hoãn. Thuật ngữ tính hiếu chiến được J.P Scott và Emil Fredericson thực hiện lần đầu tiên vào năm 1951 trong bài báo \"Nguyên nhân chiến đấu của chuột nhà và chuột cống\" trong tác phẩm Động vật học sinh lý học. Tính hiếu chiến được quan sát thấy ở nhiều loài động vật vì tài nguyên bao gồm thức ăn, nơi trú ẩn và bạn tình thường bị hạn chế.\nCâu hỏi: Hỏi nhanh: Tính hiếu chiến là gì?\nTrả lời:",
+    "response": " Tính hiếu chiến là bất kỳ hành vi xã hội nào liên quan đến chiến đấu hoặc sự sẵn sàng chiến đấu.",
+    "context_article_ids": [
+      "15436951"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1750909",
+    "title": "Lê Bê La",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%AA%20B%C3%AA%20La",
+    "group": "ca125831e9a44d180d7cc1cc65da52105f359b9912dab1b2db04ef2ab72a8ef7",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lê Thị Bê La (sinh ngày 20 tháng 10 năm 1987), thường được biết đến với nghệ danh Lê Bê La là một nữ diễn viên truyền hình, diễn viên điện ảnh kiêm diễn viên kịch nói nổi tiếng của Việt Nam. Cô được xem là ngôi sao thực lực của truyền hình Việt, được biết đến sau các bộ phim như Cổng mặt trời, Ở lại thế gian, Hoa nắng, Người tình bí ẩn...\nCâu hỏi: Thông tin cơ bản về Lê Bê La là gì?\nTrả lời:",
+    "response": " Lê Thị Bê La, thường được biết đến với nghệ danh Lê Bê La là một nữ diễn viên truyền hình, diễn viên điện ảnh kiêm diễn viên kịch nói nổi tiếng của Việt Nam.",
+    "context_article_ids": [
+      "1750909"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3230470",
+    "title": "Hát yodel",
+    "url": "https://vi.wikipedia.org/wiki/H%C3%A1t%20yodel",
+    "group": "9321670d67fd6507113817fe6f5b91910bd90c548976de4091015ad570d6207b",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hát yodel là lối hát lặp đi lặp lại và thay đổi nhanh chóng độ cao thấp của âm giọng, chuyển qua lại giữa âm cao (gọi là âm đầu hay falsetto) và âm thấp (gọi là âm ngực). Ở châu Âu lối hát này tập trung chủ yếu ở vùng Alp. Châu Phi có các tộc người Pygmy, Shona, Mbuti. Lối hát này cũng phổ biến ở trung và nam châu Á. Hát yodel đã theo chân người Âu nhập cư vào nước Mỹ và trở thành lối hát truyền thống.\nCâu hỏi: Bạn mô tả ngắn Hát yodel giúp tôi nhé.\nTrả lời:",
+    "response": " Hát yodel là lối hát lặp đi lặp lại và thay đổi nhanh chóng độ cao thấp của âm giọng, chuyển qua lại giữa âm cao và âm thấp.",
+    "context_article_ids": [
+      "3230470"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13645864",
+    "title": "Abike Dabiri",
+    "url": "https://vi.wikipedia.org/wiki/Abike%20Dabiri",
+    "group": "7a177176154542235abdca2061b7070d0e2fde3d8f86d41568663409029df299",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Abike Dabiri hay tên đầy đủ là Abike Kafayat Oluwatoyin Dabiri-Erewa (sinh ngày 10 tháng 10 năm 1962 tại thành phố Jos, bang Plateau) là tên của một nữ chính trị gia người Nigeria và là cựu thành viên của hạ viện (bà đại diên cho khu vực Ikorodu nằm ở phía đông bắc bang Lagos). Bà từng là chủ tịch của viện truyền thông công cộng và cũng từng là chủ tịch của ủy ban chuyên xử lí các vấn đề về người Do Thái.\nCâu hỏi: Định nghĩa Abike Dabiri như thế nào?\nTrả lời:",
+    "response": " Abike Dabiri hay tên đầy đủ là Abike Kafayat Oluwatoyin Dabiri-Erewa là tên của một nữ chính trị gia người Nigeria và là cựu thành viên của hạ viện.",
+    "context_article_ids": [
+      "13645864"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13479857",
+    "title": "Registan",
+    "url": "https://vi.wikipedia.org/wiki/Registan",
+    "group": "6530cd07bd332956bb2f4a919e3695cb11ae8fb647fd73c43db4daf1f0067a5a",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Registan là trung tâm của thành phố cổ Samarkand ở Uzbekistan, được xây dựng dưới triều đại Timurid. Cái tên Rēgistan (ریگستان) có nghĩa là \"miền cát\" hoặc \"hoang mạc\" trong tiếng Ba Tư.\nCâu hỏi: Xin cho biết Registan là gì.\nTrả lời:",
+    "response": " Registan là trung tâm của thành phố cổ Samarkand ở Uzbekistan, được xây dựng dưới triều đại Timurid.",
+    "context_article_ids": [
+      "13479857"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3434814",
+    "title": "Khu công nghiệp Hưng Phú",
+    "url": "https://vi.wikipedia.org/wiki/Khu%20c%C3%B4ng%20nghi%E1%BB%87p%20H%C6%B0ng%20Ph%C3%BA",
+    "group": "ece4304820e99c8cabbdc89454ee624a2440708852d030cf4b4dbed5a0df7508",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Khu công nghiệp Hưng Phú là một khu công nghiệp tại quận Cái Răng, thành phố Cần Thơ, được quy hoạch thành lập năm 2004. Khu công nghiệp bao gồm một số khu công nghiệp con là Hưng Phú 1 và Hưng Phú 2A và Hưng Phú 2B.\nCâu hỏi: Bạn giải thích Khu công nghiệp Hưng Phú là gì được không?\nTrả lời:",
+    "response": " Khu công nghiệp Hưng Phú là một khu công nghiệp tại quận Cái Răng, thành phố Cần Thơ, được quy hoạch thành lập năm 2004.",
+    "context_article_ids": [
+      "3434814"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14934429",
+    "title": "Shah-i-Zinda",
+    "url": "https://vi.wikipedia.org/wiki/Shah-i-Zinda",
+    "group": "7b5441045accedb9e9cb3fa02bff0910c4203f8891c1b7250fade48f3e2cc39a",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Shah-i-Zinda (tiếng Uzbek: Shohizinda; tiếng Ba Tư: شاه زنده, có nghĩa là \"Vị vua sống\") là một necropolis được tạm dịch là \"thành phố người chết\", tọa lạc ở phía đông bắc thành phố Samarkand, Uzbekistan. Nơi đây chủ yếu chôn cất những người thân tín, họ hàng của hoàng đế Timur.\nCâu hỏi: Shah-i-Zinda nghĩa là gì?\nTrả lời:",
+    "response": " Shah-i-Zinda là một necropolis được tạm dịch là \"thành phố người chết\", tọa lạc ở phía đông bắc thành phố Samarkand, Uzbekistan.",
+    "context_article_ids": [
+      "14934429"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "26355",
+    "title": "Hàn Mặc Tử",
+    "url": "https://vi.wikipedia.org/wiki/H%C3%A0n%20M%E1%BA%B7c%20T%E1%BB%AD",
+    "group": "fe5ef4fb9e03dbe75938b2b015641a8625ac9d320c781bbbd292e19189b04b98",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hàn Mặc Tử hay Hàn Mạc Tử (22 tháng 9 năm 1912 – 11 tháng 11 năm 1940) tên khai sinh là Nguyễn Trọng Trí, là một nhà thơ người Việt Nam, người khởi xướng Trường thơ Loạn và cũng là người tiên phong của dòng thơ lãng mạn hiện đại Việt Nam. Lệ Thanh, Phong Trần, Minh Duệ Thị,... là một vài bút danh khác của ông.\nCâu hỏi: Tôi chưa rõ Hàn Mặc Tử là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Hàn Mặc Tử hay Hàn Mạc Tử tên khai sinh là Nguyễn Trọng Trí, là một nhà thơ người Việt Nam, người khởi xướng Trường thơ Loạn và cũng là người tiên phong của dòng thơ lãng mạn hiện đại Việt Nam.",
+    "context_article_ids": [
+      "26355"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15125188",
+    "title": "Beatriz Álvarez Sanna",
+    "url": "https://vi.wikipedia.org/wiki/Beatriz%20%C3%81lvarez%20Sanna",
+    "group": "226e9bfe0c8787f4d2303b855d04c6a3cc386e004102a19644d95486e7291b2c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Beatriz Álvarez Sanna (sinh ngày 17 tháng 9 năm 1968) là giáo sư hóa học và hóa sinh người Uruguay tại Ban Khoa học của Đại học Cộng hòa. Cô nghiên cứu trong các lĩnh vực hóa sinh oxy hóa khử và enzyme. Năm 2013, cô là người chiến thắng giải thưởng L'Oréal-UNESCO dành cho phụ nữ trong khoa học.\nCâu hỏi: Hỏi nhanh: Beatriz Álvarez Sanna là gì?\nTrả lời:",
+    "response": " Beatriz Álvarez Sanna là giáo sư hóa học và hóa sinh người Uruguay tại Ban Khoa học của Đại học Cộng hòa.",
+    "context_article_ids": [
+      "15125188"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15125816",
+    "title": "Ivonne Passada",
+    "url": "https://vi.wikipedia.org/wiki/Ivonne%20Passada",
+    "group": "2608e7abb6ac80108feb224d16eb69f089527ff583fe65007d305a8ff31db8c9",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Ivonne Passada Leoncini (4 tháng 4 năm 1956 – 11 tháng 3 năm 2023) là một giáo sư, chính trị gia và nhà lập pháp người Uruguay thuộc Mặt trận Rộng. Kể từ ngày 3 tháng 3 năm 2015, bà đã phục vụ như một thượng nghị sĩ thay thế ông Eduardo Bonomi, người được phê chuẩn làm Bộ trưởng Bộ Nội vụ cho chính phủ Mặt trận Rộng rãi được bắt đầu nắm chính quyền vào ngày 1 tháng 3.\nCâu hỏi: Thông tin cơ bản về Ivonne Passada là gì?\nTrả lời:",
+    "response": " Ivonne Passada Leoncini là một giáo sư, chính trị gia và nhà lập pháp người Uruguay thuộc Mặt trận Rộng.",
+    "context_article_ids": [
+      "15125816"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1557284",
+    "title": "Knights of Honor",
+    "url": "https://vi.wikipedia.org/wiki/Knights%20of%20Honor",
+    "group": "beb2bed45a594bf393b0930f9c17f0a2dca06555c46c92b23e845d3b9b125207",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Knights of Honor (tạm dịch: Những hiệp sĩ danh dự) là trò chơi máy tính thuộc thể loại chiến lược thời gian thực (RTS) do hãng Black Sea Studios (nay là Crytek Black Sea) của Bulgary phát triển. Game do hãng Sunflowers GmbH phát hành tại châu Âu năm 2004 và Paradox Entertainment phát hành tại Bắc Mỹ năm 2005. Trò chơi lấy bối cảnh châu Âu thời Trung Cổ xuyên suốt những thế kỷ đầu tiên của thiên niên kỷ thứ hai trong ba thời kỳ lịch sử với hơn 100 vương quốc khác nhau.\nCâu hỏi: Bạn mô tả ngắn Knights of Honor giúp tôi nhé.\nTrả lời:",
+    "response": " Knights of Honor là trò chơi máy tính thuộc thể loại chiến lược thời gian thực do hãng Black Sea Studios của Bulgary phát triển.",
+    "context_article_ids": [
+      "1557284"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "76379",
+    "title": "Sashimi",
+    "url": "https://vi.wikipedia.org/wiki/Sashimi",
+    "group": "09131f922f3923774d8727cd33cdbf7ba712428bb08a0b51a030ef9aa754cb5f",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sashimi (IPA: /'saɕimi/ tiếng Nhật: 刺身, さしみ) là một món ăn truyền thống Nhật Bản mà thành phần chính là các loại hải sản tươi sống.\nCâu hỏi: Định nghĩa Sashimi như thế nào?\nTrả lời:",
+    "response": " Sashimi là một món ăn truyền thống Nhật Bản mà thành phần chính là các loại hải sản tươi sống.",
+    "context_article_ids": [
+      "76379"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "409654",
+    "title": "Vua hài kịch",
+    "url": "https://vi.wikipedia.org/wiki/Vua%20h%C3%A0i%20k%E1%BB%8Bch",
+    "group": "cc611f79d77fb02ba5e7b5f906b4883c2050c37411971f1a8095a375a5a8d892",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Vua hài kịch (, Hán Việt: Hỉ kịch chi vương, tựa tiếng Anh: King of Comedy) là một bộ phim điện ảnh Hồng Kông do Châu Tinh Trì và Lý Lực Trì làm đạo diễn và được công chiếu lần đầu vào năm 1999. Đây là một bộ phim tình cảm hài với dàn diễn viên chính gồm Châu Tinh Trì, Mạc Văn Úy, Trương Bá Chi và Ngô Mạnh Đạt. Nhờ thành công của bộ phim này, Trương Bá Chi đã trở thành một ngôi sao mới của điện ảnh Hồng Kông.\nCâu hỏi: Xin cho biết Vua hài kịch là gì.\nTrả lời:",
+    "response": " Vua hài kịch là một bộ phim điện ảnh Hồng Kông do Châu Tinh Trì và Lý Lực Trì làm đạo diễn và được công chiếu lần đầu vào năm 1999.",
+    "context_article_ids": [
+      "409654"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3181410",
+    "title": "Thăm dò Điện trường thiên nhiên",
+    "url": "https://vi.wikipedia.org/wiki/Th%C4%83m%20d%C3%B2%20%C4%90i%E1%BB%87n%20tr%C6%B0%E1%BB%9Dng%20thi%C3%AAn%20nhi%C3%AAn",
+    "group": "3d4eacbb7de76da4b017f1f4ebe487b208715783ba95ca9d7c111042af674c50",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Thăm dò Điện trường thiên nhiên (Self Potential hay Spontaneous Potential, SP) là một phương pháp của Địa vật lý thăm dò, bố trí đo điện trường có sẵn trong thiên nhiên bằng các điện cực không phân cực, để phát hiện các dị thường điện trường, vốn là thứ liên quan đến những đới đất đá hay vật liệu khác thường trong vùng.\nCâu hỏi: Bạn giải thích Thăm dò Điện trường thiên nhiên là gì được không?\nTrả lời:",
+    "response": " Thăm dò Điện trường thiên nhiên là một phương pháp của Địa vật lý thăm dò, bố trí đo điện trường có sẵn trong thiên nhiên bằng các điện cực không phân cực, để phát hiện các dị thường điện trường, vốn là thứ liên quan đến những đới đất đá hay vật liệu khác thường trong vùng.",
+    "context_article_ids": [
+      "3181410"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "11133862",
+    "title": "Truyện nhân cảm",
+    "url": "https://vi.wikipedia.org/wiki/Truy%E1%BB%87n%20nh%C3%A2n%20c%E1%BA%A3m",
+    "group": "ba2b6a6ac519a31359e9d21917bcbc1c1fd0d6a820b67b0082edb9942fa78d13",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Trong ngành báo chí, truyện nhân cảm là một dạng feature viết về con người hoặc thậm chí có thể là vật cưng một cách đầy cảm xúc. Thể loại này phô bày ra những chân dung nhân vật và các vấn đề, những mối quan tâm hay thành tựu của họ theo hướng khơi gợi sự thích thú, đồng cảm hoặc tạo nguồn động lực nơi độc giả.\nCâu hỏi: Truyện nhân cảm nghĩa là gì?\nTrả lời:",
+    "response": " Trong ngành báo chí, truyện nhân cảm là một dạng feature viết về con người hoặc thậm chí có thể là vật cưng một cách đầy cảm xúc.",
+    "context_article_ids": [
+      "11133862"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14018909",
+    "title": "Tretinoin",
+    "url": "https://vi.wikipedia.org/wiki/Tretinoin",
+    "group": "730edaac0d647af51806eef0e205b7a2c95a48e6202efab0822a7721ac4801d2",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tretinoin, còn được gọi là axit retinoic toàn liên kết-trans (ATRA), là một loại thuốc được sử dụng để điều trị mụn trứng cá và ung thư bạch cầu cấp tính tăng sinh. Nếu sử dụng để trị mụn trứng cá, chúng thường được bôi lên da dưới dạng như một loại kem hoặc thuốc mỡ. Nếu sử dụng để trị bệnh bạch cầu, thuốc sẽ được dùng bằng đường uống cho đến ba tháng.\nCâu hỏi: Tôi chưa rõ Tretinoin là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Tretinoin, còn được gọi là axit retinoic toàn liên kết-trans, là một loại thuốc được sử dụng để điều trị mụn trứng cá và ung thư bạch cầu cấp tính tăng sinh.",
+    "context_article_ids": [
+      "14018909"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "243611",
+    "title": "Sân bay quốc tế Tobías Bolaños",
+    "url": "https://vi.wikipedia.org/wiki/S%C3%A2n%20bay%20qu%E1%BB%91c%20t%E1%BA%BF%20Tob%C3%ADas%20Bola%C3%B1os",
+    "group": "7a9faf5e65108da908ebeee8b23c0fbf5a130c7e16d2b8d8998c634ac2d58ffa",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Sân bay quốc tế Tobías Bolaños (tiếng Tây Ban Nha: Aeropuerto Internacional Tobías Bolaños) là một trong 4 sân bay quốc tế ở Costa Rica. Sân bay này nằm ở ngoại ô, phía của thành phố San José ở Pavas, cách thành phố khoảng 5 km về phía tây. Sân bay này phục vụ các chuyến bay theo lịch trình và 2 chuyến bay quốc tế theo lịch trình nối với Granada, Nicaragua và Bocas del Toro, Panama. Đây là trung tâm hoạt động của Nature Air, một trong hai hãng hàng không nội địa chính của Costa Rica.\nCâu hỏi: Hỏi nhanh: Sân bay quốc tế Tobías Bolaños là gì?\nTrả lời:",
+    "response": " Sân bay quốc tế Tobías Bolaños là một trong 4 sân bay quốc tế ở Costa Rica.",
+    "context_article_ids": [
+      "243611"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "137034",
+    "title": "Múi giờ Thái Bình Dương",
+    "url": "https://vi.wikipedia.org/wiki/M%C3%BAi%20gi%E1%BB%9D%20Th%C3%A1i%20B%C3%ACnh%20D%C6%B0%C6%A1ng",
+    "group": "a32e69213dc8038313f3f2a4837d2f27bf66294c434f5c794fc926e9461a8bcf",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Múi giờ Thái Bình Dương là giờ tính bằng cách lấy Giờ phối hợp quốc tế (UTC) trừ đi 8 tiếng. Múi giờ này dựa theo Thời gian Mặt trời trung bình của kinh tuyến 120 độ phía tây Đài quan sát Greenwich. Trong thời gian dùng giờ tiết kiệm ánh sáng ngày, múi giờ này được chỉnh thành UTC-7. Giờ phối hợp quốc tế cũng còn được gọi là Giờ trung bình Greenwich (GMT).\nCâu hỏi: Thông tin cơ bản về Múi giờ Thái Bình Dương là gì?\nTrả lời:",
+    "response": " Múi giờ Thái Bình Dương là giờ tính bằng cách lấy Giờ phối hợp quốc tế trừ đi 8 tiếng.",
+    "context_article_ids": [
+      "137034"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19353308",
+    "title": "The Central Park Five",
+    "url": "https://vi.wikipedia.org/wiki/The%20Central%20Park%20Five",
+    "group": "b5ac4300e5eef58690909b82cefb134087d03097ea35e113fdac5209152e86aa",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: The Central Park Five là một vở nhạc kịch hai hồi của Mỹ được Anthony Davis sáng tác trên nền nhạc kịch của Richard Wesley. Nó được công chiếu vào ngày 15 tháng 6 năm 2019 tại Công ty Nhạc kịch Long Beach ở California. Buổi ra mắt được đạo diễn bởi Andreas Mitisek và thực hiện bởi Leslie Dunner. Davis vinh dự được trao giải Pulitzer cho âm nhạc cho vở nhạc kịch này vào ngày 4 tháng 5 năm 2020. Một phiên bản trước đó, ngắn hơn, có tên Five, đã được công chiếu tại Newark, New Jersey, vào năm 2016 bởi Công ty Trilogy.\nCâu hỏi: Bạn mô tả ngắn The Central Park Five giúp tôi nhé.\nTrả lời:",
+    "response": " The Central Park Five là một vở nhạc kịch hai hồi của Mỹ được Anthony Davis sáng tác trên nền nhạc kịch của Richard Wesley.",
+    "context_article_ids": [
+      "19353308"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19534894",
+    "title": "Pseudomugil signifer",
+    "url": "https://vi.wikipedia.org/wiki/Pseudomugil%20signifer",
+    "group": "9643d5b1636b20b49bbe9e081c6863cad4a89e23b20996562a38c1b62273a0fb",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Pseudomugil signifer là một loài cá trong phân họ Pseudomugilinae có nguồn gốc ở miền đông Úc. Được mô tả bởi nhà tự nhiên học người Áo Rudolf Kner vào năm 1866, loài này bao gồm hai phân loài đã được coi là những loài riêng biệt trong quá khứ và có thể một lần nữa sẽ được nghiên cứu thêm. Nó là loài cá phổ biến của các con sông và cửa sông dọc theo bờ biển phía đông từ Cape York ở phía bắc Queensland đến phía nam New South Wales, Burdekin Gap ở bắc trung bộ Queensland phân chia phạm vi của hai phân loài.\nCâu hỏi: Định nghĩa Pseudomugil signifer như thế nào?\nTrả lời:",
+    "response": " Pseudomugil signifer là một loài cá trong phân họ Pseudomugilinae có nguồn gốc ở miền đông Úc.",
+    "context_article_ids": [
+      "19534894"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "38173",
+    "title": "Gambia",
+    "url": "https://vi.wikipedia.org/wiki/Gambia",
+    "group": "ec8397bf26254f3c0ae9600b6e51910c662ee86e1f9632668cbe8f60458420a3",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Gambia (phiên âm tiếng Việt: Găm-bi-a), tên chính thức Cộng hòa Gambia (tiếng Anh: Republic of The Gambia) là một quốc gia tại Tây Phi, được vây quanh bởi Sénégal với một đường bờ biển ngắn giáp với Đại Tây Dương ở cực tây. Đây là nước nhỏ nhất trên lục địa châu Phi.\nCâu hỏi: Xin cho biết Gambia là gì.\nTrả lời:",
+    "response": " Gambia, tên chính thức Cộng hòa Gambia là một quốc gia tại Tây Phi, được vây quanh bởi Sénégal với một đường bờ biển ngắn giáp với Đại Tây Dương ở cực tây.",
+    "context_article_ids": [
+      "38173"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "814661",
+    "title": "Nấm rơm",
+    "url": "https://vi.wikipedia.org/wiki/N%E1%BA%A5m%20r%C6%A1m",
+    "group": "44c1d27f6ec05a7e996a60d2baa389f2e92e708f5710a44912ae740ea3ee522b",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nấm rơm hay nấm mũ rơm (danh pháp hai phần: Volvariella volvacea) là một loài nấm trong họ nấm lớn sinh trưởng và phát triển từ các loại rơm rạ. Nấm gồm nhiều loài khác nhau, có đặc điểm hình dạng khác nhau như có loại màu xám trắng, xám, xám đen… kích thước đường kính \"cây nấm\" lớn, nhỏ tùy thuộc từng loại. Là loại nấm giàu dinh dưỡng. Nấm rơm chứa nhiều vitamin A, B1, B2, PP, D, E, C và chứa bảy loại a-xít amin. Nấm rơm phổ biến tại các làng quê vì thường được sử dụng làm thực phẩm.\nCâu hỏi: Bạn giải thích Nấm rơm là gì được không?\nTrả lời:",
+    "response": " Nấm rơm hay nấm mũ rơm là một loài nấm trong họ nấm lớn sinh trưởng và phát triển từ các loại rơm rạ.",
+    "context_article_ids": [
+      "814661"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "7786837",
+    "title": "Chặn địa chỉ IP",
+    "url": "https://vi.wikipedia.org/wiki/Ch%E1%BA%B7n%20%C4%91%E1%BB%8Ba%20ch%E1%BB%89%20IP",
+    "group": "43b49f85fa03d80e7837dd7379c8f9ab581507aca729a1f23072967f3a57eb44",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Chặn địa chỉ IP là một ngăn chặn được thiết lập bởi một máy chủ hoặc trang web từ chối yêu cầu bắt nguồn từ IP cụ thể hoặc các dải địa chỉ. Một ngăn chặn địa chỉ IP có thể được áp dụng bởi trang web, máy chủ thư điện tử hoặc các máy chủ khác.\nCâu hỏi: Chặn địa chỉ IP nghĩa là gì?\nTrả lời:",
+    "response": " Chặn địa chỉ IP là một ngăn chặn được thiết lập bởi một máy chủ hoặc trang web từ chối yêu cầu bắt nguồn từ IP cụ thể hoặc các dải địa chỉ.",
+    "context_article_ids": [
+      "7786837"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "237064",
+    "title": "Viên Châu",
+    "url": "https://vi.wikipedia.org/wiki/Vi%C3%AAn%20Ch%C3%A2u",
+    "group": "29f20bf90f0a830e5df7b0ef1650b7d8786800aada5582a606f3c4e4bb40d302",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Viên Châu (chữ Hán giản thể: 袁州区, âm Hán Việt: Viên Châu khu) là một quận thuộc địa cấp thị Nghi Xuân, tỉnh Giang Tây, Cộng hòa Nhân dân Trung Hoa. Quận này có diện tích 2532 ki-lô-mét vuông, dân số năm 2003 là 958.000 người. Mã số bưu chính của quận Viên Châu là 226000, mã vùng điện thoại là 0795. Ngày 22 tháng 5 năm 2000, Quốc vụ viện Trung Quốc đã bãi bỏ địa khu Nghi Xuân và thành phố cấp huyện Nghi Xuân, lập thành địa cấp thị Nghi Xuân, thành phố cấp huyện Nghi Xuân được nâng thành quận.\nCâu hỏi: Tôi chưa rõ Viên Châu là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Viên Châu là một quận thuộc địa cấp thị Nghi Xuân, tỉnh Giang Tây, Cộng hòa Nhân dân Trung Hoa.",
+    "context_article_ids": [
+      "237064"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3252016",
+    "title": "George Langelaan",
+    "url": "https://vi.wikipedia.org/wiki/George%20Langelaan",
+    "group": "5be35fecea095a9b7ad92ed91af06d8376b62df9906da6aab5287451456f573e",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: George Langelaan(19/1/1908 – 9/2/1972) là một nhà văn và nhà sưu tầm thông tin người Anh sinh ra ở Paris, Pháp. Ông được biết đến nhiều nhất qua tác phẩm Người ruồi (The Fly).\nCâu hỏi: Hỏi nhanh: George Langelaan là gì?\nTrả lời:",
+    "response": " George Langelaan là một nhà văn và nhà sưu tầm thông tin người Anh sinh ra ở Paris, Pháp.",
+    "context_article_ids": [
+      "3252016"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "16857373",
+    "title": "Tiếng Hạ Saxon Hà Lan",
+    "url": "https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng%20H%E1%BA%A1%20Saxon%20H%C3%A0%20Lan",
+    "group": "14259c4914823fe0b7f2cf27c1798a0080360ab14affe9b237b4a970d88325cc",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tiếng Hạ Saxon Hà Lan (; Dutch Low Saxon: Nederlaands Leegieaksies) là những phương ngữ Hạ Saxon Tây được nói ở đông bắc Hà Lan và được viết bằng biến thể chữ viết địa phương, phi chuẩn dựa trên chữ Hà Lan chuẩn. Sách đỏ các ngôn ngữ bị đe dọa của UNESCO liệt kê ngôn ngữ này là dễ bị tổn thương. Từ năm 1995 đến 2011, tỉ lệ người nói trưởng thành đã giảm từ 34% năm 1995 xuống còn 15% vào năm 2011. Số lượng người nói trẻ giảm trong cùng thời gian từ 8% xuống còn 2%. Theo một nghiên cứu năm 2005, 53% nói tiếng Hạ Saxon ở nhà và 71% có thể nói thứ tiếng này trong khu vực được nghiên cứu.\nCâu hỏi: Thông tin cơ bản về Tiếng Hạ Saxon Hà Lan là gì?\nTrả lời:",
+    "response": " Tiếng Hạ Saxon Hà Lan là những phương ngữ Hạ Saxon Tây được nói ở đông bắc Hà Lan và được viết bằng biến thể chữ viết địa phương, phi chuẩn dựa trên chữ Hà Lan chuẩn.",
+    "context_article_ids": [
+      "16857373"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "828385",
+    "title": "Nước mía",
+    "url": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc%20m%C3%ADa",
+    "group": "48ebe16e4851f57da429a48b82e6fb7486dae5834a54b5bf98d427f36ae79723",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nước mía là một loại thức uống giải khát được làm từ mía bằng phương pháp ép cây mía để lấy nước. Loại đồ uống này được phổ biến ở châu Á, Đông Nam Á và Châu Mỹ Latinh. Nước mía là thứ đồ uống được ưa chuộng vì có tác dụng giải nhiệt và giá thành rẻ. Khi ép mía lấy nước, người ta cho vào thêm trái chanh hoặc cam, dứa nhưng phần lớn là sử dụng quất (hay còn gọi là trái tắc, trái hạnh) để tăng thêm hương vị cho nước mía nhờ đó mà dễ uống, đã có nhiều người chuộng giải khát bằng nước mía vào mùa nắng nóng.\nCâu hỏi: Bạn mô tả ngắn Nước mía giúp tôi nhé.\nTrả lời:",
+    "response": " Nước mía là một loại thức uống giải khát được làm từ mía bằng phương pháp ép cây mía để lấy nước.",
+    "context_article_ids": [
+      "828385"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15140302",
+    "title": "Reema Harrysingh-Carmona",
+    "url": "https://vi.wikipedia.org/wiki/Reema%20Harrysingh-Carmona",
+    "group": "f5b921fdad42deb6259e604fb50633aff6834cbea87dea9db233f62308ffe7cc",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Reema Harrysingh-Carmona (sinh ngày 22 tháng 11 năm 1970 tại Hoboken, New Jersey, Hoa Kỳ) là một nhà kinh tế người Trinidad và Tobago, từng là Đệ nhất phu nhân Trinidad và Tobago từ năm 2013 đến 2018. Bà là vợ của Tổng thống thứ năm của Cộng hòa, Anthony Carmona.\nCâu hỏi: Định nghĩa Reema Harrysingh-Carmona như thế nào?\nTrả lời:",
+    "response": " Reema Harrysingh-Carmona là một nhà kinh tế người Trinidad và Tobago, từng là Đệ nhất phu nhân Trinidad và Tobago từ năm 2013 đến 2018.",
+    "context_article_ids": [
+      "15140302"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "474641",
+    "title": "Eduard Anatolyevich Khil",
+    "url": "https://vi.wikipedia.org/wiki/Eduard%20Anatolyevich%20Khil",
+    "group": "5d4812d5fcc64ae3e4c2105db9c0f806d60db2858088d8a874466fd436b50850",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Eduard Anatolyevich Khil (tiếng Nga: Эдуард Анатольевич Хиль; 4 tháng 9 năm 1934 – 4 tháng 6 năm 2012) là một nam ca sĩ của Liên Xô và Nga, Nghệ sĩ nhân dân Cộng hòa Xã hội chủ nghĩa Xô viết Liên bang Nga. Trải qua tuổi thơ khó khăn nhưng nhờ tài năng sẵn có, người nghệ sĩ này đã từng có một thời kỳ nhiều chục năm ca hát hăng say trước lúc Liên Xô tan rã. Vài năm trước khi qua đời, ông lại được công chúng nhiều nơi quan tâm nhờ một video lan truyền trên mạng.\nCâu hỏi: Xin cho biết Eduard Anatolyevich Khil là gì.\nTrả lời:",
+    "response": " Eduard Anatolyevich Khil là một nam ca sĩ của Liên Xô và Nga, Nghệ sĩ nhân dân Cộng hòa Xã hội chủ nghĩa Xô viết Liên bang Nga.",
+    "context_article_ids": [
+      "474641"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "1001083",
+    "title": "Lê Trí Viễn",
+    "url": "https://vi.wikipedia.org/wiki/L%C3%AA%20Tr%C3%AD%20Vi%E1%BB%85n",
+    "group": "7fb9aac82b21d5e07df710dbd699ad5138a24cfeea722bc746beaa3f72f73d7c",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lê Trí Viễn (10 tháng 3 năm 1919 – 3 tháng 2 năm 2012) là giáo sư, nhà giáo nhân dân, đồng thời cũng là một nhà nghiên cứu đi tiên phong trong việc vận dụng quan điểm Mác-xít trong nghiên cứu và đã đóng góp cho lĩnh vực văn học Việt Nam hơn 40 công trình khoa học giá trị. Ông là hiệu trưởng sáng lập Trường Trung học cơ sở – Trung học phổ thông Nguyễn Khuyến, một ngôi trường nổi tiếng ở Thành phố Hồ Chí Minh với tỷ lệ đậu Đại học cao và lượng thủ khoa, á khoa các trường Đại học nhiều nhất nước. Ông đã được nhà nước tặng giải thưởng Hồ Chí Minh năm 2012.\nCâu hỏi: Bạn giải thích Lê Trí Viễn là gì được không?\nTrả lời:",
+    "response": " Lê Trí Viễn là giáo sư, nhà giáo nhân dân, đồng thời cũng là một nhà nghiên cứu đi tiên phong trong việc vận dụng quan điểm Mác-xít trong nghiên cứu và đã đóng góp cho lĩnh vực văn học Việt Nam hơn 40 công trình khoa học giá trị.",
+    "context_article_ids": [
+      "1001083"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13632362",
+    "title": "Romelia Alarcón Folgar",
+    "url": "https://vi.wikipedia.org/wiki/Romelia%20Alarc%C3%B3n%20Folgar",
+    "group": "a00faa4fec4f9c6510da7bf1ec9e4f3ed737d6185cff307225b85338bec2d4c6",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Romelia Alarcón Folgar (1900–1971) là một nhà thơ, nhà báo và suffizette ở Guatemala. Nhiều chủ đề của bà đã liên quan đến môi trường và quyền của phụ nữ. Bà được coi là một trong những nhà thơ đáng chú ý nhất từ Guatemala trong thế kỷ 20.\nCâu hỏi: Romelia Alarcón Folgar nghĩa là gì?\nTrả lời:",
+    "response": " Romelia Alarcón Folgar là một nhà thơ, nhà báo và suffizette ở Guatemala.",
+    "context_article_ids": [
+      "13632362"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3704297",
+    "title": "Tiếng Sasak",
+    "url": "https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng%20Sasak",
+    "group": "bbdc48fb20b22b120ecdc57fd526261b6d400c6ca4b7dce0d8bd01bb252c4783",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Tiếng Sasak là ngôn ngữ của người Sasak, dân tộc chiếm đa số trên đảo Lombok của Indonesia. Nó gần gũi với tiếng Bali và tiếng Sumbawa trên các đảo lân cận. Tiếng Sasak không có địa vị chính thức; ngôn ngữ quốc gia, tiếng Indonesia, là ngôn ngữ chính thức và ngôn ngữ văn học trên toàn đất nước.\nCâu hỏi: Tôi chưa rõ Tiếng Sasak là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Tiếng Sasak là ngôn ngữ của người Sasak, dân tộc chiếm đa số trên đảo Lombok của Indonesia.",
+    "context_article_ids": [
+      "3704297"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14945959",
+    "title": "Inowłódz",
+    "url": "https://vi.wikipedia.org/wiki/Inow%C5%82%C3%B3dz",
+    "group": "abf8782b8404c04c6d40b50a986468f913fe3231197733ca59e5e2aa1cd6da91",
+    "category": "places",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Inowłódz là một ngôi làng ở quận Tomaszów Mazowiecki, Łódź Voivodeship, ở miền trung Ba Lan. Đó là vị trí của gmina (khu hành chính) được gọi là Gmina Inowłódz. Nó nằm khoảng về phía đông của Tomaszów Mazowiecki và về phía đông nam thủ đô khu vực Łódź. Ngôi làng có dân số 795.\nCâu hỏi: Hỏi nhanh: Inowłódz là gì?\nTrả lời:",
+    "response": " Inowłódz là một ngôi làng ở quận Tomaszów Mazowiecki, Łódź Voivodeship, ở miền trung Ba Lan.",
+    "context_article_ids": [
+      "14945959"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19325808",
+    "title": "Vườn quốc gia Anavilhanas",
+    "url": "https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn%20qu%E1%BB%91c%20gia%20Anavilhanas",
+    "group": "a5904a00fa4af79da39d50728020a40ae8ab98f7df9d348a176e4568c8ec711f",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Vườn quốc gia Anavilhanas () là một vườn quốc gia bao gồm số lượng lớn các đảo trên sông Rio Negro thuộc tiểu bang Amazonas. Vườn quốc gia là một phần của Di sản thế giới Tổ hợp bảo tồn trung tâm Amazon được mở rộng thêm vào năm 2003.\nCâu hỏi: Thông tin cơ bản về Vườn quốc gia Anavilhanas là gì?\nTrả lời:",
+    "response": " Vườn quốc gia Anavilhanas là một vườn quốc gia bao gồm số lượng lớn các đảo trên sông Rio Negro thuộc tiểu bang Amazonas.",
+    "context_article_ids": [
+      "19325808"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "350105",
+    "title": "Vestas",
+    "url": "https://vi.wikipedia.org/wiki/Vestas",
+    "group": "bb8915020c1e2d033d33e778d079ce88d87c72fcdeda772cd9ebcf56c0f49287",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Vestas, hoặc Vestas Wind Systems, là công ty sản xuất tuốc bin gió lớn nhất trên thế giới, chiếm 28% thị phần. Công ty có các nhà máy ở Đan Mạch, Đức, Ấn Độ, Ý, Anh, Tây Ban Nha, Thụy Điển, Na Uy, Úc, Trung quốc và Windsor, (Colorado, Hoa Kỳ) và sử dụng hơn 20.000 nhân viên trên toàn cầu.\nCâu hỏi: Bạn mô tả ngắn Vestas giúp tôi nhé.\nTrả lời:",
+    "response": " Vestas, hoặc Vestas Wind Systems, là công ty sản xuất tuốc bin gió lớn nhất trên thế giới, chiếm 28% thị phần.",
+    "context_article_ids": [
+      "350105"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14890962",
+    "title": "Germaine Acogny",
+    "url": "https://vi.wikipedia.org/wiki/Germaine%20Acogny",
+    "group": "85713130d340596829b59f12d98a16cba8eb6bd0e95f3a9d1fa720042527f439",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Germaine Acogny (sinh 1944), là một vũ công và biên đạo múa người Senegal. Bà chịu trách nhiệm phát triển \"Vũ điệu châu Phi\", cũng như thành lập một số trường múa ở cả Pháp và Sénégal. Bà đã được cả hai nước trao tặng huân chương, bao gồm là một sĩ quan của Ordre des Arts et des Lettres ở Pháp, và một Hiệp sĩ của Huân chương Sư tử Quốc gia.\nCâu hỏi: Định nghĩa Germaine Acogny như thế nào?\nTrả lời:",
+    "response": " Germaine Acogny, là một vũ công và biên đạo múa người Senegal.",
+    "context_article_ids": [
+      "14890962"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "14421794",
+    "title": "Pseudochromis oligochrysus",
+    "url": "https://vi.wikipedia.org/wiki/Pseudochromis%20oligochrysus",
+    "group": "8f5e4d16b13dff0682049ea7bb6db4af33ba5ac2427c9d219371faf969188bd1",
+    "category": "species",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Pseudochromis oligochrysus, thường được gọi là cá đạm bì vòng vàng, là một loài cá biển thuộc chi Pseudochromis trong họ Cá đạm bì. Loài này được mô tả lần đầu tiên vào năm 2012. Trong tiếng Hy Lạp, oligochrysus nghĩa là \"có ít vàng\", ám chỉ đến màu sắc \"ít vàng\" của P. oligochrysus, mặc dù dấu vàng quanh mắt lại rất rõ ràng khi quan sát dưới nước.\nCâu hỏi: Xin cho biết Pseudochromis oligochrysus là gì.\nTrả lời:",
+    "response": " Pseudochromis oligochrysus, thường được gọi là cá đạm bì vòng vàng, là một loài cá biển thuộc chi Pseudochromis trong họ Cá đạm bì.",
+    "context_article_ids": [
+      "14421794"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "112637",
+    "title": "Hoa hậu Tuổi Teen Mỹ",
+    "url": "https://vi.wikipedia.org/wiki/Hoa%20h%E1%BA%ADu%20Tu%E1%BB%95i%20Teen%20M%E1%BB%B9",
+    "group": "9adccad847ee6496760f74d386657464bf38dfaf4ca3bbe6cb9b44cf66644580",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hoa hậu Tuổi Teen Mỹ (Tiếng Anh: Miss Teen USA) là một cuộc thi sắc đẹp dành cho các thiếu nữ Mỹ tuổi từ 15–19, từng được điều hành bởi Tổ chức Hoa hậu Hoàn vũ (Miss Universe Organization). Cuộc thi lần đầu tiên được tổ chức vào năm 1983 và trở thành một trong những cuộc thi sắc đẹp hấp dẫn nhất nước Mỹ. Năm 2015, cuộc thi này thuộc về WME/IMG cùng với cuộc thi Hoa hậu Hoàn vũ và Hoa hậu Mỹ (Miss USA). Cuộc thi được tổ chức bởi Tổ chức Hoa hậu Mỹ (Miss USA Organization) đến hết năm 2020.\nCâu hỏi: Bạn giải thích Hoa hậu Tuổi Teen Mỹ là gì được không?\nTrả lời:",
+    "response": " Hoa hậu Tuổi Teen Mỹ là một cuộc thi sắc đẹp dành cho các thiếu nữ Mỹ tuổi từ 15–19, từng được điều hành bởi Tổ chức Hoa hậu Hoàn vũ.",
+    "context_article_ids": [
+      "112637"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "24772",
+    "title": "Cứu Chỉ",
+    "url": "https://vi.wikipedia.org/wiki/C%E1%BB%A9u%20Ch%E1%BB%89",
+    "group": "ded0b9eda8d111305f8b387c543030c65f68e7fd8642cde6d502d4f274cc7f97",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Thiền sư Cứu Chỉ (究旨) tức Đàm Cứu Chỉ là một trong 7 vị thiền sư thuộc thế hệ thứ 7 dòng Vô Ngôn Thông, sư tu tại chùa Diên Linh, núi Long Đội, Yên Lãng nay thuộc thị xã Duy Tiên, tỉnh Hà Nam, Việt Nam. Sư vốn là người Phù Đàm, Châu Minh, nay thuộc thành phố Từ Sơn, tỉnh Bắc Ninh.\nCâu hỏi: Cứu Chỉ nghĩa là gì?\nTrả lời:",
+    "response": " Thiền sư Cứu Chỉ tức Đàm Cứu Chỉ là một trong 7 vị thiền sư thuộc thế hệ thứ 7 dòng Vô Ngôn Thông, sư tu tại chùa Diên Linh, núi Long Đội, Yên Lãng nay thuộc thị xã Duy Tiên, tỉnh Hà Nam, Việt Nam.",
+    "context_article_ids": [
+      "24772"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "810961",
+    "title": "Henri Mouhot",
+    "url": "https://vi.wikipedia.org/wiki/Henri%20Mouhot",
+    "group": "186f02d311b9a411515ada9f8caaeea7c45f060aaa4e760cc3666725c3e61eca",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Henri Mouhot là một nhà tự nhiên học và nhà thám hiểm người Pháp. Cũng giống như các trường hợp Ygersen khám phá ra cao nguyên Langbian, Đà Lạt ở Việt Nam.\nCâu hỏi: Tôi chưa rõ Henri Mouhot là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Henri Mouhot là một nhà tự nhiên học và nhà thám hiểm người Pháp.",
+    "context_article_ids": [
+      "810961"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19492969",
+    "title": "Lee Han-gyul",
+    "url": "https://vi.wikipedia.org/wiki/Lee%20Han-gyul",
+    "group": "00ecffff97ab27f643babc0fa78394ee89fa689ab5def7d9b8e8f0871054d704",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Lee Han-gyul (Hangul: 이한결, sinh ngày 7 tháng 12 năm 1999) là một ca sĩ người Hàn Quốc được quản lý bởi MBK Entertainment. Anh được biết đến là một thành viên của nhóm nhạc ballad IM và bộ đôi H&D, cũng như là cựu thành viên của nhóm nhạc dự án X1, sau đó anh trở thành 1 mẩu của BAE173.\nCâu hỏi: Hỏi nhanh: Lee Han-gyul là gì?\nTrả lời:",
+    "response": " Lee Han-gyul là một ca sĩ người Hàn Quốc được quản lý bởi MBK Entertainment.",
+    "context_article_ids": [
+      "19492969"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3170095",
+    "title": "Nguyễn Tân Cương",
+    "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n%20T%C3%A2n%20C%C6%B0%C6%A1ng",
+    "group": "64b99da23ca5bb8eedfbc1591f766e0207619951706901af48fde283ec40a631",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nguyễn Tân Cương (sinh ngày 12 tháng 2 năm 1966) là sĩ quan cấp cao trong Quân đội nhân dân Việt Nam, hàm Thượng tướng. Ông hiện là Tổng Tham mưu trưởng Quân đội nhân dân Việt Nam, Thứ trưởng Bộ Quốc phòng Việt Nam, Đại biểu Quốc hội Việt Nam khóa XV nhiệm kì 2021-2026, thuộc Đoàn Đại biểu quốc hội tỉnh Bình Dương. Trong Đảng Cộng sản Việt Nam, ông là Ủy viên Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam khóa XIII, Ủy viên Thường vụ Quân ủy Trung ương; ông từng là Ủy viên Dự khuyết Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam khóa XI, Ủy viên Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam khóa XII.\nCâu hỏi: Thông tin cơ bản về Nguyễn Tân Cương là gì?\nTrả lời:",
+    "response": " Nguyễn Tân Cương là sĩ quan cấp cao trong Quân đội nhân dân Việt Nam, hàm Thượng tướng.",
+    "context_article_ids": [
+      "3170095"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "78890",
+    "title": "Cung điện Westminster",
+    "url": "https://vi.wikipedia.org/wiki/Cung%20%C4%91i%E1%BB%87n%20Westminster",
+    "group": "a743bff48ec2d6e4df7cdc506c97ceb6aa53a92fee1266ae8c85a77c4eb2ed3d",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Cung điện Westminster là nơi nhóm họp của Lưỡng viện Quốc hội là Thượng viện và Hạ viện. Được biết đến với tên gọi không chính thức là Tòa nhà Nghị viện sau khi có người cư ngụ, cung điện nằm trên bờ bắc của sông Thames ở Thành phố Westminster, Trung tâm Luân Đôn, Anh, gần các tòa nhà chính phủ ở Whitehall.\nCâu hỏi: Bạn mô tả ngắn Cung điện Westminster giúp tôi nhé.\nTrả lời:",
+    "response": " Cung điện Westminster là nơi nhóm họp của Lưỡng viện Quốc hội là Thượng viện và Hạ viện.",
+    "context_article_ids": [
+      "78890"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19699969",
+    "title": "Nguyễn Ngọc Quỳnh",
+    "url": "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n%20Ng%E1%BB%8Dc%20Qu%E1%BB%B3nh",
+    "group": "298412d6f26dbcc630df7cb51c61d2e03a9c86f86c4ba9d44075e91da5f6d06a",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "Định nghĩa {title} như thế nào?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nguyễn Ngọc Quỳnh (1932 – 18 tháng 9 năm 2010) là một đạo diễn Việt Nam, nổi tiếng với các bộ phim tài liệu nghệ thuật và nhiều giải thưởng tại các liên hoan phim quốc nội, quốc tế. Ông không chỉ được phong tặng danh hiệu Nghệ sĩ nhân dân vào năm 1988 mà còn nhận được Giải thưởng Nhà nước vào năm 2007.\nCâu hỏi: Định nghĩa Nguyễn Ngọc Quỳnh như thế nào?\nTrả lời:",
+    "response": " Nguyễn Ngọc Quỳnh là một đạo diễn Việt Nam, nổi tiếng với các bộ phim tài liệu nghệ thuật và nhiều giải thưởng tại các liên hoan phim quốc nội, quốc tế.",
+    "context_article_ids": [
+      "19699969"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "15273593",
+    "title": "Thang đo Danjon",
+    "url": "https://vi.wikipedia.org/wiki/Thang%20%C4%91o%20Danjon",
+    "group": "52c262112178ec85f6f4e101f7a655b31a7c34bfd7ee46175af6ee9b51383593",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Xin cho biết {title} là gì.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Thang đo Danjon là thang đo năm điểm hữu ích để đo sự xuất hiện và độ sáng của Mặt trăng khi xảy ra nguyệt thực. Nó được đề xuất bởi André-Louis Danjon vào năm 1921, khi nói rằng độ sáng của nguyệt thực có liên quan đến chu kỳ mặt trời. Xếp hạng của nhật thực theo tỷ lệ theo truyền thống được ký hiệu bằng chữ L.\nCâu hỏi: Xin cho biết Thang đo Danjon là gì.\nTrả lời:",
+    "response": " Thang đo Danjon là thang đo năm điểm hữu ích để đo sự xuất hiện và độ sáng của Mặt trăng khi xảy ra nguyệt thực.",
+    "context_article_ids": [
+      "15273593"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19824346",
+    "title": "Shivaji Satam",
+    "url": "https://vi.wikipedia.org/wiki/Shivaji%20Satam",
+    "group": "73beb29aff059743b1adbc91e83273463e808181ef6a64b4e4267fbc6849bf15",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Bạn giải thích {title} là gì được không?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Shivaji Satam (sinh ngày 21 tháng 4 năm 1950 tại Bombay, Ấn Độ) là một nam diễn viên điện ảnh và truyền hình người Ấn Độ. Ông được biết đến qua vai diễn Thanh tra trưởng Pradyuman trong loạt phim Đội đặc nhiệm CID của hãng SET India. Trước khi trở thành diễn viên, ông từng là một cán bộ ngân hàng và sĩ quan cảnh sát. Trong sự nghiệp diễn xuất, ông tham gia các bộ phim bằng Tiếng Hindi và Marathi, bao gồm Vaastav, Ghulam-E-Mustafa, Yeshwant, China Gate, Taxi No. 9211, Nayak, Jis Desh Me Ganga Reheta Hai, Sooryavansham, Hu Tu Tu. Còn trong các bộ phim bằng tiếng Marathi, ông được biết đến qua bộ phim Uttarayan.\nCâu hỏi: Bạn giải thích Shivaji Satam là gì được không?\nTrả lời:",
+    "response": " Shivaji Satam là một nam diễn viên điện ảnh và truyền hình người Ấn Độ.",
+    "context_article_ids": [
+      "19824346"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3198975",
+    "title": "Nhạc nền phim",
+    "url": "https://vi.wikipedia.org/wiki/Nh%E1%BA%A1c%20n%E1%BB%81n%20phim",
+    "group": "6991cd10d91037fbda8bc6c3a93dc5c5f2a40d58747bfc7e914cd9a8677a1f0a",
+    "category": "media",
+    "kind": "reading_lead",
+    "question_template": "{title} nghĩa là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Nhạc nền phim (đôi khi được gọi là nhạc phim, nhạc bối cảnh, hay nhạc phụ) là phần âm nhạc nguyên bản được biên soạn riêng để đi kèm với một bộ phim. Nhạc nền phim là một phần của nhạc phim, phần nhạc cũng thường bao gồm các đoạn đối thoại và hiệu ứng âm thanh. Nhạc nền phim thường được biên soạn bởi một hay nhiều nhà soạn nhạc, dưới sự hướng dẫn của, hoặc trong sự hợp tác với đạo diễn và/hoặc nhà sản xuất phim, và thường được trình bày bởi một nhóm các nghệ sĩ – hầu hết thường bao gồm một dàn nhạc hoặc ban nhạc, một người chơi nhạc cụ, và một đội hợp xướng hoặc ca sĩ – và được thu âm bởi một kỹ sư âm thanh.\nCâu hỏi: Nhạc nền phim nghĩa là gì?\nTrả lời:",
+    "response": " Nhạc nền phim là phần âm nhạc nguyên bản được biên soạn riêng để đi kèm với một bộ phim.",
+    "context_article_ids": [
+      "3198975"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "13941648",
+    "title": "Berni Searle",
+    "url": "https://vi.wikipedia.org/wiki/Berni%20Searle",
+    "group": "a240e18e4c4172aa0cacd0f5607ada9db6231b8811eef7acb34fe46b2e6f6303",
+    "category": "people",
+    "kind": "reading_lead",
+    "question_template": "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Berni Searle (sinh ngày 7 tháng 7 năm 1964 ở Cape Town, Nam Phi) là một nghệ sĩ làm việc với nhiếp ảnh, video và phim để sản xuất các cài đặt dựa trên ống kính, giai đoạn tường thuật kết nối với lịch sử, trí nhớ và địa điểm. Thường xuyên tham gia về mặt chính trị và xã hội, công việc của bà cũng dựa trên những cảm xúc phổ biến liên quan đến sự dễ thương tổn, mất mát và vẻ đẹp.\nCâu hỏi: Tôi chưa rõ Berni Searle là gì, bạn nói giúp.\nTrả lời:",
+    "response": " Berni Searle là một nghệ sĩ làm việc với nhiếp ảnh, video và phim để sản xuất các cài đặt dựa trên ống kính, giai đoạn tường thuật kết nối với lịch sử, trí nhớ và địa điểm.",
+    "context_article_ids": [
+      "13941648"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "3156416",
+    "title": "Hiếu Đoan Văn Hoàng hậu",
+    "url": "https://vi.wikipedia.org/wiki/Hi%E1%BA%BFu%20%C4%90oan%20V%C4%83n%20Ho%C3%A0ng%20h%E1%BA%ADu",
+    "group": "c0c93c17b7da7c522e8d2fa64ff8ad8730ade88467808a6ba3e54484acc8a526",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Hỏi nhanh: {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Hiếu Đoan Văn Hoàng hậu (chữ Hán: 孝端文皇后, ; 13 tháng 5 năm 1600 – 17 tháng 5 năm 1649), kế thất nhưng là Hoàng hậu tại vị duy nhất của Thanh Thái Tông Hoàng Thái Cực, hoàng đế đầu tiên của nhà Thanh trong lịch sử Trung Quốc, vì vậy bà cũng là Hoàng hậu đầu tiên của triều Thanh.\nCâu hỏi: Hỏi nhanh: Hiếu Đoan Văn Hoàng hậu là gì?\nTrả lời:",
+    "response": " Hiếu Đoan Văn Hoàng hậu, kế thất nhưng là Hoàng hậu tại vị duy nhất của Thanh Thái Tông Hoàng Thái Cực, hoàng đế đầu tiên của nhà Thanh trong lịch sử Trung Quốc, vì vậy bà cũng là Hoàng hậu đầu tiên của triều Thanh.",
+    "context_article_ids": [
+      "3156416"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "19749180",
+    "title": "Bảng tử thần",
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A3ng%20t%E1%BB%AD%20th%E1%BA%A7n",
+    "group": "d215e99ddb166868a623df90e9343a04301d49771208fb1be11314dbcc23cefb",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Thông tin cơ bản về {title} là gì?",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Bảng tử thần trong một giải đấu nhiều giai đoạn là một bảng đấu có tính cạnh tranh bất thường, vì số lượng đối thủ mạnh trong nhóm nhiều hơn số lượng các suất tham dự vòng loại dành cho giai đoạn tiếp theo của giải đấu. Như vậy, ở giai đoạn vòng bảng, một hoặc nhiều đối thủ mạnh ở “bảng đấu tử thần” nhất thiết sẽ bị loại, nếu không sẽ được dự đoán sẽ tiến xa hơn tại giải đấu. Thuật ngữ không chính thức lần đầu tiên được sử dụng cho các nhóm trong vòng chung kết Giải vô địch bóng đá thế giới. Nó bây giờ cũng được sử dụng trong các giải đấu bóng đá hiệp hội khác và các môn thể thao khác.\nCâu hỏi: Thông tin cơ bản về Bảng tử thần là gì?\nTrả lời:",
+    "response": " Bảng tử thần trong một giải đấu nhiều giai đoạn là một bảng đấu có tính cạnh tranh bất thường, vì số lượng đối thủ mạnh trong nhóm nhiều hơn số lượng các suất tham dự vòng loại dành cho giai đoạn tiếp theo của giải đấu.",
+    "context_article_ids": [
+      "19749180"
+    ],
+    "passage": "lead_paragraph"
+  },
+  {
+    "article_id": "422566",
+    "title": "Đạo quân Quan Đông",
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1o%20qu%C3%A2n%20Quan%20%C4%90%C3%B4ng",
+    "group": "a8a5f28e48e7c8f8e67f7b11136e3694b9e8851d73cac81938be83fa726e6fc4",
+    "category": "general",
+    "kind": "reading_lead",
+    "question_template": "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "in_v3_train": false,
+    "in_v4_train": false,
+    "in_instruction_train": false,
+    "prompt": "Đoạn văn: Đạo quân Quan Đông (; Hán-Việt: Quan Đông quân) là một trong các tổng quân (sōgun) của Lục quân Đế quốc Nhật Bản. Đây là lực lượng tinh nhuệ nhất của lục quân Nhật, được xây dựng từ lính tuyển chọn của các đơn vị lục quân. Đạo quân này gồm những binh sĩ ưu tú và cuồng tín nhất của chủ nghĩa quân phiệt Nhật. Đạo quân này đã chạm trán với các đơn vị tinh nhuệ của Hồng quân Liên Xô trong những khoảng thời gian ngắn ngủi cuối cùng của Thế chiến II trong Chiến dịch Mãn Châu vào tháng 8 năm 1945. Đạo quân Quan Đông đã bị giải tán sau khi Thế chiến II kết thúc.\nCâu hỏi: Bạn mô tả ngắn Đạo quân Quan Đông giúp tôi nhé.\nTrả lời:",
+    "response": " Đạo quân Quan Đông là một trong các tổng quân của Lục quân Đế quốc Nhật Bản.",
+    "context_article_ids": [
+      "422566"
+    ],
+    "passage": "lead_paragraph"
+  }
+]

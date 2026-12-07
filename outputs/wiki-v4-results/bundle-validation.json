@@ -1,0 +1,27 @@
+{
+ "bundle": "artifacts/models/gpt-wiki-v4",
+ "files_sha256": {
+  "bundle.json": "66b4dfadadc833857d2028bf8e9f60c4bee2a4a1594bad952b53cf706d8e89c4",
+  "manifest.json": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+  "model.pt": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de",
+  "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305"
+ },
+ "checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+ "measured_as": "S-s3101 (same model.pt): every dev and v2 report of S-s3101 records weights_sha256 9da0ebdb...",
+ "export": "scripts.export_model from the final checkpoint with --name 'GPT wiki v4'; model.pt is byte-identical to the bundle measured on dev and v2, bundle.json differs only in the name",
+ "source": {
+  "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+  "matches": "train.common.source_provenance of commit e677ff9 checked out on Windows (core.autocrlf=true); the bundle records commit null because training ran from an exported copy of that tree"
+ },
+ "tokenizer": "identical to gpt-quality-v3 (491bd90f...)",
+ "windows_cpu_rerun": {
+  "what": "wiki-eval-v1 dev cloze and continuation rerun on Windows CPU from artifacts/models/gpt-wiki-v4",
+  "same_choice_of_120": {
+   "raw": 120,
+   "calibrated": 120,
+   "prior_only": 120
+  },
+  "raw_accuracy": 0.6833333333333333,
+  "identical_continuations": "90/90"
+ }
+}

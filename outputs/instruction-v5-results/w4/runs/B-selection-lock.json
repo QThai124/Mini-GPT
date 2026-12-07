@@ -1,0 +1,66 @@
+{
+  "created": "2026-12-05T12:11:25.282996+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "ff154383320e6b8526a4ff9127dee57e0641e2fe65623e04eb4aa2484387402a"
+  },
+  "manifest_sha256": "62b9c45e587e834e4e4b12b5ddf12a8bcd513fc93002896765162ccade539462",
+  "selected": {
+    "label": "phase-2-last",
+    "checkpoint": "runs/instr-w4/B-s3101/phase-2/last.pt",
+    "sha256": "6d520afd67db0b6aebfc46ad721d5091b130e7b79cdfe60ce6d916fb38446136",
+    "score": 0.7749116822155878,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.5,
+        "token_f1": 0.7303923184586164,
+        "word_trigram_repeat": 0.037377667511414574,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.3229166666666667,
+        "token_f1": 0.8194310459725592,
+        "word_trigram_repeat": 0.0250855545953102,
+        "replacement_characters": 0.0,
+        "eos_rate": 1.0
+      }
+    },
+    "evaluation": "runs/instr-w4/B-s3101/phase-2-last-val.json"
+  },
+  "baseline": {
+    "label": "base-v3",
+    "checkpoint": "inits/quality-v3.pt",
+    "sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+    "score": 0.04881126188832289,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.03585808484048513,
+        "word_trigram_repeat": 0.7447270045899089,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.06176443893616065,
+        "word_trigram_repeat": 0.7488726570903271,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.0
+      }
+    },
+    "evaluation": "runs/instr-w4/B-s3101/base-v3-val.json"
+  },
+  "test_checkpoint_sha256": [
+    "6d520afd67db0b6aebfc46ad721d5091b130e7b79cdfe60ce6d916fb38446136",
+    "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449"
+  ],
+  "stop_reason": "validation_score_gain_below_0.005",
+  "validation_promotion_passed": true,
+  "selection_without_test": true
+}
