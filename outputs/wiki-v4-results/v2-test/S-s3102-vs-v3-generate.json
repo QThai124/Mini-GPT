@@ -1,0 +1,15 @@
+{
+  "first": "S-s3102",
+  "second": "v3",
+  "split": "test",
+  "task": "generate",
+  "off_template_by_prompt": {
+    "difference": -0.22777777777777777,
+    "low": -0.3222222222222222,
+    "high": -0.13888888888888887,
+    "keys": 60,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first lower"
+}

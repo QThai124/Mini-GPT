@@ -32,4 +32,4 @@ Trên Linux không có màn hình, dùng `python -m scripts.demo`; Tkinter chỉ
 
 [Báo cáo](report/README.md) mô tả kiến trúc, dữ liệu, kết quả và giới hạn. [COURSE_TECHNICAL.md](docs/COURSE_TECHNICAL.md) hướng dẫn tính lại bảng, kiểm mẫu sinh và chấm validation từ bundle. Gói demo không chứa optimizer; để tiếp tục huấn luyện cần checkpoint đầy đủ và môi trường phù hợp theo [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md).
 
-Ứng dụng chung `RUN_DEMO.cmd` hỗ trợ thêm bundle instruction v4 và kho tra cứu khi đã cài riêng. Gói môn học chỉ cần năm mô hình viết tiếp; đọc [RESULTS_V4.md](docs/RESULTS_V4.md) và [REFERENCE_SEARCH.md](docs/REFERENCE_SEARCH.md) nếu dùng các phần mở rộng.
+Ứng dụng chung `RUN_DEMO.cmd` hỗ trợ thêm bundle instruction v4 và kho tra cứu khi đã cài riêng. Nếu có bundle `gpt-wiki-v4` trong `artifacts/models/`, ứng dụng chung và CLI `scripts.demo` dùng nó để viết tiếp thay cho `gpt-quality-v3` ([MODEL_CARD.md](docs/MODEL_CARD.md)). Gói môn học chỉ cần năm mô hình viết tiếp; đọc [RESULTS_V4.md](docs/RESULTS_V4.md) và [REFERENCE_SEARCH.md](docs/REFERENCE_SEARCH.md) nếu dùng các phần mở rộng.

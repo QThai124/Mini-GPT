@@ -1,0 +1,61 @@
+{
+ "bundle": "GPT wiki v4",
+ "weights_sha256": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de",
+ "entry": {
+  "bundle": "GPT wiki v4",
+  "val_file": "outputs/v4-wiki-r3/splits/val.jsonl",
+  "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+  "own_val_split": true,
+  "articles": 458,
+  "calibration_prompts": 3397,
+  "quantile": 0.95,
+  "thresholds": [
+   7.2072,
+   6.5575,
+   5.6897,
+   4.8043,
+   4.348
+  ],
+  "holdout_false_positive_rate": 0.0719,
+  "out_of_domain_flag_rate": 0.8333,
+  "typed_in_domain_flag_rate": 0.0
+ },
+ "summary": {
+  "holdout_false_positive_rate": 0.0719360568383659,
+  "holdout_by_bucket": {
+   "1-3": 0.07589285714285714,
+   "4-6": 0.07228915662650602,
+   "7-12": 0.07329842931937172,
+   "13-24": 0.08432147562582346,
+   "25-": 0.05690072639225181
+  },
+  "holdout_by_kind": {
+   "opening": 0.036887316826680144,
+   "later": 0.12151536812008577
+  },
+  "holdout_by_reason": {
+   "surprising": 0.06986382474837181,
+   "no_vietnamese_letters": 0.0041444641799881585
+  },
+  "out_of_domain_flag_rate": 0.8333333333333334,
+  "typed_in_domain_flag_rate": 0.0,
+  "everyday_development_flag_rate": 0.2857142857142857,
+  "presets_flag_rate": 0.0,
+  "out_of_domain_by_group": {
+   "chat": "4/4",
+   "code": "3/3",
+   "dialogue": "3/4",
+   "english": "4/4",
+   "everyday": "4/4",
+   "first_person": "4/5",
+   "no_diacritics": "4/4",
+   "request": "2/5",
+   "verse": "2/3"
+  },
+  "flagged_in_domain_or_presets": []
+ },
+ "evaluator_sha256": {
+  "inference/prompt_check.py": "e1d63db4f5c8c74a13a8752e844bae63aba82c56cf22f4da5e963b655bdb0cd6",
+  "scripts/calibrate_prompt_check.py": "1f3660498dd223af4041d552e2986c9d944d4fbf8a1e342e2ee5cc8c0d476a44"
+ }
+}

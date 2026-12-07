@@ -130,6 +130,28 @@ class DemoGuiTests(unittest.TestCase):
         self.assertEqual(asked, ['Sao Thổ'])
 
 
+@unittest.skipUnless(HAS_DISPLAY, 'Tk display required')
+class DefaultModelTests(unittest.TestCase):
+    def open(self, names, *, course=False):
+        from scripts.demo_gui import DemoApp
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        for name in names:
+            write_json(Path(temporary.name) / name / 'bundle.json', {'task': 'next_token', 'model_config': {'context_length': 256}})
+        root = tk.Tk(); root.withdraw()
+        self.addCleanup(root.destroy)
+        return DemoApp(root, temporary.name, course=course)
+
+    def test_wiki_bundle_opens_first_outside_course_mode(self):
+        app = self.open(['gpt-large-v2', 'gpt-quality-v3', 'gpt-wiki-v4'])
+        self.assertEqual(app.model.get(), 'gpt-wiki-v4')
+
+    def test_course_mode_keeps_the_five_course_bundles(self):
+        app = self.open(['gpt-large-v2', 'gpt-quality-v3', 'gpt-wiki-v4'], course=True)
+        self.assertEqual(app.model.get(), 'gpt-quality-v3')
+        self.assertNotIn('gpt-wiki-v4', app.bundles)
+
+
 class PromptSubjectTests(unittest.TestCase):
     def test_subject_is_the_text_before_la(self):
         from scripts.demo_gui import prompt_subject

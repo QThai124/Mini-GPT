@@ -12,11 +12,13 @@ Cài môi trường theo [START_HERE.md](../START_HERE.md), rồi mở `RUN_COUR
 
 Chọn LSTM, GPT-S/M/L v2 hoặc GPT-L v3; nhập đoạn mở đầu và bấm **Viết tiếp**. V3 tiếp tục học từ GPT-L tự huấn luyện của nhóm. GUI cho đổi mô hình, cách sinh, số token mới, seed và temperature. Chế độ ít lặp cố định top-k=40, top-p=0.9; CLI cho đặt đầy đủ tham số.
 
+Ứng dụng đầy đủ (`.venv\Scripts\python.exe -m scripts.demo_gui`, không có `--course`) mở sẵn mô hình hỏi đáp nếu đã cài: `gpt-instruction-v5`, nếu không có thì `gpt-instruction-v4` ([kết quả v5](RESULTS_INSTRUCTION_V5.md)). Nếu không có mô hình hỏi đáp, ứng dụng mở `gpt-wiki-v4`, rồi đến GPT-L v3 và GPT-L v2, tùy bundle nào có trong `artifacts/models`. `gpt-wiki-v4` có cùng kiến trúc với v3 nhưng học từ đầu trên tập Wikipedia mở rộng. Trên [bộ đo viết tiếp bách khoa](RESULTS_WIKI_EVAL.md), mô hình này chọn đúng sự thật nhiều hơn v3 ([MODEL_CARD](MODEL_CARD.md)). Chế độ môn học giữ năm mô hình trên.
+
 ## Viết đoạn mở đầu
 
-Mô hình viết tiếp văn bản, không trả lời câu hỏi. GPT v2/v3 học chủ yếu từ Wikipedia tiếng Việt, nên đoạn mở đầu hợp nhất là câu mở đầu kiểu bài bách khoa: tên chủ thể rồi "là", ví dụ "Nhà Hán là". Có thể nêu sẵn loại thực thể để chọn hướng viết tiếp, ví dụ "Sao Thổ là hành tinh" hay "Phở là một món ăn". Danh sách **Prompt mẫu** có các câu kiểu này. Nhóm Tin tức và Truyện hợp với `gpt-continuation-6x512`, mô hình học chủ yếu văn bản tin tức. Câu hỏi, lời chào hay câu tiếng Anh nằm ngoài kiểu văn bản mô hình đã học.
+Mô hình viết tiếp văn bản, không trả lời câu hỏi. GPT v2/v3 và `gpt-wiki-v4` học chủ yếu từ Wikipedia tiếng Việt, nên đoạn mở đầu hợp nhất là câu mở đầu kiểu bài bách khoa: tên chủ thể rồi "là", ví dụ "Nhà Hán là". Có thể nêu sẵn loại thực thể để chọn hướng viết tiếp, ví dụ "Sao Thổ là hành tinh" hay "Phở là một món ăn". Danh sách **Prompt mẫu** có các câu kiểu này. Nhóm Tin tức và Truyện hợp với `gpt-continuation-6x512`, mô hình học chủ yếu văn bản tin tức. Câu hỏi, lời chào hay câu tiếng Anh nằm ngoài kiểu văn bản mô hình đã học.
 
-Câu sinh vẫn hay mô tả chủ thể bằng khuôn mở đầu phổ biến của bài sơ khai: "là một xã thuộc…", "là một loài…", "là một bộ phim…". Trên 30 prompt dev của [bộ đo viết tiếp bách khoa](RESULTS_WIKI_EVAL.md), GPT-L v3 rơi vào các khuôn này ở khoảng 60% câu sinh. Đổi temperature từ 0,3 đến 0,8 không làm giảm tỷ lệ này; greedy lạc khuôn nhiều hơn lấy mẫu.
+Câu sinh vẫn hay mô tả chủ thể bằng khuôn mở đầu phổ biến của bài sơ khai: "là một xã thuộc…", "là một loài…", "là một bộ phim…". Trên 30 prompt dev của [bộ đo viết tiếp bách khoa](RESULTS_WIKI_EVAL.md), GPT-L v3 rơi vào các khuôn này ở khoảng 60% câu sinh, `gpt-wiki-v4` ở khoảng 36%. Đổi temperature từ 0,3 đến 0,8 không làm giảm tỷ lệ này; greedy lạc khuôn nhiều hơn lấy mẫu.
 
 **Cảnh báo ngoài miền.** Trước khi sinh, GUI và CLI tính NLL trung bình trên các token của chính đoạn mở đầu dưới mô hình đang chọn. Thanh trạng thái (CLI: stderr) hiện cảnh báo khi đoạn mở đầu khó đoán hơn 95% đoạn văn cùng nhóm độ dài cắt từ tập val của mô hình, hoặc khi có từ ba từ viết thường trở lên mà không có chữ tiếng Việt có dấu. Văn bản vẫn được sinh. Ngưỡng của từng mô hình nằm trong `inference/prompt_thresholds.json`, gắn với SHA-256 trọng số; mô hình không có ngưỡng thì không có cảnh báo. Trên nửa val không dùng để đặt ngưỡng, cảnh báo bật nhầm ở 5,4–8,3% đoạn văn thật, tùy mô hình.
 
@@ -26,7 +28,10 @@ Câu sinh vẫn hay mô tả chủ thể bằng khuôn mở đầu phổ biến 
 
 ## Chạy dòng lệnh
 
+Không có `--bundle`, CLI dùng `gpt-wiki-v4` nếu đã cài, nếu không thì dùng `gpt-quality-v3`, sau đó `gpt-large-v2`. Các lệnh môn học dưới đây ghi rõ `--bundle` nên không đổi.
+
 ```powershell
+.venv\Scripts\python.exe -m scripts.demo --prompt "Sao Thổ là hành tinh" --tokens 48 --seed 42 --output results/wiki-v4.json
 .venv\Scripts\python.exe -m scripts.demo --bundle artifacts/models/gpt-quality-v3 --prompt "Trong tương lai" --tokens 48 --temperature 0.8 --top-k 40 --top-p 0.9 --seed 42 --output results/course-v3.json
 .venv\Scripts\python.exe -m scripts.demo --bundle artifacts/models/gpt-large-v2 --prompt "Trong tương lai" --tokens 48 --greedy --raw --output results/course-v2-greedy.json
 .venv\Scripts\python.exe -m scripts.demo --bundle artifacts/models/gpt-quality-v3 --prompt "Sao Thổ là hành tinh" --next-token 10 --output results/course-v3-next-token.json

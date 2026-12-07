@@ -1,0 +1,66 @@
+{
+  "created": "2026-12-05T10:49:54.327118+00:00",
+  "source": {
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "ff154383320e6b8526a4ff9127dee57e0641e2fe65623e04eb4aa2484387402a"
+  },
+  "manifest_sha256": "62b9c45e587e834e4e4b12b5ddf12a8bcd513fc93002896765162ccade539462",
+  "selected": {
+    "label": "phase-3-last",
+    "checkpoint": "runs/instr-w4/A-s3101/phase-3/last.pt",
+    "sha256": "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af",
+    "score": 0.8548467151524084,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.5729166666666666,
+        "token_f1": 0.7627692408797002,
+        "word_trigram_repeat": 0.03619394540441241,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9791666666666666
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.7708333333333334,
+        "token_f1": 0.9469241894251167,
+        "word_trigram_repeat": 0.04283323530694777,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.9895833333333334
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3101/phase-3-last-val.json"
+  },
+  "baseline": {
+    "label": "base-wiki-v4",
+    "checkpoint": "inits/wiki-v4-S-s3101.pt",
+    "sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+    "score": 0.09307375881284119,
+    "summaries": {
+      "known": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.09259803747788721,
+        "word_trigram_repeat": 0.8355002211539149,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.0
+      },
+      "reading": {
+        "examples": 96,
+        "exact_match": 0.0,
+        "token_f1": 0.09354948014779518,
+        "word_trigram_repeat": 0.7729959095185387,
+        "replacement_characters": 0.0,
+        "eos_rate": 0.0
+      }
+    },
+    "evaluation": "runs/instr-w4/A-s3101/base-wiki-v4-val.json"
+  },
+  "test_checkpoint_sha256": [
+    "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af",
+    "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110"
+  ],
+  "stop_reason": "validation_score_gain_below_0.005",
+  "validation_promotion_passed": true,
+  "selection_without_test": true
+}

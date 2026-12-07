@@ -12,6 +12,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from evaluate.generation import GenerationConfig
 from evaluate.next_token import display_token
+from inference.defaults import GUI_ORDER, first_available
 from inference.engine import InferenceEngine
 from inference.instruction import answer_question, INSTRUCTION_TASKS
 from inference.prompt_check import warning_text
@@ -78,7 +79,7 @@ class DemoApp:
         bar = ttk.Frame(body)
         bar.pack(fill="x")
         ttk.Label(bar, text="Mô hình").pack(side="left", padx=(0, 10))
-        preferred = next((n for n in ('gpt-instruction-v5','gpt-instruction-v4','gpt-quality-v3','gpt-large-v2') if n in self.bundles),next(iter(self.bundles)))
+        preferred = first_available(self.bundles, GUI_ORDER)
         self.model = tk.StringVar(value=preferred)
         self.models = ttk.Combobox(bar, textvariable=self.model, values=list(self.bundles), state="readonly", width=24)
         self.models.pack(side="left")

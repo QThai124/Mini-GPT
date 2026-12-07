@@ -1,0 +1,55 @@
+{
+  "created": "2026-12-05T12:12:59.678029+00:00",
+  "manifest": "outputs/instruction-wiki-v4/manifest.json",
+  "manifest_sha256": "62b9c45e587e834e4e4b12b5ddf12a8bcd513fc93002896765162ccade539462",
+  "checkpoints": {
+    "A1": {
+      "checkpoint": "runs/instr-w4/A-s3101/phase-3/last.pt",
+      "sha256": "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af",
+      "selected": "phase-3-last",
+      "validation_score": 0.8548467151524084,
+      "stop_reason": "validation_score_gain_below_0.005",
+      "selection_lock_sha256": "d10bc99ed93bde4695f84150305241b449eee310945040a6855eb923ac91dda0"
+    },
+    "A2": {
+      "checkpoint": "runs/instr-w4/A-s3102/phase-3/last.pt",
+      "sha256": "04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc",
+      "selected": "phase-3-last",
+      "validation_score": 0.8612569712644316,
+      "stop_reason": "validation_score_gain_below_0.005",
+      "selection_lock_sha256": "0e90e8cbb06186bea6c5f80bd8371142eed325d5a269ea6c8cefa74c6667749f"
+    },
+    "B": {
+      "checkpoint": "runs/instr-w4/B-s3101/phase-2/last.pt",
+      "sha256": "6d520afd67db0b6aebfc46ad721d5091b130e7b79cdfe60ce6d916fb38446136",
+      "selected": "phase-2-last",
+      "validation_score": 0.7749116822155878,
+      "stop_reason": "validation_score_gain_below_0.005",
+      "selection_lock_sha256": "296458bfee2b7572fa2e43c7ff5061af20cf1d9ffe55b3f71c0eb68462d9288d"
+    },
+    "D": {
+      "checkpoint": "inits/instruction-v4-D.pt",
+      "sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+      "selected": "fixed reference"
+    }
+  },
+  "test_checkpoint_sha256": [
+    "04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc",
+    "6d520afd67db0b6aebfc46ad721d5091b130e7b79cdfe60ce6d916fb38446136",
+    "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+    "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af"
+  ],
+  "candidates": [
+    "A1",
+    "A2"
+  ],
+  "control": "B",
+  "reference": "D",
+  "rule": {
+    "G1": "candidate - reference token F1 on pretrain: 95% lower bound > 0 for every candidate",
+    "G2": "candidate - reference token F1 on known and reading: 95% lower bound > -0.03 for every candidate",
+    "bootstrap": "10000 resamples of items, seed 0",
+    "reported_only": "exact match, category match, v4only, candidate - control"
+  },
+  "test_generated_before_lock": false
+}

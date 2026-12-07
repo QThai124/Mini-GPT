@@ -1,0 +1,25 @@
+{
+ "description": "Selection, training, dev and v2-test evidence of gpt-wiki-v4 (run S-s3101)",
+ "files_sha256": {
+  "bundle-validation.json": "2b5b1e30c7a0bbc99c2298e5adad1da7f1c1e9ff2869bcb1b3dd5093bc55d190",
+  "cloze-items.json": "a97d15fb0dfee461e8a3821f0d411a7c848ce0be386cba7dd50e0278b0b0f510",
+  "dev-summary.json": "41c775a3a53e20c07f1c5d53dee83e07c2a14251c858a87a10639fce18e96b54",
+  "prompt-check.json": "18f6ca20580ed754289eb6b91d1d86d4453d54002eb62b6abb30f70a95e9d2cb",
+  "selection-lock.json": "3b6ea6814f54372e6f8688f113c9f362468293e5316bed68973d11bda34ef69e",
+  "training.json": "41975b501c065963401c081cec2c2720df46c5b5649e1af173cc05603acc8210",
+  "v2-test/S-s3101-cloze.json": "8103ecb582e5b854641bfe4c67999bad7f84f11622a6eee1dd63c0f38a2879b4",
+  "v2-test/S-s3101-generate.json": "9382390cda5cc117aa949410d1188b0d0ef3bfae84497228b3a9ba1595f57e7b",
+  "v2-test/S-s3101-vs-v3-cloze-calibrated.json": "7801804c6407ee184fbb766ef7672a032efea3cd54636b1455c94fa908156b4f",
+  "v2-test/S-s3101-vs-v3-cloze.json": "320a78e7e4915b5f8ea3b5455fb922530cbc67638076f8adc77bb1b2372c91e3",
+  "v2-test/S-s3101-vs-v3-generate.json": "149491d89996e2909aaadb9a796fcb27f8579243231eb18f9aa4d64f3d3aaa3a",
+  "v2-test/S-s3102-cloze.json": "fa5d019b8f56970f4352f006cedf7621977078f3437460e55db8b10f6f4e83f8",
+  "v2-test/S-s3102-generate.json": "a39fbc01706dfe701e5e79ea40440244b2d319946ab5c4a6eee747deb77d5539",
+  "v2-test/S-s3102-vs-v3-cloze-calibrated.json": "250d65695db31ed5acae2631fc49298f5ec2e12c301ea047f5a8f492bba30d90",
+  "v2-test/S-s3102-vs-v3-cloze.json": "0408e0fbb28fb78e9ca646b214543d6dfdc6b2c0d409190b2619f8108c2750f5",
+  "v2-test/S-s3102-vs-v3-generate.json": "8a0f0a5b3a70b4bb8ccc3bb1f86086c9130c3f67869a8d71246a7b80e4aa1ee8",
+  "v2-test/v3-cloze.json": "ee73eebbd19d10cf34e768048c4dbb2acd7e8b547e7b06b891f048de90ddf88e",
+  "v2-test/v3-generate.json": "502a89c5e6460783fa5d92d64753e2d1cb4bc36a9031e52e3397669779523751",
+  "v2-test-groups.json": "197eafa369cc92239b1ea1122f05b2223eade18ce14cf2a503b9cade7dbec4ad",
+  "v2-test-summary.json": "322e5b1e794d8e302610700a6c398c4fa13817402a20097899862c58e05f75e6"
+ }
+}

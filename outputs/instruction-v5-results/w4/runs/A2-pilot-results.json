@@ -1,0 +1,33 @@
+{
+  "model_bitwise_equal": true,
+  "optimizer_bitwise_equal": true,
+  "train_metrics_equal": true,
+  "validation_equal": true,
+  "source_sha256": "ff154383320e6b8526a4ff9127dee57e0641e2fe65623e04eb4aa2484387402a",
+  "runtime": {
+    "schema": 2,
+    "device": "cuda",
+    "precision": "bf16",
+    "python": "3.12.3",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "threads": 2,
+    "interop_threads": 32,
+    "deterministic": true,
+    "matmul_precision": "highest",
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "cudnn_enabled": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cuda": "12.8",
+    "cudnn_version": 91002,
+    "cublas_workspace_config": ":4096:8",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_capability": [
+      12,
+      0
+    ],
+    "visible_gpus": 1
+  }
+}

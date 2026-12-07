@@ -6,6 +6,7 @@ import sys
 
 from evaluate.generation import GenerationConfig
 from evaluate.next_token import format_distribution
+from inference.defaults import default_continuation_bundle
 from inference.engine import InferenceEngine
 from inference.prompt_check import warning_text
 from train.common import write_json
@@ -15,8 +16,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    preferred=Path('artifacts/models/gpt-quality-v3')
-    parser.add_argument("--bundle", type=Path, default=preferred if preferred.exists() else Path("artifacts/models/gpt-large-v2"))
+    parser.add_argument("--bundle", type=Path, default=default_continuation_bundle())
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
     parser.add_argument("--prompt", default="Hà Nội là")
     parser.add_argument("--tokens", type=int, default=48)

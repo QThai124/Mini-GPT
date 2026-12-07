@@ -1,6 +1,6 @@
 # Bộ đo viết tiếp bách khoa (wiki-eval v1)
 
-Bộ đo này kiểm tra mô hình khi viết tiếp văn bách khoa tiếng Việt: có chọn đúng sự thật phổ biến không, có giữ đúng chủ thể và loại thực thể không. Nó khớp miền Wikipedia của dữ liệu train hơn bộ 24 prompt đời thường trong `configs/continuation_eval.json`. Phần dev đã đo cho ba mô hình. Phần test đã mở một lần, nên các phép so sau dùng bộ test bổ sung `configs/wiki-eval-v2-test` (mục "Bộ test bổ sung").
+Bộ đo này kiểm tra mô hình khi viết tiếp văn bách khoa tiếng Việt: có chọn đúng sự thật phổ biến không, có giữ đúng chủ thể và loại thực thể không. Nó khớp miền Wikipedia của dữ liệu train hơn bộ 24 prompt đời thường trong `configs/continuation_eval.json`. Phần dev đã đo cho ba mô hình ban đầu và các mô hình train trên dữ liệu v4 (mục "Mô hình train trên dữ liệu v4"). Phần test của v1 đã mở một lần; bộ test bổ sung `configs/wiki-eval-v2-test` cũng đã mở một lần để xác nhận `gpt-wiki-v4` (mục "Bộ test bổ sung").
 
 ## Dữ liệu
 
@@ -111,9 +111,43 @@ Mốc so sánh: trên val v3 (458 bài đầy đủ chọn ngẫu nhiên), NLL �
 
 Giới hạn riêng của tập này: các nước hiện đại phổ biến đã nằm trong train hoặc bộ đo, nên nhóm quốc gia chủ yếu là quốc gia trong lịch sử; chỉ 13/300 bài liên quan Việt Nam; mỗi nhóm chỉ 50 bài. Tập train mới phải bỏ 300 bài này (cột `id` của `selection.jsonl`) thì mới so PPL theo nhóm với v3 được.
 
+## Mô hình train trên dữ liệu v4
+
+`v4-wiki-r2` gồm train v3 và 64.987 bài Wikipedia mới, đã bỏ các đoạn chứa câu nguồn của bộ này. `v4-wiki-r3` bỏ thêm 136 đoạn chứa câu nguồn của bộ test bổ sung. Cách dựng ghi ở [MODEL_CARD](MODEL_CARD.md). Bốn phương án có cùng ngân sách khoảng 27,5–27,7 triệu tham số và context 256. Mỗi phương án train hai seed (3101, 3102). Thiết kế, điều kiện đạt và luật chọn được khóa trước khi train.
+
+| Phương án | Khởi tạo | Dữ liệu | Bước | LR |
+|---|---|---|---:|---:|
+| L | weights v3 | r2 | 58.068 | 1,5e-4 |
+| P | weights v3 | r3; 20% văn bản thuộc các bài phổ biến nhất được lặp 3 lần | 58.068 | 1,5e-4 |
+| S | ngẫu nhiên (normal) | r3 | 116.124 | 6e-4 |
+| W | ngẫu nhiên (normal); 12 × 408, embedding dùng chung | r3 | 116.124 | 6e-4 |
+
+Kết quả trên dev (hai seed ghi theo thứ tự 3101 / 3102):
+
+| Mô hình | raw | calibrated | greedy top-1 | Lạc khuôn | PPL val v3 |
+|---|---:|---:|---:|---:|---:|
+| GPT-L v3 | 39,2% | 45,8% | 14,2% | 61,1% | 32,68 |
+| L | 50,0 / 49,2% | 55,8 / 55,8% | 16,7 / 16,7% | 47,8 / 46,7% | 22,29 / 22,31 |
+| P | 50,8 / 50,0% | 60,8 / 60,0% | 16,7 / 16,7% | 51,1 / 51,1% | 22,70 / 22,67 |
+| S | 68,3 / 65,0% | 68,3 / 64,2% | 30,0 / 26,7% | 35,6 / 34,4% | 17,15 / 17,20 |
+| W | 60,8 / 57,5% | 63,3 / 61,7% | 31,7 / 29,2% | 33,3 / 28,9% | 17,15 / 17,14 |
+
+So sánh cặp raw theo câu (điểm phần trăm, khoảng 95%):
+
+| Phép so | 3101 | 3102 |
+|---|---|---|
+| S − v3 | +29,2 [+20,0; +38,3] | +25,8 [+16,7; +35,0] |
+| S − L | +18,3 [+10,0; +26,7] | +15,8 [+7,5; +24,2] |
+| W − S | −7,5 [−15,0; −0,8] | −7,5 [−15,0; 0,0] |
+| P − L | +0,8 [−5,0; +6,7] | +0,8 [−5,0; +6,7] |
+
+Lạc khuôn của S thấp hơn v3: −25,6 [−34,4; −16,7] và −26,7 [−35,6; −17,8] điểm. Cả bốn phương án đều đạt điều kiện. Raw dev trung bình hai seed là L 49,6%, P 50,4%, S 66,7% và W 59,2%. Luật chọn lấy phương án có giá trị cao nhất, rồi lấy seed có NLL val thấp hơn: S-s3101 (2,8422 so với 2,8454). Bundle của seed này là `gpt-wiki-v4`. Dev đã dùng để chọn, nên chênh lệch trên dev là ước lượng lạc quan.
+
+**Lượt mở test v1.** Test v1 được mở một lần cho L, trước khi có P, S và W. So với v3, raw theo câu tăng +4,8 [−1,8; +11,3] (seed 3101) và +6,0 [−0,6; +13,1] (seed 3102). Lạc khuôn giảm 22,2 điểm ở cả hai seed. Cận dưới raw theo câu nhỏ hơn 0 ở cả hai seed, nên L không đạt điều kiện đã khóa và v3 vẫn là mô hình mặc định. Mức tăng tập trung ở 112 câu có bài nguồn trong train v4: +7,1 và +9,8 điểm. Ở 56 câu còn lại, mức tăng là +0,0 và −1,8 điểm. Test v1 đã dùng hết, nên các mô hình sau được xác nhận trên bộ test bổ sung.
+
 ## Bộ test bổ sung (wiki-eval-v2-test)
 
-`configs/wiki-eval-v2-test` là bộ test thứ hai, chưa mô hình nào được đo trên đó. Ứng viên vẫn được chọn trên dev của v1; bộ này chỉ dùng để xác nhận.
+`configs/wiki-eval-v2-test` là bộ test thứ hai. Ứng viên vẫn được chọn trên dev của v1; bộ này chỉ dùng để xác nhận. Bộ đã mở một lần ngày 05/12/2026, kết quả ở mục "Kết quả trên bộ test bổ sung".
 
 - **Cách dựng.** Cùng `scripts/build_wiki_eval.py`, cùng kho tra cứu, quy tắc chọn và cách chia khối như v1. Tùy chọn `--all-test` xếp mọi câu và prompt vào test. Mọi chủ thể của v1 bị loại: câu điền, prompt, chủ thể đã bỏ và chủ thể đã xem khi dựng, tổng 360 tên. Bộ dựng lấy các chủ thể kế tiếp theo độ phổ biến.
 - **Cỡ.** 220 câu điền: mỗi quan hệ quốc tịch, nghề nghiệp, năm sinh, thành phố thuộc quốc gia có 50 câu; châu lục có 20 câu (5 khối), là toàn bộ phần còn dùng được. Không có quan hệ thủ đô, vì kho chỉ có đủ thủ đô cho v1. 60 prompt, 6 nhóm × 10. Cờ liên quan Việt Nam theo quy tắc của bộ dựng (câu nguồn nhắc Việt Nam ngoài ngoặc), nên nhóm quốc gia không có prompt nào mang cờ này, dù Chăm Pa và Nam Việt có liên hệ với lịch sử Việt Nam.
@@ -124,12 +158,71 @@ Giới hạn riêng của tập này: các nước hiện đại phổ biến đ
 - **Mở test.** Như v1: đo một lần, mọi mô hình của phép so cùng lúc, theo bản khóa viết trước khi mở. Nếu không đủ người chấm cho cả 60 prompt, chấm mù dùng 5 prompt đầu mỗi nhóm theo thứ tự SHA-256 của `id`.
 - **Khóa.** `summary.json` ghi hash các đầu vào và đầu ra; `tests/test_build_wiki_eval.py` kiểm hash, kiểm mọi mục thuộc test, không chủ thể nào của v1 quay lại, và mỗi khối có đủ đáp án, mỗi đáp án một lần.
 
+### Kết quả trên bộ test bổ sung
+
+Bản khóa được viết trước khi đo. Nó ghi ứng viên S-s3101, seed kiểm S-s3102 và đối chứng v3. L, P và W chỉ được đo để chẩn đoán. Bản khóa cũng ghi điều kiện đạt và các nhóm báo tách.
+
+Điều kiện đạt giống test v1, áp cho cả hai seed:
+- cận dưới khoảng 95% của raw (S − v3) lớn hơn 0, cả theo câu lẫn theo khối;
+- không chỉ số chính nào xấu đi rõ;
+- hai seed cùng chiều.
+
+Mọi mô hình được đo cùng lúc trên CPU, dùng cùng bundle với dev. Bản sao đã biên tập của bản khóa, các báo cáo và kết quả từng câu nằm ở `outputs/wiki-v4-results/`.
+
+| Mô hình | raw | calibrated | greedy top-1 | Lạc khuôn | Câu lặp vòng |
+|---|---:|---:|---:|---:|---:|
+| GPT-L v3 | 37,7% | 39,1% | 12,7% | 57,8% | 8/180 |
+| S (3101 là `gpt-wiki-v4`) | 52,7 / 50,0% | 55,0 / 55,0% | 23,6 / 22,7% | 37,2 / 35,0% | 5 / 7 |
+| W | 48,2 / 53,6% | 52,7 / 53,2% | 21,4 / 21,4% | 39,4 / 34,4% | 3 / 3 |
+| L | 43,2 / 44,1% | 45,5 / 42,3% | 17,3 / 15,9% | 43,3 / 43,3% | 6 / 5 |
+| P | 44,1 / 42,3% | 46,8 / 47,3% | 18,2 / 17,3% | 45,0 / 43,9% | 15 / 14 |
+
+| Chỉ số (S − v3) | 3101 | 3102 |
+|---|---|---|
+| raw theo câu | +15,0 [+7,7; +22,3] | +12,3 [+5,0; +19,5] |
+| raw theo khối | +15,2 [+7,7; +22,9] | +12,4 [+5,3; +19,4] |
+| calibrated theo câu | +15,9 [+9,1; +22,7] | +15,9 [+8,6; +23,2] |
+| greedy top-1 | +10,9 [+6,4; +15,5] | +10,0 [+5,5; +14,5] |
+| Lạc khuôn theo prompt | −20,6 [−30,6; −10,6] | −22,8 [−32,2; −13,9] |
+| Lặp vòng theo prompt | −1,7 [−5,6; +1,7] | −0,6 [−5,0; +3,9] |
+
+Gate đạt: hai seed cùng chiều, raw có cận dưới lớn hơn 0 cả theo câu lẫn theo khối, không chỉ số chính nào xấu đi.
+
+Tách theo bài nguồn (raw theo câu, S − v3):
+
+| Nhóm câu | n | v3 | S | S − v3 |
+|---|---:|---:|---|---|
+| Bài nguồn không có trong train v4 | 99 | 40,4% | 55,6 / 53,5% | +15,2 [+4,0; +26,3] / +13,1 [+2,0; +24,2] |
+| Bài nguồn có trong train v4 | 121 | 35,5% | 50,4 / 47,1% | +14,9 [+5,0; +24,8] / +11,6 [+1,7; +21,5] |
+
+Trong r3, không câu nguồn nào của 121 câu có bài nguồn trong train còn nguyên văn. Trong r2, dữ liệu của L, cả 121 câu nguồn vẫn còn nguyên văn. Khác L trên test v1, mức tăng của S có ở cả nhóm bài nguồn ngoài train.
+
+Theo quan hệ (raw, %):
+
+| Quan hệ | n | v3 | S |
+|---|---:|---:|---|
+| Quốc tịch | 50 | 44 | 74 / 74 |
+| Nghề nghiệp | 50 | 24 | 40 / 38 |
+| Năm sinh | 50 | 28 | 24 / 16 |
+| Thành phố thuộc quốc gia | 50 | 50 | 64 / 64 |
+| Châu lục | 20 | 50 | 75 / 70 |
+
+Năm sinh là quan hệ duy nhất giảm. 50 câu không đủ để kết luận, nhưng chiều giảm lặp lại ở cả hai seed và ở L trên test v1 (23% → 20%).
+
+Các mô hình chẩn đoán:
+- W không khác S rõ. W − S raw theo câu là −4,5 [−10,0; +0,9] và +3,6 [−0,9; +8,2].
+- L tăng ít hơn: +5,5 [−0,9; +11,8] và +6,4 [0,0; +12,3] so với v3.
+- P cũng tăng ít hơn: +6,4 [+0,5; +12,3] và +4,5 [−1,8; +10,9]. P lặp vòng nhiều nhất.
+
+Mức tăng raw của S trên bộ này bằng khoảng một nửa mức tăng trên dev. Chủ thể của bộ này cũng ít phổ biến hơn chủ thể của dev. Chưa có chấm mù. Câu sinh vẫn sai sự thật, ví dụ greedy viết "El Salvador là một thành phố ở miền nam Chile". Bộ test bổ sung đã dùng hết; phép so sau cần bộ test mới.
+
 ## Giới hạn
 
 - Dev chỉ có 120 câu và 30 prompt; khoảng tin cậy rộng, chênh lệch dưới khoảng 10 điểm khó phân biệt.
 - Tỷ lệ lạc khuôn chỉ bắt các khuôn đã liệt kê. Mô tả sai kiểu khác, ví dụ "Tết Nguyên Đán là một loại thuốc…", không bị tính; phần đó thuộc chấm mù.
 - Danh sách khuôn và quy tắc chọn mục được đặt sau khi đọc dữ liệu và câu sinh trên dev; test chưa dùng cho việc này.
 - Kết quả dev chưa phải kết quả cuối. Test mở một lần cho mô hình đã khóa.
+- Cả test v1 và bộ test bổ sung đều đã mở. Các mô hình v4 chưa được chấm mù; kết luận về chúng chỉ dựa trên câu điền và tỷ lệ lạc khuôn.
 
 ## Tái tạo
 
@@ -155,6 +248,16 @@ Bộ test bổ sung và mức xuất hiện trong train v4 (split train v4-wiki-
 .venv\Scripts\python.exe -m scripts.build_wiki_eval --exclude configs/wiki-eval-v2-test/review.json --out results/wiki-eval-v2-rebuild --all-test
 .venv\Scripts\python.exe -I scripts/wiki_eval_exposure.py --set configs/wiki-eval-v2-test --train outputs/v4-wiki-r2/splits/train.jsonl --label outputs/v4-wiki-r2/splits/train.jsonl --out results/exposure-v4.json
 ```
+
+Đo `gpt-wiki-v4` trên bộ test bổ sung và so với v3 (đổi `--bundle` thành `artifacts/models/gpt-quality-v3` để có báo cáo v3):
+
+```powershell
+.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v2-test/cloze.jsonl --split test --open-test --output results/wiki-v4-v2-cloze.json
+.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v2-test/prompts.jsonl --split test --open-test --output results/wiki-v4-v2-generate.json
+.venv\Scripts\python.exe -m scripts.wiki_eval compare --first results/wiki-v4-v2-cloze.json --second results/v3-v2-cloze.json --output results/wiki-v4-vs-v3-v2-cloze.json
+```
+
+`outputs/wiki-v4-results/cloze-items.json` ghi đúng/sai raw của từng câu, cho mọi mô hình, trên dev và bộ test bổ sung. `v2-test-groups.json` ghi các nhóm báo tách. Hai tệp này đủ để tính lại mọi phép so ghép cặp ở trên. `bundle-validation.json` ghi hash của bundle. Tệp này cũng ghi kết quả chạy lại dev trên một máy CPU khác: cả 120 câu điền chọn giống báo cáo gốc, 90/90 câu sinh trùng khớp.
 
 PPL theo nhóm và phép so ghép cặp (đổi `--bundle`, `--manifest` để có các báo cáo còn lại; bản lưu ở `outputs/wiki-core-val-v1/`):
 
