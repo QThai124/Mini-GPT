@@ -1,0 +1,141 @@
+{
+ "statistic": "mean NLL of prompt tokens after <bos>, nats per token, trailing spaces removed",
+ "buckets": [
+  [
+   1,
+   3
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   13,
+   24
+  ],
+  [
+   25,
+   null
+  ]
+ ],
+ "models": {
+  "25ae4af1f381456a8e55839baa25d2e3fa19599eeb62bf1cb4393d0cc6075150": {
+   "bundle": "GPT-L",
+   "val_file": "outputs/v3-expanded/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": false,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    9.506,
+    9.2232,
+    8.3647,
+    7.3734,
+    6.5094
+   ],
+   "holdout_false_positive_rate": 0.0799,
+   "out_of_domain_flag_rate": 0.6111,
+   "typed_in_domain_flag_rate": 0.0
+  },
+  "73b5d3a2d8acf50028d46882a280de87376932b8a19254a0f219a68d4aacab45": {
+   "bundle": "GPT-L v3 (256 token)",
+   "val_file": "outputs/v3-expanded/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": true,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    7.5533,
+    7.0434,
+    6.2066,
+    5.3735,
+    4.9385
+   ],
+   "holdout_false_positive_rate": 0.0764,
+   "out_of_domain_flag_rate": 0.8333,
+   "typed_in_domain_flag_rate": 0.0
+  },
+  "4093d0060b6ed20bb874f6899df10926716b0b9dd0abd74d2a4082de462c4374": {
+   "bundle": "GPT-M",
+   "val_file": "outputs/v3-expanded/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": false,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    9.8891,
+    9.2667,
+    8.2025,
+    7.423,
+    6.5112
+   ],
+   "holdout_false_positive_rate": 0.0814,
+   "out_of_domain_flag_rate": 0.6389,
+   "typed_in_domain_flag_rate": 0.0
+  },
+  "cec925711a23276c17cabcf6fbd03e7ba5ea9d6fb515de431abedf7e32a79357": {
+   "bundle": "GPT-S",
+   "val_file": "outputs/v3-expanded/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": false,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    9.5599,
+    9.208,
+    8.232,
+    7.4457,
+    6.6166
+   ],
+   "holdout_false_positive_rate": 0.0826,
+   "out_of_domain_flag_rate": 0.6111,
+   "typed_in_domain_flag_rate": 0.0
+  },
+  "c32b7e9219e1faa4dcad6c8b612b6560ce8835deab1f459a2532b406ec0a44dc": {
+   "bundle": "LSTM",
+   "val_file": "outputs/v3-expanded/splits/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": false,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    9.3983,
+    8.9514,
+    8.3968,
+    7.4756,
+    6.5519
+   ],
+   "holdout_false_positive_rate": 0.0755,
+   "out_of_domain_flag_rate": 0.6667,
+   "typed_in_domain_flag_rate": 0.0
+  },
+  "18b2a954583f9528cfc07413195f9b1c0b4bfc69c9a2a77617674c2d1efc236b": {
+   "bundle": "gpt-continuation-6x512",
+   "val_file": "outputs/continuation-news-scale-v5/splits/val.jsonl",
+   "val_sha256": "eb6027db3eb23a2246db5f28611fd33a68acf519adeb91408f767d3a7ec8d38e",
+   "own_val_split": true,
+   "articles": 600,
+   "calibration_prompts": 2610,
+   "quantile": 0.95,
+   "thresholds": [
+    6.4095,
+    5.9455,
+    5.2976,
+    4.8781,
+    4.5583
+   ],
+   "holdout_false_positive_rate": 0.0538,
+   "out_of_domain_flag_rate": 0.4722,
+   "typed_in_domain_flag_rate": 0.05
+  }
+ }
+}

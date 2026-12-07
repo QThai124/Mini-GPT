@@ -5,7 +5,9 @@ from pathlib import Path
 import sys
 
 from evaluate.generation import GenerationConfig
+from evaluate.next_token import format_distribution
 from inference.engine import InferenceEngine
+from inference.prompt_check import warning_text
 from train.common import write_json
 
 
@@ -24,6 +26,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--greedy", action="store_true")
     parser.add_argument("--raw", action="store_true", help="Disable demo repetition and UTF-8 constraints")
+    parser.add_argument("--next-token", type=int, metavar="K",
+                        help="Also print the K most likely next tokens: raw (T=1) and after the settings above")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
@@ -32,9 +36,20 @@ def main():
             top_p=args.top_p, seed=args.seed, greedy=args.greedy, repetition_penalty=1.0 if args.raw else 1.15,
             no_repeat_ngram_size=0 if args.raw else 3, valid_utf8=not args.raw,
             context_length=engine.manifest['batch_contract']['context_length'], heal_trailing_space=True)
+        distribution = (engine.next_token_distribution(args.prompt, settings, top=args.next_token)
+                        if args.next_token is not None else None)
+        check = engine.check_prompt(args.prompt)
         result = engine.complete(args.prompt, settings)
     except (ValueError, OSError, RuntimeError) as error:
         parser.exit(2, f"Không thể sinh văn bản: {error}\n")
+    if distribution is not None:
+        print(format_distribution(distribution))
+        print()
+        result["next_token"] = distribution
+    if check is not None:
+        result["prompt_check"] = check
+    if warning_text(check):
+        print(f"[Cảnh báo] {warning_text(check)}", file=sys.stderr)
     print(result["text"])
     if result["context_truncated"]:
         print(f"[Chỉ {settings.context_length} token cuối được dùng làm ngữ cảnh.]", file=sys.stderr)

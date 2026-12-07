@@ -1,0 +1,24 @@
+{
+  "first": "GPT-L v3 (256 token)",
+  "second": "gpt-continuation-6x512",
+  "split": "dev",
+  "task": "cloze",
+  "scoring": "calibrated",
+  "accuracy_by_item": {
+    "difference": 0.09166666666666666,
+    "low": -0.008333333333333333,
+    "high": 0.19166666666666668,
+    "keys": 120,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "accuracy_by_block": {
+    "difference": 0.094,
+    "low": -0.0020000000000000018,
+    "high": 0.19399999999999998,
+    "keys": 25,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "no clear difference"
+}

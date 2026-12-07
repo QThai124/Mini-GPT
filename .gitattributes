@@ -6,3 +6,7 @@
 /datasets/** -text whitespace=cr-at-eol
 # Preserve Markdown spacing from the pinned original source files.
 /datasets/reviewed-narrative-20261202/raw/*.md -text -whitespace
+# Evaluation sets are locked by the SHA-256 of their bytes.
+/configs/wiki-eval-v1/** -text
+/configs/wiki-eval-v2-test/** -text
+/configs/wiki-core-val-v1/** -text
