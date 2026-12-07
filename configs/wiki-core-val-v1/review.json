@@ -1,0 +1,22 @@
+{
+ "drop": {
+  "Thành Ngọc Bích": "city: fictional place, not a city",
+  "Đại lễ 1000 năm Thăng Long – Hà Nội": "city: an event, not a city",
+  "Ẩm thực Nga": "country: cuisine, not a country",
+  "Thuyền nhân Việt Nam": "science: history, not science or nature",
+  "Thần học Kitô giáo": "science: religion, not science or nature",
+  "Lịch sử Palestine": "science: history, not science or nature",
+  "Liên bang hóa Úc": "science: history, not science or nature",
+  "Terra Australis": "science: hypothetical continent of old maps, not a natural feature",
+  "Siêu cúp Anh": "history: a football match, not history",
+  "World Series": "history: a baseball final, not history",
+  "Siêu cúp bóng đá châu Âu": "history: a football match, not history",
+  "Chiến tranh hạt nhân": "history: a general concept, not a historical event",
+  "Chiến tranh toàn diện": "history: a general concept, not a historical event",
+  "Khí hậu Địa Trung Hải": "culture: a climate type, not culture",
+  "Kế toán quản trị": "science: accounting, not science or nature",
+  "Triết học giáo dục": "science: philosophy, not science or nature",
+  "Nội chiến": "history: a general concept, not a historical event",
+  "Chung kết UEFA Nations League 2019": "history: a football match, not history"
+ }
+}

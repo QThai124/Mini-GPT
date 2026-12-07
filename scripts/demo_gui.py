@@ -1,29 +1,46 @@
 """Native offline demo: no web server, account, API key or corpus required."""
 
 import argparse
+import math
 from pathlib import Path
 import queue
+import re
 import threading
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from evaluate.generation import GenerationConfig
+from evaluate.next_token import display_token
 from inference.engine import InferenceEngine
 from inference.instruction import answer_question, INSTRUCTION_TASKS
+from inference.prompt_check import warning_text
 from inference.results import save_result, suggested_result_path
 from train.common import read_json, write_json
 from scripts.reference_gui import ReferenceView
 
 # Openings in the style of the training text. Continuation models follow the
 # domain they were trained on: v2/v3 mostly Wikipedia, the 6x512 model mostly news.
+# Of the encyclopedic subjects only "Hà Nội" is in the evaluation set (configs/wiki-eval-v1,
+# dev split). Hải Phòng, Sao Thổ, Nhà Hán, Vật lý học and Phở have articles in the v3 training split.
 PROMPT_PRESETS = {
     'Bách khoa: Hà Nội là…': 'Hà Nội là',
     'Bách khoa: Sông Hồng là…': 'Sông Hồng là con sông',
+    'Bách khoa: Hải Phòng là…': 'Hải Phòng là một thành phố',
+    'Bách khoa: Sao Thổ là…': 'Sao Thổ là hành tinh',
+    'Bách khoa: Nhà Hán là…': 'Nhà Hán là',
+    'Bách khoa: Vật lý học là…': 'Vật lý học là',
+    'Bách khoa: Phở là…': 'Phở là một món ăn',
     'Tin tức: Theo Sở Y tế…': 'Theo Sở Y tế Hà Nội,',
     'Tin tức: Sáng 2/12, tại TP HCM…': 'Sáng 2/12, tại TP HCM,',
     'Truyện: Ngày xửa ngày xưa…': 'Ngày xửa ngày xưa, có hai anh em',
 }
+
+
+def prompt_subject(prompt):
+    """The subject of an encyclopedic opening: the text before the first "là", else the whole prompt."""
+    text = ' '.join(prompt.split())
+    return re.split(r'\s+là(?:\s|$)', text, maxsplit=1)[0].strip(' ,.:;!?')[:200]
 
 
 class DemoApp:
@@ -92,6 +109,11 @@ class DemoApp:
         self.context_toggle.pack(side='left')
         self.context_example = ttk.Button(self.context_controls, text='Ví dụ đọc đoạn', command=self.load_reading_example)
         self.context_example.pack(side='left', padx=16)
+        self.next_button = ttk.Button(self.context_controls, text="Xem token tiếp theo", command=self.next_token)
+        self.next_button.pack(side='right')
+        # Shown only when a reference index is available; see enable_source_lookup.
+        self.source_button = ttk.Button(self.context_controls, text='Đối chiếu Wikipedia', command=self.lookup_source)
+        self.source_lookup = None
         self.context_box = ttk.Frame(body)
         ttk.Label(self.context_box, text='Đoạn văn bạn cung cấp (không tự tra cứu)').pack(anchor='w')
         self.context_input = tk.Text(self.context_box, height=3, font=('Segoe UI', 11),
@@ -113,7 +135,9 @@ class DemoApp:
         self.stop = ttk.Button(controls, text="Dừng", command=self.cancel.set, state="disabled")
         self.stop.pack(side="right", padx=10)
         ttk.Label(body, text="Văn bản sinh", font=("Segoe UI", 12, "bold")).pack(anchor="w", pady=(3, 7))
-        self.output = tk.Text(body, height=10, font=("Segoe UI", 12), wrap="word", padx=14, pady=12,
+        # The next-token table opens beside the text so it costs no height.
+        self.output_area = ttk.Frame(body)
+        self.output = tk.Text(self.output_area, height=10, font=("Segoe UI", 12), wrap="word", padx=14, pady=12,
                               relief="solid", bd=1, bg="white", state="disabled")
         self.status = tk.StringVar(value="Sẵn sàng. Mô hình viết tiếp văn bản, không trả lời theo chỉ dẫn như chatbot.")
         status_label = ttk.Label(body, textvariable=self.status, wraplength=940, foreground="#496176")
@@ -125,7 +149,30 @@ class DemoApp:
         ttk.Label(footer, text="Văn bản do mô hình sinh · có thể tạo thông tin sai · cần kiểm chứng",
                   foreground="#677484", font=("Segoe UI", 10)).pack(side="right")
         status_label.pack(side='bottom', anchor='w', fill='x', pady=(10, 7))
-        self.output.pack(fill='both', expand=True)
+        self.distribution_box = ttk.Frame(self.output_area, padding=(14, 0, 0, 0))
+        top_line = ttk.Frame(self.distribution_box)
+        top_line.pack(fill='x')
+        ttk.Label(top_line, text='Xác suất token tiếp theo', font=('Segoe UI', 11, 'bold')).pack(side='left')
+        ttk.Button(top_line, text='Ẩn', width=5, command=self.hide_distribution).pack(side='right')
+        self.distribution_title = tk.StringVar(value='')
+        ttk.Label(self.distribution_box, textvariable=self.distribution_title, wraplength=370,
+                  font=('Segoe UI', 9), foreground='#496176').pack(fill='x', pady=(4, 0))
+        table = ttk.Frame(self.distribution_box)
+        table.pack(fill='both', expand=True, pady=(6, 0))
+        self.distribution = ttk.Treeview(table, columns=('rank', 'token', 'raw', 'processed'),
+                                         show='headings', height=8)
+        for column, heading, width, anchor in (('rank', 'Hạng', 46, 'e'), ('token', 'Token', 150, 'w'),
+                                               ('raw', 'Thô T=1', 78, 'e'), ('processed', 'Sau xử lý', 82, 'e')):
+            self.distribution.heading(column, text=heading)
+            self.distribution.column(column, width=width, anchor=anchor, stretch=column == 'token')
+        self.distribution.tag_configure('chosen', background='#e3eefa')
+        self.distribution.tag_configure('removed', foreground='#8a96a3')
+        scroll = ttk.Scrollbar(table, orient='vertical', command=self.distribution.yview)
+        self.distribution.configure(yscrollcommand=scroll.set)
+        self.distribution.pack(side='left', fill='both', expand=True)
+        scroll.pack(side='right', fill='y')
+        self.output_area.pack(fill='both', expand=True)
+        self.output.pack(side='left', fill='both', expand=True)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.models.bind('<<ComboboxSelected>>', self.model_changed)
         self.model_changed()
@@ -144,6 +191,11 @@ class DemoApp:
         self.decode_modes.configure(state='disabled' if instruction else 'readonly')
         self.presets.configure(state='disabled' if instruction else 'readonly')
         self.sentence_toggle.configure(state='disabled' if instruction else 'normal')
+        # Instruction answers are built from a hidden template, so the
+        # distribution after the visible question would be misleading.
+        self.next_button.configure(state='disabled' if instruction else 'normal')
+        if instruction:
+            self.hide_distribution()
         for key in ('Temperature', 'Seed'):
             self.option_entries[key].configure(state='disabled' if instruction else 'normal')
         if instruction:
@@ -161,6 +213,17 @@ class DemoApp:
                         else 'Sẵn sàng. Mô hình viết tiếp văn bản, chưa học làm theo câu hỏi.')
         if task == 'multitask_instruction':
             self.status.set('Bạn có thể hỏi ngắn hoặc cung cấp đoạn văn để mô hình đọc. Câu trả lời do mô hình tự sinh, vẫn có thể sai.')
+
+    def enable_source_lookup(self, lookup):
+        """Offer a button that looks up the prompt's subject in the quoted reference search."""
+        self.source_lookup = lookup
+        self.source_button.pack(side='right', padx=(0, 10))
+
+    def lookup_source(self):
+        subject = prompt_subject(self.prompt.get('1.0', 'end-1c'))
+        if self.source_lookup is None or not subject:
+            return
+        self.source_lookup(subject)
 
     def preset_selected(self, event=None):
         text = PROMPT_PRESETS.get(self.preset.get())
@@ -182,51 +245,112 @@ class DemoApp:
         self.context_input.insert('1.0', 'Hà Nội là thủ đô của Việt Nam. Sao Hỏa là hành tinh thứ tư tính từ Mặt Trời.')
         self.status.set('Ví dụ có sẵn trong ô nhập. Bấm Trả lời để mô hình tự sinh; bạn có thể sửa câu hỏi và đoạn văn.')
 
-    def generate(self):
-        try:
-            constrained = self.mode.get() == "Ít lặp, UTF-8 hợp lệ"
-            prompt, model = self.prompt.get("1.0", "end-1c"), self.model.get()
-            descriptor = read_json(self.bundles[model]/'bundle.json')
-            instruction = descriptor.get('task') in INSTRUCTION_TASKS
-            context=descriptor['model_config'].get('context_length',128)
-            supplied_context = self.context_input.get('1.0', 'end-1c') if instruction and self.context_enabled.get() else None
-            if instruction:
-                settings = GenerationConfig(max_new_tokens=int(self.tokens.get()), greedy=True,
-                    valid_utf8=True, context_length=context, seed=42)
-            else:
-                settings = GenerationConfig(max_new_tokens=int(self.tokens.get()), temperature=float(self.temperature.get()),
-                    top_k=40 if constrained else 0, top_p=0.9 if constrained else 1.0, seed=int(self.seed.get()),
-                    greedy=self.mode.get() == "Greedy", repetition_penalty=1.15 if constrained else 1.0,
-                    no_repeat_ngram_size=3 if constrained else 0, valid_utf8=constrained,context_length=context,
-                    heal_trailing_space=True, stop_at_sentence_end=self.sentence_stop.get())
-            if settings.max_new_tokens > 256:
-                raise ValueError("Chọn tối đa 256 token mới.")
-            if len(prompt) > 8000:
-                raise ValueError("Đoạn mở đầu dài tối đa 8000 ký tự.")
-        except (ValueError, TypeError, OSError, KeyError) as error:
-            messagebox.showerror("Kiểm tra thiết lập", str(error)); return
+    def read_request(self):
+        """Settings shared by "Viết tiếp" and "Token tiếp theo"."""
+        constrained = self.mode.get() == "Ít lặp, UTF-8 hợp lệ"
+        prompt, model = self.prompt.get("1.0", "end-1c"), self.model.get()
+        descriptor = read_json(self.bundles[model]/'bundle.json')
+        instruction = descriptor.get('task') in INSTRUCTION_TASKS
+        context=descriptor['model_config'].get('context_length',128)
+        supplied_context = self.context_input.get('1.0', 'end-1c') if instruction and self.context_enabled.get() else None
+        if instruction:
+            settings = GenerationConfig(max_new_tokens=int(self.tokens.get()), greedy=True,
+                valid_utf8=True, context_length=context, seed=42)
+        else:
+            settings = GenerationConfig(max_new_tokens=int(self.tokens.get()), temperature=float(self.temperature.get()),
+                top_k=40 if constrained else 0, top_p=0.9 if constrained else 1.0, seed=int(self.seed.get()),
+                greedy=self.mode.get() == "Greedy", repetition_penalty=1.15 if constrained else 1.0,
+                no_repeat_ngram_size=3 if constrained else 0, valid_utf8=constrained,context_length=context,
+                heal_trailing_space=True, stop_at_sentence_end=self.sentence_stop.get())
+        if settings.max_new_tokens > 256:
+            raise ValueError("Chọn tối đa 256 token mới.")
+        if len(prompt) > 8000:
+            raise ValueError("Đoạn mở đầu dài tối đa 8000 ký tự.")
+        return prompt, model, instruction, supplied_context, settings
+
+    def begin_request(self, message):
         self.cancel.clear()
         # Keep the visible request identical to the one captured by the worker.
         controls = [self.models, self.decode_modes, self.presets, self.sentence_toggle,
-                    self.context_toggle, self.context_example,
+                    self.context_toggle, self.context_example, self.next_button,
                     self.prompt, self.context_input, *self.option_entries.values()]
         self.request_control_states = [(control, str(control.cget('state'))) for control in controls]
         for control, _ in self.request_control_states:
             control.configure(state='disabled')
         self.start.configure(state="disabled"); self.stop.configure(state="normal")
-        self.status.set("Đang nạp mô hình và sinh văn bản… Bạn có thể bấm Dừng.")
+        self.status.set(message)
+
+    def engine(self, model):
+        if model not in self.engines:
+            self.engines[model]=InferenceEngine(self.bundles[model])
+        return self.engines[model]
+
+    def generate(self):
+        try:
+            prompt, model, instruction, supplied_context, settings = self.read_request()
+        except (ValueError, TypeError, OSError, KeyError) as error:
+            messagebox.showerror("Kiểm tra thiết lập", str(error)); return
+        # An open next-token table follows the latest request instead of going stale.
+        with_distribution = not instruction and bool(self.distribution_box.winfo_manager())
+        self.begin_request("Đang nạp mô hình và sinh văn bản… Bạn có thể bấm Dừng.")
         def worker():
             try:
                 begin=time.perf_counter()
-                if model not in self.engines:
-                    self.engines[model]=InferenceEngine(self.bundles[model])
-                result = (answer_question(self.engines[model], prompt, context=supplied_context, max_new_tokens=settings.max_new_tokens,
+                engine = self.engine(model)
+                check = None if instruction else engine.check_prompt(prompt)
+                distribution = engine.next_token_distribution(prompt, settings, top=10) if with_distribution else None
+                result = (answer_question(engine, prompt, context=supplied_context, max_new_tokens=settings.max_new_tokens,
                             seed=settings.seed, cancel_event=self.cancel) if instruction else
-                          self.engines[model].complete(prompt, settings, cancel_event=self.cancel))
+                          engine.complete(prompt, settings, cancel_event=self.cancel))
+                if distribution is not None:
+                    result["next_token"] = distribution
+                if check is not None:
+                    result["prompt_check"] = check
                 self.events.put(("result", result, time.perf_counter()-begin))
             except Exception as error:
                 self.events.put(("error", str(error), 0))
         threading.Thread(target=worker, daemon=True).start()
+
+    def next_token(self):
+        try:
+            prompt, model, instruction, _, settings = self.read_request()
+            if instruction:
+                raise ValueError("Chỉ xem được token tiếp theo với mô hình viết tiếp.")
+        except (ValueError, TypeError, OSError, KeyError) as error:
+            messagebox.showerror("Kiểm tra thiết lập", str(error)); return
+        self.begin_request("Đang tính xác suất token tiếp theo…")
+        def worker():
+            try:
+                begin=time.perf_counter()
+                engine = self.engine(model)
+                result = engine.next_token_distribution(prompt, settings, top=10)
+                result["prompt_check"] = engine.check_prompt(prompt)
+                self.events.put(("distribution", result, time.perf_counter()-begin))
+            except Exception as error:
+                self.events.put(("error", str(error), 0))
+        threading.Thread(target=worker, daemon=True).start()
+
+    def show_distribution(self, result):
+        self.distribution.delete(*self.distribution.get_children())
+        for row in result['tokens']:
+            tags = ('chosen',) if row['greedy_choice'] else ('removed',) if row['processed_rank'] is None else ()
+            self.distribution.insert('', 'end', tags=tags, values=(
+                row['raw_rank'], display_token(row), f"{row['raw_probability']:.2%}",
+                f"{row['processed_probability']:.2%}"))
+        raw, processed = result['raw_entropy_nats'], result['processed_entropy_nats']
+        choice = ('Greedy chọn dòng tô màu.' if result['selection'] == 'argmax'
+                  else 'Mô hình lấy mẫu theo cột "Sau xử lý"; dòng tô màu cao nhất.')
+        healed = (f" Đã bỏ {result['healed_ascii_spaces']} dấu cách cuối prompt; token sau phải mở đầu bằng dấu cách."
+                  if result['healed_ascii_spaces'] else '')
+        self.distribution_title.set(
+            f"Entropy thô {raw:.2f} nat (≈ {math.exp(raw):.0f} lựa chọn), sau xử lý {processed:.2f} nat "
+            f"(≈ {math.exp(processed):.0f}). Còn {result['processed_support']} token; bỏ "
+            f"{result['raw_mass_removed']:.1%} xác suất thô. {choice}{healed}")
+        if not self.distribution_box.winfo_manager():
+            self.distribution_box.pack(side='right', fill='y', before=self.output)
+
+    def hide_distribution(self):
+        self.distribution_box.pack_forget()
 
     def poll(self):
         try:
@@ -238,18 +362,31 @@ class DemoApp:
             if kind == "error":
                 self.status.set("Không thể sinh văn bản. Kiểm tra mô hình và thiết lập.")
                 messagebox.showerror("Lỗi", value)
+            elif kind == "distribution":
+                self.show_distribution(value)
+                note = f" · dùng {value['context_tokens']} token cuối" if value['context_truncated'] else ""
+                self.status.set(self.with_warning(value, f"Đã tính phân phối token tiếp theo · {seconds:.1f} giây{note}"))
             else:
                 self.result=value
+                if 'next_token' in value:
+                    self.show_distribution(value['next_token'])
                 self.output.configure(state="normal"); self.output.delete("1.0", "end")
                 self.output.insert("1.0", value.get('answer', value["text"])); self.output.configure(state="disabled")
                 note=f" · dùng {value['config']['context_length']} token cuối của prompt" if value["context_truncated"] else ""
                 stop={'max_new_tokens':'đạt độ dài đã chọn','eos':'kết thúc văn bản','cancelled':'đã dừng',
                       'sentence_end':'hết câu',
                       'context_limit':'đã hết chỗ cho câu trả lời; hãy rút ngắn đoạn văn'}.get(value['stop'],value['stop'])
-                self.status.set(f"{len(value['new_token_ids'])} token mới · {seconds:.1f} giây · seed {value['config']['seed']} · {stop}{note}")
+                self.status.set(self.with_warning(value, f"{len(value['new_token_ids'])} token mới · {seconds:.1f} giây · "
+                                                  f"seed {value['config']['seed']} · {stop}{note}"))
         except queue.Empty:
             pass
         self.root.after(100, self.poll)
+
+    @staticmethod
+    def with_warning(value, message):
+        """Put the out-of-domain warning, if any, before the usual status line."""
+        warning = warning_text(value.get('prompt_check'))
+        return f"⚠ {warning} · {message}" if warning else message
 
     def copy(self):
         if self.result:
@@ -293,7 +430,12 @@ def main():
         notebook.pack(fill='both',expand=True)
         app = DemoApp(root, args.models,parent=generation,course=args.course)
         if not args.course:
-            ReferenceView(root,references,args.knowledge)
+            view=ReferenceView(root,references,args.knowledge)
+            if (args.knowledge/'index.json').exists():
+                # Quoted Wikipedia passages beside the generated text, for checking it; nothing is generated there.
+                def look_up(subject):
+                    notebook.select(references); view.query.set(subject); view.search()
+                app.enable_source_lookup(look_up)
         has_instruction = any(read_json(path/'bundle.json').get('task') in INSTRUCTION_TASKS for path in app.bundles.values())
         if not args.course and not has_instruction and (args.knowledge/'index.json').exists():notebook.select(references)
         root.title('Mini-GPT | Viết tiếp văn bản và so sánh mô hình' if args.course else 'Mini-GPT | Mô hình tự huấn luyện và tra cứu')

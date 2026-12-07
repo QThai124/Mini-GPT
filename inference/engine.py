@@ -7,6 +7,8 @@ import torch
 
 from data.vi_tokenizer import load_text_tokenizer
 from evaluate.generation import GenerationConfig, generate
+from evaluate.next_token import next_token_distribution
+from inference.prompt_check import judge, load_thresholds, prompt_nll
 from train.common import create_model, file_hash, read_json, resolve_device
 
 
@@ -51,14 +53,44 @@ class InferenceEngine:
         self.model.eval()
         self.info = descriptor
         self._lock = threading.Lock()
+        self.prompt_thresholds = load_thresholds().get(descriptor["files"]["model.pt"])
+
+    def default_settings(self):
+        return GenerationConfig(temperature=0.8, top_k=40, top_p=0.9,
+                                repetition_penalty=1.15, no_repeat_ngram_size=3, valid_utf8=True,
+                                context_length=self.manifest['batch_contract']['context_length'],
+                                use_kv_cache=self.use_kv_cache, heal_trailing_space=True)
+
+    def next_token_distribution(self, prompt, config=None, *, top=10):
+        """Top next tokens with raw (T=1) and processed probabilities and entropy."""
+        if not isinstance(prompt, str) or len(prompt) > 8000:
+            raise ValueError("Prompt must be text with at most 8000 characters")
+        settings = config or self.default_settings()
+        with self._lock:
+            result = next_token_distribution(self.model, self.tokenizer, prompt, settings,
+                                             special_ids=self.manifest["tokenizer"]["special_token_ids"],
+                                             device=self.device, top=top)
+        result["bundle"] = self.info["name"]
+        result['weights_sha256'] = self.info['files']['model.pt']
+        result['tokenizer_sha256'] = self.info['files']['tokenizer.json']
+        return result
+
+    def check_prompt(self, prompt):
+        """Out-of-domain check of a continuation prompt; None if this model has no calibrated thresholds."""
+        if not isinstance(prompt, str) or len(prompt) > 8000:
+            raise ValueError("Prompt must be text with at most 8000 characters")
+        if self.prompt_thresholds is None:
+            return None
+        with self._lock:
+            score = prompt_nll(self.model, self.tokenizer, prompt,
+                               special_ids=self.manifest["tokenizer"]["special_token_ids"], device=self.device,
+                               context_length=self.manifest["batch_contract"]["context_length"])
+        return judge(score, self.prompt_thresholds, prompt)
 
     def complete(self, prompt, config=None, *, cancel_event=None):
         if not isinstance(prompt, str) or len(prompt) > 8000:
             raise ValueError("Prompt must be text with at most 8000 characters")
-        settings = config or GenerationConfig(temperature=0.8, top_k=40, top_p=0.9,
-                                              repetition_penalty=1.15, no_repeat_ngram_size=3, valid_utf8=True,
-                                              context_length=self.manifest['batch_contract']['context_length'],
-                                              use_kv_cache=self.use_kv_cache, heal_trailing_space=True)
+        settings = config or self.default_settings()
         if settings.max_new_tokens > 256:
             raise ValueError("Local demo allows at most 256 generated tokens per request")
         with self._lock:

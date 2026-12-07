@@ -4,7 +4,7 @@ Mô hình ngôn ngữ tiếng Việt tự huấn luyện để viết tiếp vă
 
 ## Chạy demo
 
-Đọc [hướng dẫn cài đặt](START_HERE.md), sau đó mở `RUN_COURSE_DEMO.cmd`. Giao diện cho nhập đoạn mở đầu, chọn LSTM/GPT, temperature, seed và cách lấy mẫu. [Hướng dẫn demo](docs/DEMO.md) có lệnh chạy và cách lưu kết quả.
+Đọc [hướng dẫn cài đặt](START_HERE.md), sau đó mở `RUN_COURSE_DEMO.cmd`. Giao diện cho nhập đoạn mở đầu, chọn LSTM/GPT, temperature, seed và cách lấy mẫu, xem xác suất token tiếp theo và cảnh báo khi đoạn mở đầu khác kiểu văn bản mô hình đã học. [Hướng dẫn demo](docs/DEMO.md) có cách viết đoạn mở đầu, lệnh chạy và cách lưu kết quả.
 
 Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết quả thực nghiệm nhỏ. Trọng số và corpus đầy đủ được phân phối riêng; chỉ clone mã nguồn chưa đủ để chạy demo có mô hình. Mỗi bundle suy luận cần `bundle.json`, `manifest.json`, `model.pt` và `tokenizer.json` trong `artifacts/models/<tên-mô-hình>/`.
 
@@ -15,6 +15,7 @@ Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết q
 - [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md); [môi trường](docs/ENVIRONMENT.md).
 - [Benchmark ba seed](docs/RESULTS_MULTISEED.md), [kết quả seed 42](docs/RESULTS_5090.md), [thử nghiệm dữ liệu mở rộng](docs/RESULTS_V3.md).
 - [Khảo sát sampling](docs/SAMPLING_STUDY.md), [kiểm chứng và tái tạo kết quả](docs/COURSE_TECHNICAL.md).
+- [Bộ đo viết tiếp bách khoa](docs/RESULTS_WIKI_EVAL.md): câu điền sự thật và prompt mở đầu bài Wikipedia, kết quả dev của v3, GPT-L v2 và mô hình 6x512.
 - [Thông tin mô hình và giới hạn](docs/MODEL_CARD.md).
 - [Nguồn báo cáo và cách dựng](report/README.md).
 

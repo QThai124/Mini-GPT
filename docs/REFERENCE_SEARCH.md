@@ -2,6 +2,8 @@
 
 Phần **Tra cứu có nguồn** trả đoạn nguyên văn cùng tên bài và URL Wikipedia. Nó không gọi mô hình để viết lại hoặc suy đoán câu trả lời. Phần **Viết tiếp bằng mô hình** vẫn là mô hình ngôn ngữ độc lập; kết quả tra cứu không được đưa ngầm vào prompt hoặc dùng chấm perplexity.
 
+Trong `scripts.demo_gui` (không có `--course`), khi kho có `index.json`, khung viết tiếp có nút **Đối chiếu Wikipedia**. Nút lấy phần đứng trước chữ "là" đầu tiên của đoạn mở đầu (cả đoạn nếu không có "là"), chuyển sang thẻ **Tra cứu có nguồn** và tìm với chuỗi đó. Đoạn trích hiện ra để đặt cạnh văn bản mô hình vừa sinh; văn bản sinh và prompt không bị thay đổi.
+
 ## Kho tài liệu
 
 Kho gồm phần giới thiệu của 226.145 bài, 596.919 đoạn. Nguồn là đủ bốn shard `wikimedia/wikipedia`, cấu hình `20231101.vi`, revision `859a94672c6c0a0cfd1c19c5506d02e0e4604cda`. Mỗi shard đã kiểm hash theo metadata nguồn. URL, attribution và license tags CC BY-SA 3.0/GFDL được giữ lại. Thông tin chốt năm 2023; câu hỏi có dấu hiệu cần thời điểm hiện tại được báo thiếu nguồn cập nhật.

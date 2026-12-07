@@ -1,0 +1,32 @@
+{
+  "first": "GPT-L v3 (256 token)",
+  "second": "GPT-L",
+  "split": "dev",
+  "task": "cloze",
+  "scoring": "raw",
+  "accuracy_by_item": {
+    "difference": 0.09166666666666666,
+    "low": 0.008333333333333333,
+    "high": 0.175,
+    "keys": 120,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "accuracy_by_block": {
+    "difference": 0.09,
+    "low": 0.010000000000000007,
+    "high": 0.166,
+    "keys": 25,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher",
+  "greedy_top1_by_item": {
+    "difference": 0.075,
+    "low": 0.016666666666666666,
+    "high": 0.13333333333333333,
+    "keys": 120,
+    "resamples": 10000,
+    "seed": 0
+  }
+}

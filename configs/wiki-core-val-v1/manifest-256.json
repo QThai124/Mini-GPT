@@ -1,0 +1,65 @@
+{
+ "version": "wiki-core-val-v1",
+ "scope": "Build a held-out set of popular Wikipedia lead sections in six topic groups, for per-group NLL.",
+ "split": {
+  "files": {
+   "core_person": {
+    "file": "configs/wiki-core-val-v1/core_person.jsonl",
+    "sha256": "fdb4d695109cbcdf8994ac4e57a5f24e20164aa2ac406cad16a69b544a408f3a",
+    "articles": 50,
+    "expected_targets_with_eos": 17036
+   },
+   "core_city": {
+    "file": "configs/wiki-core-val-v1/core_city.jsonl",
+    "sha256": "646f06f76ea6210c0fc8cbbaae817f5e5dd92f5e191390b9ad4ed6e7ca95b8a5",
+    "articles": 50,
+    "expected_targets_with_eos": 15049
+   },
+   "core_country": {
+    "file": "configs/wiki-core-val-v1/core_country.jsonl",
+    "sha256": "22ba2c244800ac0a0dc1f7fec745a6e487c04b74d21f3e3c1630a207a3354e75",
+    "articles": 50,
+    "expected_targets_with_eos": 18863
+   },
+   "core_science": {
+    "file": "configs/wiki-core-val-v1/core_science.jsonl",
+    "sha256": "38ceec8c312decd821cd378fdf02eb3e4c6e2eac18a8a50edefc4ed3a99bb1cb",
+    "articles": 50,
+    "expected_targets_with_eos": 17820
+   },
+   "core_history": {
+    "file": "configs/wiki-core-val-v1/core_history.jsonl",
+    "sha256": "42e00986d2881530cf25d255ed79d08c6b7e66d6678f9823b50302c36c9b52fc",
+    "articles": 50,
+    "expected_targets_with_eos": 19875
+   },
+   "core_culture": {
+    "file": "configs/wiki-core-val-v1/core_culture.jsonl",
+    "sha256": "38a3b8cbd3c3ac43b5dee0d265444a75fd8bcfc5e3a21f09ebfb054086e4adf0",
+    "articles": 50,
+    "expected_targets_with_eos": 18169
+   }
+  }
+ },
+ "tokenizer": {
+  "file": "outputs/v3-expanded/tokenizer/tokenizer.json",
+  "config": "outputs/v2-grouped/tokenizer/config.json",
+  "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "algorithm": "byte-level BPE",
+  "vocab_size": 8192,
+  "special_token_ids": {
+   "<bos>": 0,
+   "<eos>": 1,
+   "<pad>": 2
+  },
+  "training_split": "v2-grouped train (frozen); v3 disjoint article IDs",
+  "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+  "tokenizers_version": "0.23.3",
+  "encode_special_tokens": true
+ },
+ "batch_contract": {
+  "context_length": 256,
+  "target_ignore_index": -100,
+  "padding_side": "right"
+ }
+}

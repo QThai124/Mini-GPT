@@ -1,4 +1,8 @@
-"""Train or resume an LSTM/GPT run; all model/data choices come from JSON."""
+"""Train or resume an LSTM/GPT run; all model/data choices come from JSON.
+
+The optional config key ``initialization`` is ``default`` (PyTorch layer
+defaults, the historical behaviour) or ``normal`` (``initialize_gpt_normal``).
+"""
 
 import argparse
 from pathlib import Path
@@ -8,7 +12,22 @@ import torch
 from data.next_token_dataset import NextTokenDataset
 from data.next_token_loader import build_dataloader
 from train.common import create_model, data_provenance, read_json, seed_everything, source_provenance
+from train.initialization import initialize_gpt_normal
 from train.trainer import TrainConfig, train_model
+
+INITIALIZATIONS = ("default", "normal")
+
+
+def build_model(model_config, initialization="default", *, resume=None):
+    """A new model; ``normal`` applies ``initialize_gpt_normal`` to a fresh GPT, never on resume."""
+    if initialization not in INITIALIZATIONS:
+        raise ValueError(f"initialization must be one of {', '.join(INITIALIZATIONS)}")
+    if initialization == "normal" and model_config.get("model_type") != "gpt":
+        raise ValueError("normal initialization supports GPT only")
+    model = create_model(model_config)
+    if initialization == "normal" and resume is None:
+        initialize_gpt_normal(model)
+    return model
 
 
 def main():
@@ -34,9 +53,13 @@ def main():
     train = NextTokenDataset("train", root, manifest_path=manifest_path)
     val = NextTokenDataset("val", root, manifest_path=manifest_path)
     validation = build_dataloader(val, batch_size=settings.batch_size)
+    initialization = config.get("initialization", "default")
     provenance = {**data_provenance(root, manifest_path), **source_provenance(root),
                   "purpose": config.get("purpose", "experiment")}
-    result = train_model(create_model(model_config), train, validation, settings, args.run_dir,
+    if initialization != "default":
+        provenance["initialization"] = initialization
+    model = build_model(model_config, initialization, resume=args.resume)
+    result = train_model(model, train, validation, settings, args.run_dir,
                          provenance, model_config, resume=args.resume, stop_after_steps=args.stop_after_steps)
     print(result["status"], "updates:", result["state"]["step"],
           "best validation NLL:", result["state"]["best_val_loss"])

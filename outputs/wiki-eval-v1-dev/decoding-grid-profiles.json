@@ -1,0 +1,119 @@
+{
+ "t0.3-k40-s42": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.3,
+  "top_k": 40,
+  "seed": 42
+ },
+ "t0.3-k40-s43": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.3,
+  "top_k": 40,
+  "seed": 43
+ },
+ "t0.3-k40-s44": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.3,
+  "top_k": 40,
+  "seed": 44
+ },
+ "t0.5-k40-s42": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 40,
+  "seed": 42
+ },
+ "t0.5-k40-s43": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 40,
+  "seed": 43
+ },
+ "t0.5-k40-s44": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 40,
+  "seed": 44
+ },
+ "t0.5-k10-s42": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 10,
+  "seed": 42
+ },
+ "t0.5-k10-s43": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 10,
+  "seed": 43
+ },
+ "t0.5-k10-s44": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.5,
+  "top_k": 10,
+  "seed": 44
+ },
+ "t0.8-k40-s42": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.8,
+  "top_k": 40,
+  "seed": 42
+ },
+ "t0.8-k40-s43": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.8,
+  "top_k": 40,
+  "seed": 43
+ },
+ "t0.8-k40-s44": {
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "temperature": 0.8,
+  "top_k": 40,
+  "seed": 44
+ },
+ "greedy-norepeat": {
+  "top_p": 1.0,
+  "repetition_penalty": 1.15,
+  "no_repeat_ngram_size": 3,
+  "valid_utf8": true,
+  "greedy": true,
+  "temperature": 0.8,
+  "top_k": 0
+ }
+}

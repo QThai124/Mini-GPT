@@ -1,0 +1,1645 @@
+{
+ "train": {
+  "label": "outputs/v4-wiki-r2/splits/train.jsonl",
+  "sha256": "feade4c82b8b08a7ab683022d9bdca622f1901e79917a181472ad0cd866d064d",
+  "articles": 87018
+ },
+ "inputs_sha256": {
+  "cloze.jsonl": "d9053c152c43723c82112f6733bcdfe7cb69a84207e9db3bf3c25582c861e64b",
+  "prompts.jsonl": "01356fd4238a96919ae0d4c3f7305eae60f9214edb4ff6636e040a60775182fe"
+ },
+ "cloze": {
+  "nationality-418a07ecb8": {
+   "article_in_train": false,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 0
+  },
+  "nationality-f9be3460b3": {
+   "article_in_train": false,
+   "subject_articles": 21,
+   "subject_and_answer_articles": 14,
+   "source_sentence": 0
+  },
+  "nationality-52bee628ec": {
+   "article_in_train": false,
+   "subject_articles": 1,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "nationality-a48888cc08": {
+   "article_in_train": false,
+   "subject_articles": 22,
+   "subject_and_answer_articles": 15,
+   "source_sentence": 0
+  },
+  "nationality-54bd4a5822": {
+   "article_in_train": false,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "nationality-ccf0b5d816": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "nationality-8ec7745e20": {
+   "article_in_train": false,
+   "subject_articles": 14,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 0
+  },
+  "nationality-c334f1443f": {
+   "article_in_train": false,
+   "subject_articles": 18,
+   "subject_and_answer_articles": 14,
+   "source_sentence": 0
+  },
+  "nationality-340f13532e": {
+   "article_in_train": false,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 0
+  },
+  "nationality-ef65563f8a": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "nationality-c7286e3c71": {
+   "article_in_train": false,
+   "subject_articles": 27,
+   "subject_and_answer_articles": 21,
+   "source_sentence": 0
+  },
+  "nationality-5b90428cc8": {
+   "article_in_train": true,
+   "subject_articles": 18,
+   "subject_and_answer_articles": 18,
+   "source_sentence": 1
+  },
+  "nationality-bc85a59088": {
+   "article_in_train": true,
+   "subject_articles": 21,
+   "subject_and_answer_articles": 16,
+   "source_sentence": 1
+  },
+  "nationality-1079d9b703": {
+   "article_in_train": true,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 1
+  },
+  "nationality-1aad0f73e5": {
+   "article_in_train": true,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "nationality-af1cad3f84": {
+   "article_in_train": true,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 1
+  },
+  "nationality-bc7bbe42da": {
+   "article_in_train": false,
+   "subject_articles": 24,
+   "subject_and_answer_articles": 16,
+   "source_sentence": 0
+  },
+  "nationality-3171f4b653": {
+   "article_in_train": false,
+   "subject_articles": 19,
+   "subject_and_answer_articles": 10,
+   "source_sentence": 0
+  },
+  "nationality-9407f826e2": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "nationality-3be1529858": {
+   "article_in_train": true,
+   "subject_articles": 24,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "nationality-7047a8554c": {
+   "article_in_train": false,
+   "subject_articles": 27,
+   "subject_and_answer_articles": 20,
+   "source_sentence": 0
+  },
+  "nationality-e120d75df5": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "nationality-ca71eabf4b": {
+   "article_in_train": false,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "nationality-3c60984034": {
+   "article_in_train": true,
+   "subject_articles": 43,
+   "subject_and_answer_articles": 42,
+   "source_sentence": 1
+  },
+  "nationality-25800df212": {
+   "article_in_train": false,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "nationality-2969486119": {
+   "article_in_train": false,
+   "subject_articles": 25,
+   "subject_and_answer_articles": 18,
+   "source_sentence": 0
+  },
+  "nationality-56fc133d76": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 1
+  },
+  "nationality-b1a73e3ab1": {
+   "article_in_train": true,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "nationality-3ea65cba89": {
+   "article_in_train": false,
+   "subject_articles": 18,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "nationality-2c8d9bf400": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 0
+  },
+  "nationality-45f1991ac3": {
+   "article_in_train": false,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "nationality-e7bbb66e07": {
+   "article_in_train": false,
+   "subject_articles": 19,
+   "subject_and_answer_articles": 14,
+   "source_sentence": 0
+  },
+  "nationality-ebd44ce473": {
+   "article_in_train": true,
+   "subject_articles": 20,
+   "subject_and_answer_articles": 18,
+   "source_sentence": 1
+  },
+  "nationality-e820e08001": {
+   "article_in_train": false,
+   "subject_articles": 22,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "nationality-d52029e7fe": {
+   "article_in_train": false,
+   "subject_articles": 20,
+   "subject_and_answer_articles": 16,
+   "source_sentence": 0
+  },
+  "nationality-ffc49ca425": {
+   "article_in_train": true,
+   "subject_articles": 16,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 1
+  },
+  "nationality-be196a4678": {
+   "article_in_train": true,
+   "subject_articles": 20,
+   "subject_and_answer_articles": 17,
+   "source_sentence": 1
+  },
+  "nationality-9715ebe46a": {
+   "article_in_train": false,
+   "subject_articles": 14,
+   "subject_and_answer_articles": 13,
+   "source_sentence": 0
+  },
+  "nationality-4448d935b7": {
+   "article_in_train": true,
+   "subject_articles": 1,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "nationality-f25a9d3ec4": {
+   "article_in_train": true,
+   "subject_articles": 19,
+   "subject_and_answer_articles": 16,
+   "source_sentence": 1
+  },
+  "nationality-1bfd0f466e": {
+   "article_in_train": true,
+   "subject_articles": 16,
+   "subject_and_answer_articles": 12,
+   "source_sentence": 1
+  },
+  "nationality-7d00fac377": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 0
+  },
+  "nationality-cf47126d80": {
+   "article_in_train": true,
+   "subject_articles": 11,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 1
+  },
+  "nationality-b74afbe141": {
+   "article_in_train": true,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "nationality-d43d9b3275": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "nationality-032a741988": {
+   "article_in_train": false,
+   "subject_articles": 13,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 0
+  },
+  "nationality-2cc265a3cc": {
+   "article_in_train": true,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 1
+  },
+  "nationality-646108e662": {
+   "article_in_train": true,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 1
+  },
+  "nationality-740fc09880": {
+   "article_in_train": false,
+   "subject_articles": 13,
+   "subject_and_answer_articles": 13,
+   "source_sentence": 0
+  },
+  "nationality-96aedf2ef8": {
+   "article_in_train": false,
+   "subject_articles": 0,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "occupation-ec6158ff73": {
+   "article_in_train": true,
+   "subject_articles": 17,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "occupation-f048ed73b0": {
+   "article_in_train": false,
+   "subject_articles": 34,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 0
+  },
+  "occupation-817b0e83ed": {
+   "article_in_train": false,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "occupation-7a034b05f8": {
+   "article_in_train": false,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 0
+  },
+  "occupation-e6e6473825": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "occupation-ada04f11af": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "occupation-7200b94329": {
+   "article_in_train": true,
+   "subject_articles": 20,
+   "subject_and_answer_articles": 15,
+   "source_sentence": 1
+  },
+  "occupation-58fb84961d": {
+   "article_in_train": true,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "occupation-6770929017": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 0
+  },
+  "occupation-2ddb9ebe86": {
+   "article_in_train": true,
+   "subject_articles": 14,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 1
+  },
+  "occupation-41f170eec8": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "occupation-515ff3271a": {
+   "article_in_train": true,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 9,
+   "source_sentence": 1
+  },
+  "occupation-afb005f11b": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "occupation-9556382d7d": {
+   "article_in_train": true,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "occupation-128b8b2b64": {
+   "article_in_train": true,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 1
+  },
+  "occupation-8c292e22d2": {
+   "article_in_train": false,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 0
+  },
+  "occupation-a3a38f6896": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "occupation-05d6ae7a3a": {
+   "article_in_train": true,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 2
+  },
+  "occupation-684df6b3df": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "occupation-ba8b479296": {
+   "article_in_train": false,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "occupation-4eb3a84986": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 1
+  },
+  "occupation-99627386c4": {
+   "article_in_train": true,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 12,
+   "source_sentence": 1
+  },
+  "occupation-deaea6fde6": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 1
+  },
+  "occupation-9ac5a4ec48": {
+   "article_in_train": true,
+   "subject_articles": 27,
+   "subject_and_answer_articles": 10,
+   "source_sentence": 1
+  },
+  "occupation-2c3251db4f": {
+   "article_in_train": false,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "occupation-7fc1be770b": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 0
+  },
+  "occupation-2c3566ede8": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "occupation-4a8adf6cef": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 0
+  },
+  "occupation-cc19b6e39d": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "occupation-87df9d0a9d": {
+   "article_in_train": true,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 10,
+   "source_sentence": 1
+  },
+  "occupation-1bc4b2a611": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "occupation-13ecb717ab": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "occupation-a8aa883869": {
+   "article_in_train": true,
+   "subject_articles": 11,
+   "subject_and_answer_articles": 8,
+   "source_sentence": 1
+  },
+  "occupation-8c1e8c8863": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "occupation-fa7ad85aff": {
+   "article_in_train": true,
+   "subject_articles": 11,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "occupation-941630c22a": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 0
+  },
+  "occupation-e911b01da0": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "occupation-fdb3adf556": {
+   "article_in_train": false,
+   "subject_articles": 0,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "occupation-df4fb776bb": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "occupation-22414fd70e": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "occupation-f89eb9ea4c": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "occupation-0300397c82": {
+   "article_in_train": true,
+   "subject_articles": 17,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 1
+  },
+  "occupation-e4344a3f2e": {
+   "article_in_train": true,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "occupation-696cd5102d": {
+   "article_in_train": false,
+   "subject_articles": 1,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "occupation-b1f8a7a951": {
+   "article_in_train": false,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "occupation-1193ace23e": {
+   "article_in_train": true,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 1
+  },
+  "occupation-fa5d9cd219": {
+   "article_in_train": true,
+   "subject_articles": 25,
+   "subject_and_answer_articles": 14,
+   "source_sentence": 1
+  },
+  "occupation-b94a1d622c": {
+   "article_in_train": true,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 7,
+   "source_sentence": 1
+  },
+  "occupation-87340e18f2": {
+   "article_in_train": true,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "occupation-0682d54bec": {
+   "article_in_train": true,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 1
+  },
+  "birth_year-7f5ad8d3f1": {
+   "article_in_train": false,
+   "subject_articles": 28,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "birth_year-c10a3914cc": {
+   "article_in_train": true,
+   "subject_articles": 16,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "birth_year-ad1846a5f2": {
+   "article_in_train": true,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "birth_year-dd4a26a8d6": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-8643e89b57": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-6e44d9f90b": {
+   "article_in_train": true,
+   "subject_articles": 13,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "birth_year-fdf9ead524": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-c244a41a4c": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "birth_year-ce071941eb": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "birth_year-bbe40ca38e": {
+   "article_in_train": false,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-01dfadcc61": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "birth_year-db8f7d0d8f": {
+   "article_in_train": true,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "birth_year-7bab0a7cd0": {
+   "article_in_train": false,
+   "subject_articles": 19,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 0
+  },
+  "birth_year-d4ef758953": {
+   "article_in_train": true,
+   "subject_articles": 1,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-cb89260f28": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "birth_year-0a0b21434e": {
+   "article_in_train": true,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "birth_year-55a7005890": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "birth_year-0231c90bf1": {
+   "article_in_train": false,
+   "subject_articles": 17,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "birth_year-8a0a527f85": {
+   "article_in_train": true,
+   "subject_articles": 31,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "birth_year-3a6490655d": {
+   "article_in_train": true,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-540330b992": {
+   "article_in_train": true,
+   "subject_articles": 34,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "birth_year-895f9a50d3": {
+   "article_in_train": true,
+   "subject_articles": 23,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-e692bba2d3": {
+   "article_in_train": false,
+   "subject_articles": 30,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 0
+  },
+  "birth_year-d0d80b2d3a": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-9893646c27": {
+   "article_in_train": false,
+   "subject_articles": 25,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 0
+  },
+  "birth_year-065a247e3e": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-61887cefb3": {
+   "article_in_train": false,
+   "subject_articles": 17,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "birth_year-ffef77ab68": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 0
+  },
+  "birth_year-3d45a138a8": {
+   "article_in_train": false,
+   "subject_articles": 24,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 0
+  },
+  "birth_year-96f7c2187f": {
+   "article_in_train": false,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-79bc58ef2a": {
+   "article_in_train": false,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-8e7ffa28d1": {
+   "article_in_train": false,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-4b625ee506": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-bdf559495a": {
+   "article_in_train": true,
+   "subject_articles": 27,
+   "subject_and_answer_articles": 6,
+   "source_sentence": 1
+  },
+  "birth_year-dd416a02f1": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-f01aee6a85": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-52116cac7b": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-339cab361b": {
+   "article_in_train": true,
+   "subject_articles": 6,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "birth_year-0bba6658ca": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "birth_year-8338c4cd58": {
+   "article_in_train": true,
+   "subject_articles": 11,
+   "subject_and_answer_articles": 3,
+   "source_sentence": 1
+  },
+  "birth_year-bb887e3ec4": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-82b8ffc65d": {
+   "article_in_train": false,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "birth_year-7ec20af8b1": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-45830d25eb": {
+   "article_in_train": true,
+   "subject_articles": 7,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "birth_year-bff67edf69": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 0
+  },
+  "birth_year-65479512fc": {
+   "article_in_train": false,
+   "subject_articles": 8,
+   "subject_and_answer_articles": 0,
+   "source_sentence": 0
+  },
+  "birth_year-f9546d5053": {
+   "article_in_train": true,
+   "subject_articles": 9,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-bbf4692ba4": {
+   "article_in_train": true,
+   "subject_articles": 15,
+   "subject_and_answer_articles": 4,
+   "source_sentence": 1
+  },
+  "birth_year-37d991f4e0": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "subject_and_answer_articles": 1,
+   "source_sentence": 1
+  },
+  "birth_year-24cc39d014": {
+   "article_in_train": true,
+   "subject_articles": 10,
+   "subject_and_answer_articles": 2,
+   "source_sentence": 1
+  },
+  "continent-7fdf48021f": {
+   "article_in_train": true,
+   "subject_articles": 1489,
+   "subject_and_answer_articles": 578,
+   "source_sentence": 1
+  },
+  "continent-c623cb6ff0": {
+   "article_in_train": false,
+   "subject_articles": 1216,
+   "subject_and_answer_articles": 265,
+   "source_sentence": 0
+  },
+  "continent-4f2457782f": {
+   "article_in_train": true,
+   "subject_articles": 261,
+   "subject_and_answer_articles": 135,
+   "source_sentence": 1
+  },
+  "continent-9cde6c45fd": {
+   "article_in_train": true,
+   "subject_articles": 312,
+   "subject_and_answer_articles": 75,
+   "source_sentence": 1
+  },
+  "continent-65e5ea0ab1": {
+   "article_in_train": false,
+   "subject_articles": 1385,
+   "subject_and_answer_articles": 572,
+   "source_sentence": 0
+  },
+  "continent-6e1986d135": {
+   "article_in_train": true,
+   "subject_articles": 981,
+   "subject_and_answer_articles": 241,
+   "source_sentence": 1
+  },
+  "continent-d735fae27b": {
+   "article_in_train": true,
+   "subject_articles": 341,
+   "subject_and_answer_articles": 157,
+   "source_sentence": 1
+  },
+  "continent-76d5470bf1": {
+   "article_in_train": true,
+   "subject_articles": 173,
+   "subject_and_answer_articles": 37,
+   "source_sentence": 1
+  },
+  "continent-7939bae4d5": {
+   "article_in_train": true,
+   "subject_articles": 1562,
+   "subject_and_answer_articles": 708,
+   "source_sentence": 1
+  },
+  "continent-21de95ddff": {
+   "article_in_train": true,
+   "subject_articles": 615,
+   "subject_and_answer_articles": 195,
+   "source_sentence": 1
+  },
+  "continent-de42b445a6": {
+   "article_in_train": true,
+   "subject_articles": 204,
+   "subject_and_answer_articles": 106,
+   "source_sentence": 1
+  },
+  "continent-32f0b0b0b5": {
+   "article_in_train": true,
+   "subject_articles": 214,
+   "subject_and_answer_articles": 38,
+   "source_sentence": 1
+  },
+  "continent-57ce886161": {
+   "article_in_train": true,
+   "subject_articles": 989,
+   "subject_and_answer_articles": 462,
+   "source_sentence": 1
+  },
+  "continent-40f5cb917e": {
+   "article_in_train": true,
+   "subject_articles": 661,
+   "subject_and_answer_articles": 202,
+   "source_sentence": 1
+  },
+  "continent-cf600f208f": {
+   "article_in_train": false,
+   "subject_articles": 566,
+   "subject_and_answer_articles": 164,
+   "source_sentence": 0
+  },
+  "continent-54eb45b747": {
+   "article_in_train": true,
+   "subject_articles": 104,
+   "subject_and_answer_articles": 22,
+   "source_sentence": 1
+  },
+  "continent-d3afba9009": {
+   "article_in_train": true,
+   "subject_articles": 912,
+   "subject_and_answer_articles": 441,
+   "source_sentence": 1
+  },
+  "continent-36dca98654": {
+   "article_in_train": true,
+   "subject_articles": 554,
+   "subject_and_answer_articles": 142,
+   "source_sentence": 1
+  },
+  "continent-f2a4f1df44": {
+   "article_in_train": true,
+   "subject_articles": 125,
+   "subject_and_answer_articles": 75,
+   "source_sentence": 1
+  },
+  "continent-eba7e57d26": {
+   "article_in_train": true,
+   "subject_articles": 118,
+   "subject_and_answer_articles": 29,
+   "source_sentence": 1
+  },
+  "city_country-2b03603e7a": {
+   "article_in_train": true,
+   "subject_articles": 112,
+   "subject_and_answer_articles": 76,
+   "source_sentence": 1
+  },
+  "city_country-72efeee3a4": {
+   "article_in_train": true,
+   "subject_articles": 95,
+   "subject_and_answer_articles": 81,
+   "source_sentence": 1
+  },
+  "city_country-a0baff6d9f": {
+   "article_in_train": true,
+   "subject_articles": 57,
+   "subject_and_answer_articles": 49,
+   "source_sentence": 1
+  },
+  "city_country-d724d720c0": {
+   "article_in_train": false,
+   "subject_articles": 85,
+   "subject_and_answer_articles": 60,
+   "source_sentence": 0
+  },
+  "city_country-6b59421cd0": {
+   "article_in_train": true,
+   "subject_articles": 131,
+   "subject_and_answer_articles": 64,
+   "source_sentence": 1
+  },
+  "city_country-e125f2f3f2": {
+   "article_in_train": true,
+   "subject_articles": 72,
+   "subject_and_answer_articles": 48,
+   "source_sentence": 1
+  },
+  "city_country-be22a14654": {
+   "article_in_train": true,
+   "subject_articles": 67,
+   "subject_and_answer_articles": 64,
+   "source_sentence": 1
+  },
+  "city_country-fdf249532c": {
+   "article_in_train": false,
+   "subject_articles": 73,
+   "subject_and_answer_articles": 64,
+   "source_sentence": 0
+  },
+  "city_country-271381f5ed": {
+   "article_in_train": true,
+   "subject_articles": 75,
+   "subject_and_answer_articles": 43,
+   "source_sentence": 1
+  },
+  "city_country-11eb1aead5": {
+   "article_in_train": true,
+   "subject_articles": 74,
+   "subject_and_answer_articles": 62,
+   "source_sentence": 1
+  },
+  "city_country-f2acb47e7e": {
+   "article_in_train": true,
+   "subject_articles": 168,
+   "subject_and_answer_articles": 164,
+   "source_sentence": 1
+  },
+  "city_country-3c4a882077": {
+   "article_in_train": true,
+   "subject_articles": 64,
+   "subject_and_answer_articles": 62,
+   "source_sentence": 1
+  },
+  "city_country-3aecddd45e": {
+   "article_in_train": true,
+   "subject_articles": 73,
+   "subject_and_answer_articles": 39,
+   "source_sentence": 1
+  },
+  "city_country-158b54f305": {
+   "article_in_train": true,
+   "subject_articles": 58,
+   "subject_and_answer_articles": 32,
+   "source_sentence": 1
+  },
+  "city_country-f0a48f99d2": {
+   "article_in_train": false,
+   "subject_articles": 44,
+   "subject_and_answer_articles": 39,
+   "source_sentence": 0
+  },
+  "city_country-7549406a3b": {
+   "article_in_train": false,
+   "subject_articles": 66,
+   "subject_and_answer_articles": 62,
+   "source_sentence": 0
+  },
+  "city_country-459ce24cfc": {
+   "article_in_train": true,
+   "subject_articles": 57,
+   "subject_and_answer_articles": 41,
+   "source_sentence": 1
+  },
+  "city_country-aedcffa806": {
+   "article_in_train": false,
+   "subject_articles": 53,
+   "subject_and_answer_articles": 46,
+   "source_sentence": 0
+  },
+  "city_country-fab57c6b3c": {
+   "article_in_train": false,
+   "subject_articles": 42,
+   "subject_and_answer_articles": 36,
+   "source_sentence": 0
+  },
+  "city_country-3a85f2e784": {
+   "article_in_train": true,
+   "subject_articles": 43,
+   "subject_and_answer_articles": 32,
+   "source_sentence": 1
+  },
+  "city_country-0e001bfd60": {
+   "article_in_train": false,
+   "subject_articles": 47,
+   "subject_and_answer_articles": 45,
+   "source_sentence": 0
+  },
+  "city_country-91dccd55a7": {
+   "article_in_train": true,
+   "subject_articles": 50,
+   "subject_and_answer_articles": 47,
+   "source_sentence": 1
+  },
+  "city_country-7c70bc02ff": {
+   "article_in_train": false,
+   "subject_articles": 25,
+   "subject_and_answer_articles": 19,
+   "source_sentence": 0
+  },
+  "city_country-64b3f41a6d": {
+   "article_in_train": true,
+   "subject_articles": 47,
+   "subject_and_answer_articles": 42,
+   "source_sentence": 1
+  },
+  "city_country-b59b4ad8c8": {
+   "article_in_train": false,
+   "subject_articles": 5,
+   "subject_and_answer_articles": 5,
+   "source_sentence": 0
+  },
+  "city_country-a4c3b9ef4b": {
+   "article_in_train": false,
+   "subject_articles": 55,
+   "subject_and_answer_articles": 51,
+   "source_sentence": 0
+  },
+  "city_country-356145cd42": {
+   "article_in_train": true,
+   "subject_articles": 58,
+   "subject_and_answer_articles": 54,
+   "source_sentence": 1
+  },
+  "city_country-cd42eee60a": {
+   "article_in_train": false,
+   "subject_articles": 24,
+   "subject_and_answer_articles": 19,
+   "source_sentence": 0
+  },
+  "city_country-a4f4d86a00": {
+   "article_in_train": true,
+   "subject_articles": 13,
+   "subject_and_answer_articles": 11,
+   "source_sentence": 1
+  },
+  "city_country-e7119f1136": {
+   "article_in_train": false,
+   "subject_articles": 50,
+   "subject_and_answer_articles": 34,
+   "source_sentence": 0
+  },
+  "city_country-734479c458": {
+   "article_in_train": true,
+   "subject_articles": 46,
+   "subject_and_answer_articles": 42,
+   "source_sentence": 1
+  },
+  "city_country-5b390dfb82": {
+   "article_in_train": true,
+   "subject_articles": 35,
+   "subject_and_answer_articles": 30,
+   "source_sentence": 1
+  },
+  "city_country-74ab72b28a": {
+   "article_in_train": true,
+   "subject_articles": 69,
+   "subject_and_answer_articles": 45,
+   "source_sentence": 1
+  },
+  "city_country-32fba2a767": {
+   "article_in_train": true,
+   "subject_articles": 38,
+   "subject_and_answer_articles": 24,
+   "source_sentence": 1
+  },
+  "city_country-720fa085a4": {
+   "article_in_train": true,
+   "subject_articles": 368,
+   "subject_and_answer_articles": 23,
+   "source_sentence": 1
+  },
+  "city_country-42f8bac661": {
+   "article_in_train": false,
+   "subject_articles": 289,
+   "subject_and_answer_articles": 108,
+   "source_sentence": 0
+  },
+  "city_country-edf894f5bf": {
+   "article_in_train": false,
+   "subject_articles": 12,
+   "subject_and_answer_articles": 12,
+   "source_sentence": 0
+  },
+  "city_country-1ad806bf7c": {
+   "article_in_train": false,
+   "subject_articles": 11,
+   "subject_and_answer_articles": 10,
+   "source_sentence": 0
+  },
+  "city_country-03d1fa8641": {
+   "article_in_train": true,
+   "subject_articles": 43,
+   "subject_and_answer_articles": 34,
+   "source_sentence": 1
+  },
+  "city_country-bc6cf611c7": {
+   "article_in_train": true,
+   "subject_articles": 36,
+   "subject_and_answer_articles": 29,
+   "source_sentence": 1
+  },
+  "city_country-895091a9b0": {
+   "article_in_train": true,
+   "subject_articles": 25,
+   "subject_and_answer_articles": 13,
+   "source_sentence": 1
+  },
+  "city_country-4ecf59b8a4": {
+   "article_in_train": true,
+   "subject_articles": 14,
+   "subject_and_answer_articles": 14,
+   "source_sentence": 1
+  },
+  "city_country-bb57651ff8": {
+   "article_in_train": false,
+   "subject_articles": 21,
+   "subject_and_answer_articles": 15,
+   "source_sentence": 0
+  },
+  "city_country-2454a128db": {
+   "article_in_train": false,
+   "subject_articles": 40,
+   "subject_and_answer_articles": 36,
+   "source_sentence": 0
+  },
+  "city_country-f92f20042a": {
+   "article_in_train": false,
+   "subject_articles": 22,
+   "subject_and_answer_articles": 20,
+   "source_sentence": 0
+  },
+  "city_country-b64f36bc83": {
+   "article_in_train": true,
+   "subject_articles": 60,
+   "subject_and_answer_articles": 40,
+   "source_sentence": 1
+  },
+  "city_country-6430f866b5": {
+   "article_in_train": false,
+   "subject_articles": 16,
+   "subject_and_answer_articles": 15,
+   "source_sentence": 0
+  },
+  "city_country-cf39e598b1": {
+   "article_in_train": false,
+   "subject_articles": 29,
+   "subject_and_answer_articles": 27,
+   "source_sentence": 0
+  },
+  "city_country-78f97dc7ba": {
+   "article_in_train": false,
+   "subject_articles": 41,
+   "subject_and_answer_articles": 23,
+   "source_sentence": 0
+  },
+  "city_country-6190d0a4eb": {
+   "article_in_train": true,
+   "subject_articles": 24,
+   "subject_and_answer_articles": 17,
+   "source_sentence": 1
+  }
+ },
+ "prompts": {
+  "person-3d005d5b6f": {
+   "article_in_train": true,
+   "subject_articles": 24,
+   "source_sentence": 1
+  },
+  "person-d4457807a8": {
+   "article_in_train": false,
+   "subject_articles": 24,
+   "source_sentence": 0
+  },
+  "person-0c69453b33": {
+   "article_in_train": false,
+   "subject_articles": 24,
+   "source_sentence": 0
+  },
+  "person-a34a47c617": {
+   "article_in_train": false,
+   "subject_articles": 8,
+   "source_sentence": 0
+  },
+  "person-541df65cde": {
+   "article_in_train": false,
+   "subject_articles": 39,
+   "source_sentence": 0
+  },
+  "person-50b5f2a8e3": {
+   "article_in_train": true,
+   "subject_articles": 66,
+   "source_sentence": 1
+  },
+  "person-89713e0409": {
+   "article_in_train": false,
+   "subject_articles": 14,
+   "source_sentence": 0
+  },
+  "person-e4aed64e4f": {
+   "article_in_train": false,
+   "subject_articles": 47,
+   "source_sentence": 0
+  },
+  "person-9099c3f625": {
+   "article_in_train": false,
+   "subject_articles": 27,
+   "source_sentence": 0
+  },
+  "person-27bb1da7fc": {
+   "article_in_train": true,
+   "subject_articles": 26,
+   "source_sentence": 1
+  },
+  "city-c42bf8bb1f": {
+   "article_in_train": true,
+   "subject_articles": 399,
+   "source_sentence": 1
+  },
+  "city-8178b8852a": {
+   "article_in_train": true,
+   "subject_articles": 373,
+   "source_sentence": 1
+  },
+  "city-38f8fccbf5": {
+   "article_in_train": false,
+   "subject_articles": 282,
+   "source_sentence": 0
+  },
+  "city-d7757b1c68": {
+   "article_in_train": false,
+   "subject_articles": 233,
+   "source_sentence": 0
+  },
+  "city-16aab5c180": {
+   "article_in_train": false,
+   "subject_articles": 206,
+   "source_sentence": 0
+  },
+  "city-1baa31d1c6": {
+   "article_in_train": false,
+   "subject_articles": 815,
+   "source_sentence": 0
+  },
+  "city-57917feebd": {
+   "article_in_train": true,
+   "subject_articles": 728,
+   "source_sentence": 1
+  },
+  "city-77ac63dc3e": {
+   "article_in_train": false,
+   "subject_articles": 306,
+   "source_sentence": 0
+  },
+  "city-2bd7e98fe3": {
+   "article_in_train": false,
+   "subject_articles": 783,
+   "source_sentence": 0
+  },
+  "city-919f46f4b5": {
+   "article_in_train": false,
+   "subject_articles": 344,
+   "source_sentence": 0
+  },
+  "country-1d5c875e54": {
+   "article_in_train": false,
+   "subject_articles": 71,
+   "source_sentence": 0
+  },
+  "country-0dad4925e4": {
+   "article_in_train": true,
+   "subject_articles": 230,
+   "source_sentence": 1
+  },
+  "country-6e227bbc96": {
+   "article_in_train": false,
+   "subject_articles": 144,
+   "source_sentence": 0
+  },
+  "country-637e5e97d0": {
+   "article_in_train": true,
+   "subject_articles": 112,
+   "source_sentence": 1
+  },
+  "country-bc29b469de": {
+   "article_in_train": false,
+   "subject_articles": 55,
+   "source_sentence": 0
+  },
+  "country-1d19e82113": {
+   "article_in_train": false,
+   "subject_articles": 107,
+   "source_sentence": 0
+  },
+  "country-b144c9546f": {
+   "article_in_train": false,
+   "subject_articles": 101,
+   "source_sentence": 0
+  },
+  "country-e40d32d490": {
+   "article_in_train": false,
+   "subject_articles": 1237,
+   "source_sentence": 0
+  },
+  "country-bd5867937e": {
+   "article_in_train": false,
+   "subject_articles": 62,
+   "source_sentence": 0
+  },
+  "country-dd19ecc56d": {
+   "article_in_train": false,
+   "subject_articles": 65,
+   "source_sentence": 0
+  },
+  "science-2d708e91f9": {
+   "article_in_train": false,
+   "subject_articles": 67,
+   "source_sentence": 0
+  },
+  "science-cbad69b581": {
+   "article_in_train": false,
+   "subject_articles": 17,
+   "source_sentence": 0
+  },
+  "science-cb41e0b70d": {
+   "article_in_train": true,
+   "subject_articles": 18,
+   "source_sentence": 1
+  },
+  "science-c8372dc61e": {
+   "article_in_train": false,
+   "subject_articles": 18,
+   "source_sentence": 0
+  },
+  "science-bf71cf199a": {
+   "article_in_train": false,
+   "subject_articles": 3,
+   "source_sentence": 0
+  },
+  "science-30777488fa": {
+   "article_in_train": false,
+   "subject_articles": 3210,
+   "source_sentence": 0
+  },
+  "science-fb52da1a19": {
+   "article_in_train": false,
+   "subject_articles": 295,
+   "source_sentence": 0
+  },
+  "science-a89b3c6dcd": {
+   "article_in_train": true,
+   "subject_articles": 875,
+   "source_sentence": 1
+  },
+  "science-b956f59bd8": {
+   "article_in_train": false,
+   "subject_articles": 6,
+   "source_sentence": 0
+  },
+  "science-55585a868f": {
+   "article_in_train": false,
+   "subject_articles": 21,
+   "source_sentence": 0
+  },
+  "history-2acf1a0940": {
+   "article_in_train": false,
+   "subject_articles": 85,
+   "source_sentence": 0
+  },
+  "history-4e15c37aff": {
+   "article_in_train": false,
+   "subject_articles": 17,
+   "source_sentence": 0
+  },
+  "history-3c1232949c": {
+   "article_in_train": true,
+   "subject_articles": 4,
+   "source_sentence": 1
+  },
+  "history-fe9d213ba9": {
+   "article_in_train": false,
+   "subject_articles": 58,
+   "source_sentence": 0
+  },
+  "history-cfd5a73381": {
+   "article_in_train": false,
+   "subject_articles": 2,
+   "source_sentence": 0
+  },
+  "history-df6538df1f": {
+   "article_in_train": false,
+   "subject_articles": 146,
+   "source_sentence": 0
+  },
+  "history-d70335b3c1": {
+   "article_in_train": false,
+   "subject_articles": 50,
+   "source_sentence": 0
+  },
+  "history-9c966f134a": {
+   "article_in_train": false,
+   "subject_articles": 42,
+   "source_sentence": 0
+  },
+  "history-6ddce6ccc1": {
+   "article_in_train": false,
+   "subject_articles": 84,
+   "source_sentence": 0
+  },
+  "history-8b26bc157a": {
+   "article_in_train": false,
+   "subject_articles": 46,
+   "source_sentence": 0
+  },
+  "culture-69e6376903": {
+   "article_in_train": true,
+   "subject_articles": 42,
+   "source_sentence": 1
+  },
+  "culture-9633a0f04a": {
+   "article_in_train": false,
+   "subject_articles": 9,
+   "source_sentence": 0
+  },
+  "culture-2d24ed2102": {
+   "article_in_train": false,
+   "subject_articles": 1,
+   "source_sentence": 0
+  },
+  "culture-52921711d4": {
+   "article_in_train": false,
+   "subject_articles": 0,
+   "source_sentence": 0
+  },
+  "culture-ce5a571aeb": {
+   "article_in_train": true,
+   "subject_articles": 60,
+   "source_sentence": 1
+  },
+  "culture-0983cc8adb": {
+   "article_in_train": false,
+   "subject_articles": 108,
+   "source_sentence": 0
+  },
+  "culture-44ce0cc869": {
+   "article_in_train": false,
+   "subject_articles": 218,
+   "source_sentence": 0
+  },
+  "culture-7d6e90eebd": {
+   "article_in_train": false,
+   "subject_articles": 169,
+   "source_sentence": 0
+  },
+  "culture-4520917c33": {
+   "article_in_train": false,
+   "subject_articles": 41,
+   "source_sentence": 0
+  },
+  "culture-ef511c7737": {
+   "article_in_train": true,
+   "subject_articles": 89,
+   "source_sentence": 1
+  }
+ },
+ "rows_exposed": {
+  "cloze": {
+   "article_in_train": 121,
+   "source_sentence": 121
+  },
+  "prompts": {
+   "article_in_train": 14,
+   "source_sentence": 14
+  }
+ }
+}
