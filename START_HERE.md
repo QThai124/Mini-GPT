@@ -2,7 +2,7 @@
 
 ## Cài trên Windows
 
-1. Giải nén gói sản phẩm vào thư mục có quyền ghi. Mỗi bundle mô hình nằm trong `artifacts/models/<tên-mô-hình>/`. Ứng dụng dùng `gpt-wiki-v4`; nếu gói không có bundle này thì dùng `gpt-quality-v3`, rồi `gpt-large-v2`.
+1. Giải nén gói sản phẩm vào thư mục có quyền ghi. Mỗi bundle mô hình nằm trong `artifacts/models/<tên-mô-hình>/`. Ứng dụng dùng `gpt-wiki-v4`; nếu gói không có bundle này thì dùng `gpt-quality-v3`, rồi `gpt-large-v2`. Nếu lấy mã bằng `git clone`, repository không có trọng số: tải `Mini-GPT-gpt-wiki-v4-assets-20261208.zip` từ [release `assets-gpt-wiki-v4-20261208`](https://github.com/QThai124/Mini-GPT/releases/tag/assets-gpt-wiki-v4-20261208) vào thư mục gốc repository, kiểm bằng `Get-FileHash` (SHA-256 phải là `0cf9aa15ffb834868752656ebdc1a45d5756d353116de66eff91c504a6e9f19e`) rồi giải nén tại chỗ bằng `Expand-Archive -Path .\Mini-GPT-gpt-wiki-v4-assets-20261208.zip -DestinationPath .`. Gói này chứa `gpt-wiki-v4` và kho tra cứu Wikipedia.
 2. Cài Python 3.12 hoặc 3.13 có Tcl/Tk. Mở PowerShell tại thư mục gốc và chạy:
 
 ```powershell
