@@ -1,0 +1,32 @@
+{
+  "first": "GPT wiki v4",
+  "second": "GPT wiki v4",
+  "split": "dev",
+  "task": "cloze",
+  "scoring": "raw",
+  "accuracy_by_item": {
+    "difference": 0.3,
+    "low": 0.21666666666666667,
+    "high": 0.38333333333333336,
+    "keys": 120,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "accuracy_by_block": {
+    "difference": 0.28800000000000003,
+    "low": 0.172,
+    "high": 0.408,
+    "keys": 25,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher",
+  "greedy_top1_by_item": {
+    "difference": 0.325,
+    "low": 0.23333333333333334,
+    "high": 0.4166666666666667,
+    "keys": 120,
+    "resamples": 10000,
+    "seed": 0
+  }
+}

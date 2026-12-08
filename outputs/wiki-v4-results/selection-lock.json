@@ -1,0 +1,176 @@
+{
+ "note": "Edited copy of two locks written before the results they govern: the training design (before training) and the single opening of configs/wiki-eval-v2-test (before any model was measured on it). Machine paths and notes on where the work ran are removed, so these are not byte copies; the original SHA-256 are listed.",
+ "original_sha256": {
+  "design": "60cb2e056f167229d7a763623fca6ef8b702178c0174bb736ec7b8e7be36d00c",
+  "v2_opening": "628f8874ac54d8ace00da7dac6285617a208610c789b7165bc8639f92e250ce3"
+ },
+ "design": {
+  "experiment": "third training round: repeated popular articles (P), from scratch (S), tied embeddings with extra width (W)",
+  "locked_at": "2026-12-04T22:20:00+07:00",
+  "data": {
+   "r3": {
+    "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+    "sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "rule": "r2 train minus paragraphs holding wiki-eval-v2-test source sentences (data.eval_decontam); rest of the article kept"
+   },
+   "r3-pop": {
+    "manifest": "outputs/v4-wiki-r3-pop/manifest-256.json",
+    "sha256": "a86f34e423968f39fcbe3fe1724699e46dd62daac49b68dbfc94f53b42b4315e",
+    "rule": "r3 plus: articles ranked by title-mention popularity (descending, ties by SHA-256 of id, ambiguous or zero skipped); shortest prefix reaching 20% of train UTF-8 bytes appears 3 times in all",
+    "repeated_sha256": "a8688ceba114ee4b8a554abcd1cf8d200137378099713504dc6b0996a345f4e1",
+    "popularity_sha256": "d9a39f3e861681a0be725300e26ada3c3041ba5691b5c02dc91340b66ed6fcb3"
+   }
+  },
+  "seeds": [
+   3101,
+   3102
+  ],
+  "checkpoint_evaluated": "last.pt after the final step; no intermediate copies",
+  "comparisons": [
+   "X - v3 for X in P, S, W",
+   "P - L",
+   "S - L",
+   "W - S (same seed)"
+  ],
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 0,
+   "by": [
+    "item",
+    "block"
+   ]
+  },
+  "eligibility": "for both seeds raw cloze X - v3 has a 95% lower bound above 0 by item and by block; no primary metric clearly worse; off-template rate X - v3 lower bound not above 0",
+  "candidate_rule": "among eligible arms plus L, the highest two-seed mean raw dev cloze; ties prefer L, P, S, W in that order; seed by lower v3 val NLL; core-val NLL never used",
+  "stop_rule": "stop and report if the projected total GPU wall time passes 12 hours; stop a run on non-finite loss or val NLL more than 0.5 above its best; no recipe change without a new decision",
+  "code": {
+   "base_commit": "9562a12",
+   "training_code_commit": "e677ff9",
+   "note": "the three code changes listed in the original lock were committed unchanged as e677ff9; the source_sha256 of every run (86b00e25...) equals the hash of that commit's tree"
+  },
+  "arms": {
+   "P": {
+    "init": "weights of gpt-quality-v3 (best.pt of the context-256 phase), fresh optimizer",
+    "init_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+    "data": "r3-pop",
+    "recipe": "identical to the long run L except max_steps 58068 (equal to L)"
+   },
+   "S": {
+    "init": "random, initialization normal",
+    "model": "v3 architecture 12x384, untied, 27684096 parameters",
+    "data": "r3",
+    "recipe": "6 epochs, LR 6e-4, warmup 1000, cosine to 0.1, batch 16x2, wd 0.01, clip 1.0, bf16, deterministic"
+   },
+   "W": {
+    "init": "random, initialization normal",
+    "model": "12x408, 6 heads, tied embeddings, 27482064 parameters (widest multiple of 6 not above S)",
+    "data": "r3",
+    "recipe": "same as S"
+   }
+  },
+  "pre_registered_groups": {
+   "sha256": "5c0a3674db2e17a4092e9d36eb6990b5306b09da5304798a9ea61c3e0a2ddb30",
+   "v1_dev_cloze": {
+    "source_repeated": 60,
+    "source_in_train_not_repeated": 26,
+    "source_not_in_train": 34
+   }
+  },
+  "evaluation_dev_only": "wiki-eval-v1 dev cloze (120) and continuation (30 x 3), core-val NLL (diagnostic), v3 val and val_new NLL; v3 and L reports reused from the previous run (evaluation code unchanged since 755efda)",
+  "post_lock_fixes": [
+   "evaluation script: the bundle of P names the r3-pop manifest it was trained on (the locked script used r3 for every arm and the export refused P); measures unchanged",
+   "comparison script: two shell errors fixed (a local variable used in its own declaration; a rerun stopped at the first pair already compared); comparisons unchanged"
+  ]
+ },
+ "v2_opening": {
+  "experiment": "single opening of configs/wiki-eval-v2-test after the third training round",
+  "locked_at": "2026-12-05T11:50:00+07:00",
+  "test_set": {
+   "dir": "configs/wiki-eval-v2-test",
+   "sha256": {
+    "cloze.jsonl": "d9053c152c43723c82112f6733bcdfe7cb69a84207e9db3bf3c25582c861e64b",
+    "prompts.jsonl": "01356fd4238a96919ae0d4c3f7305eae60f9214edb4ff6636e040a60775182fe",
+    "review.json": "1194cdc48fd69acf5a9c36546453c94230c50068789289de9a904e2718cd2afc",
+    "summary.json": "a97e3316f6ec50762e7d6cfeeb8c5f4a2115dd75e8ab02f9c019f2fe13606b21",
+    "exposure-v4.json": "ef181bb879bb0cf73a83f0eb81111d768bade9616e9cd4a1f1182952e903de41"
+   },
+   "size": "220 cloze items, 60 prompts x 3 decoding profiles; no model has been measured on it before this opening"
+  },
+  "candidate": {
+   "name": "S-s3101",
+   "selection_rule": "locked candidate rule of design-lock.json (sha256 60cb2e05...) applied on v1 dev only: highest two-seed mean raw dev cloze among eligible arms plus L (S 66.67 against W 59.17, P 50.42, L 49.58); within S, lower v3 val NLL (2.842 against 2.845 for S-s3102). Fixed before any v2 result (summary.json sha256 41c775a3...)",
+   "checkpoint_last_pt_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+   "bundle_model_sha256": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de"
+  },
+  "seed_check": {
+   "name": "S-s3102",
+   "reason": "Gate rule: both seeds of a run must move in the same direction; not a selection option",
+   "checkpoint_last_pt_sha256": "4fe8d865cbf274db108c901ef3117c2a8d30e0357ef34431e68206f84fba42a9",
+   "bundle_model_sha256": "9a841c0d6a8cfd0a6a729c04286652da88962217ef8c249d6b9cb0d1273bd9f3"
+  },
+  "control": {
+   "name": "v3",
+   "bundle_model_sha256": "e5448c1b8f57a6b225147c4bf42b17a2f2d4c994a025b1de0d20196043d178a4"
+  },
+  "diagnostic_models": {
+   "reason": "v2 opens once for every model of the comparison; these results describe the three design questions and are never used to replace the candidate",
+   "bundles_model_sha256": {
+    "L-s3101": "dd7788eb59991f70fcb347543e74535077ec0540f1dd89498a6a6e64df4462e3",
+    "L-s3102": "bd872f32bfaf9ab5cb83f7652304af412373a0659230ef9235eafa2e7ef68c09",
+    "P-s3101": "c8526909ffbadd2e1cd695ca901c2e34eb43e56b1b9cc3a06963f793986ddb44",
+    "P-s3102": "53ed1341725e46418d3f79539a46f266b65759394c49dff2f4a43dc857e7c2c2",
+    "W-s3101": "432a4beab7dbb9584944af4268e16bf8cd3035c02ac2a96991e7ac1322a79961",
+    "W-s3102": "0c71f2bf57f1848bcc8d7e4045caf601690c35db5bfff01d340b26b6476c3b7b"
+   },
+   "exposure_note": "L was trained on v4-wiki-r2, whose train split holds the source sentence of 121 cloze items and 14 prompts verbatim; P, S and W were trained on r3 or r3-pop, which hold none (source articles of the same 121 items remain). Every comparison with L is reported split by this group"
+  },
+  "comparisons": {
+   "gate": [
+    "S-s3101 vs v3",
+    "S-s3102 vs v3 (seed direction check)"
+   ],
+   "diagnostic": [
+    "L, P, W vs v3 (each seed)",
+    "S vs L, W vs S, P vs L (same seed)"
+   ]
+  },
+  "gate": "Gate on v2, the same rule as the single test opening of wiki-eval v1: for S-s3101 and for S-s3102, raw cloze accuracy minus v3 has a 95% paired-bootstrap lower bound above 0 by item and by block (10000 resamples, seed 0); no primary metric worse with an upper bound below 0; both seeds in the same direction. Blind review is unavailable, so a pass is provisional on automated measures",
+  "diagnostics": "calibrated, prior_only, greedy top-1, off-template by prompt, loops by prompt, raw by relation, and raw by pre-registered groups",
+  "policy": [
+   "v2 is opened once; results are reported whatever they are",
+   "no training, tuning, checkpoint change, metric change or reselection after seeing v2 results; a diagnostic model that beats S on v2 does not become the candidate",
+   "no other model or checkpoint (A, B, snapshots, best.pt) is evaluated on v2 in this opening",
+   "core-val NLL is not used for any v2 decision",
+   "infrastructure failures may be rerun with the same commands; any script fix is recorded with its hash and the locked copy is kept"
+  ],
+  "code": {
+   "commit": "e677ff9",
+   "evaluator": "scripts/wiki_eval.py sha256 fb1b0a19f674947f2196b0f832d333a2b64730e66a4b1d64b35df08e023382af; measuring code unchanged since 755efda (only evaluate/wiki_review.py differs and is not used)"
+  },
+  "measures": {
+   "cloze": "scripts.wiki_eval cloze --split test --open-test on configs/wiki-eval-v2-test/cloze.jsonl (220 items)",
+   "generate": "scripts.wiki_eval generate --split test --open-test on configs/wiki-eval-v2-test/prompts.jsonl (60 prompts x greedy, seed42, seed43)",
+   "not_measured": "no NLL on the v4 test or test_new splits and no other evaluation set in this opening",
+   "device": "CPU, 6 threads, the same bundles as the dev evaluation"
+  },
+  "groups": {
+   "cloze": "source article in v4 train 121 (of which repeated in r3-pop 43, not repeated 78); not in train 99; source sentence verbatim in r2 train 121, in r3 train 0, in v3 train 21; subject among the 300 core-val articles 21",
+   "prompts": "source article in v4 train 14 (repeated 10); core-val overlap 27"
+  }
+ },
+ "selected": {
+  "bundle": "gpt-wiki-v4",
+  "run": "S-s3101",
+  "rule": "highest two-seed mean raw dev cloze among eligible arms plus L, then the seed with lower v3 val NLL",
+  "dev_mean_raw": {
+   "L": 0.4958,
+   "P": 0.5042,
+   "S": 0.6667,
+   "W": 0.5917
+  },
+  "v3_val_nll": {
+   "S-s3101": 2.8422,
+   "S-s3102": 2.8454
+  }
+ }
+}

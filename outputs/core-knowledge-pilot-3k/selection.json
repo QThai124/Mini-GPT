@@ -1,0 +1,495 @@
+{
+ "rule": "3k pilot rule, written before the data build",
+ "recall_subjects_sha256": "2b4142f14edde3b7e83cd7e68ece7fdfab4a5f77db23431730aa4f452b93f939",
+ "table": {
+  "A3k-s3101": {
+   "raw": 0.557909604519774,
+   "kind_hit": 0.30603448275862066,
+   "off_template": 0.17777777777777776,
+   "val_nll": 2.846559934014426,
+   "recall_core_half": 0.106,
+   "recall_core_full": 0.062,
+   "recall_core_nll": 0.9554857056855806,
+   "recall_control_half": 0.022,
+   "recall_control_full": 0.006,
+   "recall_control_nll": 2.3092399956272684
+  },
+  "A3k-s3102": {
+   "raw": 0.5480225988700564,
+   "kind_hit": 0.3204022988505747,
+   "off_template": 0.17777777777777776,
+   "val_nll": 2.8458646226972473,
+   "recall_core_half": 0.1,
+   "recall_core_full": 0.048,
+   "recall_core_nll": 0.9693696788593673,
+   "recall_control_half": 0.02,
+   "recall_control_full": 0.006,
+   "recall_control_nll": 2.3077379648435112
+  },
+  "G-s3101": {
+   "raw": 0.5466101694915254,
+   "kind_hit": 0.3089080459770115,
+   "off_template": 0.1763888888888889,
+   "val_nll": 2.789003032954705,
+   "recall_core_half": 0.014,
+   "recall_core_full": 0.004,
+   "recall_core_nll": 2.317042200995229,
+   "recall_control_half": 0.018,
+   "recall_control_full": 0.008,
+   "recall_control_nll": 2.2683460490747023
+  },
+  "G-s3102": {
+   "raw": 0.5324858757062146,
+   "kind_hit": 0.29454022988505746,
+   "off_template": 0.18472222222222223,
+   "val_nll": 2.7893403445636347,
+   "recall_core_half": 0.012,
+   "recall_core_full": 0.002,
+   "recall_core_nll": 2.324736832049392,
+   "recall_control_half": 0.016,
+   "recall_control_full": 0.004,
+   "recall_control_nll": 2.2677140440843333
+  },
+  "v4": {
+   "raw": 0.556497175141243,
+   "kind_hit": 0.3218390804597701,
+   "off_template": 0.20694444444444443,
+   "val_nll": 2.842227558763826,
+   "recall_core_half": 0.008,
+   "recall_core_full": 0.0,
+   "recall_core_nll": 2.4116861533458653,
+   "recall_control_half": 0.012,
+   "recall_control_full": 0.0,
+   "recall_control_nll": 2.3439839052198295
+  },
+  "A-s3101": {
+   "recall_core_half": 0.036,
+   "recall_core_full": 0.014,
+   "recall_core_nll": 1.3121805497842896,
+   "recall_control_half": 0.05,
+   "recall_control_full": 0.028,
+   "recall_control_nll": 1.300168939339571
+  },
+  "A-s3102": {
+   "recall_core_half": 0.034,
+   "recall_core_full": 0.014,
+   "recall_core_nll": 1.3068357825187942,
+   "recall_control_half": 0.058,
+   "recall_control_full": 0.03,
+   "recall_control_nll": 1.3019039850764997
+  }
+ },
+ "contrasts": {
+  "A3k-s3101 - G-s3101": {
+   "recall_core_half": {
+    "difference": 0.092,
+    "low": 0.066,
+    "high": 0.12,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.058,
+    "low": 0.038,
+    "high": 0.08,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -1.3615564953096486,
+    "low": -1.414925645366815,
+    "high": -1.307333267650577,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": 0.004,
+    "low": -0.006,
+    "high": 0.016,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": -0.002,
+    "low": -0.01,
+    "high": 0.004,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": 0.04089394655256587,
+    "low": 0.0248980009891022,
+    "high": 0.05680400607051011,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "raw_item": {
+    "difference": 0.011299435028248588,
+    "low": -0.012711864406779662,
+    "high": 0.03531073446327684,
+    "keys": 708,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "kind_hit": {
+    "difference": -0.002873563218390804,
+    "low": -0.037356321839080456,
+    "high": 0.03160919540229885,
+    "keys": 232,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "off_template": {
+    "difference": 0.0013888888888888887,
+    "low": -0.0125,
+    "high": 0.016666666666666666,
+    "keys": 240,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "val_nll": 0.057556901059721
+  },
+  "A3k-s3102 - G-s3102": {
+   "recall_core_half": {
+    "difference": 0.088,
+    "low": 0.064,
+    "high": 0.114,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.046,
+    "low": 0.028,
+    "high": 0.066,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -1.3553671531900247,
+    "low": -1.40742685235849,
+    "high": -1.3017919861640046,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": 0.004,
+    "low": -0.006,
+    "high": 0.014,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": 0.002,
+    "low": 0.0,
+    "high": 0.006,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": 0.04002392075917765,
+    "low": 0.02438761504347032,
+    "high": 0.05540370378029248,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "raw_item": {
+    "difference": 0.015536723163841809,
+    "low": -0.009887005649717515,
+    "high": 0.04096045197740113,
+    "keys": 708,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "kind_hit": {
+    "difference": 0.02586206896551724,
+    "low": -0.002873563218390803,
+    "high": 0.05459770114942529,
+    "keys": 232,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "off_template": {
+    "difference": -0.006944444444444445,
+    "low": -0.026388888888888892,
+    "high": 0.012499999999999999,
+    "keys": 240,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "val_nll": 0.056524278133612604
+  },
+  "A3k-s3101 - v4": {
+   "recall_core_half": {
+    "difference": 0.098,
+    "low": 0.074,
+    "high": 0.124,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.062,
+    "low": 0.042,
+    "high": 0.084,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -1.4562004476602852,
+    "low": -1.510831127065116,
+    "high": -1.4006245048969643,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": 0.01,
+    "low": -0.002,
+    "high": 0.022,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": 0.006,
+    "low": 0.0,
+    "high": 0.014,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": -0.03474390959256098,
+    "low": -0.05102223862194843,
+    "high": -0.018572531284233296,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "raw_item": {
+    "difference": 0.0014124293785310734,
+    "low": -0.025423728813559324,
+    "high": 0.02824858757062147,
+    "keys": 708,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "kind_hit": {
+    "difference": -0.015804597701149423,
+    "low": -0.050287356321839075,
+    "high": 0.01867816091954023,
+    "keys": 232,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "off_template": {
+    "difference": -0.029166666666666667,
+    "low": -0.05138888888888889,
+    "high": -0.008333333333333333,
+    "keys": 240,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "val_nll": 0.004332375250599707
+  },
+  "A3k-s3102 - v4": {
+   "recall_core_half": {
+    "difference": 0.092,
+    "low": 0.068,
+    "high": 0.118,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.048,
+    "low": 0.03,
+    "high": 0.068,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -1.4423164744864982,
+    "low": -1.4958606606328833,
+    "high": -1.3877751914584961,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": 0.008,
+    "low": -0.002,
+    "high": 0.02,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": 0.006,
+    "low": 0.0,
+    "high": 0.014,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": -0.0362459403763183,
+    "low": -0.05198154887706177,
+    "high": -0.02048732536944657,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "raw_item": {
+    "difference": -0.00847457627118644,
+    "low": -0.038135593220338986,
+    "high": 0.0211864406779661,
+    "keys": 708,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "kind_hit": {
+    "difference": -0.0014367816091954005,
+    "low": -0.035919540229885055,
+    "high": 0.033045977011494254,
+    "keys": 232,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "off_template": {
+    "difference": -0.029166666666666667,
+    "low": -0.05277777777777778,
+    "high": -0.006944444444444443,
+    "keys": 240,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "val_nll": 0.003637063933421114
+  },
+  "A3k-s3101 - A-s3101": {
+   "recall_core_half": {
+    "difference": 0.07,
+    "low": 0.042,
+    "high": 0.098,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.048,
+    "low": 0.026,
+    "high": 0.07,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -0.3566948440987089,
+    "low": -0.39031275402422533,
+    "high": -0.32207491495105867,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": -0.028,
+    "low": -0.046,
+    "high": -0.012,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": -0.022,
+    "low": -0.036,
+    "high": -0.01,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": 1.0090710562876974,
+    "low": 0.9626143215248868,
+    "high": 1.0559938879491604,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   }
+  },
+  "A3k-s3102 - A-s3102": {
+   "recall_core_half": {
+    "difference": 0.066,
+    "low": 0.042,
+    "high": 0.092,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_full": {
+    "difference": 0.034,
+    "low": 0.016,
+    "high": 0.052,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_core_nll": {
+    "difference": -0.33746610365942675,
+    "low": -0.3716774967418988,
+    "high": -0.3028257740458196,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_half": {
+    "difference": -0.038,
+    "low": -0.058,
+    "high": -0.02,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_full": {
+    "difference": -0.024,
+    "low": -0.038,
+    "high": -0.012,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   },
+   "recall_control_nll": {
+    "difference": 1.0058339797670113,
+    "low": 0.9587330239596219,
+    "high": 1.0522970368102327,
+    "keys": 500,
+    "resamples": 10000,
+    "seed": 0
+   }
+  }
+ },
+ "checks": {
+  "recall core half A3k-G >= 0.1 and low > 0, both seeds": false,
+  "recall control half A3k-G, seed mean >= -0.02": true,
+  "recall control NLL A3k-G, seed mean <= 0.05": true,
+  "old dev raw A3k-G, seed mean >= -0.02": true,
+  "old dev kind hit A3k-G, seed mean >= -0.02": true,
+  "old dev off-template A3k-G, seed mean <= 0.02": true,
+  "val NLL A3k-G, seed mean <= 0.03": false
+ },
+ "A3k_passes": false,
+ "note": "Reading the greedy outputs is part of the rule and is recorded separately."
+}

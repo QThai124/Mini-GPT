@@ -6,7 +6,9 @@ if not exist ".venv\Scripts\pythonw.exe" (
   pause
   exit /b 1
 )
-if not exist "artifacts\models\gpt-large-v2\bundle.json" (
+set "HAS_MODEL="
+for /d %%D in ("artifacts\models\*") do if exist "%%D\bundle.json" set "HAS_MODEL=1"
+if not defined HAS_MODEL (
   echo Model files are missing. Read START_HERE.md for the release bundle or export instructions.
   pause
   exit /b 1

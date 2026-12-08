@@ -1,0 +1,409 @@
+{
+ "note": "Six runs trained in parallel on one GPU, 2026-12-04 22:07 to 2026-12-05 06:17 (+07:00). validation is the v3 val split (identical bytes in v4).",
+ "runs": {
+  "P-s3101": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3-pop/manifest-256.json",
+    "train": {
+     "epochs": 3,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.00015,
+     "weight_decay": 0.01,
+     "warmup_steps": 100,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3101,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": 58068,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "popular_repeat_continuation_v4",
+    "model": "gpt-quality-v3 architecture (from its checkpoint)"
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 2,
+    "sample_offset": 157312,
+    "step": 58068,
+    "tokens_seen": 446714714,
+    "best_val_loss": 3.12241931675718,
+    "elapsed_seconds": 21191.518754011995
+   },
+   "last_validation": {
+    "sum_nll": 2013941.7247924805,
+    "n_scored_tokens": 644994,
+    "mean_nll": 3.12241931675718,
+    "perplexity": 22.70123473810478
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-pop-c256",
+    "manifest_path": "outputs/v4-wiki-r3-pop/manifest-256.json",
+    "manifest_sha256": "a86f34e423968f39fcbe3fe1724699e46dd62daac49b68dbfc94f53b42b4315e",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "2fb810cfc7ba6eb3c7313161f41e9fdd6645be63ca201798cb7d32bc7679aeb6",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "popular_repeat_continuation_v4",
+    "initialization_checkpoint_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+    "initialization": "Weights only; fresh optimizer/RNG/schedule; extra positions repeat old positions plus seeded N(0,0.01)"
+   }
+  },
+  "P-s3102": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3-pop/manifest-256.json",
+    "train": {
+     "epochs": 3,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.00015,
+     "weight_decay": 0.01,
+     "warmup_steps": 100,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3102,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": 58068,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "popular_repeat_continuation_v4",
+    "model": "gpt-quality-v3 architecture (from its checkpoint)"
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 2,
+    "sample_offset": 157312,
+    "step": 58068,
+    "tokens_seen": 446679604,
+    "best_val_loss": 3.120858515669998,
+    "elapsed_seconds": 21190.183423922004
+   },
+   "last_validation": {
+    "sum_nll": 2012935.0174560547,
+    "n_scored_tokens": 644994,
+    "mean_nll": 3.120858515669998,
+    "perplexity": 22.665830263104112
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-pop-c256",
+    "manifest_path": "outputs/v4-wiki-r3-pop/manifest-256.json",
+    "manifest_sha256": "a86f34e423968f39fcbe3fe1724699e46dd62daac49b68dbfc94f53b42b4315e",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "2fb810cfc7ba6eb3c7313161f41e9fdd6645be63ca201798cb7d32bc7679aeb6",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "popular_repeat_continuation_v4",
+    "initialization_checkpoint_sha256": "3177687853d97db233d530d1871fc30474a69a47000ec8f6e224cffd27139449",
+    "initialization": "Weights only; fresh optimizer/RNG/schedule; extra positions repeat old positions plus seeded N(0,0.01)"
+   }
+  },
+  "S-s3101": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+    "initialization": "normal",
+    "train": {
+     "epochs": 6,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.0006,
+     "weight_decay": 0.01,
+     "warmup_steps": 1000,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3101,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": null,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "scratch_v4_r3",
+    "model": {
+     "model_type": "gpt",
+     "vocab_size": 8192,
+     "context_length": 256,
+     "n_layer": 12,
+     "n_head": 6,
+     "n_embd": 384,
+     "dropout": 0.1,
+     "pad_token_id": 2
+    }
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 6,
+    "sample_offset": 0,
+    "step": 116124,
+    "tokens_seen": 885938088,
+    "best_val_loss": 2.8418591552850203,
+    "elapsed_seconds": 31270.53736858099
+   },
+   "last_validation": {
+    "sum_nll": 1833221.0224609375,
+    "n_scored_tokens": 644994,
+    "mean_nll": 2.842229574943236,
+    "perplexity": 17.15396899202888
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-c256",
+    "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+    "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "scratch_v4_r3",
+    "initialization": "normal"
+   }
+  },
+  "S-s3102": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+    "initialization": "normal",
+    "train": {
+     "epochs": 6,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.0006,
+     "weight_decay": 0.01,
+     "warmup_steps": 1000,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3102,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": null,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "scratch_v4_r3",
+    "model": {
+     "model_type": "gpt",
+     "vocab_size": 8192,
+     "context_length": 256,
+     "n_layer": 12,
+     "n_head": 6,
+     "n_embd": 384,
+     "dropout": 0.1,
+     "pad_token_id": 2
+    }
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 6,
+    "sample_offset": 0,
+    "step": 116124,
+    "tokens_seen": 885938088,
+    "best_val_loss": 2.8447775193807217,
+    "elapsed_seconds": 31237.833798916996
+   },
+   "last_validation": {
+    "sum_nll": 1834864.4313354492,
+    "n_scored_tokens": 644994,
+    "mean_nll": 2.8447775193807217,
+    "perplexity": 17.197732081186814
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-c256",
+    "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+    "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "scratch_v4_r3",
+    "initialization": "normal"
+   }
+  },
+  "W-s3101": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+    "initialization": "normal",
+    "train": {
+     "epochs": 6,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.0006,
+     "weight_decay": 0.01,
+     "warmup_steps": 1000,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3101,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": null,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "scratch_v4_r3",
+    "model": {
+     "model_type": "gpt",
+     "vocab_size": 8192,
+     "context_length": 256,
+     "n_layer": 12,
+     "n_head": 6,
+     "n_embd": 408,
+     "dropout": 0.1,
+     "pad_token_id": 2,
+     "tie_embeddings": true
+    }
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 6,
+    "sample_offset": 0,
+    "step": 116124,
+    "tokens_seen": 885938088,
+    "best_val_loss": 2.841310171215922,
+    "elapsed_seconds": 27785.58486534901
+   },
+   "last_validation": {
+    "sum_nll": 1832905.9169006348,
+    "n_scored_tokens": 644994,
+    "mean_nll": 2.8417410346462675,
+    "perplexity": 17.145590633672807
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-c256",
+    "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+    "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "scratch_v4_r3",
+    "initialization": "normal"
+   }
+  },
+  "W-s3102": {
+   "config": {
+    "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+    "initialization": "normal",
+    "train": {
+     "epochs": 6,
+     "batch_size": 16,
+     "grad_accumulation": 2,
+     "learning_rate": 0.0006,
+     "weight_decay": 0.01,
+     "warmup_steps": 1000,
+     "min_lr_ratio": 0.1,
+     "clip_norm": 1.0,
+     "seed": 3102,
+     "device": "cuda",
+     "precision": "bf16",
+     "eval_every": 1000,
+     "checkpoint_every": 1000,
+     "max_steps": null,
+     "deterministic": true,
+     "allow_tf32": false,
+     "cudnn_enabled": true
+    },
+    "purpose": "scratch_v4_r3",
+    "model": {
+     "model_type": "gpt",
+     "vocab_size": 8192,
+     "context_length": 256,
+     "n_layer": 12,
+     "n_head": 6,
+     "n_embd": 408,
+     "dropout": 0.1,
+     "pad_token_id": 2,
+     "tie_embeddings": true
+    }
+   },
+   "status": "completed",
+   "state": {
+    "epoch": 6,
+    "sample_offset": 0,
+    "step": 116124,
+    "tokens_seen": 885938088,
+    "best_val_loss": 2.8411387121203475,
+    "elapsed_seconds": 27806.943813933
+   },
+   "last_validation": {
+    "sum_nll": 1832757.0468139648,
+    "n_scored_tokens": 644994,
+    "mean_nll": 2.84151022616329,
+    "perplexity": 17.141633742568477
+   },
+   "provenance": {
+    "data_version": "v4-wiki-r3-c256",
+    "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+    "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+     "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+     "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+     "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+     "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+     "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+    "purpose": "scratch_v4_r3",
+    "initialization": "normal"
+   }
+  }
+ }
+}

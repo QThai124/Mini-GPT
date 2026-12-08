@@ -53,6 +53,7 @@ class NextTokenDataset(Dataset):
                     for start in range(0, length - 1, self.context_length):
                         self._windows.append((offset + start, offset + min(start + self.context_length + 1, length)))
                     offset += length
+                self.article_lengths = [int(length) for length in lengths]
                 self.article_count = len(lengths)
                 self.target_count = offset - self.article_count
                 self.token_cache_hit = True
@@ -75,6 +76,7 @@ class NextTokenDataset(Dataset):
                 self._windows.append((offset + start, offset + end))
             offset += len(ids)
 
+        self.article_lengths = lengths
         self.article_count = len(documents)
         self.target_count = offset - self.article_count
         if (not documents or self.article_count != record["articles"]

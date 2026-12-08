@@ -1,0 +1,28 @@
+{
+  "bundle": "GPT-L v3 (256 token)",
+  "split": "dev",
+  "data_sha256": "bb2c46665d8b555c3a8ba6787452b4e32b26cd2d0b68c24ec2426671b7d41ed6",
+  "first": [
+    "greedy-norepeat"
+  ],
+  "second": [
+    "t0.3-k40-s42",
+    "t0.3-k40-s43",
+    "t0.3-k40-s44"
+  ],
+  "off_template_rate_by_profile": {
+    "greedy-norepeat": 0.7,
+    "t0.3-k40-s42": 0.4666666666666667,
+    "t0.3-k40-s43": 0.7,
+    "t0.3-k40-s44": 0.7
+  },
+  "off_template_by_prompt": {
+    "difference": 0.07777777777777778,
+    "low": 0.011111111111111118,
+    "high": 0.14444444444444446,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher"
+}

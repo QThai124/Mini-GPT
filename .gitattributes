@@ -9,3 +9,11 @@
 # These two W2 files are checked by their exact frozen SHA-256 at runtime.
 /evaluate/luc_bat.py -text
 /docs/w2/W2_DESIGN.md -text
+# Evaluation sets are locked by the SHA-256 of their bytes.
+/configs/wiki-eval-v1/** -text
+/configs/wiki-eval-v2-test/** -text
+/configs/wiki-core-val-v1/** -text
+/configs/instruction-eval-w4/** -text
+/configs/instruction-eval-w5/** -text
+/configs/wiki-eval-v3-test/** -text
+/configs/wiki-eval-v4-test/** -text

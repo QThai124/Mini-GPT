@@ -1,4 +1,7 @@
-"""Explicit new-domain warm start: weights only, fresh optimizer and recorded lineage."""
+"""Explicit new-domain warm start: weights only, fresh optimizer and recorded lineage.
+
+Only the context length (longer), the attention backend and the dropout rate may differ from
+the saved model; none of them changes the weights."""
 import argparse
 from pathlib import Path
 
@@ -16,7 +19,7 @@ def initialize(saved, model_config):
     if old.get('model_type')!='gpt' or model_config.get('model_type')!='gpt':
         raise ValueError('Quality warm start supports GPT only')
     for key in set(old)|set(model_config):
-        if key not in ('context_length', 'attention_backend') and old.get(key)!=model_config.get(key):raise ValueError(f'Changed architecture: {key}')
+        if key not in ('context_length', 'attention_backend', 'dropout') and old.get(key)!=model_config.get(key):raise ValueError(f'Changed architecture: {key}')
     if model_config['context_length']<old['context_length']:raise ValueError('Context cannot shrink')
     model=create_model(model_config)
     state=dict(saved['model'])
@@ -39,6 +42,7 @@ def main():
     p.add_argument('--run-dir',type=Path,required=True)
     p.add_argument('--resume',type=Path)
     p.add_argument('--stop-after-steps',type=int)
+    p.add_argument('--token-cache-directory',type=Path,help='Optional verified encoding cache; source hashes are still checked.')
     a=p.parse_args();torch.set_num_threads(2)
     cfg=read_json(a.config);settings=TrainConfig(**cfg['train'])
     seed_everything(settings.seed)
@@ -50,8 +54,8 @@ def main():
     if saved['provenance']['tokenizer_sha256']!=provenance['tokenizer_sha256']:
         raise ValueError('Warm start tokenizer differs')
     model=initialize(saved,model_config);del saved
-    train=NextTokenDataset('train',manifest_path=cfg['manifest'])
-    val=NextTokenDataset('val',manifest_path=cfg['manifest'])
+    train=NextTokenDataset('train',manifest_path=cfg['manifest'],token_cache_directory=a.token_cache_directory)
+    val=NextTokenDataset('val',manifest_path=cfg['manifest'],token_cache_directory=a.token_cache_directory)
     if train.context_length!=model_config['context_length']:raise ValueError('Context mismatch')
     result=train_model(model,train,build_dataloader(val,batch_size=settings.batch_size),settings,a.run_dir,
                        provenance,model_config,resume=a.resume,stop_after_steps=a.stop_after_steps)

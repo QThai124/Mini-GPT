@@ -1,0 +1,100 @@
+{
+ "arms": {
+  "G": {
+   "manifest": "outputs/v4-wiki-r4-core3k/arm-G/manifest-256.json",
+   "manifest_sha256": "3f309cf0f6c7c6596651d19524f4b2b4489bc431c616ddb60c7620294f5c2d3c",
+   "train": {
+    "sha256": "afdf211e9600a073e2e09bc7caa5c2a36fdb2a6510dc09db9cffc7a77eac385c",
+    "articles": 87018,
+    "general_articles": 87018,
+    "core_documents": 0,
+    "text_bytes_utf8": 660085818,
+    "expected_targets_with_eos": 147624770,
+    "general_targets": 147624770,
+    "core_targets": 0,
+    "origin": "outputs/v4-wiki-r3/splits/train.jsonl"
+   }
+  },
+  "R": {
+   "manifest": "outputs/v4-wiki-r4-core3k/arm-R/manifest-256.json",
+   "manifest_sha256": "b3373e227510f743dddfd402a6ade349f416deb4487051b1e8aec7ea79f7c386",
+   "train": {
+    "sha256": "7a918ecafaac80f3df48e3d93d9644fc3aa4c0d5da6ade7c16f74436d001b209",
+    "articles": 110645,
+    "general_articles": 87018,
+    "core_documents": 23627,
+    "text_bytes_utf8": 900898163,
+    "expected_targets_with_eos": 196833957,
+    "general_targets": 147624770,
+    "core_targets": 49209187,
+    "origin": "outputs/v4-wiki-r3/splits/train.jsonl"
+   }
+  },
+  "A": {
+   "manifest": "outputs/v4-wiki-r4-core3k/arm-A/manifest-256.json",
+   "manifest_sha256": "ed93aa11e495e380f79ce5e1338f4b5c212be5d291b19ac9b3763c257d3ead0c",
+   "train": {
+    "sha256": "c6d6c3db6af65dce39e2b3ad55966c6aa131d21d7085272500a160bf679ea98b",
+    "articles": 109598,
+    "general_articles": 87018,
+    "core_documents": 22580,
+    "text_bytes_utf8": 892017535,
+    "expected_targets_with_eos": 196833934,
+    "general_targets": 147624770,
+    "core_targets": 49209164,
+    "origin": "outputs/v4-wiki-r3/splits/train.jsonl"
+   }
+  }
+ },
+ "base": {
+  "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+  "sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31"
+ },
+ "decontamination": {
+  "eval": {
+   "configs/wiki-eval-v1": {
+    "cloze.jsonl": "b7349a31488feb5f971cce81067ef0ae19d3da916bdefd370d6e134663dc1b79",
+    "prompts.jsonl": "bb2c46665d8b555c3a8ba6787452b4e32b26cd2d0b68c24ec2426671b7d41ed6"
+   },
+   "configs/wiki-eval-v2-test": {
+    "cloze.jsonl": "d9053c152c43723c82112f6733bcdfe7cb69a84207e9db3bf3c25582c861e64b",
+    "prompts.jsonl": "01356fd4238a96919ae0d4c3f7305eae60f9214edb4ff6636e040a60775182fe"
+   },
+   "configs/wiki-eval-v3-test": {
+    "cloze.jsonl": "ed79592f266fea19d8f7e013b3c72e82bef258b2ed93281b4fb25046e04d456f",
+    "prompts.jsonl": "225085f0adb2e34cfb1d696c95f6dd30b8f19f8afe01f8eb1c0e5ef7a0a23a65"
+   },
+   "configs/wiki-eval-v4-test": {
+    "cloze.jsonl": "fcb170d8e33d0c815966d35cbebd8fbe830c4fbda7462480bc389e6074754987",
+    "prompts.jsonl": "d20b62864ca654165a5d63f1693b35829fb3c74e285a5aac13f6172025c51fde"
+   }
+  },
+  "sentences": 1374,
+  "articles_changed": 310,
+  "articles_removed": 0,
+  "paragraphs_removed": 310,
+  "eval_items_matched": 310
+ },
+ "core": {
+  "subjects": 3000,
+  "ambiguous_names": 0,
+  "named_for_mentions": 3000,
+  "with_definition": 2319,
+  "with_brackets": 336,
+  "with_full_name": 206,
+  "with_permuted": 2117,
+  "mentions": {
+   "4": 3000
+  },
+  "paragraphs_A_per_subject": {
+   "min": 190,
+   "median": 268,
+   "max": 350
+  },
+  "rounds": {
+   "A": 39,
+   "R": 140
+  },
+  "budget_targets": 49208257
+ }
+}

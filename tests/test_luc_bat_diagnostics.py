@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.luc_bat_diagnostics import chance, eight_tones, shared_run_rate
+from scripts.luc_bat_diagnostics import chance, eight_tones, prompt_dependence, shared_run_rate
 
 PAIRS = [('Trăm năm trong cõi người ta,', 'Chữ tài chữ mệnh khéo là ghét nhau.'),
          ('Trải qua một cuộc bể dâu,', 'Những điều trông thấy mà đau đớn lòng.')]
@@ -25,6 +25,17 @@ class LucBatDiagnosticsTests(unittest.TestCase):
     def test_shared_run_rate(self):
         training = ['Chữ tài chữ mệnh khéo là ghét nhau.']
         self.assertEqual(shared_run_rate(['Mệnh khéo là ghét ai', 'Một hai ba bốn năm'], training), 0.5)
+
+    def test_prompt_dependence_counts_repeats_within_a_seed(self):
+        def row(seed, line, primary=False):
+            return {'sample_seed': seed, 'generated_eight': line, 'primary': primary}
+        rows = [row(1, 'Một hai ba.', True), row(1, 'một hai ba'), row(1, 'Bốn năm'), row(1, 'Sáu bảy'),
+                row(2, 'Một hai ba'), row(2, 'Tám chín', True), row(2, 'Mười'), row(2, 'Mười một')]
+        result = prompt_dependence(rows)
+        self.assertAlmostEqual(result['distinct_share'], (3 / 4 + 4 / 4) / 2)
+        self.assertEqual((result['repeated_share'], result['primary_samples']), (2 / 8, 2))
+        self.assertEqual(result['primary_from_repeated'], 0.5)
+        self.assertIsNone(prompt_dependence([row(1, 'Một')])['primary_from_repeated'])
 
 
 if __name__ == '__main__':

@@ -1,9 +1,11 @@
 """Score one checkpoint on manifest splits with the paired-run evaluator.
 
-Runtime matches the paired collection step: FP32 weights, manual attention,
-TF32 disabled, document-local windows from the selected manifest. The output
-is a diagnostic record; it does not select checkpoints and is not a gate unless
-the locked design names the split as one.
+Runtime matches the paired collection step: FP32 weights, manual attention
+for GPT models, TF32 disabled, document-local windows from the selected
+manifest. Training checkpoints and inference bundles (without training
+state) are both accepted. The output is a diagnostic record; it does not
+select checkpoints and is not a gate unless the locked design names the split
+as one.
 """
 import argparse
 from pathlib import Path
@@ -46,7 +48,10 @@ def main():
     manifest = read_json(a.manifest)
     if saved["provenance"].get("tokenizer_sha256") != manifest["tokenizer"]["sha256"]:
         raise ValueError("Checkpoint tokenizer differs from the manifest")
-    model = create_model({**saved["model_config"], "attention_backend": "manual"}).to(a.device)
+    config = dict(saved["model_config"])
+    if config.get("model_type", "gpt") == "gpt":
+        config["attention_backend"] = "manual"
+    model = create_model(config).to(a.device)
     model.load_state_dict(saved["model"], strict=True)
     model.eval()
     metrics = {}
@@ -57,9 +62,9 @@ def main():
         metrics[split] = {**result, "articles": data.article_count, "targets": data.target_count}
     write_json(a.output, dict(
         schema="checkpoint-split-nll-v1", checkpoint=a.checkpoint.as_posix(), checkpoint_sha256=a.checkpoint_sha256,
-        step=saved["state"]["step"], tokens_seen=saved["state"]["tokens_seen"],
+        step=saved.get("state", {}).get("step"), tokens_seen=saved.get("state", {}).get("tokens_seen"),
         manifest=a.manifest.as_posix(), manifest_sha256=a.manifest_sha256, metrics=metrics,
-        device=a.device, attention_backend="manual", precision="fp32", tf32=False,
+        device=a.device, attention_backend=config.get("attention_backend"), precision="fp32", tf32=False,
         torch=torch.__version__, python=platform.python_version(), seconds=round(time.time() - began, 1)))
     print({k: round(v["mean_nll"], 6) for k, v in metrics.items()})
 

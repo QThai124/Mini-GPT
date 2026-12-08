@@ -1,0 +1,32 @@
+{
+  "bundle": "GPT-L v3 (256 token)",
+  "split": "dev",
+  "data_sha256": "bb2c46665d8b555c3a8ba6787452b4e32b26cd2d0b68c24ec2426671b7d41ed6",
+  "first": [
+    "t0.3-k40-s42",
+    "t0.3-k40-s43",
+    "t0.3-k40-s44"
+  ],
+  "second": [
+    "t0.5-k10-s42",
+    "t0.5-k10-s43",
+    "t0.5-k10-s44"
+  ],
+  "off_template_rate_by_profile": {
+    "t0.3-k40-s42": 0.4666666666666667,
+    "t0.3-k40-s43": 0.7,
+    "t0.3-k40-s44": 0.7,
+    "t0.5-k10-s42": 0.4,
+    "t0.5-k10-s43": 0.6333333333333333,
+    "t0.5-k10-s44": 0.7666666666666667
+  },
+  "off_template_by_prompt": {
+    "difference": 0.022222222222222223,
+    "low": -0.03333333333333333,
+    "high": 0.07777777777777778,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "no clear difference"
+}

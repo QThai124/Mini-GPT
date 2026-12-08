@@ -1,8 +1,70 @@
-# Mini-GPT Vietnamese v4, v3 và v2 — thông tin mô hình
+# Mini-GPT Vietnamese v5, v4, v3 và v2 — thông tin mô hình
 
 ## Mục đích
 
-Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến trúc và hoàn thành văn bản tiếng Việt. V4 có instruction tuning từ câu định nghĩa Wikipedia và bài đọc theo khuôn; v2/v3 là model viết tiếp. Không có RLHF hoặc bộ kiểm chứng sự thật. Sản phẩm có chức năng tra cứu nguyên văn độc lập với mô hình. Đoạn tra cứu có nguồn, còn văn bản sinh từ mô hình vẫn cần kiểm chứng; chưa đủ bằng chứng để triển khai như trợ lý trả lời khách hàng.
+Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến trúc và hoàn thành văn bản tiếng Việt. `gpt-wiki-v4`, v3 và v2 là model viết tiếp; ứng dụng chỉ có chế độ viết tiếp. Các mô hình hỏi đáp v4 và v5 có instruction tuning từ câu định nghĩa Wikipedia và bài đọc theo khuôn; chúng là thí nghiệm riêng, chỉ chạy qua CLI `scripts.answer`. Không có RLHF hoặc bộ kiểm chứng sự thật. Khi có kho tra cứu, ứng dụng cho mô hình đọc đoạn đầu bài Wikipedia của chủ thể trước đoạn mở đầu. Đoạn đó có nguồn, còn văn bản sinh từ mô hình vẫn cần kiểm chứng; chưa đủ bằng chứng để triển khai như trợ lý trả lời khách hàng.
+
+## gpt-wiki-v4 — mô hình viết tiếp mặc định
+
+`gpt-wiki-v4`: GPT 12 lớp, 6 head, d_model 384, context 256, 27.684.096 tham số. Kiến trúc và tokenizer BPE 8.192 token giống v3. Khác v3, mô hình học từ khởi tạo ngẫu nhiên (normal, độ lệch chuẩn 0,02, phép chiếu phần dư thu nhỏ theo số lớp), không tiếp tục từ weights cũ và không dùng weights pretrained bên ngoài. Ứng dụng và CLI `scripts.demo` dùng mô hình này, sinh greedy có phạt lặp 1,15 và cấm lặp 3-gram; lý do chọn cách sinh ở [RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#cách-sinh-của-ứng-dụng).
+
+**Dữ liệu `v4-wiki-r3`.**
+- 87.018 bài Wikipedia tiếng Việt, 147,66 triệu target có EOS, lấy từ cùng các shard `20231101.vi` của v3.
+- Gồm 22.031 trong 22.043 bài train v3 (số còn lại quá ngắn sau khi làm sạch) cộng 64.987 bài mới. Bài mới được xếp theo thứ tự: trước hết là bài không sơ khai có phần mở đầu nhắc Việt Nam; sau đó là các bài còn lại, theo số bài khác nhắc tới tiêu đề.
+- Văn bản bài sơ khai (loài, xã, phim…) chiếm tối đa 5% ký tự.
+- Val và test của v3 giữ nguyên byte. 300 bài val theo nhóm chủ đề không có trong train.
+- Bỏ các đoạn chứa câu nguồn của wiki-eval v1 và của bộ test bổ sung, giữ phần còn lại của bài.
+- Dữ liệu train không phân phối kèm gói. `data/prepare_wiki_v4.py` và `data/derive_wiki_version.py` dựng lại từ shard và các tệp held-out; manifest ghi hash từng phần.
+- Theo ước tính, khoảng một phần tư ký tự train là văn dịch máy kém. Ước tính dựa trên nhãn của 200 bài mẫu, chưa được chấm độc lập. Không bộ lọc tự động nào tách phần này đủ tốt, nên nó được giữ lại.
+
+**Huấn luyện.**
+- 6 epoch, 116.124 bước, batch 16 × tích lũy 2, khoảng 886 triệu target đã học.
+- LR 6e-4, warmup 1.000 bước, cosine xuống 10%, weight decay 0,01, bf16.
+- Seed 3101. Seed 3102 cùng công thức, dùng để kiểm độ ổn định.
+- NLL val v3 cuối là 2,842 (PPL 17,15), so với 3,487 (PPL 32,68) của v3.
+
+**Chọn mô hình.** Bốn phương án cùng ngân sách tham số được so trên dev của wiki-eval v1, mỗi phương án hai seed:
+- train tiếp từ v3 trong 58.068 bước, LR 1,5e-4, trên dữ liệu v4 trước khi bỏ câu nguồn của bộ test bổ sung;
+- như trên, nhưng 20% văn bản thuộc các bài phổ biến nhất được lặp ba lần;
+- train từ đầu trong 116.124 bước (mô hình này);
+- như trên, với embedding dùng chung và độ rộng 408.
+
+Luật chọn được khóa trước khi train: trong các phương án đạt điều kiện, chọn phương án có raw dev trung bình hai seed cao nhất, rồi chọn seed có NLL val thấp hơn. Raw dev trung bình: train từ đầu 66,7%, train từ đầu với embedding dùng chung 59,2%, hai cách train tiếp từ v3 49,6% và 50,4%, v3 39,2%. Bằng chứng nằm ở `outputs/wiki-v4-results/`.
+
+**Bộ test bổ sung.** Bộ `configs/wiki-eval-v2-test` (220 câu điền) được đo một lần, theo bản khóa viết trước khi mở:
+- raw 52,7%, so với 37,7% của v3;
+- chênh lệch so với v3 là +15,0 điểm [+7,7; +22,3] theo câu và +15,2 [+7,7; +22,9] theo khối; seed 3102 đạt +12,3 [+5,0; +19,5];
+- tỷ lệ lạc khuôn giảm khoảng 21 điểm;
+- ở 99 câu có bài nguồn không nằm trong train, chênh lệch là +15,2 [+4,0; +26,3].
+
+Chưa có chấm mù, nên kết luận chỉ dựa trên chỉ số tự động. Chi tiết ở [RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md).
+
+**Giới hạn.**
+- Câu điền năm sinh kém v3: 24% so với 28%, trên 50 câu.
+- Mức tăng trên test chỉ bằng khoảng một nửa mức tăng trên dev.
+- Câu sinh vẫn sai đơn vị hành chính, quốc gia và năm tháng, ví dụ "El Salvador là một thành phố ở miền nam Chile", và đôi khi lặp vòng.
+- Mô hình nhớ ít về từng người hay địa danh cụ thể. Ứng dụng bù bằng cách đặt đoạn đầu bài Wikipedia trước đoạn mở đầu: trên dev, câu điền đúng tăng từ 68,3% lên 98,3%; trên bộ test thứ ba, từ 49,0% lên 100%. Đáp án thường đã nằm trong đoạn đó. Mô hình chưa được train để dùng đoạn văn đặt trước, nên vẫn viết ngược đoạn nguồn hoặc bịa số, năm ở khoảng một nửa số câu sinh ([RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#đọc-đoạn-mở-đầu-bài-wikipedia-trước-prompt)).
+- Train từ đầu dùng số bước gấp đôi và LR gấp bốn so với train tiếp từ v3, nên chưa tách được phần cải thiện do khởi tạo, do LR hay do số bước.
+- Mô hình hỏi đáp `gpt-instruction-v4` tiếp tục từ v3; `gpt-instruction-v5` tiếp tục từ `gpt-wiki-v4` (mục dưới).
+
+## gpt-instruction-v5 — mô hình hỏi đáp (thí nghiệm, chỉ qua CLI)
+
+`gpt-instruction-v5` tinh chỉnh `gpt-wiki-v4` bằng đúng dữ liệu, loss chỉ tính trên câu trả lời và driver của vòng robust v4. Kiến trúc, 27.684.096 tham số, context 256 và tokenizer giữ nguyên; không dùng weights pretrained bên ngoài. Khi có bundle này, `scripts.answer` dùng nó thay cho `gpt-instruction-v4`; ứng dụng không mở mô hình hỏi đáp.
+
+- **Chọn checkpoint:** chọn bằng validation robust trong hai seed, không dùng test.
+- **Kiểm định w4 (không đạt):** điều kiện khóa trước về sự thật chỉ học lúc pretrain và về không thoái lui không đạt. Đọc đoạn tăng khoảng +0,10 F1 so với `gpt-instruction-v4`.
+- **Kiểm định w5 (đạt):** ở bộ test mới, so với `gpt-instruction-v4`:
+  - đọc đoạn F1 0,863 so với 0,749 (+0,115 [+0,081; +0,150]); riêng đoạn mở đầu bài nhiều câu 0,772 so với 0,625;
+  - câu đã học, hỏi không kèm đoạn, 0,726 so với 0,594;
+  - chủ thể chỉ có trong pretrain 0,296 so với 0,266.
+- **Giới hạn:**
+  - Khi đoạn văn không chứa câu trả lời, mô hình thường trả lại một câu của đoạn, nói về chủ thể khác.
+  - Với chủ thể ngoài dữ liệu tinh chỉnh, mô hình vẫn bịa, ví dụ "Phở là gì?".
+  - Câu hỏi khác dạng định nghĩa vẫn sai, ví dụ "Thủ đô của Việt Nam là thành phố nào?".
+  - Mọi chỉ số đo trùng từ, không phải đúng sự thật.
+- **Ví dụ đọc đoạn về Hà Nội và Sao Hỏa:** v5 trả đúng câu về Hà Nội; `gpt-instruction-v4` trộn hai chủ thể thành một câu.
+
+Chi tiết, cả kết quả không đạt: [RESULTS_INSTRUCTION_V5](RESULTS_INSTRUCTION_V5.md).
 
 ## V4 — định nghĩa và đọc đoạn
 
@@ -12,9 +74,9 @@ Dữ liệu vòng robust gồm 11.908 bài/237.972 mẫu huấn luyện, 9.249.9
 
 Chọn model bằng validation, khóa hash trước test. “Known” là các kiến thức đã nằm trong train với cách hỏi mới; “reading” là bài mới nhưng đáp án nằm trong đoạn cung cấp. Các số F1/EM đo trùng đáp án, không chứng minh đúng sự thật. Test diverse đã lộ lỗi cách hỏi; vòng robust dùng bộ mới với ID probe và tám khuôn hỏi riêng cho mỗi split. Không gọi test cũ là độc lập cho model robust. Đối chứng viết tiếp tự nhiên, 128 câu hỏi bổ sung cũ và toàn bộ 16 probe công khai được giữ. Xem [RESULTS_V4](RESULTS_V4.md).
 
-Bundle `gpt-instruction-v4` dùng được qua GUI hoặc `scripts.answer`; có thể truyền đoạn văn trực tiếp bằng `--context`. Không có bộ tìm kiếm tự động trong đường gọi này. Mô hình chưa đủ bằng chứng làm trợ lý hội thoại tổng quát, vẫn có thể bịa tên riêng, ngày tháng và khái niệm chưa biết. Metadata trả `knowledge_verified=false`; câu văn tự tin không phải bằng chứng đúng.
+Bundle `gpt-instruction-v4` vẫn dùng được qua `scripts.answer --bundle artifacts/models/gpt-instruction-v4`; có thể truyền đoạn văn trực tiếp bằng `--context`. Không có bộ tìm kiếm tự động trong đường gọi này. Mô hình chưa đủ bằng chứng làm trợ lý hội thoại tổng quát, vẫn có thể bịa tên riêng, ngày tháng và khái niệm chưa biết. Metadata trả `knowledge_verified=false`; câu văn tự tin không phải bằng chứng đúng.
 
-Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test mới, known exact match tăng63→78/128, reading40→55/128; F1 tương ứng66,13→74,23% và75,72→89,01%. Tám định nghĩa công khai khớp train, nhưng tám yêu cầu rộng hơn đều chưa đạt. Ví dụ GUI có Hà Nội và Sao Hỏa bị trộn thành một câu sai. Vì vậy không coi điểm trùng đáp án cao là đủ tin cậy để triển khai trả lời tự động cho người dùng cuối.
+Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test mới, known exact match tăng63→78/128, reading40→55/128; F1 tương ứng66,13→74,23% và75,72→89,01%. Tám định nghĩa công khai khớp train, nhưng tám yêu cầu rộng hơn đều chưa đạt. Ví dụ đọc đoạn có Hà Nội và Sao Hỏa bị trộn thành một câu sai. Vì vậy không coi điểm trùng đáp án cao là đủ tin cậy để triển khai trả lời tự động cho người dùng cuối.
 
 ## Gói v3 được giữ để đối chiếu
 
@@ -43,11 +105,11 @@ Wikipedia tiếng Việt, cấu hình `20231101.vi`, revision `859a94672c6c0a0cf
 
 ## Giới hạn quan sát được
 
-Đã đọc đủ 72 mẫu cố định của v2/v3. V3 vẫn viết sai về Hà Nội, trí tuệ nhân tạo và Mặt Trời. Tỷ lệ lặp trigram trung bình ở chế độ greedy tăng từ 35,22% lên 44,89%; PPL tốt hơn không đồng nghĩa câu trả lời đúng hơn. Chế độ demo có 0% lặp trigram do ràng buộc giải mã. Đây là kiểm tra mẫu, chưa phải đánh giá mù bởi người. Trong bản1.1.0, vì các lỗi này giao diện mở mặc định tab **Tra cứu có nguồn**. Bản1.2.0 có tab **Thử mô hình tự huấn luyện** cho v4 với giới hạn được nêu riêng. Toàn bộ mẫu và nhận xét ở `outputs/quality-v3/samples`.
+Đã đọc đủ 72 mẫu cố định của v2/v3. V3 vẫn viết sai về Hà Nội, trí tuệ nhân tạo và Mặt Trời. Tỷ lệ lặp trigram trung bình ở chế độ greedy tăng từ 35,22% lên 44,89%; PPL tốt hơn không đồng nghĩa câu trả lời đúng hơn. Chế độ demo có 0% lặp trigram do ràng buộc giải mã. Đây là kiểm tra mẫu, chưa phải đánh giá mù bởi người. Trong bản 1.1.0, vì các lỗi này giao diện mở mặc định tab **Tra cứu có nguồn**. Bản 1.2.0 có tab **Thử mô hình tự huấn luyện** cho v4 với giới hạn được nêu riêng. Bản hiện tại chỉ còn chức năng viết tiếp bằng `gpt-wiki-v4`; khi có kho tra cứu, mô hình đọc đoạn đầu bài Wikipedia của chủ thể trước đoạn mở đầu. Tra cứu nguyên văn chạy bằng CLI `scripts.ask`. Toàn bộ mẫu và nhận xét ở `outputs/quality-v3/samples`.
 
 Các mẫu sinh còn lặp, chuyển chủ đề và tạo thông tin sai. Corpus nhỏ, thiên lệch nội dung, ngữ cảnh ngắn; không đánh giá hội thoại, kiến thức thực tế, an toàn, thiên lệch xã hội hoặc nội dung ngoài miền. Nhóm khuôn câu không loại được mọi near-duplicate/ngữ nghĩa. Không dùng đầu ra làm nguồn sự thật.
 
-Chế độ demo giảm lặp dùng repetition penalty 1,15 và cấm lặp trigram token; lọc UTF-8 tránh byte không hợp lệ. Các ràng buộc này thay phân phối sampling, không thay weights hoặc PPL benchmark, không bảo đảm mạch lạc hay tính đúng. Có thể chọn chế độ nguyên bản để đối chiếu.
+Chế độ demo giảm lặp dùng repetition penalty 1,15 và cấm lặp trigram token; lọc UTF-8 tránh byte không hợp lệ. Các ràng buộc này thay phân phối sampling, không thay weights hoặc PPL benchmark, không bảo đảm mạch lạc hay tính đúng. CLI `scripts.demo --raw` tắt các ràng buộc này để đối chiếu.
 
 ## Nguồn và phân phối
 

@@ -1,0 +1,15 @@
+{
+  "first": "GPT-L v3 (256 token)",
+  "second": "gpt-continuation-6x512",
+  "split": "dev",
+  "task": "generate",
+  "off_template_by_prompt": {
+    "difference": 0.5222222222222223,
+    "low": 0.4,
+    "high": 0.6333333333333333,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first higher"
+}

@@ -1,0 +1,15 @@
+{
+  "first": "GPT-L v3 (256 token)",
+  "second": "GPT-L",
+  "split": "dev",
+  "task": "generate",
+  "off_template_by_prompt": {
+    "difference": -0.16666666666666669,
+    "low": -0.2888888888888889,
+    "high": -0.055555555555555566,
+    "keys": 30,
+    "resamples": 10000,
+    "seed": 0
+  },
+  "verdict": "first lower"
+}

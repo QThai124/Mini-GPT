@@ -1,0 +1,158 @@
+{
+ "per_group": 50,
+ "articles": {
+  "person": 50,
+  "city": 50,
+  "country": 50,
+  "science": 50,
+  "history": 50,
+  "culture": 50
+ },
+ "kinds": {
+  "person": {
+   "vận động viên": 3,
+   "nhà vật lý": 3,
+   "diễn viên": 2,
+   "khác": 2,
+   "cầu thủ bóng đá": 2,
+   "đạo diễn": 2,
+   "nhà phát minh": 2,
+   "nhà văn": 2,
+   "họa sĩ": 2,
+   "nhà hóa học": 2,
+   "ca sĩ": 2,
+   "kiến trúc sư": 2,
+   "nhà toán học": 2,
+   "nhà thiên văn học": 2,
+   "nhà triết học": 2,
+   "chính khách": 2,
+   "nhà kinh tế học": 2,
+   "nhà thơ": 2,
+   "nhạc sĩ": 2,
+   "nhà báo": 2,
+   "nhà soạn nhạc": 2,
+   "tướng": 2,
+   "nhà sinh học": 2,
+   "vua": 2
+  },
+  "city": {
+   "thành phố": 22,
+   "thủ phủ": 17,
+   "thủ đô": 11
+  },
+  "country": {
+   "quốc gia": 50
+  },
+  "science": {
+   "đại dương": 1,
+   "vệ tinh": 3,
+   "quần đảo": 2,
+   "hành tinh": 2,
+   "bán đảo": 2,
+   "ngành khoa học": 2,
+   "con sông": 2,
+   "quá trình": 2,
+   "hòn đảo": 2,
+   "hiện tượng": 2,
+   "cao nguyên": 2,
+   "ngôi sao": 2,
+   "ngọn núi": 2,
+   "môn khoa học": 2,
+   "đảo": 2,
+   "khoáng vật": 2,
+   "dãy núi": 1,
+   "hợp chất": 2,
+   "hồ": 1,
+   "lĩnh vực": 2,
+   "vịnh": 1,
+   "thiên thể": 2,
+   "sông": 1,
+   "nguyên tố": 2,
+   "núi": 1,
+   "sa mạc": 1,
+   "dòng sông": 1,
+   "hang động": 1,
+   "hang": 1,
+   "lục địa": 1
+  },
+  "history": {
+   "triều đại": 5,
+   "cuộc cách mạng": 5,
+   "cuộc chiến": 5,
+   "đế quốc": 5,
+   "cuộc xung đột": 5,
+   "cuộc khởi nghĩa": 5,
+   "trận": 5,
+   "hiệp ước": 5,
+   "vương triều": 4,
+   "hiệp định": 4,
+   "chiến tranh": 2
+  },
+  "culture": {
+   "giải đấu": 4,
+   "tổ chức": 3,
+   "ngôn ngữ": 3,
+   "bộ phim": 3,
+   "câu lạc bộ": 3,
+   "ngày lễ": 3,
+   "môn võ": 3,
+   "lễ hội": 3,
+   "tôn giáo": 3,
+   "tác phẩm": 3,
+   "món ăn": 3,
+   "loại hình": 3,
+   "trang phục": 3,
+   "nhạc cụ": 3,
+   "thể loại": 3,
+   "môn thể thao": 3,
+   "tết": 1
+  }
+ },
+ "vietnam_related": {
+  "person": 4,
+  "city": 5,
+  "history": 2,
+  "culture": 2
+ },
+ "targets_with_eos": {
+  "core_person": 17036,
+  "core_city": 15049,
+  "core_country": 18863,
+  "core_science": 17820,
+  "core_history": 19875,
+  "core_culture": 18169
+ },
+ "left_out": {
+  "training_articles": {
+   "v2": 2031,
+   "v3": 22043,
+   "6x512": 14375
+  },
+  "evaluation_titles": 348,
+  "evaluation_articles": 348,
+  "dropped_on_review": 18,
+  "dropped_matching_no_candidate": []
+ },
+ "inputs_sha256": {
+  "artifacts/knowledge/wiki-reference-v3-alias/knowledge.sqlite": "c27391f4d6edb7802aefdf2bab48ef18088f1bcd352dbd6d3a34698329888b36",
+  "scripts/build_wiki_core_val.py": "8b6c356b41eead7c5977df72c860e570df9b34bba8515331f76a1cc9b9c4990e",
+  "outputs/v3-expanded/manifest-256.json": "35e753aef59762bcefb06c7a1f1674a330c1d5fea09cfdff2ca73c6a6518d8db",
+  "configs/wiki-eval-v1/cloze.jsonl": "b7349a31488feb5f971cce81067ef0ae19d3da916bdefd370d6e134663dc1b79",
+  "configs/wiki-eval-v1/prompts.jsonl": "bb2c46665d8b555c3a8ba6787452b4e32b26cd2d0b68c24ec2426671b7d41ed6",
+  "outputs/v2-grouped/splits/train.jsonl": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+  "outputs/v3-expanded/splits/train.jsonl": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+  "outputs/continuation-news-augmentation-v2/augmented.jsonl": "46610b625834141e39b1bc502bd076c44e5da40033dd25922e715667cd940da3",
+  "configs/wiki-core-val-v1/review.json": "10e7a37fd6b2b95cdff76bede6ea058de369e905f2f7a2c8c8169b9048b1c66f"
+ },
+ "outputs_sha256": {
+  "core_city.jsonl": "646f06f76ea6210c0fc8cbbaae817f5e5dd92f5e191390b9ad4ed6e7ca95b8a5",
+  "core_country.jsonl": "22ba2c244800ac0a0dc1f7fec745a6e487c04b74d21f3e3c1630a207a3354e75",
+  "core_culture.jsonl": "38a3b8cbd3c3ac43b5dee0d265444a75fd8bcfc5e3a21f09ebfb054086e4adf0",
+  "core_history.jsonl": "42e00986d2881530cf25d255ed79d08c6b7e66d6678f9823b50302c36c9b52fc",
+  "core_person.jsonl": "fdb4d695109cbcdf8994ac4e57a5f24e20164aa2ac406cad16a69b544a408f3a",
+  "core_science.jsonl": "38ceec8c312decd821cd378fdf02eb3e4c6e2eac18a8a50edefc4ed3a99bb1cb",
+  "manifest-128.json": "a0db036c4806fb11a207cf5adfc9d7190a5bb0c30ce5b101b942bc1f5b4e80de",
+  "manifest-256.json": "5f81d3dcad0b81ddb984dda54d85bdb176a688ce765a220f8afe8bff86e4560f",
+  "selection.jsonl": "5cf7f61fd2a32e94272f8f7d642777e954d018eed1cf3fccb49322c32976f8a7"
+ }
+}

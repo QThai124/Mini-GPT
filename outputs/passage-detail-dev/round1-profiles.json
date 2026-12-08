@@ -1,0 +1,6 @@
+{"base": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true},
+ "N": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_numbers": true},
+ "C05": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_contrast": 0.5},
+ "C10": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_contrast": 1.0},
+ "NC05": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_numbers": true, "passage_contrast": 0.5},
+ "NC10": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_numbers": true, "passage_contrast": 1.0}}

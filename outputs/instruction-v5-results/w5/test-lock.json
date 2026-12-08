@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-05T13:47:59.839295+00:00",
+  "manifest": "outputs/instruction-reading-w5/manifest.json",
+  "manifest_sha256": "16ba4f1a302752241ebc238141d8b777c33a2a04c532d76977e5d84ade65547c",
+  "checkpoints": {
+    "A1": {
+      "checkpoint": "inits/A1.pt",
+      "sha256": "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af"
+    },
+    "A2": {
+      "checkpoint": "inits/A2.pt",
+      "sha256": "04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc"
+    },
+    "D": {
+      "checkpoint": "inits/D.pt",
+      "sha256": "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce"
+    }
+  },
+  "test_checkpoint_sha256": [
+    "04e41c303ad71d212514acd999f35cc7ec02c8ef7d2eb82d8b19ba2d42c509bc",
+    "97023fb201cb2917aa0a68cb70ea95c15d5afeec411902affff16e8bf23849ce",
+    "d2b3221c2de2477e777f799605a7fe4bce6c92607a2a68c42a136f555cced7af"
+  ],
+  "candidates": [
+    "A1",
+    "A2"
+  ],
+  "reference": "D",
+  "deploy_if_passed": "A2",
+  "rule": {
+    "R1": "reading_pair + reading_lead token F1, candidate - D: 95% lower bound > 0",
+    "R1L": "reading_lead token F1, candidate - D: lower bound > -0.03",
+    "R2": "known token F1, candidate - D: lower bound > -0.03",
+    "R3": "pretrain token F1, candidate - D: lower bound > -0.03",
+    "R4": "every scored group: no replacement characters, EOS rate >= 0.95, mean trigram repeat <= D + 0.02",
+    "scope": "each of A1 and A2 against D; deploy A2 only if all pass",
+    "bootstrap": "10000 resamples of items, seed 0"
+  },
+  "test_generated_before_lock": false
+}

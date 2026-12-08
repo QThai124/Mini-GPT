@@ -94,8 +94,8 @@ def main():
         '- `outputs/instruction-v4-results/run-audit.json`: kiểm bước, target, loss hữu hạn, nguồn, checkpoint cha và tính lại điểm test.',
         '- `outputs/instruction-v4-results/bundle-validation.json`: kiểm logits checkpoint/export, giới hạn ngữ cảnh, greedy, hủy và không gọi tra cứu.',
         '- `outputs/instruction-v4-results/qualitative-review-robust.json`: toàn bộ câu thử và nhận xét; `diverse-round/` giữ kết quả cũ.', '',
-        'Mở `RUN_DEMO.cmd`, chọn **gpt-instruction-v4** ở tab **Thử mô hình tự huấn luyện**. '
-        'Có thể hỏi định nghĩa hoặc cung cấp đoạn ngắn; nút ví dụ điền đoạn công khai trước khi bạn bấm trả lời. '
+        'Chạy bằng `python -m scripts.answer --bundle artifacts/models/gpt-instruction-v4`. '
+        'Có thể hỏi định nghĩa hoặc cung cấp đoạn ngắn bằng `--context`; ứng dụng giao diện chỉ có chế độ viết tiếp. '
         'Tab tra cứu có nguồn là chức năng độc lập; không được dùng để tạo điểm test hoặc thay đầu ra của model.', '',
         'V4 chưa phải trợ lý hội thoại tổng quát: không có đủ dữ liệu hội thoại, toán, suy luận nhiều bước hoặc cập nhật sau 2023; '
         'có thể bịa định nghĩa và chưa biết từ chối đáng tin cậy. Đầu ra dài/tên riêng và cách hỏi ngoài miền còn dễ lỗi. '

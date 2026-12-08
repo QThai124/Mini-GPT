@@ -1,0 +1,149 @@
+{
+  "created": "2026-12-05T09:54:20.325602+00:00",
+  "sources": {
+    "v4_ids": {
+      "file": "runs/instruction-wiki-v4-20261205/v4-r3-ids.json",
+      "sha256": "ec39899072dd8dd05d13eea462a702dd36c03fd04f10e53c1c634553b85d73db",
+      "derived_from": "v4-wiki-r3 splits (train.jsonl SHA-256 7bffbde631bb15e4...)"
+    },
+    "reference": {
+      "file": "runs/improvement-20261116/mini-gpt-reference-20261116/articles.jsonl",
+      "sha256": "6ec8836e0d16a0496c6e77a0075f4b8733c20902b99b0874ed53ee6209b4bbb2"
+    },
+    "v3_splits": {
+      "train": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+      "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+      "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606"
+    },
+    "robust_manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e"
+  },
+  "test_templates": [
+    "Bạn biết gì về {title}?",
+    "Cho hỏi {title} là gì?",
+    "Hãy nói cho tôi biết {title} là gì.",
+    "Giới thiệu ngắn gọn về {title} giúp tôi.",
+    "Em muốn hỏi về {title}.",
+    "{title} là gì thế?",
+    "Trình bày ngắn gọn {title} là gì.",
+    "Bạn định nghĩa giúp {title} nhé."
+  ],
+  "val_templates": [
+    "Mình muốn biết {title} là gì.",
+    "Bạn có biết {title} không?",
+    "Giải thích giúp mình {title}.",
+    "Một câu về {title}: đó là gì?",
+    "{title} là gì nhỉ?",
+    "Hãy cho mình biết về {title}.",
+    "Cho mình hỏi về {title}.",
+    "Nói ngắn gọn về {title}."
+  ],
+  "quotas": {
+    "test_pretrain": {
+      "general": 48,
+      "people": 32,
+      "places": 16,
+      "media": 16,
+      "species": 16
+    },
+    "val_pretrain": {
+      "general": 36,
+      "people": 24,
+      "places": 12,
+      "media": 12,
+      "species": 12
+    },
+    "test_v4only": {
+      "general": 24,
+      "people": 16,
+      "places": 8,
+      "media": 8,
+      "species": 8
+    }
+  },
+  "counts": {
+    "test_pretrain": 128,
+    "val_pretrain": 96,
+    "test_v4only": 64,
+    "test_known": 128,
+    "test_reading": 120,
+    "test_natural": 40
+  },
+  "categories": {
+    "test_pretrain": {
+      "general": 48,
+      "people": 32,
+      "media": 16,
+      "species": 16,
+      "places": 16
+    },
+    "val_pretrain": {
+      "people": 24,
+      "general": 36,
+      "places": 12,
+      "media": 12,
+      "species": 12
+    },
+    "test_v4only": {
+      "general": 24,
+      "people": 16,
+      "media": 8,
+      "places": 8,
+      "species": 8
+    },
+    "test_known": {
+      "places": 11,
+      "general": 86,
+      "media": 11,
+      "species": 5,
+      "people": 15
+    },
+    "test_reading": {
+      "people": 23,
+      "general": 81,
+      "places": 8,
+      "species": 3,
+      "media": 5
+    },
+    "test_natural": {
+      "null": 40
+    }
+  },
+  "natural_prompts_in_robust_train": [
+    "Hà Nội là gì?",
+    "Máy tính là gì?",
+    "Trí tuệ nhân tạo là gì?",
+    "Mặt Trời là gì?",
+    "Quang hợp là gì?",
+    "Nước là gì?",
+    "Tiếng Việt là gì?",
+    "Nguyên tử là gì?",
+    "Bánh chưng là gì?",
+    "Đà Lạt là gì?",
+    "Mặt Trăng là gì?",
+    "Lúa là gì?"
+  ],
+  "known_in_v4_train": 61,
+  "known_in_v3_train": 13,
+  "pools": {
+    "pretrain": 9919,
+    "v4only": 33159,
+    "reading": 477
+  },
+  "rejects": {
+    "quality_rule": 36933,
+    "instruction_article": 5967,
+    "instruction_definition_or_title": 1090,
+    "answer_token_budget": 275,
+    "reading_context_budget": 1
+  },
+  "checks": {
+    "groups_disjoint": true,
+    "known_from_instruction_train": true,
+    "pretrain_in_v3_and_v4_train_not_instruction": true,
+    "v4only_not_in_v3_train": true,
+    "reading_targets_and_passages_outside_all_training": true,
+    "no_prompt_in_robust_train": true,
+    "templates_new": true
+  },
+  "policy": "Test files are not generated against any model before every compared checkpoint is locked; opened once."
+}

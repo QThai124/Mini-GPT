@@ -1,0 +1,108 @@
+{
+  "created": "2026-12-05T13:41:31.576340+00:00",
+  "sources": {
+    "v4_ids": {
+      "file": "runs/instruction-wiki-v4-20261205/v4-r3-ids.json",
+      "sha256": "ec39899072dd8dd05d13eea462a702dd36c03fd04f10e53c1c634553b85d73db"
+    },
+    "v3_splits": {
+      "train": "ef8d64bc1fcff3f13f46d90b8511a5e0d2763c5e59323af51a523eeaa46022af",
+      "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+      "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606"
+    },
+    "robust_manifest_sha256": "41ba2e77c5df203bd34682b6cb1781c1cd116892bf50ea46017fe9cf8e4aa02e",
+    "w4_manifest_sha256": "62b9c45e587e834e4e4b12b5ddf12a8bcd513fc93002896765162ccade539462"
+  },
+  "templates": [
+    "Bạn giải thích {title} là gì được không?",
+    "{title} nghĩa là gì?",
+    "Tôi chưa rõ {title} là gì, bạn nói giúp.",
+    "Hỏi nhanh: {title} là gì?",
+    "Thông tin cơ bản về {title} là gì?",
+    "Bạn mô tả ngắn {title} giúp tôi nhé.",
+    "Định nghĩa {title} như thế nào?",
+    "Xin cho biết {title} là gì."
+  ],
+  "pretrain_quotas": {
+    "general": 96,
+    "people": 64,
+    "places": 32,
+    "media": 32,
+    "species": 32
+  },
+  "lead_extra_tokens": 16,
+  "counts": {
+    "test_reading_lead": 150,
+    "test_reading_pair": 150,
+    "test_known": 768,
+    "test_pretrain": 256,
+    "test_unanswerable": 24
+  },
+  "categories": {
+    "test_reading_lead": {
+      "species": 7,
+      "general": 102,
+      "people": 29,
+      "media": 9,
+      "places": 3
+    },
+    "test_reading_pair": {
+      "general": 100,
+      "places": 7,
+      "species": 17,
+      "people": 23,
+      "media": 3
+    },
+    "test_known": {
+      "species": 26,
+      "general": 519,
+      "places": 75,
+      "people": 83,
+      "media": 65
+    },
+    "test_pretrain": {
+      "general": 96,
+      "people": 64,
+      "media": 32,
+      "species": 32,
+      "places": 32
+    },
+    "test_unanswerable": {
+      "people": 5,
+      "general": 15,
+      "places": 1,
+      "species": 2,
+      "media": 1
+    }
+  },
+  "known_in_v4_train": 345,
+  "lead_passage_tokens": {
+    "min": 44,
+    "median": 106,
+    "max": 202
+  },
+  "pools": {
+    "reading": 339,
+    "reading_unused_after_w5": 15,
+    "pretrain": 9675,
+    "known": 11245
+  },
+  "rejects": {
+    "quality_rule": 10806,
+    "used_before": 1670,
+    "definition_or_title_used": 417,
+    "answer_token_budget": 71,
+    "lead_no_more_than_definition": 52,
+    "lead_context_budget": 20,
+    "pair_context_budget": 2
+  },
+  "checks": {
+    "scored_groups_disjoint": true,
+    "known_from_instruction_train": true,
+    "pretrain_in_v3_and_v4_train_not_instruction": true,
+    "reading_targets_and_passages_outside_all_training_and_earlier_probes": true,
+    "no_prompt_in_robust_train": true,
+    "templates_new": true
+  },
+  "policy": "Locked before any generation; generated once for the checkpoints fixed in scripts/compare_instruction_w5.py."
+}

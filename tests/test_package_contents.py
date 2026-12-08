@@ -11,7 +11,9 @@ class PackageContentsTests(unittest.TestCase):
                      'notes/docs/DEMO.md', 'docs/archive/DEMO.md', 'scripts/__pycache__/a.py'):
             with self.subTest(name=name):
                 self.assertFalse(is_product_source(name))
-        for name in ('README.md', 'docs/DEMO.md', 'train/trainer.py', 'configs/model.json', 'report/mini-gpt.tex'):
+        for name in ('README.md', 'docs/DEMO.md', 'docs/RESULTS_WIKI_EVAL.md', 'docs/RESULTS_PAIRED_NEWS.md', 'docs/RESULTS_INSTRUCTION_V5.md',
+                     'train/trainer.py', 'configs/model.json', 'report/mini-gpt.tex',
+                     'inference/prompt_thresholds.json', 'configs/wiki-eval-v1/cloze.jsonl'):
             self.assertTrue(is_product_source(name))
 
     def test_file_validation_rejects_missing_and_parent_paths(self):
