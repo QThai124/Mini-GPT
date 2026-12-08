@@ -417,5 +417,31 @@
       "sha256": "641d4f94d0839988861cdb3d352f164a0223d52ee9108df7ebd73fa1db01502d"
     }
   },
+  "edited_copies": {
+    "change": "Removed one process remark, the second clause of the \"reason\" field. No other byte changed. The run directories keep the original files.",
+    "files": [
+      {
+        "file": "runs/quality-v3-extended/design-lock.json",
+        "original_bytes": 3229,
+        "original_sha256": "ca4d6831ba05a11e15c7f3a89ff47dcb0d2cabccfa1d2ccfe4846e6075ddbbdc",
+        "edited_bytes": 3193,
+        "edited_sha256": "4b6f300f41f00ef4ea320cd913190cca7c225232a398913ce93b968cf2c81604"
+      },
+      {
+        "file": "runs/quality-v3-extended-r2/design-lock.json",
+        "original_bytes": 3364,
+        "original_sha256": "0ef86e55fa2d9378772dfff9d8227b0deab195c8dd11dc3697c6a7a2251bd17a",
+        "edited_bytes": 3328,
+        "edited_sha256": "32044997ee5694dd1159e41208ec49a9375176462bbc1db86e241e133e3764dd"
+      },
+      {
+        "file": "runs/quality-v3-plateau/design-lock.json",
+        "original_bytes": 4509,
+        "original_sha256": "6f7637d3874e31fd8008cd7f1bac4631f162f5c8be0082900e8efc8082cbd507",
+        "edited_bytes": 4473,
+        "edited_sha256": "55a52a765157a886b3838471cfd822f0fc3a8019c6131d9d6d1e5761917f6339"
+      }
+    ]
+  },
   "scope": "Small run records; full optimizer checkpoints remain in runs on both workstations"
 }
