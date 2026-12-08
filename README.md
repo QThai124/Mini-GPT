@@ -6,7 +6,7 @@ Mô hình ngôn ngữ tiếng Việt tự huấn luyện để viết tiếp vă
 
 Đọc [hướng dẫn cài đặt](START_HERE.md), sau đó mở `RUN_DEMO.cmd`. Ứng dụng làm một việc: viết tiếp đoạn mở đầu bằng `gpt-wiki-v4`, sinh greedy có phạt lặp và cấm lặp 3-gram. Khi có kho tra cứu Wikipedia cục bộ, mô hình đọc đoạn đầu bài của chủ thể trước đoạn mở đầu, và thanh trạng thái ghi tên bài đã dùng. Giao diện có ô nhập đoạn mở đầu, độ dài tối đa, tùy chọn dừng ở cuối câu và cảnh báo khi đoạn mở đầu khác kiểu văn bản mô hình đã học. [Hướng dẫn demo](docs/DEMO.md) có cách viết đoạn mở đầu, lệnh chạy và cách lưu kết quả.
 
-Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết quả thực nghiệm nhỏ. Trọng số và corpus đầy đủ được phân phối riêng; chỉ clone mã nguồn chưa đủ để chạy demo có mô hình. Mỗi bundle suy luận cần `bundle.json`, `manifest.json`, `model.pt` và `tokenizer.json` trong `artifacts/models/<tên-mô-hình>/`. Gói thiếu `gpt-wiki-v4` thì ứng dụng và CLI viết tiếp mở `gpt-quality-v3`, rồi `gpt-large-v2`.
+Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết quả thực nghiệm nhỏ. Trọng số và corpus đầy đủ được phân phối riêng; chỉ clone mã nguồn chưa đủ để chạy demo có mô hình. Bundle `gpt-wiki-v4` và kho tra cứu của ứng dụng nằm trong [release `assets-gpt-wiki-v4-20261208`](https://github.com/QThai124/Mini-GPT/releases/tag/assets-gpt-wiki-v4-20261208); cách cài ở [hướng dẫn cài đặt](START_HERE.md). Mỗi bundle suy luận cần `bundle.json`, `manifest.json`, `model.pt` và `tokenizer.json` trong `artifacts/models/<tên-mô-hình>/`. Gói thiếu `gpt-wiki-v4` thì ứng dụng và CLI viết tiếp mở `gpt-quality-v3`, rồi `gpt-large-v2`.
 
 ## Nội dung
 
