@@ -12,7 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m scripts.demo_gui
 ```
 
-Python hỗ trợ: 3.12–3.13; môi trường thực tế đã kiểm thử ghi trong hồ sơ nghiệm thu. CLI cũng chạy trên Linux có đủ dependencies; giao diện cần Tk và màn hình. `requirements-report.txt` chỉ dành dựng biểu đồ/PDF; không cần để demo. Báo cáo LaTeX lịch sử cần XeLaTeX và style ACL đi kèm, không nằm trong dependency suy luận.
+Python hỗ trợ: 3.12–3.13; môi trường thực tế đã kiểm thử ghi trong hồ sơ nghiệm thu. CLI cũng chạy trên Linux có đủ dependencies; giao diện cần Tk và màn hình. `requirements-report.txt` chỉ dành dựng biểu đồ và xem log huấn luyện; không cần để demo. Báo cáo LaTeX lịch sử cần XeLaTeX và style ACL đi kèm, không nằm trong dependency suy luận.
 
 ## Benchmark CUDA lịch sử
 
@@ -33,7 +33,7 @@ V3 dùng cùng môi trường CUDA ở trên, nguồn frozen SHA256 `c3715b77896
 
 Kho tra cứu dùng SQLite FTS5 có trong Python đã kiểm thử, không cần dịch vụ ngoài. Lần nạp kiểm hash tệp gần 1 GB; tránh đặt kho trên ổ mạng chậm. Gói chạy trên CPU, không bắt buộc GPU. Thư mục cài phải có quyền ghi nếu muốn lưu kết quả.
 
-Báo cáo v3 có thể dựng bằng `python -m scripts.packaging.build_quality_report` sau khi có `run-audit.json` và mẫu sinh. Cần `requirements-report.txt` và font Arial ở đường dẫn Windows trong script. Muốn dựng trên Linux cần cấu hình lại đường dẫn font phù hợp; không cần các thư viện báo cáo để chạy demo.
+Báo cáo được dựng từ nguồn LaTeX theo [hướng dẫn báo cáo](../report/README.md). `requirements-report.txt` cung cấp thư viện dựng biểu đồ và xem log huấn luyện; không cần các thư viện này để chạy demo. Trình dựng PDF v3 và trình đóng gói các bản phát hành cũ nằm trong [snapshot edcca8e](https://github.com/QThai124/Mini-GPT/tree/edcca8e4e32c4e9dd7a6cb1a301bcdcb42dcc165/scripts/packaging). Gói sản phẩm hiện hành dùng `python -m scripts.packaging.build_course_package --output dist/course-new`.
 
 
 ## Báo cáo v4 — 16/11/2026
