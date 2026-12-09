@@ -37,3 +37,5 @@ Cả bốn model hoàn tất 10 epoch, 5.630 update và 21.470.230 target/model;
 - Mã nguồn, cấu hình và dữ liệu của benchmark được xác định bằng hash trong hồ sơ thí nghiệm.
 
 Bằng chứng: outputs/member-c-5090/benchmark-summary.csv, comparison-v2.csv, experiment-lock.json, selection-lock.json và từng thư mục model. Checkpoint cùng log từng update đã lưu ngoài Git ở `runs/5090-v2`. Cả tám file best/last được xác minh SHA-256 sau chuyển; xem `outputs/member-c-5090/checkpoint-verification.json`.
+
+Cấu hình, môi trường, summary, validation và test của từng mô hình dùng bản tại `outputs/multiseed-5090/<mô-hình>-seed42/`; chúng trùng byte với các bản sao seed 42 trước đây. Mẫu sinh, pilot và đường học riêng vẫn nằm trong `outputs/member-c-5090/`.

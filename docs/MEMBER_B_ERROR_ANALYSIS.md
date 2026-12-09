@@ -26,7 +26,7 @@ python -B -m tests.diagnose_continuation --package "<thu-muc-goi-ban-giao>" --ou
 
 Script chỉ suy luận, không optimizer step; kiểm trọng số không đổi ở cuối. Mỗi JSON theo ID chứa mẫu lịch sử, nhãn nguồn, cấu hình, sai số, phân phối và bốn mẫu CPU đầy đủ. `summary.json` lưu hash đầu vào/mã nguồn và môi trường chạy. Chỉ dùng lại với gói có đúng cấu trúc và hash đã xác minh; nếu C gửi bản r2 khác thì cần đối chiếu hash trước.
 
-Bằng chứng: [thư mục kết quả](../outputs/member-b-error-analysis-20261202/), [tóm tắt máy đọc](../outputs/member-b-error-analysis-20261202/summary.json). Patch runner được tách riêng tại [hướng dẫn review patch](../outputs/member-b-runner-patch-20261202/README.md).
+Bằng chứng: [thư mục kết quả](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202), [tóm tắt máy đọc](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/summary.json). Patch runner được tách riêng tại [hướng dẫn review patch](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202/README.md).
 
 ## Kết quả và kết luận phía model (B-2)
 
@@ -67,34 +67,34 @@ B phụ trách kiểm model nếu C tìm được sai lệch trên CUDA; không 
 
 | Ca | Nhãn C / trích đoạn lỗi | k | p0 thô → decoder (%) | JS@j | Nhóm/người chính |
 |---|---|---:|---:|---:|---|
-| [d01](../outputs/member-b-error-analysis-20261202/d01.json) | predicate_mismatch: “vào khoảng hai giờ sáng” | 0 | 0.997 → 2.146 | ≈0@0 | R — A/C; C |
-| [d02](../outputs/member-b-error-analysis-20261202/d02.json) | self_reference: “tôi được xem như một người bạn thân của mình” | 14 | 4.288 → 10.314 | 0.5394@14 | N — C; A/C |
-| [d03](../outputs/member-b-error-analysis-20261202/d03.json) | causal_disconnect: “tôi không biết chuyện gì xảy ra và thấy có những người đi cùng” | 0 | 3.131 → 2.758 | ≈0@0 | R — A/C; C |
-| [d04](../outputs/member-b-error-analysis-20261202/d04.json) | participant_drift: “cả ba” | 17 | 13.169 → 38.163 | 0.4011@17 | N — C; A/C |
-| [d05](../outputs/member-b-error-analysis-20261202/d05.json) | predicate_mismatch: “vào mùa đông” | 0 | 0.755 → 1.498 | ≈0@0 | R — A/C; C |
-| [d06](../outputs/member-b-error-analysis-20261202/d06.json) | incoherent_utterance: “Đừng nghe được, hãy viết lên đầu tôi” | 11 | 14.156 → 11.561 | 0.6849@11 | L — C; A/C |
-| [d07](../outputs/member-b-error-analysis-20261202/d07.json) | numeric_relation: “tốc độ không quá 1/7” | 17 | 13.210 → 24.228 | 0.3916@17 | R — A/C; C |
-| [d08](../outputs/member-b-error-analysis-20261202/d08.json) | object_drift: “chỉ có cách nấu bằng cháo gà hoặc cháo trứng” | 11 | 3.743 → 8.097 | 0.5376@11 | N — C; A/C |
-| [d09](../outputs/member-b-error-analysis-20261202/d09.json) | causal_disconnect: “chỉ có một chiếc ôtô riêng biệt với những người đã mất tích trong suốt quá trình hoạt động” | 12 | 2.886 → 5.379 | 0.4415@12 | R — A/C; C |
-| [d10](../outputs/member-b-error-analysis-20261202/d10.json) | event_drift: “vì vậy chúng ta đã bị giết chết bởi những gì cha và mẹ không còn sống nữa” | 30 | 5.372 → 13.148 | 0.4453@30 | T — A/C; C |
-| [d11](../outputs/member-b-error-analysis-20261202/d11.json) | spatial_relation: “thờ, hai cha con cùng nhau vào bếp” | 0 | 5.496 → 9.376 | ≈0@0 | R — A/C; C |
-| [d12](../outputs/member-b-error-analysis-20261202/d12.json) | topic_drift: “xem phim, xem phim” | 14 | 1.910 → 3.104 | 0.4987@14 | T — A/C; C |
-| [d13](../outputs/member-b-error-analysis-20261202/d13.json) | narrator_switch: “tôi cũng không nghĩ đến việc này” | 0 | 0.720 → 1.375 | ≈0@0 | N — C; A/C |
-| [d14](../outputs/member-b-error-analysis-20261202/d14.json) | event_drift: “đi tìm cô con gái khác” | 0 | 4.738 → 13.691 | ≈0@0 | T — A/C; C |
-| [d15](../outputs/member-b-error-analysis-20261202/d15.json) | participant_drift: “chàng rể hỏi: - Các chị gái của họ sẽ đi” | 0 | 0.880 → 1.324 | ≈0@0 | N — C; A/C |
-| [d16](../outputs/member-b-error-analysis-20261202/d16.json) | cross_modal_relation: “Hai đứa út nghe giọng nói của chúng tôi không thể nhìn thấy được” | 9 | 3.460 → 8.014 | 0.6575@9 | R — A/C; C |
-| [d17](../outputs/member-b-error-analysis-20261202/d17.json) | topic_drift: “Tôi chưa từng thấy những gì bạn nói” | 15 | 3.432 → 8.732 | 0.6927@15 | T — A/C; C |
-| [d18](../outputs/member-b-error-analysis-20261202/d18.json) | participant_drift: “hai bạn cùng phòng ra khỏi trường học, bố mẹ lại khóc vì nghe” | 20 | 60.543 → 62.565 | 0.4201@20 | N — C; A/C |
-| [d19](../outputs/member-b-error-analysis-20261202/d19.json) | task_substitution: “chọn lối đi phù hợp với nhu cầu” | 0 | 5.778 → 13.260 | ≈0@0 | T — A/C; C |
-| [d20](../outputs/member-b-error-analysis-20261202/d20.json) | contradictory_advice: “không nên dành thời gian cho mình trong những cuốn sách” | 19 | 40.501 → 74.189 | 0.4050@19 | R — A/C; C |
-| [d21](../outputs/member-b-error-analysis-20261202/d21.json) | semantic_role: “được chọn đúng loại cây ăn quả” | 0 | 16.803 → 44.436 | ≈0@0 | R — A/C; C |
-| [d22](../outputs/member-b-error-analysis-20261202/d22.json) | unintroduced_reference: “số tiền này” | 14 | 24.941 → 50.324 | 0.5806@14 | N — C; A/C |
-| [d23](../outputs/member-b-error-analysis-20261202/d23.json) | vague_topic_drift: “hãy thử đi những nơi mà bạn đang làm” | 24 | 1.763 → 2.786 | 0.4747@24 | T — A/C; C |
-| [d24](../outputs/member-b-error-analysis-20261202/d24.json) | incoherent_utterance: “thả nhiên là có” | 3 | 2.076 → 4.120 | 0.6865@3 | L — C; A/C |
-| [r01](../outputs/member-b-error-analysis-20261202/r01.json) | self_reference: “người bạn của tôi” | 0 | 21.450 → 50.815 | ≈0@0 | N — C; A/C |
-| [r02](../outputs/member-b-error-analysis-20261202/r02.json) | topic_drift: “cây đa trồng và cây cảnh được chọn làm cây cảnh” | 4 | 1.628 → 1.742 | 0.3993@4 | T — A/C; C |
-| [r03](../outputs/member-b-error-analysis-20261202/r03.json) | incoherent_utterance: “một vài tiếng lấm lem” | 7 | 16.042 → 21.372 | 0.3908@7 | L — C; A/C |
-| [r04](../outputs/member-b-error-analysis-20261202/r04.json) | semantic_relation: “Chị không ăn nhiều mà chỉ áp dụng cho những người quen đã ăn hết” | 17 | 8.857 → 15.634 | 0.6680@17 | R — A/C; C |
+| [d01](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d01.json) | predicate_mismatch: “vào khoảng hai giờ sáng” | 0 | 0.997 → 2.146 | ≈0@0 | R — A/C; C |
+| [d02](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d02.json) | self_reference: “tôi được xem như một người bạn thân của mình” | 14 | 4.288 → 10.314 | 0.5394@14 | N — C; A/C |
+| [d03](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d03.json) | causal_disconnect: “tôi không biết chuyện gì xảy ra và thấy có những người đi cùng” | 0 | 3.131 → 2.758 | ≈0@0 | R — A/C; C |
+| [d04](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d04.json) | participant_drift: “cả ba” | 17 | 13.169 → 38.163 | 0.4011@17 | N — C; A/C |
+| [d05](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d05.json) | predicate_mismatch: “vào mùa đông” | 0 | 0.755 → 1.498 | ≈0@0 | R — A/C; C |
+| [d06](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d06.json) | incoherent_utterance: “Đừng nghe được, hãy viết lên đầu tôi” | 11 | 14.156 → 11.561 | 0.6849@11 | L — C; A/C |
+| [d07](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d07.json) | numeric_relation: “tốc độ không quá 1/7” | 17 | 13.210 → 24.228 | 0.3916@17 | R — A/C; C |
+| [d08](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d08.json) | object_drift: “chỉ có cách nấu bằng cháo gà hoặc cháo trứng” | 11 | 3.743 → 8.097 | 0.5376@11 | N — C; A/C |
+| [d09](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d09.json) | causal_disconnect: “chỉ có một chiếc ôtô riêng biệt với những người đã mất tích trong suốt quá trình hoạt động” | 12 | 2.886 → 5.379 | 0.4415@12 | R — A/C; C |
+| [d10](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d10.json) | event_drift: “vì vậy chúng ta đã bị giết chết bởi những gì cha và mẹ không còn sống nữa” | 30 | 5.372 → 13.148 | 0.4453@30 | T — A/C; C |
+| [d11](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d11.json) | spatial_relation: “thờ, hai cha con cùng nhau vào bếp” | 0 | 5.496 → 9.376 | ≈0@0 | R — A/C; C |
+| [d12](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d12.json) | topic_drift: “xem phim, xem phim” | 14 | 1.910 → 3.104 | 0.4987@14 | T — A/C; C |
+| [d13](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d13.json) | narrator_switch: “tôi cũng không nghĩ đến việc này” | 0 | 0.720 → 1.375 | ≈0@0 | N — C; A/C |
+| [d14](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d14.json) | event_drift: “đi tìm cô con gái khác” | 0 | 4.738 → 13.691 | ≈0@0 | T — A/C; C |
+| [d15](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d15.json) | participant_drift: “chàng rể hỏi: - Các chị gái của họ sẽ đi” | 0 | 0.880 → 1.324 | ≈0@0 | N — C; A/C |
+| [d16](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d16.json) | cross_modal_relation: “Hai đứa út nghe giọng nói của chúng tôi không thể nhìn thấy được” | 9 | 3.460 → 8.014 | 0.6575@9 | R — A/C; C |
+| [d17](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d17.json) | topic_drift: “Tôi chưa từng thấy những gì bạn nói” | 15 | 3.432 → 8.732 | 0.6927@15 | T — A/C; C |
+| [d18](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d18.json) | participant_drift: “hai bạn cùng phòng ra khỏi trường học, bố mẹ lại khóc vì nghe” | 20 | 60.543 → 62.565 | 0.4201@20 | N — C; A/C |
+| [d19](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d19.json) | task_substitution: “chọn lối đi phù hợp với nhu cầu” | 0 | 5.778 → 13.260 | ≈0@0 | T — A/C; C |
+| [d20](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d20.json) | contradictory_advice: “không nên dành thời gian cho mình trong những cuốn sách” | 19 | 40.501 → 74.189 | 0.4050@19 | R — A/C; C |
+| [d21](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d21.json) | semantic_role: “được chọn đúng loại cây ăn quả” | 0 | 16.803 → 44.436 | ≈0@0 | R — A/C; C |
+| [d22](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d22.json) | unintroduced_reference: “số tiền này” | 14 | 24.941 → 50.324 | 0.5806@14 | N — C; A/C |
+| [d23](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d23.json) | vague_topic_drift: “hãy thử đi những nơi mà bạn đang làm” | 24 | 1.763 → 2.786 | 0.4747@24 | T — A/C; C |
+| [d24](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/d24.json) | incoherent_utterance: “thả nhiên là có” | 3 | 2.076 → 4.120 | 0.6865@3 | L — C; A/C |
+| [r01](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/r01.json) | self_reference: “người bạn của tôi” | 0 | 21.450 → 50.815 | ≈0@0 | N — C; A/C |
+| [r02](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/r02.json) | topic_drift: “cây đa trồng và cây cảnh được chọn làm cây cảnh” | 4 | 1.628 → 1.742 | 0.3993@4 | T — A/C; C |
+| [r03](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/r03.json) | incoherent_utterance: “một vài tiếng lấm lem” | 7 | 16.042 → 21.372 | 0.3908@7 | L — C; A/C |
+| [r04](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/r04.json) | semantic_relation: “Chị không ăn nhiều mà chỉ áp dụng cho những người quen đã ăn hết” | 17 | 8.857 → 15.634 | 0.6680@17 | R — A/C; C |
 
 ## Việc tiếp theo
 

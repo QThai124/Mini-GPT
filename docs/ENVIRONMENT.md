@@ -29,7 +29,7 @@ Với thí nghiệm mới, trainer tự khóa backend qua config `deterministic`
 
 ## V3 và kho tham khảo
 
-V3 dùng cùng môi trường CUDA ở trên, nguồn frozen SHA256 `c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b`. Dùng môi trường data riêng với pyarrow 21 để chuẩn bị bốn shard, không cài đè môi trường huấn luyện. Mã sản phẩm hiện hành đã đạt 51 unit test trên Windows Python 3.13.7 và Linux Python 3.12.3. Xem `outputs/quality-v3/linux-tests.json` và hồ sơ nghiệm thu bản sạch.
+V3 dùng cùng môi trường CUDA ở trên, nguồn frozen SHA256 `c3715b77896072a6548ec0260bb8b2ae2006b8d2972634fefb0734e26ad1210b`. Dùng môi trường data riêng với pyarrow 21 để chuẩn bị bốn shard, không cài đè môi trường huấn luyện. Mã sản phẩm hiện hành đã đạt 51 unit test trên Windows Python 3.13.7 và Linux Python 3.12.3. Xem [outputs/quality-v3/linux-tests.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/quality-v3/linux-tests.json) và hồ sơ nghiệm thu bản sạch.
 
 Kho tra cứu dùng SQLite FTS5 có trong Python đã kiểm thử, không cần dịch vụ ngoài. Lần nạp kiểm hash tệp gần 1 GB; tránh đặt kho trên ổ mạng chậm. Gói chạy trên CPU, không bắt buộc GPU. Thư mục cài phải có quyền ghi nếu muốn lưu kết quả.
 

@@ -1,7 +1,0 @@
-{
-  "python": "3.12.3",
-  "torch": "2.10.0+cu128",
-  "device": "cuda",
-  "precision": "bf16",
-  "gpu": "NVIDIA GeForce RTX 5090"
-}

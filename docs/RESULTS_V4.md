@@ -1,5 +1,7 @@
 # Kết quả Mini-GPT v4 — 16/11/2026
 
+Các kết quả v4 trong tài liệu này thuộc [hồ sơ lịch sử](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results). Các đường dẫn tương đối tới kết quả cũ được đọc trong snapshot đó. Báo cáo hiện hành dùng [kiểm định instruction v5](RESULTS_INSTRUCTION_V5.md), có đầy đủ đối chứng v4 trong cùng bộ test.
+
 V4 tiếp tục mô hình do dự án tự huấn luyện để trả lời định nghĩa ngắn và đọc đoạn văn người dùng cung cấp. Đường sinh câu trả lời dùng trực tiếp trọng số, không tìm kiếm, không đổi câu hỏi thành mẫu có sẵn và không dùng mô hình pretrained bên ngoài. Các kết quả dưới đây chứng minh mức cải thiện trong hai tác vụ hẹp; chưa chứng minh năng lực trợ lý hội thoại tổng quát.
 
 ## Bộ test mới của vòng robust
@@ -15,7 +17,7 @@ V4 tiếp tục mô hình do dự án tự huấn luyện để trả lời đ�
 
 **F1 đo độ trùng từ, không phải tỷ lệ đúng sự thật.** Exact match bỏ khác biệt chữ hoa/dấu câu theo `evaluate.instruction`; không phải so từng byte. Một đáp án vẫn có thể sai tên hoặc ngày dù F1 cao. Đáp án Wikipedia cũng không phải bộ nhãn đã được chuyên gia kiểm chứng. Chưa có đánh giá mù nhiều người hoặc lặp nhiều seed cho v4.
 
-![So sánh test mới](../outputs/instruction-v4-results/figures/robust-test-comparison.png)
+[So sánh test mới](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/figures/robust-test-comparison.png)
 
 ## Ảnh hưởng của cách hỏi
 
@@ -36,7 +38,7 @@ Mỗi hàng có 16 câu trong từng nhóm; mẫu nhỏ, không suy rộng thàn
 
 Vòng balanced có hai ứng viên sáu epoch; chọn candidate-1-last bằng validation, chưa mở test. Vòng diverse thêm nhiều cách hỏi, chạy sáu pha tổng 32 epoch, chọn phase-6-last sau plateau. Known validation F1 đạt 77,64%, nhưng test cách hỏi “Cho tôi biết…” chỉ đạt 44,12%, khớp 1/128. Reading test đạt 90,45%, khớp 65/128. Các đầu ra cho thấy chép cụm hỏi và sai thực thể. Không dùng điểm validation tốt để che kết quả này.
 
-Vòng robust được thiết kế sau khi xem lỗi test diverse. Hai khuôn validation/test cũ được đưa vào train một cách công khai. Vì vậy test cũ trở thành bằng chứng lịch sử, không còn là test độc lập cho robust. Vòng robust dùng ID probe và tám khuôn riêng cho mỗi bộ mới, khóa trước huấn luyện. Chỉ sau khi khóa checkpoint mới sinh đáp án test mới. Config, selection lock và dữ liệu đánh giá của từng vòng nằm trong `outputs/instruction-v4-results/evidence.tar.gz`.
+Vòng robust được thiết kế sau khi xem lỗi test diverse. Hai khuôn validation/test cũ được đưa vào train một cách công khai. Vì vậy test cũ trở thành bằng chứng lịch sử, không còn là test độc lập cho robust. Vòng robust dùng ID probe và tám khuôn riêng cho mỗi bộ mới, khóa trước huấn luyện. Chỉ sau khi khóa checkpoint mới sinh đáp án test mới. Config, selection lock và dữ liệu đánh giá của từng vòng nằm trong [outputs/instruction-v4-results/evidence.tar.gz](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/evidence.tar.gz).
 
 ## Huấn luyện và lựa chọn
 
@@ -48,7 +50,7 @@ Checkpoint chọn: **phase-3-last**, SHA-256 `97023fb201cb2917aa0a68cb70ea95c15d
 
 Vòng robust đã chi 36,999,904 answer targets, 17.24 phút huấn luyện chính (không gồm validation, pilot, test và đóng gói). Cả ba vòng v4 đã chi 127,628,904 answer targets; lineage đi tới model được chọn chứa 110,064,332. Hai số khác nhau vì có ứng viên không được chọn và checkpoint best có thể nằm trước cuối epoch. Ngân sách pretraining v2/v3 được báo riêng, chưa cộng vào đây.
 
-![Validation robust](../outputs/instruction-v4-results/figures/robust-validation-progress.png)
+[Validation robust](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/figures/robust-validation-progress.png)
 
 ## Toàn bộ 16 câu thử công khai
 
@@ -83,11 +85,11 @@ Chưa xác minh hủy giữa lúc GUI đang sinh hoặc giao diện Linux. API h
 
 ## Bằng chứng, sử dụng và giới hạn
 
-- `outputs/instruction-v4-results/summary.json`: số liệu mới và từng khuôn hỏi.
-- `outputs/instruction-v4-results/evidence.tar.gz`: config, metrics từng bước, locks, pilot và mọi đáp án được chấm của cả ba vòng.
-- `outputs/instruction-v4-results/run-audit.json`: kiểm bước, target, loss hữu hạn, nguồn, checkpoint cha và tính lại điểm test.
-- `outputs/instruction-v4-results/bundle-validation.json`: kiểm logits checkpoint/export, giới hạn ngữ cảnh, greedy, hủy và không gọi tra cứu.
-- `outputs/instruction-v4-results/qualitative-review-robust.json`: toàn bộ câu thử và nhận xét; `diverse-round/` giữ kết quả cũ.
+- [outputs/instruction-v4-results/summary.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/summary.json): số liệu mới và từng khuôn hỏi.
+- [outputs/instruction-v4-results/evidence.tar.gz](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/evidence.tar.gz): config, metrics từng bước, locks, pilot và mọi đáp án được chấm của cả ba vòng.
+- [outputs/instruction-v4-results/run-audit.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/run-audit.json): kiểm bước, target, loss hữu hạn, nguồn, checkpoint cha và tính lại điểm test.
+- [outputs/instruction-v4-results/bundle-validation.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/bundle-validation.json): kiểm logits checkpoint/export, giới hạn ngữ cảnh, greedy, hủy và không gọi tra cứu.
+- [outputs/instruction-v4-results/qualitative-review-robust.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/instruction-v4-results/qualitative-review-robust.json): toàn bộ câu thử và nhận xét; `diverse-round/` giữ kết quả cũ.
 
 Chạy bằng `python -m scripts.answer --bundle artifacts/models/gpt-instruction-v4`. Có thể hỏi định nghĩa hoặc cung cấp đoạn ngắn bằng `--context`; ứng dụng giao diện chỉ có chế độ viết tiếp. Tab tra cứu có nguồn là chức năng độc lập; không được dùng để tạo điểm test hoặc thay đầu ra của model.
 

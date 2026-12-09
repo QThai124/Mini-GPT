@@ -90,7 +90,7 @@ Sau khi có ba split, chạy các lệnh dưới đây để ghi kết quả ki�
 .\.venv\Scripts\python.exe -B -m data.run_ngram_baseline --output-dir outputs/ngram-v1-chay-lai
 ```
 
-Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Thư mục `outputs/ngram-v1` có bộ đếm nén, kết quả validation/test và các mẫu sinh. Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo dữ liệu và baseline](../outputs/bao-cao-manhnguyen.md).
+Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Bộ đếm nén v1 vẫn nằm trong `outputs/ngram-v1`; kết quả validation/test và mẫu sinh v1 ở [hồ sơ lịch sử](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/ngram-v1). Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo dữ liệu và baseline](../outputs/bao-cao-manhnguyen.md).
 
 ## Bộ mẫu ngày 1
 

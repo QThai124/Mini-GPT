@@ -2,7 +2,7 @@
 
 Phạm vi: phần B trên nhánh `thai`, từ bản tích hợp `0bb7ad3`. Bản sửa runner cần C review trước khi ghép vào phiên bản chạy thí nghiệm. Không đổi kiến trúc, tokenizer, dữ liệu hoặc tiêu chí chấm.
 
-Bổ sung theo danh sách thiếu ngày 02/12: [chẩn đoán 28 ca và kết luận phía model](MEMBER_B_ERROR_ANALYSIS.md), [patch riêng hai file và lệnh kiểm](../outputs/member-b-runner-patch-20261202/README.md). Kiểm CPU hoàn tất; exact replay CUDA và xác nhận review của C còn mở.
+Bổ sung theo danh sách thiếu ngày 02/12: [chẩn đoán 28 ca và kết luận phía model](MEMBER_B_ERROR_ANALYSIS.md), [patch riêng hai file và lệnh kiểm](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202/README.md). Kiểm CPU hoàn tất; exact replay CUDA và xác nhận review của C còn mở.
 
 ## Model và giao diện
 
@@ -56,7 +56,7 @@ File thay đổi: `train/paired_continuation.py`; test mới: `tests/test_paired
 python -B -m unittest tests.test_paired_inputs tests.test_paired_continuation tests.test_paired_review -v
 ```
 
-Kết quả: 18/18 test đạt trên Python 3.13.7/PyTorch 2.13.0+cpu. Trong đó có kiểm dừng ở update 3 rồi chạy tiếp đến 8 trên model nhỏ và tensor fixture. Không coi đó là pilot parent trên dữ liệu thật. Log nằm trong `outputs/member-b-integration-20261202/paired-tests.log`.
+Kết quả: 18/18 test đạt trên Python 3.13.7/PyTorch 2.13.0+cpu. Trong đó có kiểm dừng ở update 3 rồi chạy tiếp đến 8 trên model nhỏ và tensor fixture. Không coi đó là pilot parent trên dữ liệu thật. Log nằm trong [outputs/member-b-integration-20261202/paired-tests.log](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-integration-20261202/paired-tests.log).
 
 Source runner đã thay đổi nên contract dùng source hash cũ sẽ bị từ chối. Run mới cần snapshot/hash mới; các hồ sơ thí nghiệm cũ giữ nguyên. `launch_allowed=true` là điều kiện kiểm tra của runner.
 
@@ -70,7 +70,7 @@ Script `tests/check_model_handoff.py` kiểm CPU với checkpoint thật và man
 python -B -m tests.check_model_handoff --checkpoint "<checkpoint.pt>" --checkpoint-sha256 c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13 --manifest datasets/reviewed-narrative-20261202/accepted/manifest.json --output outputs/member-b-integration-new
 ```
 
-Kết quả đã lưu trong `outputs/member-b-integration-20261202/integration.json`:
+Kết quả đã lưu trong [outputs/member-b-integration-20261202/integration.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-integration-20261202/integration.json):
 
 - Nạp strict đủ 77 tensor, 27.435.008 tham số.
 - Nạp toàn lô 12 truyện: 31 cửa sổ, 6.060 target, 12 EOS, 1.876 padding; đúng shift/dtype/PAD.
@@ -78,7 +78,7 @@ Kết quả đã lưu trong `outputs/member-b-integration-20261202/integration.j
 - Không optimizer step; weights không đổi. Loss một batch không phải NLL toàn tập, perplexity benchmark hoặc bằng chứng chất lượng tăng.
 - Runtime CPU FP32, SDPA, 2 thread, dropout tắt trong phép kiểm; chưa xác nhận parity CUDA từ kết quả này.
 
-Config thực tế sau nạp nằm trong `outputs/member-b-integration-20261202/model-config.json`. Có thêm `tie_embeddings=false` mặc định; giá trị này không sửa checkpoint gốc.
+Config thực tế sau nạp nằm trong [outputs/member-b-integration-20261202/model-config.json](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-integration-20261202/model-config.json). Có thêm `tie_embeddings=false` mặc định; giá trị này không sửa checkpoint gốc.
 
 ## Đầu vào còn thiếu cho thí nghiệm và nghiệm thu
 

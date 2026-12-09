@@ -20,7 +20,7 @@ Chúng tôi chuẩn hóa Unicode NFC và xuống dòng, bỏ ký tự điều kh
 
 Chúng tôi lọc trùng theo ID và SHA-256 của nội dung sau NFC và chuẩn hóa khoảng trắng, sau đó chia train/validation/test khoảng 90/5/5 theo bài bằng một thứ tự hash độc lập với bước lấy mẫu. Kiểm tra xác nhận không có ID hoặc nội dung trùng chính xác giữa các tập. Các bài ngắn khác thực thể vẫn có thể dùng chung mẫu câu. [Manifest chia tập](ngay-2/splits/manifest-chia-tap.json).
 
-Byte-level BPE được học riêng trên 2.052 bài train và có vocab 8.192 token. Chúng tôi dùng cùng tokenizer cố định cho cả ba tập. Mỗi bài được mã hóa thành `[BOS, ..., EOS]`, sau đó cắt thành cửa sổ tối đa 129 token với bước 128. Đầu vào và nhãn lệch nhau một token. Phần đệm bên phải dùng `PAD=2` ở đầu vào và `-100` ở nhãn. Khi đánh giá, EOS được chấm một lần mỗi bài và padding được loại khỏi cả tổng loss lẫn mẫu số. Cách cắt cửa sổ đặt lại ngữ cảnh ở mỗi cửa sổ, nên vị trí đầu cửa sổ sử dụng ít ngữ cảnh hơn. [BPE của Sennrich và cộng sự](https://aclanthology.org/P16-1162/), [kiểm tra DataLoader](ngay-3/doi-chieu-target.json).
+Byte-level BPE được học riêng trên 2.052 bài train và có vocab 8.192 token. Chúng tôi dùng cùng tokenizer cố định cho cả ba tập. Mỗi bài được mã hóa thành `[BOS, ..., EOS]`, sau đó cắt thành cửa sổ tối đa 129 token với bước 128. Đầu vào và nhãn lệch nhau một token. Phần đệm bên phải dùng `PAD=2` ở đầu vào và `-100` ở nhãn. Khi đánh giá, EOS được chấm một lần mỗi bài và padding được loại khỏi cả tổng loss lẫn mẫu số. Cách cắt cửa sổ đặt lại ngữ cảnh ở mỗi cửa sổ, nên vị trí đầu cửa sổ sử dụng ít ngữ cảnh hơn. [BPE của Sennrich và cộng sự](https://aclanthology.org/P16-1162/), [kiểm tra DataLoader](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/ngay-3/doi-chieu-target.json).
 
 ## Kết quả baseline
 
@@ -34,10 +34,10 @@ Unigram dùng add-alpha với `alpha=0,1`. Bigram trộn phân phối tần su�
 | Bigram `k=20` | Validation | 5,258762 | 192,243 |
 | Bigram `k=20` đã chốt | Test | 5,244744 | 189,567 |
 
-Run test dùng 104.739 target, `sum_nll=549329,224390` và seed `42`. Đây là số đo cho baseline trên split v1. Bảng so sánh liên mô hình cần kết quả LSTM và GPT theo đúng mẫu số và hash tokenizer của run này. [Validation](ngram-v1/validation.json), [test](ngram-v1/test.json).
+Run test dùng 104.739 target, `sum_nll=549329,224390` và seed `42`. Đây là số đo cho baseline trên split v1. Bảng so sánh liên mô hình cần kết quả LSTM và GPT theo đúng mẫu số và hash tokenizer của run này. [Validation](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/ngram-v1/validation.json), [test](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/ngram-v1/test.json).
 
 ## Nhận xét văn bản sinh
 
-Bốn prompt đề xuất được chạy bằng lấy mẫu theo xác suất, seed lần lượt 42–45 và giới hạn 48 token mới. Cả bốn lượt dừng ở giới hạn. Sau “Tiếng Việt có”, mẫu chuyển chủ đề sang thám hiểm Sao Hỏa. Hai mẫu chứa dòng “Tham khảo” giữa phần sinh, và mẫu mở đầu “Hà Nội là” kết thúc bằng nhiều dòng trống liên tiếp. Một số cụm từ cục bộ dễ đọc, nhưng cả đoạn thường mất mạch, chuyển chủ đề và có dấu câu thiếu tự nhiên. Các ví dụ phù hợp với giới hạn của bigram chỉ dùng token liền trước. Dùng lại cùng prompt và giới hạn sinh khi nhóm chốt bộ so sánh. [Văn bản sinh đầy đủ và seed](ngram-v1/generation.json).
+Bốn prompt đề xuất được chạy bằng lấy mẫu theo xác suất, seed lần lượt 42–45 và giới hạn 48 token mới. Cả bốn lượt dừng ở giới hạn. Sau “Tiếng Việt có”, mẫu chuyển chủ đề sang thám hiểm Sao Hỏa. Hai mẫu chứa dòng “Tham khảo” giữa phần sinh, và mẫu mở đầu “Hà Nội là” kết thúc bằng nhiều dòng trống liên tiếp. Một số cụm từ cục bộ dễ đọc, nhưng cả đoạn thường mất mạch, chuyển chủ đề và có dấu câu thiếu tự nhiên. Các ví dụ phù hợp với giới hạn của bigram chỉ dùng token liền trước. Dùng lại cùng prompt và giới hạn sinh khi nhóm chốt bộ so sánh. [Văn bản sinh đầy đủ và seed](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/ngram-v1/generation.json).
 
 **Đóng góp của manhnguyen.** Chọn nguồn, chuẩn hóa và chia corpus, xây tokenizer, Dataset/DataLoader, kiểm tra đối chiếu vị trí chấm, cài đặt và đánh giá baseline n-gram, chuẩn bị dữ liệu tái lập và viết các phần trên.

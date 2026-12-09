@@ -1,5 +1,0 @@
-completed {'epoch': 20, 'sample_offset': 0, 'step': 1640, 'tokens_seen': 558600, 'best_val_loss': 4.819217159386837, 'elapsed_seconds': 147.29792659999998}
-completed {'epoch': 20, 'sample_offset': 0, 'step': 1640, 'tokens_seen': 558600, 'best_val_loss': 4.726441724372632, 'elapsed_seconds': 132.91203109999998}
-completed {'epoch': 20, 'sample_offset': 0, 'step': 1640, 'tokens_seen': 558600, 'best_val_loss': 4.692403379498106, 'elapsed_seconds': 133.0598562}
-completed {'epoch': 20, 'sample_offset': 0, 'step': 1640, 'tokens_seen': 558600, 'best_val_loss': 4.675817020300663, 'elapsed_seconds': 133.85419660000002}
-Frozen LSTM LR: 0.003; both seeds complete
