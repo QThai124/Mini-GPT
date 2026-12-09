@@ -1,4 +1,4 @@
-"""A next-token LSTM baseline compatible with A's DataLoader contract.
+"""A next-token LSTM baseline for independent dataset windows.
 
 The dataset has already shifted targets one position. This model returns raw
 logits only; the shared trainer computes cross entropy with ignore_index=-100.

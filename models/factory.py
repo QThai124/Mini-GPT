@@ -1,5 +1,6 @@
-"""Load a versioned JSON model config for the shared trainer."""
+"""Construct language models from a configuration mapping or a JSON file."""
 
+from collections.abc import Mapping
 import json
 from pathlib import Path
 
@@ -9,12 +10,18 @@ from .gpt import GPTConfig, GPTLanguageModel
 from .lstm import LSTMConfig, LSTMLanguageModel
 
 
-def build_model(config_path: str | Path) -> nn.Module:
-    """Construct a fresh model; loading a trained state_dict is the trainer's job."""
-    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
-    model_type = config.pop("model_type", None)
+def create_model(config: Mapping) -> nn.Module:
+    """Construct a fresh model without modifying the caller's configuration."""
+    values = dict(config)
+    model_type = values.pop("model_type", None)
     if model_type == "lstm":
-        return LSTMLanguageModel(LSTMConfig(**config))
+        return LSTMLanguageModel(LSTMConfig(**values))
     if model_type == "gpt":
-        return GPTLanguageModel(GPTConfig(**config))
+        return GPTLanguageModel(GPTConfig(**values))
     raise ValueError(f"Unknown model_type: {model_type!r}")
+
+
+def build_model(config_path: str | Path) -> nn.Module:
+    """Load a JSON configuration and construct a fresh model."""
+    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    return create_model(config)

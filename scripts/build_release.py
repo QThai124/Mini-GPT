@@ -11,7 +11,7 @@ import tomllib
 import zipfile
 
 from train.common import write_json
-from scripts.package_contents import is_product_source, validate_files
+from scripts.package_contents import PRODUCT_DOCS, is_product_source, validate_files
 
 
 def main():
@@ -30,6 +30,7 @@ def main():
         raise FileExistsError("Release already exists; keep it and use a new version for subsequent builds")
     paths = subprocess.check_output(["git", "ls-files", "-z"], text=True).split('\0')
     selected = {p for p in paths if p and is_product_source(p) and (root / p).is_file()}
+    selected.update(f'docs/{name}' for name in PRODUCT_DOCS)
     selected.update(p for p in paths if p.startswith(('outputs/', 'output/figures/')) and (root / p).is_file())
     selected.update(p.as_posix() for p in Path("artifacts/models").glob("*/*") if p.is_file())
     selected.update(p.as_posix() for p in Path("outputs/v2-grouped/splits").glob("*.jsonl"))

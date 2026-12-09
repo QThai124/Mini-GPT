@@ -10,7 +10,7 @@ import torch
 from evaluate.generation import GenerationConfig
 from inference.engine import InferenceEngine
 from scripts.export_model import export_model
-from train.checkpoint import save_checkpoint
+from train.checkpoint import load_checkpoint, save_checkpoint, verified_checkpoint
 from train.common import create_model, data_provenance, read_json, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +18,20 @@ MANIFEST = Path("outputs/v2-grouped/manifest.json")
 
 
 class InferenceTests(unittest.TestCase):
+    def test_verified_checkpoint_preserves_logits_and_rejects_mismatched_data(self):
+        model, saved = verified_checkpoint(self.checkpoint, ROOT, MANIFEST, "cpu")
+        model.eval()
+        sample = torch.tensor([[0, 300, 400, 500]])
+        with torch.no_grad():
+            torch.testing.assert_close(self.original(sample), model(sample), rtol=0, atol=0)
+        self.assertEqual(saved["state"]["step"], 123)
+        changed = load_checkpoint(self.checkpoint)
+        changed["provenance"]["tokenizer_sha256"] = "0" * 64
+        path = self.root / "wrong-tokenizer.pt"
+        save_checkpoint(path, changed)
+        with self.assertRaisesRegex(ValueError, "Checkpoint/data mismatch: tokenizer_sha256"):
+            verified_checkpoint(path, ROOT, MANIFEST, "cpu")
+
     def test_multitask_export_keeps_model_task_and_limits(self):
         manifest = read_json(ROOT/MANIFEST)
         manifest.update(task='answer_only_instruction', inference_task='multitask_instruction', design={'limitations': ['Fixture only']})

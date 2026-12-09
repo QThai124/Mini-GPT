@@ -1,0 +1,77 @@
+# Cấu trúc mã nguồn Mini-GPT
+
+Các lệnh dưới đây chạy từ thư mục gốc repository. Cài môi trường và bundle theo [START_HERE](../START_HERE.md) trước khi dùng demo.
+
+## Luồng chạy demo
+
+1. [RUN_DEMO.cmd](../RUN_DEMO.cmd) mở [scripts/demo_gui.py](../scripts/demo_gui.py). Bản dòng lệnh là [scripts/demo.py](../scripts/demo.py).
+2. [inference/defaults.py](../inference/defaults.py) chọn bundle và cấu hình sinh. [inference/engine.py](../inference/engine.py) kiểm checksum, nạp tokenizer và trọng số.
+3. [inference/grounding.py](../inference/grounding.py) lấy đoạn đầu bài Wikipedia khi có kho tra cứu. Nếu không có kho, mô hình viết tiếp trực tiếp từ prompt.
+4. [evaluate/generation.py](../evaluate/generation.py) chạy sinh tự hồi quy. [evaluate/gpt_cache.py](../evaluate/gpt_cache.py) cung cấp KV cache cho GPT.
+
+```powershell
+python -m scripts.demo --prompt "Magnus Carlsen là"
+python -m scripts.demo --prompt "Magnus Carlsen là" --no-reference
+```
+
+## Luồng huấn luyện và đánh giá
+
+| Bước | Mã nguồn | Trách nhiệm |
+|---|---|---|
+| Đọc dữ liệu | [data/next_token_dataset.py](../data/next_token_dataset.py) | Kiểm manifest, mã hóa từng bài, dịch target một token |
+| Ghép batch | [data/next_token_loader.py](../data/next_token_loader.py) | Đệm input và target theo batch contract |
+| Tạo mô hình | [models/factory.py](../models/factory.py) | Dùng cấu hình để tạo GPT hoặc LSTM |
+| Forward | [models/gpt.py](../models/gpt.py), [models/lstm.py](../models/lstm.py) | Nhận token `[B,T]`, trả logits `[B,T,V]` |
+| Huấn luyện | [scripts/train.py](../scripts/train.py), [train/trainer.py](../train/trainer.py) | Đọc cấu hình, tính loss, cập nhật optimizer, chọn checkpoint bằng validation |
+| Lưu và nạp | [train/checkpoint.py](../train/checkpoint.py) | Lưu trọng số, optimizer và RNG; kiểm nguồn dữ liệu khi nạp để đánh giá |
+| Đánh giá | [scripts/evaluate.py](../scripts/evaluate.py), [evaluate/metrics.py](../evaluate/metrics.py) | Cộng NLL trên target hợp lệ rồi tính perplexity |
+| Xuất bundle | [scripts/export_model.py](../scripts/export_model.py) | Tạo bundle suy luận có checksum, không chứa optimizer |
+
+`models.factory.create_model(config)` nhận cấu hình dạng mapping; `models.factory.build_model(path)` đọc cấu hình JSON. Import `create_model` từ `train.common` vẫn được hỗ trợ. GPT và LSTM chỉ trả logits, không tự tính loss.
+
+Cấu hình benchmark nằm trong `configs/experiments/`: `lstm_v2.json`, `gpt_small_v2.json`, `gpt_medium_v2.json`, `gpt_large_v2.json`. Cấu hình `smoke_*` dùng để kiểm tra luồng, không dùng làm kết quả benchmark. Xem [hướng dẫn huấn luyện](TRAINING_GUIDE.md) để chuẩn bị dữ liệu và chạy lại.
+
+## Các nhóm thí nghiệm mở rộng
+
+Các module trong `data/` và `scripts/` giữ tên riêng để lệnh tái lập trong hồ sơ thực nghiệm tiếp tục dùng được.
+
+| Nhóm | Module tiêu biểu | Tài liệu |
+|---|---|---|
+| Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |
+| Benchmark và decoding | `scripts.reproduce_course_tables`, `scripts.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
+| Viết tiếp bách khoa | `scripts.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
+| Instruction tuning | `scripts.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
+| Dữ liệu mở rộng và continuation | `scripts.train_continuation`, `scripts.train_quality`, `data.prepare_quality_*` | [Kết quả v3](RESULTS_V3.md) |
+| Đối chứng văn kể | `scripts.paired_continuation`, `scripts.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
+| Thơ lục bát | `scripts.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+
+## Tệp dữ liệu và kết quả
+
+| Thư mục | Nội dung |
+|---|---|
+| `configs/` | Cấu hình mô hình, thí nghiệm và bộ câu hỏi đánh giá |
+| `datasets/` | Dữ liệu có chọn lọc, nguồn và hướng dẫn khôi phục |
+| `outputs/` | Manifest, tokenizer, log, mẫu sinh và số liệu của các thí nghiệm |
+| `artifacts/` | Bundle trọng số và kho tra cứu cục bộ, phân phối riêng |
+| `results/` | Kết quả được lưu từ ứng dụng hoặc lệnh suy luận |
+| `report/` | Nguồn LaTeX và bảng của báo cáo |
+| `output/` | PDF, slide và hình đã xuất |
+| `tmp/` | Tệp tạm khi kiểm tra hoặc dựng tài liệu |
+
+Manifest và bảng kết quả có thể tham chiếu đường dẫn trong `outputs/` và `datasets/`. Khi tái lập, giữ nguyên tệp nguồn và checksum được ghi trong hồ sơ. Exact resume cần đúng snapshot mã nguồn của lượt huấn luyện vì checkpoint có khóa nguồn; bundle suy luận không cần optimizer hay corpus huấn luyện đầy đủ.
+
+## Kiểm tra
+
+Kiểm tra nhanh mô hình, luồng train, bundle và GUI:
+
+```powershell
+python -m unittest tests.test_gpt tests.test_lstm tests.test_model_handoff tests.test_train_script tests.test_training tests.test_inference tests.test_demo_gui -v
+```
+
+Kiểm tra toàn bộ repository:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Một số kiểm thử cần corpus, thư viện xử lý dữ liệu hoặc CUDA. Đọc thông báo skip và lỗi để xác định phạm vi đã kiểm. Kiểm tra bundle đã cài bằng `python -m scripts.doctor --require-models --require-gui`.

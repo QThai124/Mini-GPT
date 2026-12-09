@@ -1,16 +1,16 @@
 # Mini-GPT tiếng Việt · Dữ liệu, tokenizer và baseline của manhnguyen
 
-Hai pool VnExpress mới gồm **32 bài văn kể** và **28 bài thuyết minh/nghị luận**, mỗi pool đúng **32.768 target sau packing** (128 block × 256). Có hồ sơ nguồn, quyết định toàn bộ 100 bài, đối chiếu 49 nhóm train được gửi kèm, manifest, thống kê và lệnh dựng lại từ ZIP nguồn riêng. [Cách dùng và giới hạn đối chứng](datasets/paired-news-20261202/README.md).
+Hai pool VnExpress mới gồm **32 bài văn kể** và **28 bài thuyết minh/nghị luận**, mỗi pool đúng **32.768 target sau packing** (128 block × 256). Có hồ sơ nguồn, quyết định toàn bộ 100 bài, đối chiếu 49 nhóm train được gửi kèm, manifest, thống kê và lệnh dựng lại từ ZIP nguồn riêng. [Cách dùng và giới hạn đối chứng](../datasets/paired-news-20261202/README.md).
 
 Bản 100M là **kho nền**, giữ nguyên theo thống nhất nhóm. Hai pool tin tức có nguồn riêng để làm đối chứng; kho nền chỉ dùng cho thí nghiệm khác khi nhóm chốt. Các nguồn phụ giúp đa dạng ngôn ngữ/thể loại của kho nền, chưa có bằng chứng chúng cải thiện lỗi viết tiếp. Lô 12 truyện Global African Storybook bên dưới là phần phụ.
 
-Bản mở rộng ngày 02/12/2026 có 99.999.991 token train, dùng tokenizer gốc và val/test v3. Chạy `python -m data.restore_diverse_vi` từ thư mục gốc để khôi phục. [Nguồn, kiểm tra và cách tích hợp bản mới](docs/data/DIVERSE_VI_100M.md)
+Bản mở rộng ngày 02/12/2026 có 99.999.991 token train, dùng tokenizer gốc và val/test v3. Chạy `python -m data.restore_diverse_vi` từ thư mục gốc để khôi phục. [Nguồn, kiểm tra và cách tích hợp bản mới](data/DIVERSE_VI_100M.md)
 
 [Tải ZIP dữ liệu](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip), giải nén vào gốc repo rồi chạy lệnh khôi phục. ZIP đã được tải lại và xác minh SHA-256.
 
 Các số liệu v1 bên dưới là hồ sơ baseline lịch sử.
 
-Lô văn kể đã đọc riêng gồm 25 ứng viên, nhận 12 truyện với 6.060 target, giữ chờ 4 và loại 9. Có raw, ghi công, quyết định từng truyện và kiểm họ bài. [Hồ sơ lô văn kể](datasets/reviewed-narrative-20261202/README.md)
+Lô văn kể đã đọc riêng gồm 25 ứng viên, nhận 12 truyện với 6.060 target, giữ chờ 4 và loại 9. Có raw, ghi công, quyết định từng truyện và kiểm họ bài. [Hồ sơ lô văn kể](../datasets/reviewed-narrative-20261202/README.md)
 
 Môi trường dữ liệu có thể cài từ `requirements-data.txt`. Khi tích hợp model/trainer, dùng môi trường PyTorch của lần chạy tương ứng.
 
@@ -27,7 +27,7 @@ Pipeline dữ liệu gồm Wikipedia tiếng Việt, tokenizer v1, Dataset/DataL
 
 ## Dữ liệu và tokenizer v1
 
-Dữ liệu đến từ Wikipedia tiếng Việt `20231101.vi` ở revision `859a94672c6c0a0cfd1c19c5506d02e0e4604cda`. Mỗi dòng JSONL gồm `id`, `url`, `title`, `text`. [Ghi công và cách lấy tập con](outputs/ngay-2/wiki-vi-tap-con-nguon.json), [quy tắc làm sạch](outputs/ngay-2/bao-cao-lam-sach.md).
+Dữ liệu đến từ Wikipedia tiếng Việt `20231101.vi` ở revision `859a94672c6c0a0cfd1c19c5506d02e0e4604cda`. Mỗi dòng JSONL gồm `id`, `url`, `title`, `text`. [Ghi công và cách lấy tập con](../outputs/ngay-2/wiki-vi-tap-con-nguon.json), [quy tắc làm sạch](../outputs/ngay-2/bao-cao-lam-sach.md).
 
 | Tập | Tệp | Số bài | Token nội dung | Target dự kiến có EOS |
 |---|---|---:|---:|---:|
@@ -35,11 +35,11 @@ Dữ liệu đến từ Wikipedia tiếng Việt `20231101.vi` ở revision `859
 | Validation | `val.jsonl` | 114 | 210.981 | 211.095 |
 | Test | `test.jsonl` | 115 | 104.624 | 104.739 |
 
-Đặt ba tệp JSONL trong `outputs/ngay-2/splits/` theo hướng dẫn bên dưới. [Manifest v1](outputs/ngay-2/manifest-v1.json) ghi checksum, số bài và ID đặc biệt. Danh sách ID từng tập, seed `42` và kết quả kiểm tra trùng theo ID/hash nằm trong [manifest chia tập](outputs/ngay-2/splits/manifest-chia-tap.json). [Báo cáo kiểm tra tokenizer v1](outputs/ngay-2/tokenizer-v1/bao-cao-kiem-tra-v1.md) ghi số byte, phép kiểm tra giải mã và cách nạp tokenizer.
+Đặt ba tệp JSONL trong `outputs/ngay-2/splits/` theo hướng dẫn bên dưới. [Manifest v1](../outputs/ngay-2/manifest-v1.json) ghi checksum, số bài và ID đặc biệt. Danh sách ID từng tập, seed `42` và kết quả kiểm tra trùng theo ID/hash nằm trong [manifest chia tập](../outputs/ngay-2/splits/manifest-chia-tap.json). [Báo cáo kiểm tra tokenizer v1](../outputs/ngay-2/tokenizer-v1/bao-cao-kiem-tra-v1.md) ghi số byte, phép kiểm tra giải mã và cách nạp tokenizer.
 
 ### Quy ước tích hợp
 
-- Nạp [tokenizer v1](outputs/ngay-2/tokenizer-v1/tokenizer.json) qua `load_text_tokenizer`. Hàm mã hóa chuỗi `<bos>`, `<eos>` hoặc `<pad>` trong prompt như văn bản thường. Dataset chèn các ID điều khiển khi cần.
+- Nạp [tokenizer v1](../outputs/ngay-2/tokenizer-v1/tokenizer.json) qua `load_text_tokenizer`. Hàm mã hóa chuỗi `<bos>`, `<eos>` hoặc `<pad>` trong prompt như văn bản thường. Dataset chèn các ID điều khiển khi cần.
 - Cấu hình `vocab_size=8192`, `BOS=0`, `EOS=1`, `PAD=2` và `T=128`. `input_ids` và `targets` có dạng `[B, T]`, dtype `torch.long`. Model trả logits `[B, T, 8192]`.
 - Mã hóa từng bài thành `[BOS, ..., EOS]`. Dùng cửa sổ dài tối đa `T+1` với bước `T`. Dataset dịch `targets` một token. Đệm bên phải bằng `PAD` cho đầu vào và `-100` cho target. Trainer dùng `ignore_index=-100` và đối chiếu tổng target hợp lệ với bảng trên.
 - Kiểm tra số tham số thực tế của GPT khi dùng vocab v1, theo yêu cầu đề bài khoảng 10–30 triệu tham số. Lần tích hợp cần model hoặc `forward`, trainer và lệnh chạy thử 20–50 bước.
@@ -90,7 +90,7 @@ Sau khi có ba split, chạy các lệnh dưới đây để ghi kết quả ki�
 .\.venv\Scripts\python.exe -B -m data.run_ngram_baseline --output-dir outputs/ngram-v1-chay-lai
 ```
 
-Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Thư mục `outputs/ngram-v1` có bộ đếm nén, kết quả validation/test và các mẫu sinh. Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo dữ liệu và baseline](outputs/bao-cao-manhnguyen.md).
+Baseline đếm cặp trên train, so sánh `k=1,5,20` trên validation với `alpha=0,1`, lưu mô hình đã chọn rồi mới chấm test. Thư mục `outputs/ngram-v1` có bộ đếm nén, kết quả validation/test và các mẫu sinh. Đọc `test.json` để lấy NLL/PPL, số target, cấu hình, thời gian và checksum. Kết quả test đã xác minh là PPL 189,567 trên 104.739 target. [Báo cáo dữ liệu và baseline](../outputs/bao-cao-manhnguyen.md).
 
 ## Bộ mẫu ngày 1
 
@@ -101,10 +101,10 @@ Bản `trial-day-1` dùng để kiểm tra đầu vào của model và trainer. 
 | Tệp | Nội dung |
 |---|---|
 | `outputs/ngay-1/wiki-vi-mau-tho.jsonl` | 30 bài thô do `data/sample_vi_wikipedia.py` tạo. |
-| [Ghi chú nguồn](outputs/ngay-1/wiki-vi-mau-tho-nguon.md) | Snapshot `20231101.vi`, revision đã ghim, cách chọn bài, ghi công và SHA-256. |
-| [Tokenizer thử](outputs/ngay-1/tokenizer-thu/tokenizer.json) | Byte-level BPE. Chuẩn hóa xuống dòng về LF và Unicode về NFC. |
-| [Batch mẫu](outputs/ngay-1/tokenizer-thu/batch-mau.json) | Hai mảng `input_ids` và `targets` để nạp thành tensor. |
-| [Thông số bản thử](outputs/ngay-1/tokenizer-thu/thong-so-thu.json) | Phiên bản thư viện, kích thước vocab, ID đặc biệt, nguồn từng hàng và checksum. |
+| [Ghi chú nguồn](../outputs/ngay-1/wiki-vi-mau-tho-nguon.md) | Snapshot `20231101.vi`, revision đã ghim, cách chọn bài, ghi công và SHA-256. |
+| [Tokenizer thử](../outputs/ngay-1/tokenizer-thu/tokenizer.json) | Byte-level BPE. Chuẩn hóa xuống dòng về LF và Unicode về NFC. |
+| [Batch mẫu](../outputs/ngay-1/tokenizer-thu/batch-mau.json) | Hai mảng `input_ids` và `targets` để nạp thành tensor. |
+| [Thông số bản thử](../outputs/ngay-1/tokenizer-thu/thong-so-thu.json) | Phiên bản thư viện, kích thước vocab, ID đặc biệt, nguồn từng hàng và checksum. |
 
 ### Quy ước ghép model và trainer của bản thử
 
@@ -115,7 +115,7 @@ Bản `trial-day-1` dùng để kiểm tra đầu vào của model và trainer. 
 
 ### Chạy thử trên Windows
 
-Môi trường đã kiểm tra là Python 3.12.14 x64, PyTorch 2.15.0 bản CPU và `tokenizers` 0.23.3. Từ thư mục chứa README, nếu cần tạo môi trường mới, dùng Python 3.12 và chạy các lệnh sau trong PowerShell. Nếu đã có `.venv` của dự án, dùng Python trong môi trường đó.
+Môi trường đã kiểm tra là Python 3.12.14 x64, PyTorch 2.15.0 bản CPU và `tokenizers` 0.23.3. Từ thư mục gốc repository, nếu cần tạo môi trường mới, dùng Python 3.12 và chạy các lệnh sau trong PowerShell. Nếu đã có `.venv` của dự án, dùng Python trong môi trường đó.
 
 ```powershell
 python -m venv .venv

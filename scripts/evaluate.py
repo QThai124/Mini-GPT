@@ -8,19 +8,8 @@ import torch
 from data.next_token_dataset import NextTokenDataset
 from data.next_token_loader import build_dataloader
 from evaluate.metrics import evaluate
-from train.checkpoint import load_checkpoint
-from train.common import create_model, data_provenance, file_hash, resolve_device, write_json
-
-
-def verified_checkpoint(path, root, manifest_path, device):
-    saved = load_checkpoint(path)
-    actual = data_provenance(root, manifest_path)
-    for key in ("data_version", "manifest_sha256", "tokenizer_sha256", "split_sha256", "context_length"):
-        if saved["provenance"][key] != actual[key]:
-            raise ValueError(f"Checkpoint/data mismatch: {key}")
-    model = create_model(saved["model_config"]).to(device)
-    model.load_state_dict(saved["model"])
-    return model, saved
+from train.checkpoint import verified_checkpoint
+from train.common import file_hash, resolve_device, write_json
 
 
 def main():

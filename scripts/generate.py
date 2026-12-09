@@ -8,7 +8,7 @@ import torch
 from data.run_ngram_baseline import PROMPTS
 from data.vi_tokenizer import load_text_tokenizer
 from evaluate.generation import GenerationConfig, generate
-from scripts.evaluate import verified_checkpoint
+from train.checkpoint import verified_checkpoint
 from train.common import file_hash, read_json, resolve_device, write_json
 
 

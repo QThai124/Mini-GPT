@@ -1,7 +1,7 @@
 """A small, causal Transformer decoder for next-token language modeling.
 
-Targets are shifted by A's Dataset. This module returns raw logits; C's
-trainer owns cross entropy and ignores target value -100.
+The dataset shifts targets by one token. This module returns raw logits;
+the trainer computes cross entropy and ignores target value -100.
 """
 
 from dataclasses import dataclass

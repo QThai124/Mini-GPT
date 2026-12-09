@@ -24,7 +24,7 @@ Quy tắc này xử lý khuôn câu ngắn theo audit của A, **không chứng 
 
 ## Tái tạo
 
-Chạy từ gốc repo. Lấy corpus theo `README-manhnguyen.md`; không thay checksum để chấp nhận dữ liệu khác. Máy hiện tại đã có corpus sạch và ba split v1.
+Chạy từ gốc repo. Lấy corpus theo [hướng dẫn pipeline dữ liệu](DATA_PIPELINE.md); không thay checksum để chấp nhận dữ liệu khác. Chuẩn bị corpus sạch hoặc ba split v1 trước khi tái tạo v2.
 
 Với clone có manifest/tokenizer v2 nhưng thiếu JSONL, tái tạo split vào thư mục mới, đối chiếu hash với manifest v2 đã lưu rồi chép ba JSONL vào đúng chỗ:
 

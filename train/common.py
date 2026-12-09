@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from models import GPTConfig, GPTLanguageModel, LSTMConfig, LSTMLanguageModel
+from models.factory import create_model as create_model
 
 
 def read_json(path):
@@ -33,16 +33,6 @@ def seed_everything(seed):
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
-
-
-def create_model(config):
-    values = dict(config)
-    kind = values.pop("model_type")
-    if kind == "gpt":
-        return GPTLanguageModel(GPTConfig(**values))
-    if kind == "lstm":
-        return LSTMLanguageModel(LSTMConfig(**values))
-    raise ValueError(f"Unknown model type: {kind}")
 
 
 def resolve_device(requested):

@@ -11,6 +11,12 @@ from train.common import write_json
 
 MODELS = ('gpt-wiki-v4', 'lstm-v2', 'gpt-small-v2', 'gpt-medium-v2', 'gpt-large-v2', 'gpt-quality-v3')
 KNOWLEDGE = 'artifacts/knowledge/wiki-reference-v3-alias'
+PRESENTATION = Path('output/presentation/beamer')
+PRESENTATION_FILES = (
+    'Nhom14_DeTai09-beamer.pdf', 'Nhom14_DeTai09-beamer.tex',
+    'Nhom14_DeTai09-notes.pdf', 'Nhom14_DeTai09-notes.tex', 'HUONG_DAN.txt',
+    'assets/attention-map.png', 'assets/validation.csv', 'assets/logo-uet.png', 'assets/logo-vnu.png',
+)
 # Evidence cited by docs/RESULTS_WIKI_EVAL.md and docs/REFERENCE_SEARCH.md; tracked files only.
 TRACKED_EVIDENCE = ('outputs/wiki-eval-v1-dev', 'outputs/wiki-eval-v3-test-B', 'outputs/wiki-core-val-v1',
                     'outputs/name-lookup', 'outputs/passage-detail-dev', 'outputs/core-knowledge-pilot',
@@ -42,11 +48,11 @@ def collect_files():
     for model in MODELS:
         selected.update(Path('artifacts/models', model) / n for n in ('bundle.json', 'manifest.json', 'model.pt', 'tokenizer.json'))
     selected.update(Path(KNOWLEDGE) / n for n in ('index.json', 'knowledge.sqlite'))
-    selected.update(Path(n) for n in ('README.md', 'START_HERE.md', 'README-manhnguyen.md',
+    selected.update(Path(n) for n in ('README.md', 'START_HERE.md', 'docs/DATA_PIPELINE.md',
                                      'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml', 'requirements.txt',
-                                     'requirements-report.txt', 'requirements-cpu.txt', 'output/pdf/Nhom14_DeTai09.pdf',
-                                     'output/presentation/Nhom14_DeTai09-research.pptx',
-                                     'output/presentation/Nhom14_DeTai09-research.pdf'))
+                                     'requirements-report.txt', 'requirements-cpu.txt', 'requirements-data.txt',
+                                     'output/pdf/Nhom14_DeTai09.pdf'))
+    selected.update(PRESENTATION / name for name in PRESENTATION_FILES)
     selected.update(Path('docs', name) for name in PRODUCT_DOCS)
     validate_files(root, selected)
     return selected
