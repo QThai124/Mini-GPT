@@ -1,4 +1,4 @@
-"""Check numerical/causal invariants needed for the new training and evaluation path."""
+"""Numerical invariants for sequence-weighted loss, dynamic padding and batched decoding."""
 import copy
 from functools import partial
 from pathlib import Path
@@ -18,11 +18,7 @@ from train.trainer import TrainConfig, train_model
 from evaluate.metrics import sequence_loss
 
 
-class QualityV5Tests(unittest.TestCase):
-    def test_numeric_metric_preserves_sign(self):
-        from scripts.evaluate_quality_v5 import score_answer
-        self.assertEqual(score_answer('5', '-5', 'arithmetic')['exact_match'], 0)
-        self.assertEqual(score_answer('-5', '-5', 'arithmetic')['exact_match'], 1)
+class TrainingVariantsTests(unittest.TestCase):
 
     def test_short_and_long_answers_receive_equal_example_weight(self):
         logits = torch.tensor([[[2., 0.], [2., 0.]], [[0., 0.], [0., 0.]]])
@@ -49,39 +45,7 @@ class QualityV5Tests(unittest.TestCase):
             for a,b in zip(candidates[0].parameters(), candidates[1].parameters()):
                 torch.testing.assert_close(a,b,rtol=1e-5,atol=1e-7)
 
-    def test_digit_resegmentation_preserves_text_vocabulary_and_words(self):
-        from data.prepare_quality_v5b import digit_tokenizer
-        from scripts.train_instruction import check_resegmentation
-        from train.common import file_hash, read_json, write_json
-        parent = Path('outputs/v3-expanded/tokenizer/tokenizer.json')
-        original = load_text_tokenizer(parent)
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder)/'tokenizer.json'
-            new = digit_tokenizer(parent, path)
-            self.assertEqual(original.get_vocab(), new.get_vocab())
-            for text in ['Câu hỏi: Cây cần ánh sáng để làm gì?\nTrả lời:', 'máy tính, con bò, cái ô, số nguyên']:
-                self.assertEqual(original.encode(text).ids, new.encode(text).ids)
-            for text in ['12 + 24 = 36', 'Năm 2026, Mai 25 tuổi.', '<bos> 98 - 123 = -25 <eos>']:
-                encoded = new.encode(text, add_special_tokens=False)
-                self.assertEqual(new.decode(encoded.ids), text)
-                self.assertTrue(set(encoded.ids).isdisjoint((0,1,2)))
-                for token in encoded.tokens:
-                    if any(c in '0123456789' for c in token):
-                        self.assertIn(token, list('0123456789'))
-            broken = read_json(path); broken['model']['vocab']['0'] = 0; write_json(path, broken)
-            with self.assertRaisesRegex(ValueError, 'identical vocabulary'):
-                check_resegmentation(parent, path, file_hash(parent))
 
-    def test_answerability_has_identical_paired_instruction(self):
-        from data.prepare_quality_v5b import repaired_reading
-        rows = list(repaired_reading('train', 50))
-        suffixes = [' Chỉ trả lời thông tin được hỏi.\nTrả lời:', ' Trả lời ngắn gọn theo đoạn văn.\nTrả lời:']
-        for positive, negative in zip(rows[::2], rows[1::2]):
-            self.assertEqual(positive['group'], negative['group'])
-            for suffix in suffixes:
-                self.assertEqual(positive['prompt'].endswith(suffix), negative['prompt'].endswith(suffix))
-            if negative['negative_type'] == 'absent_entity':
-                self.assertNotIn(negative['queried_entity'], negative['entities'])
 
     def setUp(self):
         torch.set_num_threads(2)

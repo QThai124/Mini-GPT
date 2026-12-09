@@ -1,9 +1,0 @@
-{
-  "checkpoint_sha256": "8c6eb86e78fb98eee32681380b7840bf83b7128c45b6e2baf92994d2bc2934c1",
-  "cases": 37,
-  "different_ids": [],
-  "all_greedy_token_ids_and_stops_equal": true,
-  "cpu_file": "outputs/quality-v5-review/c-final.json",
-  "gpu_file": "runs/quality-v5c/natural-selected-cuda.json",
-  "scope": "Observed FP32 CPU/GPU greedy parity on37development cases, not proof for all inputs or BF16 parity"
-}

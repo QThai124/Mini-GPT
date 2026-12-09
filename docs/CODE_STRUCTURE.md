@@ -41,9 +41,11 @@ Các module trong `data/` và `scripts/` giữ tên riêng để lệnh tái l�
 | Benchmark và decoding | `scripts.reproduce_course_tables`, `scripts.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
 | Viết tiếp bách khoa | `scripts.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
 | Instruction tuning | `scripts.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
-| Dữ liệu mở rộng và continuation | `scripts.train_continuation`, `scripts.train_quality`, `data.prepare_quality_*` | [Kết quả v3](RESULTS_V3.md) |
+| Dữ liệu mở rộng và continuation | `scripts.train_continuation`, `scripts.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
 | Đối chứng văn kể | `scripts.paired_continuation`, `scripts.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
 | Thơ lục bát | `scripts.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+
+Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cùng các công cụ chạy thử lịch sử, có trong [snapshot 34c2c94](https://github.com/QThai124/Mini-GPT/tree/34c2c94ea8fe52b55d11345db13fee5780738500). Các thử nghiệm này khác với bundle hỏi đáp `gpt-instruction-v5`; mã huấn luyện, suy luận và kết quả kiểm định của bundle hỏi đáp vẫn nằm trong repository hiện hành. Khi tái lập một thí nghiệm lịch sử, dùng snapshot tương ứng với khóa nguồn của thí nghiệm.
 
 ## Tệp dữ liệu và kết quả
 
