@@ -33,7 +33,7 @@ V3 dùng cùng môi trường CUDA ở trên, nguồn frozen SHA256 `c3715b77896
 
 Kho tra cứu dùng SQLite FTS5 có trong Python đã kiểm thử, không cần dịch vụ ngoài. Lần nạp kiểm hash tệp gần 1 GB; tránh đặt kho trên ổ mạng chậm. Gói chạy trên CPU, không bắt buộc GPU. Thư mục cài phải có quyền ghi nếu muốn lưu kết quả.
 
-Báo cáo v3 có thể dựng bằng `python -m scripts.build_quality_report` sau khi có `run-audit.json` và mẫu sinh. Cần `requirements-report.txt` và font Arial ở đường dẫn Windows trong script. Muốn dựng trên Linux cần cấu hình lại đường dẫn font phù hợp; không cần các thư viện báo cáo để chạy demo.
+Báo cáo v3 có thể dựng bằng `python -m scripts.packaging.build_quality_report` sau khi có `run-audit.json` và mẫu sinh. Cần `requirements-report.txt` và font Arial ở đường dẫn Windows trong script. Muốn dựng trên Linux cần cấu hình lại đường dẫn font phù hợp; không cần các thư viện báo cáo để chạy demo.
 
 
 ## Báo cáo v4 — 16/11/2026

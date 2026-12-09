@@ -10,7 +10,7 @@ import torch
 from inference.engine import InferenceEngine
 from inference.prompt_check import (BUCKETS, THRESHOLDS, bucket_index, judge, lacks_vietnamese_letters,
                                     load_thresholds, prompt_nll, warning_text)
-from scripts.calibrate_prompt_check import article_prompts, upper_quantile
+from scripts.analysis.calibrate_prompt_check import article_prompts, upper_quantile
 from scripts.export_model import export_model
 from train.checkpoint import save_checkpoint
 from train.common import create_model, data_provenance

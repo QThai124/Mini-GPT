@@ -17,10 +17,10 @@ Repository chứa mã nguồn, cấu hình, tokenizer, manifest và các kết q
 | `train/` | Vòng huấn luyện, optimizer và checkpoint | [Trainer](train/trainer.py), [checkpoint](train/checkpoint.py) |
 | `evaluate/` | Loss, perplexity và sinh token | [Metrics](evaluate/metrics.py), [generation](evaluate/generation.py) |
 | `inference/` | Nạp bundle và phục vụ ứng dụng | [Engine](inference/engine.py), [cấu hình demo](inference/defaults.py) |
-| `scripts/` | Các lệnh chạy demo, train, đánh giá và thí nghiệm | [Demo](scripts/demo.py), [train](scripts/train.py), [đánh giá](scripts/evaluate.py) |
+| `scripts/` | Lệnh demo/train/evaluate; lệnh chuyên biệt trong `training/`, `analysis/`, `packaging/` | [Demo](scripts/demo.py), [train](scripts/train.py), [đánh giá](scripts/evaluate.py) |
 | `tests/` | Kiểm thử mô hình, dữ liệu, checkpoint và giao diện | [GPT](tests/test_gpt.py), [huấn luyện](tests/test_training.py), [suy luận](tests/test_inference.py) |
 
-[Bản đồ mã nguồn](docs/CODE_STRUCTURE.md) mô tả luồng chạy chính và các nhóm thí nghiệm mở rộng. `outputs/` lưu hồ sơ thực nghiệm được dẫn trong báo cáo; `artifacts/` chứa trọng số và kho tra cứu cài riêng; `results/` chứa kết quả người dùng lưu từ demo.
+[Bản đồ mã nguồn](docs/CODE_STRUCTURE.md) mô tả luồng chạy chính và các nhóm thí nghiệm mở rộng. [Danh mục kết quả](outputs/README.md) dẫn tới các bảng tổng hợp và hồ sơ nén; `artifacts/` chứa trọng số và kho tra cứu cài riêng; `results/` chứa kết quả người dùng lưu từ demo.
 
 ## Nội dung
 
@@ -42,7 +42,7 @@ Kho tra cứu đó cũng dùng cho công cụ dòng lệnh `scripts.ask`, trả 
 
 ```powershell
 python -m unittest discover -s tests -v
-python -m scripts.reproduce_course_tables --output results/tables-new
+python -m scripts.analysis.reproduce_course_tables --output results/tables-new
 ```
 
 Lệnh thứ hai tính lại bảng từ kết quả đã lưu, không huấn luyện lại. Hướng dẫn kiểm trọng số, validation và mẫu sinh nằm trong [tài liệu kỹ thuật](docs/COURSE_TECHNICAL.md).

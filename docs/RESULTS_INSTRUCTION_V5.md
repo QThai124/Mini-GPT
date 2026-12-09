@@ -13,7 +13,7 @@ Hai kiểm định được khóa trước khi sinh câu trả lời. Kiểm đ�
   - Gồm 11.908 bài, 237.972 mẫu, 9.249.976 answer target mỗi epoch.
   - Loss chỉ tính trên câu trả lời và EOS.
   - Manifest `outputs/instruction-wiki-v4/manifest.json` dùng train/val robust và thêm các bộ test mới.
-- **Driver:** `scripts.run_instruction_experiments` với `configs/experiments/instruction_wiki_v4.json` và cờ `--no-test`.
+- **Driver:** `scripts.training.run_instruction_experiments` với `configs/experiments/instruction_wiki_v4.json` và cờ `--no-test`.
   - Mỗi lượt 2 epoch.
   - Hai ứng viên LR 3e-4 và 1e-4; sau đó các pha 5e-5, 2e-5, 1e-5, dừng khi điểm validation tăng dưới 0,005.
   - Điểm validation là trung bình F1 known và reading trên `val_known`/`val_reading` của vòng robust.
@@ -75,7 +75,7 @@ Câu hỏi của w5: ứng dụng dùng một bundle cho cả câu hỏi có đo
 | `pretrain` | 256 | chủ thể có trong train v3 và v4, ngoài dữ liệu tinh chỉnh |
 | `unanswerable` | 24 | hỏi về bài không có trong đoạn; chỉ sinh để đọc, không chấm |
 
-**Điều kiện ghi trong** `scripts/compare_instruction_w5.py` trước khi sinh. A1 và A2 đều phải đạt khi so với D. Bootstrap ghép cặp 10.000 lần, khoảng 95%:
+**Điều kiện ghi trong** `scripts/analysis/compare_instruction_w5.py` trước khi sinh. A1 và A2 đều phải đạt khi so với D. Bootstrap ghép cặp 10.000 lần, khoảng 95%:
 - **R1:** hai nhóm đọc gộp lại, cận dưới A − D > 0.
 - **R1L:** riêng `reading_lead`, cận dưới > −0,03.
 - **R2:** `known`, cận dưới > −0,03.
@@ -114,7 +114,7 @@ Câu hỏi của w5: ứng dụng dùng một bundle cho cả câu hỏi có đo
 - `scripts.export_model` kiểm phiên bản dữ liệu, hash manifest, tokenizer, các split và context trước khi xuất;
 - trọng số suy luận có 27.684.096 tham số.
 
-**`scripts.validate_instruction_bundle`:** `outputs/instruction-v5-results/bundle-validation.json`.
+**`scripts.analysis.validate_instruction_bundle`:** `outputs/instruction-v5-results/bundle-validation.json`.
 - Logits của bundle trùng từng bit với checkpoint ở 8, 128 và 256 token.
 - Sinh greedy lặp lại cho cùng kết quả.
 - Không gọi tra cứu.
@@ -164,5 +164,5 @@ Không có bộ tìm kiếm tự động trong đường gọi này. Kết quả
 
 Mã liên quan:
 - dựng bộ test: `data/build_instruction_eval_w4.py`, `data/build_instruction_eval_w5.py`;
-- chấm và gate: `scripts/evaluate_instruction.py`, `scripts/compare_instruction_w4.py`, `scripts/compare_instruction_w5.py`;
+- chấm và gate: `scripts/analysis/evaluate_instruction.py`, `scripts/analysis/compare_instruction_w4.py`, `scripts/analysis/compare_instruction_w5.py`;
 - xuất bundle: `scripts/export_model.py`.

@@ -10,7 +10,7 @@ from data.next_token_loader import build_dataloader
 from tests.test_training import TinyDataset
 from train.common import seed_everything
 from train.trainer import TrainConfig, train_model
-from scripts.train_quality import initialize
+from scripts.training.train_quality import initialize
 
 
 class AttentionBackendTests(unittest.TestCase):

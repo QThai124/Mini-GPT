@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.summarize_results import comparable_rows
+from scripts.analysis.summarize_results import comparable_rows
 
 
 class ResultSummaryTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 import torch
 from train.common import create_model
-from scripts.train_quality import initialize
+from scripts.training.train_quality import initialize
 
 
 class QualityInitializationTests(unittest.TestCase):

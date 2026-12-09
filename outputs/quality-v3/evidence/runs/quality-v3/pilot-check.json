@@ -1,6 +1,0 @@
-{
-  "model_equal": true,
-  "optimizer_equal": true,
-  "train_metrics_equal": true,
-  "validation_equal": true
-}

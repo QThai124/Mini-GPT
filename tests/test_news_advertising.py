@@ -28,8 +28,8 @@ class NewsAdvertisingTests(unittest.TestCase):
         import json
         from pathlib import Path
         import tempfile
-        from scripts.refine_continuation_advertising import refine
-        from scripts.analyze_continuation_learning import sha256
+        from scripts.analysis.refine_continuation_advertising import refine
+        from scripts.analysis.analyze_continuation_learning import sha256
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'data').mkdir();(root/'data/news_advertising.py').write_text('fixture')
             capture_dir=root/'captures'/'g1';capture_dir.mkdir(parents=True)

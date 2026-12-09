@@ -9,7 +9,7 @@ from data.prepare_robust_instruction_dataset import TEST_TEMPLATES as ROBUST_TES
 from data.prepare_robust_instruction_dataset import TRAIN_TEMPLATES as ROBUST_TRAIN
 from data.prepare_robust_instruction_dataset import VAL_TEMPLATES as ROBUST_VAL
 from evaluate.instruction import category_match, definition_category
-from scripts import compare_instruction_w4 as cmp
+from scripts.analysis import compare_instruction_w4 as cmp
 from train.common import file_hash
 
 

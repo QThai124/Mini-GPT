@@ -166,7 +166,7 @@ class InferenceTests(unittest.TestCase):
         return digest
 
     def test_distributed_manifest_replaces_absolute_paths_and_keeps_training_hash(self):
-        from scripts.build_course_package import relative_bundle_manifest
+        from scripts.packaging.build_course_package import relative_bundle_manifest
         self.assertIsNone(relative_bundle_manifest(self.bundle, ROOT))
         original = self._bundle_with_absolute_manifest_path()
         record = relative_bundle_manifest(self.bundle, ROOT)
@@ -183,7 +183,7 @@ class InferenceTests(unittest.TestCase):
 
     def test_manifest_edit_record_must_match_manifest_and_weights(self):
         import hashlib
-        from scripts.build_course_package import relative_bundle_manifest
+        from scripts.packaging.build_course_package import relative_bundle_manifest
         self._bundle_with_absolute_manifest_path()
         relative_bundle_manifest(self.bundle, ROOT)
         descriptor_path, manifest_path = self.bundle / "bundle.json", self.bundle / "manifest.json"
@@ -205,7 +205,7 @@ class InferenceTests(unittest.TestCase):
     def test_absolute_path_without_repository_match_is_refused(self):
         import hashlib
         import json
-        from scripts.build_course_package import relative_bundle_manifest
+        from scripts.packaging.build_course_package import relative_bundle_manifest
         manifest_path, descriptor_path = self.bundle / "manifest.json", self.bundle / "bundle.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["eval"] = "/home/user/private/notes"

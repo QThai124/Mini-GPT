@@ -8,8 +8,8 @@ from pathlib import Path
 import torch
 
 from models.gpt import GPTConfig, GPTLanguageModel
-from scripts.probe_continuation_tokens import probe_case, repeated_next_tokens, token_statistics, source_identity, run
-from scripts.analyze_continuation_learning import sha256
+from scripts.analysis.probe_continuation_tokens import probe_case, repeated_next_tokens, token_statistics, source_identity, run
+from scripts.analysis.analyze_continuation_learning import sha256
 from data.vi_tokenizer import train_tokenizer, encode_document
 from train.checkpoint import save_checkpoint
 

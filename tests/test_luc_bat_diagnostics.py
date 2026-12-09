@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.luc_bat_diagnostics import chance, eight_tones, prompt_dependence, shared_run_rate
+from scripts.analysis.luc_bat_diagnostics import chance, eight_tones, prompt_dependence, shared_run_rate
 
 PAIRS = [('Trăm năm trong cõi người ta,', 'Chữ tài chữ mệnh khéo là ghét nhau.'),
          ('Trải qua một cuộc bể dâu,', 'Những điều trông thấy mà đau đớn lòng.')]

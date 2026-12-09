@@ -234,7 +234,7 @@ def main():
                           'pretrain_in_v3_and_v4_train_not_instruction': True,
                           'reading_targets_and_passages_outside_all_training_and_earlier_probes': True,
                           'no_prompt_in_robust_train': True, 'templates_new': True},
-               'policy': 'Locked before any generation; generated once for the checkpoints fixed in scripts/compare_instruction_w5.py.'}
+               'policy': 'Locked before any generation; generated once for the checkpoints fixed in scripts/analysis/compare_instruction_w5.py.'}
     write_json(a.eval_dir / 'summary.json', summary)
     manifest = deepcopy(parent)
     manifest['version'] = 'reading-w5-deployment-check'

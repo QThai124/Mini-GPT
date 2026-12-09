@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.luc_bat_table import percent, table
+from scripts.analysis.luc_bat_table import percent, table
 
 
 def generated(primary, samples=6):

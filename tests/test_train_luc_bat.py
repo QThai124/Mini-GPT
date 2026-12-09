@@ -1,6 +1,6 @@
 """W2 protocol guards and validation-only LR tie breaking."""
 import unittest
-from scripts.train_luc_bat import choose_lr, settings
+from scripts.training.train_luc_bat import choose_lr, settings
 
 
 class W2TrainingTests(unittest.TestCase):

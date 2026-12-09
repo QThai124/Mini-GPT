@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.run_w2_gpt import run_name, select_rate
+from scripts.training.run_w2_gpt import run_name, select_rate
 
 
 class RunW2GptTests(unittest.TestCase):

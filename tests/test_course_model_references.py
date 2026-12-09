@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.verify_course_models import reference_path
+from scripts.analysis.verify_course_models import reference_path
 
 
 class CourseReferenceTests(unittest.TestCase):

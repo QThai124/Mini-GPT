@@ -1,6 +1,6 @@
 """Blind paired grading of encyclopedic continuations from two models.
 
-A packet pairs the outputs of two ``scripts/wiki_eval.py generate`` reports on
+A packet pairs the outputs of two ``scripts/analysis/wiki_eval.py generate`` reports on
 the same prompts and decoding profiles. Graders see the prompt, the opening
 sentence of the Wikipedia article and the two outputs as X and Y in a fixed
 pseudo-random order, never the model names; the mapping is written to a

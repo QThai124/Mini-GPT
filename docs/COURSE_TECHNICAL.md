@@ -16,11 +16,11 @@ Ngày 29/11/2026. Phạm vi là mô hình ngôn ngữ tự huấn luyện, basel
 Chạy từ gốc gói. Dùng Python đã cài theo `START_HERE.md`; các thư mục đích phải chưa tồn tại.
 
 ```powershell
-python -m scripts.verify_release --root .
+python -m scripts.packaging.verify_release --root .
 python -m unittest discover -s tests -v
-python -m scripts.reproduce_course_tables --output results/tables-new
-python -m scripts.verify_course_decoding outputs/course-decoding-balanced-20261129
-python -m scripts.verify_course_models --reference-dir outputs/course-bundle-validation-20261129/expected --output results/validation-new
+python -m scripts.analysis.reproduce_course_tables --output results/tables-new
+python -m scripts.analysis.verify_course_decoding outputs/course-decoding-balanced-20261129
+python -m scripts.analysis.verify_course_models --reference-dir outputs/course-bundle-validation-20261129/expected --output results/validation-new
 ```
 
 Lệnh cuối chạy chấm validation thực trên CPU, có thể mất vài phút. Nó kiểm weights/data trước khi so điểm với hồ sơ; không chỉ đọc bảng đã lưu. Gói có validation v3 và manifest tương ứng, không có toàn bộ train/test v3 hoặc checkpoint optimizer lịch sử.
@@ -29,7 +29,7 @@ Lệnh cuối chạy chấm validation thực trên CPU, có thể mất vài ph
 
 ```powershell
 python -m pip install -r requirements-report.txt
-python -m scripts.course_training_analysis --log-snapshot-dir outputs/course-training-analysis-20261129-r2/historical-logs --output results/training-analysis-new
+python -m scripts.analysis.course_training_analysis --log-snapshot-dir outputs/course-training-analysis-20261129-r2/historical-logs --output results/training-analysis-new
 ```
 
 Biểu đồ lấy mean và SD mẫu của ba seed. Trục đường học là optimizer update: số target tích lũy tại cùng update có thể khác theo thứ tự shuffle, dù ngân sách cuối bằng nhau. Các log gốc nằm dưới `historical-logs`, có cấu hình và hash trong `log-verification.json`.
@@ -45,7 +45,7 @@ Mở `http://127.0.0.1:6006` trên cùng máy. Event được xuất lại từ 
 ## Tệp bằng chứng
 
 - `outputs/course-training-analysis-20261129-r2`: bảng, hình, log nén và TensorBoard.
-- `outputs/course-decoding-balanced-20261129`: thiết kế, 432 mẫu, metric, phiếu đọc và chẩn đoán dữ liệu/model.
+- `outputs/course-decoding-balanced-20261129`: thiết kế, bảng tổng hợp 432 mẫu, metric, phiếu đọc và chẩn đoán dữ liệu/model. Các mẫu riêng nằm trong `samples.tar.gz`; lệnh kiểm đọc trực tiếp gói nén và đối chiếu checksum gốc.
 - `outputs/course-bundle-validation-20261129`: điểm validation chấm mới, tham chiếu và kiểm tra năm bundle.
 
 Không quảng bá demo này như chatbot đáng tin cậy. Kết quả kỹ thuật xác nhận mô hình và pipeline hoạt động đúng trong phạm vi đã kiểm; chất lượng văn bản vẫn là hạn chế được giữ nguyên trong báo cáo.

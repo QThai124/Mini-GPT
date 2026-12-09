@@ -4,8 +4,8 @@ import tempfile
 import unittest
 
 from data.news_navigation import news_navigation_reason
-from scripts.analyze_continuation_learning import sha256
-from scripts.refine_continuation_navigation import refine
+from scripts.analysis.analyze_continuation_learning import sha256
+from scripts.analysis.refine_continuation_navigation import refine
 
 
 class NavigationTests(unittest.TestCase):

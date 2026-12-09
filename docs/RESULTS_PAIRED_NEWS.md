@@ -92,4 +92,4 @@ Hồ sơ chạy nằm ngoài Git, trong `runs/continuation-recovery-20261129/`:
 - gói thiết kế đã khóa: `member-c-paired-quality-20261202-package/`;
 - kết quả: `member-c-paired-quality-20261202-results/`, gồm `automatic-summary.json`, `decision.json`, checkpoint và log từng nhánh.
 
-Hai phiếu chấm, kết quả kiểm tra phiếu và biên bản phân xử cũng nằm ngoài Git, trong `outputs/member-c-review-forms-20261202/returned-20261202/`. Mã chạy đối chứng là `train/paired_continuation.py`; chấm NLL theo split dùng `scripts/heldout_nll.py`.
+Hai phiếu chấm, kết quả kiểm tra phiếu và biên bản phân xử cũng nằm ngoài Git, trong `outputs/member-c-review-forms-20261202/returned-20261202/`. Mã chạy đối chứng là `train/paired_continuation.py`; chấm NLL theo split dùng `scripts/analysis/heldout_nll.py`.

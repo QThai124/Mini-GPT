@@ -2,7 +2,7 @@ import gzip
 import json
 from pathlib import Path
 import unittest
-from scripts.course_training_analysis import audit_metrics
+from scripts.analysis.course_training_analysis import audit_metrics
 
 class HistoricalLogTests(unittest.TestCase):
     def test_original_log_passes_and_reordered_update_fails(self):

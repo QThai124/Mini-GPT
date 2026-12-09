@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from models.gpt import GPTConfig, GPTLanguageModel
-from scripts.probe_context_relations import continuation_nll, score_pair, state_digest
+from scripts.analysis.probe_context_relations import continuation_nll, score_pair, state_digest
 
 
 class ContextRelationsTests(unittest.TestCase):

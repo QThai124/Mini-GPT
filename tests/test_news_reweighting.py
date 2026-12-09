@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from scripts.reweight_continuation_news import build, digest
+from scripts.analysis.reweight_continuation_news import build, digest
 
 
 class NewsReweightingTests(unittest.TestCase):

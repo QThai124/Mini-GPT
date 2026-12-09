@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.luc_bat_gates import compare, gates, load
+from scripts.analysis.luc_bat_gates import compare, gates, load
 
 PROMPTS = [f'k{i}' for i in range(12)]
 

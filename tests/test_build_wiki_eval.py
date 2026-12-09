@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import unittest
 
-from scripts.build_wiki_eval import (GROUPS, assign_split, birth_year, blocks_of, capitalized_runs, compatible,
+from scripts.analysis.build_wiki_eval import (GROUPS, assign_split, birth_year, blocks_of, capitalized_runs, compatible,
                                      diverse, occupation_class, word_ngrams)
 
 

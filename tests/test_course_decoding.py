@@ -1,9 +1,11 @@
 from pathlib import Path
 from dataclasses import asdict
 import shutil
+import io
+import tarfile
 import tempfile
 import unittest
-from scripts.verify_course_decoding import verify, generation_config_matches
+from scripts.analysis.verify_course_decoding import verify, generation_config_matches
 from evaluate.generation import GenerationConfig
 
 class DecodingEvidenceTests(unittest.TestCase):
@@ -38,6 +40,31 @@ class DecodingEvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)/'evidence';shutil.copytree(source,root)
             p=root/'gpt-large-v2-greedy-00.json'
-            p.write_bytes(p.read_bytes()+b' ')
+            with tarfile.open(root/'samples.tar.gz','r:gz') as archive:
+                p.write_bytes(archive.extractfile(p.name).read()+b' ')
             with self.assertRaisesRegex(ValueError,'checksum'):
+                verify(root)
+
+    def test_archived_sample_corruption_is_rejected(self):
+        source=Path(__file__).resolve().parents[1]/'outputs/course-decoding-balanced-20261129'
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'evidence';shutil.copytree(source,root)
+            archive_path=root/'samples.tar.gz'
+            with tarfile.open(archive_path,'r:gz') as archive:
+                records=[(m,archive.extractfile(m).read()) for m in archive]
+            with tarfile.open(archive_path,'w:gz') as archive:
+                for member,raw in records:
+                    if member.name=='gpt-large-v2-greedy-00.json':
+                        raw+=b' '
+                        member.size=len(raw)
+                    archive.addfile(member,io.BytesIO(raw))
+            with self.assertRaisesRegex(ValueError,'checksum'):
+                verify(root)
+
+    def test_missing_archive_is_rejected(self):
+        source=Path(__file__).resolve().parents[1]/'outputs/course-decoding-balanced-20261129'
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'evidence';shutil.copytree(source,root)
+            (root/'samples.tar.gz').unlink()
+            with self.assertRaisesRegex(ValueError,'Missing evidence'):
                 verify(root)

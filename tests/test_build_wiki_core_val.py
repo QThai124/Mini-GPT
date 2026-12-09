@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.build_wiki_core_val import evaluation_subjects, select, used_articles
+from scripts.analysis.build_wiki_core_val import evaluation_subjects, select, used_articles
 
 
 def item(article_id, title, kind):

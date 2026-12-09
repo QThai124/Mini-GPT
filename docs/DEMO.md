@@ -48,7 +48,7 @@ Kết quả JSON giữ prompt, tham số, token sinh và hash mô hình. Dùng c
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.doctor --require-models --require-gui
-.venv\Scripts\python.exe -m scripts.reproduce_course_tables --output results/course-tables-new
+.venv\Scripts\python.exe -m scripts.analysis.reproduce_course_tables --output results/course-tables-new
 ```
 
 Bảng được tính lại từ 12 hồ sơ đã lưu, kiểm dữ liệu, số target, ngân sách, lựa chọn checkpoint và NLL/PPL. Lệnh này không chạy lại huấn luyện. [COURSE_TECHNICAL.md](COURSE_TECHNICAL.md) hướng dẫn kiểm validation từ năm bundle và tái tạo biểu đồ.

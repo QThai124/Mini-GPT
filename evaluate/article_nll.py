@@ -2,7 +2,7 @@
 
 Windows are those of ``data.next_token_dataset``: document-local, up to
 ``context_length`` scored targets each, in file order. The totals of a split
-therefore equal those of ``scripts.heldout_nll`` for the same manifest and
+therefore equal those of ``scripts.analysis.heldout_nll`` for the same manifest and
 checkpoint. Comparing two models is meaningful only when both read the same
 split files with the same tokenizer, so every article has the same targets.
 """

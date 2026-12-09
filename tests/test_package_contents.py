@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.package_contents import is_product_source, validate_files
+from scripts.packaging.package_contents import is_product_source, validate_files
 
 
 class PackageContentsTests(unittest.TestCase):

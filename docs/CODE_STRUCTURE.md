@@ -33,17 +33,25 @@ Cấu hình benchmark nằm trong `configs/experiments/`: `lstm_v2.json`, `gpt_s
 
 ## Các nhóm thí nghiệm mở rộng
 
-Các module trong `data/` và `scripts/` giữ tên riêng để lệnh tái lập trong hồ sơ thực nghiệm tiếp tục dùng được.
+`scripts/` chứa các lệnh chạy sản phẩm. Các lệnh chuyên biệt được chia theo nhiệm vụ:
+
+| Thư mục | Nội dung |
+|---|---|
+| `scripts/training/` | Huấn luyện tiếp, instruction tuning và lục bát |
+| `scripts/analysis/` | Bộ đo, khảo sát decoding, chẩn đoán và tái tạo bảng |
+| `scripts/packaging/` | Đóng gói sản phẩm, báo cáo và xác minh gói |
+
+Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduce_course_tables --output results/tables-new`. Các lệnh demo, train và evaluate chính vẫn nằm trực tiếp trong `scripts/`.
 
 | Nhóm | Module tiêu biểu | Tài liệu |
 |---|---|---|
 | Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |
-| Benchmark và decoding | `scripts.reproduce_course_tables`, `scripts.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
-| Viết tiếp bách khoa | `scripts.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
-| Instruction tuning | `scripts.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
-| Dữ liệu mở rộng và continuation | `scripts.train_continuation`, `scripts.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
-| Đối chứng văn kể | `scripts.paired_continuation`, `scripts.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
-| Thơ lục bát | `scripts.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+| Benchmark và decoding | `scripts.analysis.reproduce_course_tables`, `scripts.analysis.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
+| Viết tiếp bách khoa | `scripts.analysis.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
+| Instruction tuning | `scripts.training.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
+| Dữ liệu mở rộng và continuation | `scripts.training.train_continuation`, `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
+| Đối chứng văn kể | `scripts.analysis.paired_continuation`, `scripts.analysis.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
+| Thơ lục bát | `scripts.training.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
 
 Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cùng các công cụ chạy thử lịch sử, có trong [snapshot 34c2c94](https://github.com/QThai124/Mini-GPT/tree/34c2c94ea8fe52b55d11345db13fee5780738500). Các thử nghiệm này khác với bundle hỏi đáp `gpt-instruction-v5`; mã huấn luyện, suy luận và kết quả kiểm định của bundle hỏi đáp vẫn nằm trong repository hiện hành. Khi tái lập một thí nghiệm lịch sử, dùng snapshot tương ứng với khóa nguồn của thí nghiệm.
 
@@ -61,6 +69,17 @@ Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cù
 | `tmp/` | Tệp tạm khi kiểm tra hoặc dựng tài liệu |
 
 Manifest và bảng kết quả có thể tham chiếu đường dẫn trong `outputs/` và `datasets/`. Khi tái lập, giữ nguyên tệp nguồn và checksum được ghi trong hồ sơ. Exact resume cần đúng snapshot mã nguồn của lượt huấn luyện vì checkpoint có khóa nguồn; bundle suy luận không cần optimizer hay corpus huấn luyện đầy đủ.
+
+### Những phiên bản vẫn cần giữ
+
+| Dữ liệu | Lý do |
+|---|---|
+| `outputs/ngay-1`, `outputs/ngay-2` | Tokenizer thử, tokenizer v1 và manifest nguồn phục vụ dựng lại dữ liệu, kiểm trùng và nạp Dataset |
+| `outputs/v2-grouped`, `outputs/ngram-v2-grouped` | Chia tập theo nhóm và bigram cho benchmark LSTM/GPT ba seed |
+| `outputs/v3-expanded` | Tokenizer và manifest của mô hình v3, cũng được các pipeline mở rộng sử dụng |
+| `configs/wiki-eval-*` | Các bộ dev/test độc lập; số phiên bản chỉ bộ đo, không phải nhiều bản mã mô hình |
+
+[Danh mục kết quả](../outputs/README.md) chỉ ra các bảng cần đọc và hồ sơ nén. Các công cụ thử nghiệm dữ liệu ngoài pipeline hiện hành được lưu trong [snapshot c619a45](https://github.com/QThai124/Mini-GPT/tree/c619a456b7349f16c85e6167f9f28ec4a08d52d5). Lệnh và khóa nguồn trong hồ sơ lịch sử ứng với snapshot của thí nghiệm, không tự động chuyển sang tên module hiện hành.
 
 ## Kiểm tra
 

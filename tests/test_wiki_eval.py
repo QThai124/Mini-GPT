@@ -111,7 +111,7 @@ class ClozeTests(unittest.TestCase):
             calibrated_scores(raw, prior[:2])
 
     def test_run_cloze_reports_three_scorings(self):
-        from scripts.wiki_eval import run_cloze
+        from scripts.analysis.wiki_eval import run_cloze
         engine = SimpleNamespace(model=self.model, tokenizer=self.tokenizer, device="cpu",
                                  manifest={"tokenizer": {"special_token_ids": self.special},
                                            "batch_contract": {"context_length": 128}},
@@ -213,7 +213,7 @@ class ContinuationCheckTests(unittest.TestCase):
 
 class ScriptTests(unittest.TestCase):
     def test_test_split_needs_open_test(self):
-        from scripts.wiki_eval import load_rows
+        from scripts.analysis.wiki_eval import load_rows
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "rows.jsonl"
             path.write_text('{"split": "dev", "id": "a"}\n{"split": "test", "id": "b"}\n', encoding="utf-8")
@@ -223,7 +223,7 @@ class ScriptTests(unittest.TestCase):
             self.assertEqual([r["id"] for r in load_rows(path, "dev", False)], ["a"])
 
     def test_profiles_are_the_demo_settings(self):
-        from scripts.wiki_eval import profiles
+        from scripts.analysis.wiki_eval import profiles
         p = profiles(256)
         greedy = p["greedy"]
         self.assertEqual((greedy.greedy, greedy.top_k, greedy.top_p, greedy.repetition_penalty,
@@ -238,7 +238,7 @@ class ScriptTests(unittest.TestCase):
 
 
     def test_subset_keeps_listed_ids_in_file_order(self):
-        from scripts.wiki_eval import select_subset
+        from scripts.analysis.wiki_eval import select_subset
         rows = [{"id": name} for name in "abcd"]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "halves.json"
@@ -251,7 +251,7 @@ class ScriptTests(unittest.TestCase):
                     select_subset(rows, path, key)
 
     def test_custom_profiles_keep_the_fixed_settings(self):
-        from scripts.wiki_eval import custom_profiles
+        from scripts.analysis.wiki_eval import custom_profiles
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "grid.json"
             path.write_text('{"cool": {"temperature": 0.3, "top_k": 10, "seed": 7}}', encoding="utf-8")

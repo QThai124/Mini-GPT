@@ -7,7 +7,7 @@ Kết quả huấn luyện và kiểm tra validation được lưu ở `outputs/
 
 ## Huấn luyện LSTM
 
-`scripts/train_luc_bat.py` nạp strict trọng số LSTM-v2 đã kiểm SHA-256,
+`scripts/training/train_luc_bat.py` nạp strict trọng số LSTM-v2 đã kiểm SHA-256,
 tạo optimizer mới và dùng shared `TrainConfig`/trainer. Không resume optimizer
 của mô hình Wikipedia. Cả hash checkpoint tiền huấn luyện và hash tệp trọng số
 thực tế được ghi riêng. 20 epoch, 1.640 update, 558.600 target/lượt;
@@ -30,7 +30,7 @@ Khi chạy test CUDA, đặt
 Sau khi kích hoạt môi trường CUDA, chạy lệnh sau với thư mục kết quả mới:
 
 ```powershell
-python -B -m scripts.luc_bat_lstm_sweep --run-root runs/w2/formal --output outputs/w2-validation-new/lstm-selection.json
+python -B -m scripts.training.luc_bat_lstm_sweep --run-root runs/w2/formal --output outputs/w2-validation-new/lstm-selection.json
 ```
 
 Sweep chạy ba LR với seed 1201, chọn val NLL thấp nhất (chênh dưới 0,001 nat
@@ -49,7 +49,7 @@ Dùng `scripts/luc_bat_generate.py` đã khóa với best.pt,
 split val, cả sampling và greedy. Đặt `torch.set_num_threads(2)` khi gọi từ
 Python để tránh quá nhiều CPU thread; không đổi bộ giải mã.
 
-`scripts/luc_bat_ngram.py` gọi đúng `NGram.generate`: categorical từ phân phối
+`scripts/analysis/luc_bat_ngram.py` gọi đúng `NGram.generate`: categorical từ phân phối
 bigram k=20, alpha=0,1, che BOS/PAD, ba seed 2026–2028, tối đa 24 token mới.
 Không áp temperature/top-k hoặc UTF-8 filter của nhánh neural lên n-gram;
 đây là cách hiểu dòng categorical riêng của n-gram trong thiết kế, được ghi

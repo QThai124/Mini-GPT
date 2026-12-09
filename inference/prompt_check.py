@@ -4,7 +4,7 @@ The statistic is the mean negative log-likelihood (nats per token) of the
 prompt tokens after ``<bos>``, with trailing spaces removed as generation does.
 Short prompts are more surprising than long ones, so each model has one
 threshold per prompt-length bucket, set on its own validation split by
-``scripts/calibrate_prompt_check.py`` and stored in ``prompt_thresholds.json``
+``scripts/analysis/calibrate_prompt_check.py`` and stored in ``prompt_thresholds.json``
 under the SHA-256 of the model weights. A model without an entry gets no
 warning rather than a guess. A prompt of three or more lowercase words without
 one Vietnamese letter is flagged as well.

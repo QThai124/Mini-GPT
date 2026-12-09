@@ -3,7 +3,7 @@ import unittest
 
 import torch
 
-from scripts.analyze_continuation_learning import audit_curve, exposure_by_source, window_visits
+from scripts.analysis.analyze_continuation_learning import audit_curve, exposure_by_source, window_visits
 
 
 class ExposureTests(unittest.TestCase):

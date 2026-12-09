@@ -7,7 +7,7 @@ from unittest import mock
 
 from data.build_instruction_eval_w4 import DIVERSE, ROBUSTNESS
 from data.build_instruction_eval_w5 import TEMPLATES, lead_passage, old_templates
-from scripts import compare_instruction_w5 as cmp
+from scripts.analysis import compare_instruction_w5 as cmp
 from train.common import file_hash
 
 SUITES = {'reading_pair': 30, 'reading_lead': 30, 'known': 40, 'pretrain': 40}

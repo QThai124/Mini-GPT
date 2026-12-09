@@ -44,7 +44,7 @@ import sys
 
 from data.prepare_expanded_dataset import clean_prose, digest, normalized, paragraph_hashes, paragraphs
 from data.wiki_inventory import stub_type, vietnam_related
-from scripts.build_wiki_eval import capitalized_runs, word_ngrams
+from scripts.analysis.build_wiki_eval import capitalized_runs, word_ngrams
 
 FIELDS = ("id", "url", "title", "text")
 QUALIFIER = re.compile(r"\s*\([^()]*\)$")

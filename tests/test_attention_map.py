@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import torch
 
 from models.gpt import GPTConfig, GPTLanguageModel
-from scripts.attention_map import (analyse, capture_attention, pick_cases, region_shares,
+from scripts.analysis.attention_map import (analyse, capture_attention, pick_cases, region_shares,
                                    review_labels, spearman, summarise, validate_packet_samples)
 
 

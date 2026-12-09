@@ -36,7 +36,7 @@ Mỗi hàng có 16 câu trong từng nhóm; mẫu nhỏ, không suy rộng thàn
 
 Vòng balanced có hai ứng viên sáu epoch; chọn candidate-1-last bằng validation, chưa mở test. Vòng diverse thêm nhiều cách hỏi, chạy sáu pha tổng 32 epoch, chọn phase-6-last sau plateau. Known validation F1 đạt 77,64%, nhưng test cách hỏi “Cho tôi biết…” chỉ đạt 44,12%, khớp 1/128. Reading test đạt 90,45%, khớp 65/128. Các đầu ra cho thấy chép cụm hỏi và sai thực thể. Không dùng điểm validation tốt để che kết quả này.
 
-Vòng robust được thiết kế sau khi xem lỗi test diverse. Hai khuôn validation/test cũ được đưa vào train một cách công khai. Vì vậy test cũ trở thành bằng chứng lịch sử, không còn là test độc lập cho robust. Vòng robust dùng ID probe và tám khuôn riêng cho mỗi bộ mới, khóa trước huấn luyện. Chỉ sau khi khóa checkpoint mới sinh đáp án test mới. Config, selection lock và dữ liệu đánh giá của từng vòng nằm trong `outputs/instruction-v4-results/evidence/`.
+Vòng robust được thiết kế sau khi xem lỗi test diverse. Hai khuôn validation/test cũ được đưa vào train một cách công khai. Vì vậy test cũ trở thành bằng chứng lịch sử, không còn là test độc lập cho robust. Vòng robust dùng ID probe và tám khuôn riêng cho mỗi bộ mới, khóa trước huấn luyện. Chỉ sau khi khóa checkpoint mới sinh đáp án test mới. Config, selection lock và dữ liệu đánh giá của từng vòng nằm trong `outputs/instruction-v4-results/evidence.tar.gz`.
 
 ## Huấn luyện và lựa chọn
 
@@ -84,7 +84,7 @@ Chưa xác minh hủy giữa lúc GUI đang sinh hoặc giao diện Linux. API h
 ## Bằng chứng, sử dụng và giới hạn
 
 - `outputs/instruction-v4-results/summary.json`: số liệu mới và từng khuôn hỏi.
-- `outputs/instruction-v4-results/evidence/`: config, metrics từng bước, locks, pilot và mọi đáp án được chấm của cả ba vòng.
+- `outputs/instruction-v4-results/evidence.tar.gz`: config, metrics từng bước, locks, pilot và mọi đáp án được chấm của cả ba vòng.
 - `outputs/instruction-v4-results/run-audit.json`: kiểm bước, target, loss hữu hạn, nguồn, checkpoint cha và tính lại điểm test.
 - `outputs/instruction-v4-results/bundle-validation.json`: kiểm logits checkpoint/export, giới hạn ngữ cảnh, greedy, hủy và không gọi tra cứu.
 - `outputs/instruction-v4-results/qualitative-review-robust.json`: toàn bộ câu thử và nhận xét; `diverse-round/` giữ kết quả cũ.
@@ -93,4 +93,4 @@ Chạy bằng `python -m scripts.answer --bundle artifacts/models/gpt-instructio
 
 V4 chưa phải trợ lý hội thoại tổng quát: không có đủ dữ liệu hội thoại, toán, suy luận nhiều bước hoặc cập nhật sau 2023; có thể bịa định nghĩa và chưa biết từ chối đáng tin cậy. Đầu ra dài/tên riêng và cách hỏi ngoài miền còn dễ lỗi. Cải thiện tiếp cần bộ instruction đa dạng có kiểm chất lượng và một vòng đánh giá mới; chỉ lặp thêm dữ liệu định nghĩa hiện tại không chứng minh sẽ giải quyết các năng lực còn thiếu. Giữ mô hình và kết quả cũ để so sánh, chưa đủ điều kiện triển khai chatbot tổng quát.
 
-Kiểm tính toàn vẹn gói bằng `python -m scripts.verify_release --root .`; kết quả này chỉ xác nhận nội dung khớp manifest, không thay thế kiểm chất lượng mô hình.
+Kiểm tính toàn vẹn gói bằng `python -m scripts.packaging.verify_release --root .`; kết quả này chỉ xác nhận nội dung khớp manifest, không thay thế kiểm chất lượng mô hình.

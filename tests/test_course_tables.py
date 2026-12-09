@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.reproduce_course_tables import reproduce
+from scripts.analysis.reproduce_course_tables import reproduce
 
 
 class CourseTablesTests(unittest.TestCase):

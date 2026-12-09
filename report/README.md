@@ -2,7 +2,7 @@
 
 Nguồn `mini-gpt.tex`, XeLaTeX, Times New Roman/Arial/Consolas. Style ACL và BibTeX lấy từ https://github.com/acl-org/acl-style-files (16/11/2026); giữ nguyên chú thích và nguồn gốc. Dùng chế độ `final` không ẩn danh theo đề môn học; không tuyên bố đây là bài được ACL chấp nhận.
 
-Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. Bảng `results-table.tex` tái tạo bằng `python -m scripts.reproduce_course_tables --output outputs/course-tables-new` từ gốc repo, rồi chép bảng đã kiểm vào report; hình lấy từ kết quả thật. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng.
+Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. Bảng `results-table.tex` tái tạo bằng `python -m scripts.analysis.reproduce_course_tables --output outputs/course-tables-new` từ gốc repo, rồi chép bảng đã kiểm vào report; hình lấy từ kết quả thật. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng.
 
 Không thay số thủ công để làm đẹp kết quả. Khi cập nhật run phải chạy lại kiểm tra/summarizer và dựng lại bảng/hình. Nguồn tham khảo chính được ghi trong `references.bib`.
 

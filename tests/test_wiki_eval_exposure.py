@@ -8,9 +8,9 @@ import tempfile
 import unicodedata
 import unittest
 
-from scripts.wiki_eval_exposure import exposure, targets
+from scripts.analysis.wiki_eval_exposure import exposure, targets
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "wiki_eval_exposure.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "analysis" / "wiki_eval_exposure.py"
 
 
 def write_jsonl(path, rows):

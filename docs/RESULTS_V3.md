@@ -65,7 +65,7 @@ Chế độ demo dùng T 0,8, top-k 40, top-p 0,9, repetition penalty 1,15, cấ
 
 Ứng dụng bản v3 có tab viết tiếp và tab tra cứu nguyên văn; bản hiện tại chỉ giữ viết tiếp, tra cứu chạy bằng CLI `scripts.ask`. Kho tham khảo 226.145 bài / 596.919 đoạn, loại 947 ID val/test v3, không dùng cho training hoặc LM test. Bộ 230 query truy hồi đạt 100/100 tiêu đề có dấu top 1, 99/100 không dấu top 1, 100/100 không dấu top 3. 20 chủ đề đạt 19 ban đầu, 20 sau sửa alias; kết quả sau là regression đã xem câu hỏi. 222/222 đoạn/URL khớp corpus. Xem `REFERENCE_SEARCH.md` để biết phạm vi và giới hạn.
 
-Audit đầy đủ: `outputs/quality-v3/run-audit.json`. Checkpoint/log lớn ở `runs/quality-v3*`, bản ghi nhỏ trong `outputs/quality-v3/evidence`. `bundle-validation.json` kiểm logits checkpoint/gói xuất, context, seed và cancel. `release-acceptance.json` ghi nghiệm thu gói sạch sau đóng gói.
+Audit đầy đủ: `outputs/quality-v3/run-audit.json`. Checkpoint/log lớn ở `runs/quality-v3*`, bản ghi trong `outputs/quality-v3/evidence.tar.gz`; điểm validation tham chiếu còn được giữ riêng trong `outputs/quality-v3/evidence/`. `bundle-validation.json` kiểm logits checkpoint/gói xuất, context, seed và cancel. `release-acceptance.json` ghi nghiệm thu gói sạch sau đóng gói.
 
 Môi trường: RTX 5090, driver 595.76, WSL Ubuntu 24, Python 3.12.3, torch 2.10.0+cu128, CUDA 12.8, NumPy 2.5.4, tokenizers 0.23.3. Train BF16, eval FP32, 2 CPU thread, deterministic, TF32 tắt, cuDNN bật. Pilot chạy liên tục 20 bước so với dừng 8 rồi resume đến 20 khớp model, optimizer, train metrics và validation.
 

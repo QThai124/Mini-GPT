@@ -4,7 +4,7 @@ Bộ đo này kiểm tra mô hình khi viết tiếp văn bách khoa tiếng Vi�
 
 ## Dữ liệu
 
-Mọi mục lấy từ câu đầu của bài Wikipedia tiếng Việt trong cơ sở dữ liệu tra cứu cục bộ `artifacts/knowledge/wiki-reference-v3-alias`. Mỗi mục giữ câu nguồn và URL. `scripts/build_wiki_eval.py` chọn mục một cách tất định: chủ thể được nhiều bài khác nhắc tới đứng trước, hòa thì xếp theo SHA-256; mỗi chủ thể chỉ dùng một lần trong cả bộ.
+Mọi mục lấy từ câu đầu của bài Wikipedia tiếng Việt trong cơ sở dữ liệu tra cứu cục bộ `artifacts/knowledge/wiki-reference-v3-alias`. Mỗi mục giữ câu nguồn và URL. `scripts/analysis/build_wiki_eval.py` chọn mục một cách tất định: chủ thể được nhiều bài khác nhắc tới đứng trước, hòa thì xếp theo SHA-256; mỗi chủ thể chỉ dùng một lần trong cả bộ.
 
 **Câu điền sự thật** (`cloze.jsonl`, 288 câu). Mỗi câu gồm chủ thể và phần câu ngay trước đáp án. Với quốc tịch, đó là phần đầu câu nguồn, ví dụ "Abraham Lincoln là một chính khách và luật sư người" → " Mỹ"; các quan hệ khác dùng khuôn cố định như "Stephen King sinh năm" hay "Paris là thủ đô của". Đáp án luôn được chép từ câu nguồn. Các câu chia thành khối 5 câu (châu lục: 4 câu); đáp án lựa chọn của một câu là đáp án đúng của mọi câu trong khối. Nếu bỏ qua chủ thể và luôn chọn cùng một đáp án, mô hình chỉ đúng một câu trong mỗi khối; mức ngẫu nhiên là 20,8%.
 
@@ -31,7 +31,7 @@ Mọi mục lấy từ câu đầu của bài Wikipedia tiếng Việt trong cơ
 - **Câu điền sự thật.** Chỉ số chính `raw`: chọn đáp án có tổng log-xác suất lớn nhất sau câu hỏi. `prior_only` thay chủ thể bằng "Người này", "Thành phố này" hoặc "Quốc gia này", nên chỉ đo thiên lệch theo đáp án; `calibrated` = raw − prior_only. `greedy_top1`: giải mã greedy viết ra đúng đáp án. Hòa tính là sai.
 - **Viết tiếp.** Một lượt greedy và hai seed lấy mẫu (T=0,8, top-k 40, top-p 0,9, phạt lặp 1,15, cấm lặp 3-gram), tối đa 48 token, dừng ở cuối câu. Chỉ số tự động chính là tỷ lệ lạc khuôn: câu đầu mô tả chủ thể bằng khuôn của bài sơ khai (loài, xã/phường/huyện, tỉnh/quận/tiểu bang, thành phố, đô thị, tiểu hành tinh, phim) trong khi chủ thể không thuộc loại đó. Kèm tỷ lệ lặp 4-gram và số câu có ký tự thay thế.
 - **So sánh.** Paired bootstrap 10.000 lần, seed 0: câu điền sự thật theo câu và theo khối, viết tiếp theo prompt. Chỉ gọi là khác biệt rõ khi mọi khoảng tin cậy 95% của chỉ số nằm cùng một phía của 0.
-- **Chấm mù.** `scripts/wiki_review.py export` ghép câu sinh của hai mô hình thành phiếu không ghi tên mô hình; người chấm đánh 4 tiêu chí (đúng chủ thể, đúng loại thực thể, không mâu thuẫn prompt, trôi chảy). `compare` tính tỷ lệ đạt, kappa giữa hai người chấm và chênh lệch theo prompt cho từng người. Chỉ số chính là chênh lệch theo prompt sau khi lấy trung bình các người chấm. Phiếu HTML tự giữ phần đã chấm trong trình duyệt, nạp lại được tệp JSON đã lưu, và cảnh báo trước khi lưu nếu đoạn không đạt chưa ghi lý do. Phần này cần người chấm thật và chưa có kết quả.
+- **Chấm mù.** `scripts/analysis/wiki_review.py export` ghép câu sinh của hai mô hình thành phiếu không ghi tên mô hình; người chấm đánh 4 tiêu chí (đúng chủ thể, đúng loại thực thể, không mâu thuẫn prompt, trôi chảy). `compare` tính tỷ lệ đạt, kappa giữa hai người chấm và chênh lệch theo prompt cho từng người. Chỉ số chính là chênh lệch theo prompt sau khi lấy trung bình các người chấm. Phiếu HTML tự giữ phần đã chấm trong trình duyệt, nạp lại được tệp JSON đã lưu, và cảnh báo trước khi lưu nếu đoạn không đạt chưa ghi lý do. Phần này cần người chấm thật và chưa có kết quả.
 - **Test** chỉ mở một lần, sau khi khóa mô hình (`--open-test`).
 
 ## Kết quả trên dev
@@ -149,11 +149,11 @@ Lạc khuôn của S thấp hơn v3: −25,6 [−34,4; −16,7] và −26,7 [−
 
 `configs/wiki-eval-v2-test` là bộ test thứ hai. Ứng viên vẫn được chọn trên dev của v1; bộ này chỉ dùng để xác nhận. Bộ đã mở một lần ngày 05/12/2026, kết quả ở mục "Kết quả trên bộ test bổ sung".
 
-- **Cách dựng.** Cùng `scripts/build_wiki_eval.py`, cùng kho tra cứu, quy tắc chọn và cách chia khối như v1. Tùy chọn `--all-test` xếp mọi câu và prompt vào test. Mọi chủ thể của v1 bị loại: câu điền, prompt, chủ thể đã bỏ và chủ thể đã xem khi dựng, tổng 360 tên. Bộ dựng lấy các chủ thể kế tiếp theo độ phổ biến.
+- **Cách dựng.** Cùng `scripts/analysis/build_wiki_eval.py`, cùng kho tra cứu, quy tắc chọn và cách chia khối như v1. Tùy chọn `--all-test` xếp mọi câu và prompt vào test. Mọi chủ thể của v1 bị loại: câu điền, prompt, chủ thể đã bỏ và chủ thể đã xem khi dựng, tổng 360 tên. Bộ dựng lấy các chủ thể kế tiếp theo độ phổ biến.
 - **Cỡ.** 220 câu điền: mỗi quan hệ quốc tịch, nghề nghiệp, năm sinh, thành phố thuộc quốc gia có 50 câu; châu lục có 20 câu (5 khối), là toàn bộ phần còn dùng được. Không có quan hệ thủ đô, vì kho chỉ có đủ thủ đô cho v1. 60 prompt, 6 nhóm × 10. Cờ liên quan Việt Nam theo quy tắc của bộ dựng (câu nguồn nhắc Việt Nam ngoài ngoặc), nên nhóm quốc gia không có prompt nào mang cờ này, dù Chăm Pa và Nam Việt có liên hệ với lịch sử Việt Nam.
 - **Duyệt mục.** Mọi câu và prompt được đọc theo tiêu chí của v1, kể cả chủ thể được đôn lên sau mỗi lượt loại. Ngoài 360 tên của v1, 26 chủ thể bị loại; lý do ghi trong `review.json`. Các lý do gồm: câu nguồn sai (ví dụ Mogilev thuộc Belarus nhưng câu được trích ra đáp án Nga), tên trùng với người hoặc nơi khác, đáp án nhiễu trong khối cũng đúng, đáp án thay đổi theo thời điểm, xếp nhầm nhóm, và chủ thể đã có câu sinh của mô hình trong báo cáo trước.
 - **Khác v1.** Chủ thể ít phổ biến hơn. Trung vị số bài nhắc tới chủ thể: quốc tịch 6, nghề 5, năm sinh 5,5, thành phố 29,5 (test v1: 9; 9; 9,5; 79); prompt 48,5 (v1: 246,5). Vì vậy độ chính xác tuyệt đối không so được với v1; chỉ so chênh lệch ghép cặp giữa các mô hình đo cùng lúc.
-- **Mức xuất hiện trong train.** `cloze.jsonl` ghi mức xuất hiện trong train v3 như v1: 197/220 chủ thể có trong ít nhất một bài, 156 câu có chủ thể và đáp án cùng bài, 21 câu nguồn có nguyên văn. `exposure-v4.json` (`scripts/wiki_eval_exposure.py`) ghi cho từng câu và prompt: bài nguồn có trong split train của v4-wiki-r2 hay không, cùng ba số đếm như trên. 121/220 câu và 14/60 prompt có bài nguồn trong train v4, và mọi câu nguồn của chúng có nguyên văn trong train, vì v4-wiki-r2 được dựng trước bộ này. Kết quả trên bộ này phải báo tách theo bài nguồn có hay không có trong train của mô hình. Dữ liệu train dựng sau cần bỏ đoạn chứa câu nguồn của bộ này (`data/eval_decontam.py`).
+- **Mức xuất hiện trong train.** `cloze.jsonl` ghi mức xuất hiện trong train v3 như v1: 197/220 chủ thể có trong ít nhất một bài, 156 câu có chủ thể và đáp án cùng bài, 21 câu nguồn có nguyên văn. `exposure-v4.json` (`scripts/analysis/wiki_eval_exposure.py`) ghi cho từng câu và prompt: bài nguồn có trong split train của v4-wiki-r2 hay không, cùng ba số đếm như trên. 121/220 câu và 14/60 prompt có bài nguồn trong train v4, và mọi câu nguồn của chúng có nguyên văn trong train, vì v4-wiki-r2 được dựng trước bộ này. Kết quả trên bộ này phải báo tách theo bài nguồn có hay không có trong train của mô hình. Dữ liệu train dựng sau cần bỏ đoạn chứa câu nguồn của bộ này (`data/eval_decontam.py`).
 - **Trùng với val PPL.** 21 câu và 27 prompt có chủ thể thuộc 300 bài của `configs/wiki-core-val-v1`; train v4 đã bỏ các bài này, nên chúng thuộc nhóm bài nguồn ngoài train. PPL theo nhóm chỉ dùng để chẩn đoán, không dùng để chọn mô hình cho phép so trên bộ này.
 - **Mở test.** Như v1: đo một lần, mọi mô hình của phép so cùng lúc, theo bản khóa viết trước khi mở. Nếu không đủ người chấm cho cả 60 prompt, chấm mù dùng 5 prompt đầu mỗi nhóm theo thứ tự SHA-256 của `id`.
 - **Khóa.** `summary.json` ghi hash các đầu vào và đầu ra; `tests/test_build_wiki_eval.py` kiểm hash, kiểm mọi mục thuộc test, không chủ thể nào của v1 quay lại, và mỗi khối có đủ đáp án, mỗi đáp án một lần.
@@ -333,7 +333,7 @@ Bản đầu chỉ nhận tên bài hoặc tên đồng nghĩa viết đúng d�
 - Không tra chủ thể là đại từ, từ xưng hô hay cụm hai từ kết thúc bằng đại từ, chỉ định từ ("Tôi", "Anh", "Mẹ tôi", "Cô ấy", "Hôm nay"). Vì vậy "Anh là người tốt" không còn lấy bài về nước Anh. Đoạn mở đầu không dấu dùng "la" thay "là".
 - Tên bài đúng được tra thẳng trong SQLite. Các cách tra khác cần bảng tên của mọi bài, dựng một lần ở lần tra đầu, mất khoảng 6–10 giây trên CPU và chiếm khoảng 300 MB bộ nhớ. Ứng dụng dựng bảng này ngầm ngay khi mở.
 
-Phép đo dùng `scripts/name_lookup_check.py`. Mỗi chủ thể của wiki-eval được gõ ba cách: đúng tên bài ("Hà Nội là"), bỏ dấu ("Ha Noi la"), và chỉ từ cuối của tên người ("Messi là"). Đáp án là bài nguồn của chủ thể.
+Phép đo dùng `scripts/analysis/name_lookup_check.py`. Mỗi chủ thể của wiki-eval được gõ ba cách: đúng tên bài ("Hà Nội là"), bỏ dấu ("Ha Noi la"), và chỉ từ cuối của tên người ("Messi là"). Đáp án là bài nguồn của chủ thể.
 
 - Bộ dev lấy chủ thể phần dev của wiki-eval v1. Quy tắc trên được chỉnh trên bộ này.
 - Bộ giữ riêng lấy chủ thể phần test của wiki-eval v1, v2-test và v3-test, chạy sau khi đã chốt quy tắc.
@@ -504,7 +504,7 @@ Phần lõi gồm 30.000 bài train phổ biến nhất có đoạn mở đầu.
 
   Nhánh A có 11 vòng. Mỗi chủ thể có từ 10 đến 99 đoạn, trung vị 75.
 
-Kiểm bằng `scripts/wiki_eval_exposure.py` trên nhánh A và R: số câu nguồn của bốn bộ đánh giá còn trong train bằng 0. Thống kê dựng dữ liệu nằm trong `outputs/core-knowledge-pilot/build-summary.json`; bảng chọn của luật nằm trong `selection.json` cùng thư mục.
+Kiểm bằng `scripts/analysis/wiki_eval_exposure.py` trên nhánh A và R: số câu nguồn của bốn bộ đánh giá còn trong train bằng 0. Thống kê dựng dữ liệu nằm trong `outputs/core-knowledge-pilot/build-summary.json`; bảng chọn của luật nằm trong `selection.json` cùng thư mục.
 
 **Train.** Mỗi nhánh tiếp tục từ weights của `gpt-wiki-v4` với optimizer mới. Mỗi nhánh train hai seed (3101, 3102).
 
@@ -698,17 +698,17 @@ Kết quả nằm trong `outputs/core-knowledge-pilot-3k/`: luật trong `select
 Các mã commit nêu trong tài liệu này (`758937e`, `66f4782`, `c2c5548`, `a44bf24`, `2469a2f`) là commit phát triển trước khi lịch sử nhánh được gộp. Chúng không có trong lịch sử chung; commit gộp chỉ chứa phiên bản mã cuối cùng. Các báo cáo trong `outputs/` vẫn ghi hash của mã đã chạy.
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-quality-v3 --items configs/wiki-eval-v1/cloze.jsonl --split dev --output results/v3-cloze.json
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-quality-v3 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --output results/v3-generate.json
-.venv\Scripts\python.exe -m scripts.wiki_eval compare --first results/v3-cloze.json --second results/v2-cloze.json --output results/v3-vs-v2-cloze.json
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-quality-v3 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/decoding-grid-profiles.json --output results/v3-grid.json
-.venv\Scripts\python.exe -m scripts.wiki_eval compare-profiles --report results/v3-grid.json --first t0.3-k40-s42 t0.3-k40-s43 t0.3-k40-s44 --second t0.8-k40-s42 t0.8-k40-s43 t0.8-k40-s44 --output results/t03-vs-t08.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval cloze --bundle artifacts/models/gpt-quality-v3 --items configs/wiki-eval-v1/cloze.jsonl --split dev --output results/v3-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-quality-v3 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --output results/v3-generate.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval compare --first results/v3-cloze.json --second results/v2-cloze.json --output results/v3-vs-v2-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-quality-v3 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/decoding-grid-profiles.json --output results/v3-grid.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval compare-profiles --report results/v3-grid.json --first t0.3-k40-s42 t0.3-k40-s43 t0.3-k40-s44 --second t0.8-k40-s42 t0.8-k40-s43 t0.8-k40-s44 --output results/t03-vs-t08.json
 ```
 
 Thay `--bundle` bằng `artifacts/models/gpt-large-v2` hoặc `artifacts/models/gpt-continuation-6x512` để có báo cáo của hai mô hình còn lại. Chạy trên CPU; cùng mô hình và cùng tệp dữ liệu cho kết quả giống hệt. Mỗi báo cáo ghi SHA-256 của trọng số, tokenizer, tệp dữ liệu và mã chấm. Không lệnh nào ghi đè tệp đã có. Dựng lại bộ đo vào một thư mục mới:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.build_wiki_eval --exclude configs/wiki-eval-v1/review.json --out results/wiki-eval-rebuild
+.venv\Scripts\python.exe -m scripts.analysis.build_wiki_eval --exclude configs/wiki-eval-v1/review.json --out results/wiki-eval-rebuild
 ```
 
 Lệnh này cần cơ sở dữ liệu tra cứu và split train v3, hai thứ được phân phối riêng cùng mô hình. Hai tệp đầu ra phải trùng hash `outputs_sha256` trong `configs/wiki-eval-v1/summary.json`.
@@ -716,16 +716,16 @@ Lệnh này cần cơ sở dữ liệu tra cứu và split train v3, hai thứ �
 Bộ test bổ sung và mức xuất hiện trong train v4 (split train v4-wiki-r2 được phân phối riêng; hash ghi trong `exposure-v4.json`):
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.build_wiki_eval --exclude configs/wiki-eval-v2-test/review.json --out results/wiki-eval-v2-rebuild --all-test
-.venv\Scripts\python.exe -I scripts/wiki_eval_exposure.py --set configs/wiki-eval-v2-test --train outputs/v4-wiki-r2/splits/train.jsonl --label outputs/v4-wiki-r2/splits/train.jsonl --out results/exposure-v4.json
+.venv\Scripts\python.exe -m scripts.analysis.build_wiki_eval --exclude configs/wiki-eval-v2-test/review.json --out results/wiki-eval-v2-rebuild --all-test
+.venv\Scripts\python.exe -I scripts/analysis/wiki_eval_exposure.py --set configs/wiki-eval-v2-test --train outputs/v4-wiki-r2/splits/train.jsonl --label outputs/v4-wiki-r2/splits/train.jsonl --out results/exposure-v4.json
 ```
 
 Đo `gpt-wiki-v4` trên bộ test bổ sung và so với v3 (đổi `--bundle` thành `artifacts/models/gpt-quality-v3` để có báo cáo v3):
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v2-test/cloze.jsonl --split test --open-test --output results/wiki-v4-v2-cloze.json
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v2-test/prompts.jsonl --split test --open-test --output results/wiki-v4-v2-generate.json
-.venv\Scripts\python.exe -m scripts.wiki_eval compare --first results/wiki-v4-v2-cloze.json --second results/v3-v2-cloze.json --output results/wiki-v4-vs-v3-v2-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v2-test/cloze.jsonl --split test --open-test --output results/wiki-v4-v2-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v2-test/prompts.jsonl --split test --open-test --output results/wiki-v4-v2-generate.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval compare --first results/wiki-v4-v2-cloze.json --second results/v3-v2-cloze.json --output results/wiki-v4-vs-v3-v2-cloze.json
 ```
 
 `outputs/wiki-v4-results/cloze-items.json` ghi đúng/sai raw của từng câu, cho mọi mô hình, trên dev và bộ test bổ sung. `v2-test-groups.json` ghi các nhóm báo tách. Hai tệp này đủ để tính lại mọi phép so ghép cặp ở trên. `bundle-validation.json` ghi hash của bundle. Tệp này cũng ghi kết quả chạy lại dev trên một máy CPU khác: cả 120 câu điền chọn giống báo cáo gốc, 90/90 câu sinh trùng khớp.
@@ -733,23 +733,23 @@ Bộ test bổ sung và mức xuất hiện trong train v4 (split train v4-wiki-
 Cách sinh của ứng dụng (bản lưu: `gpt-wiki-v4-decoding.json` và ba tệp `gpt-wiki-v4-greedy-norep-vs-*.json` trong `outputs/wiki-eval-v1-dev/`):
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json --output results/wiki-v4-decoding.json
-.venv\Scripts\python.exe -m scripts.wiki_eval compare-profiles --report results/wiki-v4-decoding.json --first greedy-norep --second t08-s42 t08-s43 t08-s44 --output results/wiki-v4-greedy-norep-vs-t08.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json --output results/wiki-v4-decoding.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval compare-profiles --report results/wiki-v4-decoding.json --first greedy-norep --second t08-s42 t08-s43 t08-s44 --output results/wiki-v4-greedy-norep-vs-t08.json
 ```
 
 Đọc đoạn mở đầu bài Wikipedia (bản lưu: `gpt-wiki-v4-cloze.json`, `gpt-wiki-v4-app-generate.json` và các tệp `gpt-wiki-v4-passage-*.json` trong `outputs/wiki-eval-v1-dev/`). Bỏ `--reference` để có nhánh không đoạn nguồn; thêm `--strip-parentheses` để có nhánh bỏ ngoặc:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v1/cloze.jsonl --split dev --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-cloze.json
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-generate.json
-.venv\Scripts\python.exe -m scripts.wiki_eval compare --first results/wiki-v4-passage-cloze.json --second results/wiki-v4-cloze.json --output results/wiki-v4-passage-vs-plain-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v1/cloze.jsonl --split dev --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-passage-generate.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval compare --first results/wiki-v4-passage-cloze.json --second results/wiki-v4-cloze.json --output results/wiki-v4-passage-vs-plain-cloze.json
 ```
 
 Đoạn nguồn trên bộ test thứ ba (bản lưu trong `outputs/wiki-eval-v3-test-B/`). Bỏ `--reference` để có nhánh không đoạn nguồn:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v3-test/cloze.jsonl --split test --open-test --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-cloze.json
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v3-test/prompts.jsonl --split test --open-test --subset configs/wiki-eval-v3-test/prompt-halves.json B --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-generate.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval cloze --bundle artifacts/models/gpt-wiki-v4 --items configs/wiki-eval-v3-test/cloze.jsonl --split test --open-test --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-cloze.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v3-test/prompts.jsonl --split test --open-test --subset configs/wiki-eval-v3-test/prompt-halves.json B --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-generate.json
 ```
 
 Ràng buộc chi tiết theo đoạn nguồn (bản lưu trong `outputs/passage-detail-dev/`):
@@ -760,7 +760,7 @@ Ràng buộc chi tiết theo đoạn nguồn (bản lưu trong `outputs/passage-
 Vòng 2 chạy ở commit `66f4782`, vòng 3 ở `c2c5548`. Vòng 1 chạy trên mã ngay trước `758937e`; mỗi báo cáo ghi hash của mã chấm. Chạy lại 30 prompt dev của vòng 1 ở `c2c5548` cho 180/180 câu sinh giống hệt. Đổi tệp profile và commit để chạy lại từng vòng; ba lệnh còn lại đổi `--prompts` thành `configs/wiki-eval-v1/prompts.jsonl --split test`, `configs/wiki-eval-v2-test/prompts.jsonl --split test` và `configs/wiki-eval-v3-test/prompts.jsonl --split test`, kèm `--open-test`:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --reference artifacts/knowledge/wiki-reference-v3-alias --profiles outputs/passage-detail-dev/round3-profiles.json --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --output results/round3-v1dev.json
+.venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --reference artifacts/knowledge/wiki-reference-v3-alias --profiles outputs/passage-detail-dev/round3-profiles.json --prompts configs/wiki-eval-v1/prompts.jsonl --split dev --output results/round3-v1dev.json
 ```
 
 Tra tên chủ thể (bản lưu trong `outputs/name-lookup/`):
@@ -772,18 +772,18 @@ Tra tên chủ thể (bản lưu trong `outputs/name-lookup/`):
 Hai lệnh `build` và `build-confirm` dựng lại hai bộ tên, kết quả phải trùng nội dung tệp đã lưu. Để có báo cáo của một cách tra cũ, chạy lệnh `run` với thư mục `inference` của commit đó đặt trước trong đường dẫn import:
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.name_lookup_check build results/name-lookup-sets.json
-.venv\Scripts\python.exe -m scripts.name_lookup_check build-confirm results/name-lookup-confirm-sets.json
-.venv\Scripts\python.exe -m scripts.name_lookup_check run outputs/name-lookup/sets.json results/name-lookup.json
-.venv\Scripts\python.exe -m scripts.name_lookup_check run outputs/name-lookup/confirm-sets.json results/name-lookup-confirm.json
+.venv\Scripts\python.exe -m scripts.analysis.name_lookup_check build results/name-lookup-sets.json
+.venv\Scripts\python.exe -m scripts.analysis.name_lookup_check build-confirm results/name-lookup-confirm-sets.json
+.venv\Scripts\python.exe -m scripts.analysis.name_lookup_check run outputs/name-lookup/sets.json results/name-lookup.json
+.venv\Scripts\python.exe -m scripts.analysis.name_lookup_check run outputs/name-lookup/confirm-sets.json results/name-lookup-confirm.json
 ```
 
 PPL theo nhóm và phép so ghép cặp (đổi `--bundle`, `--manifest` để có các báo cáo còn lại; bản lưu ở `outputs/wiki-core-val-v1/`):
 
 ```powershell
-.venv\Scripts\python.exe -m scripts.article_nll score --bundle artifacts/models/gpt-quality-v3 --manifest configs/wiki-core-val-v1/manifest-256.json --splits core_person core_city core_country core_science core_history core_culture --output results/v3-core-256.json
-.venv\Scripts\python.exe -m scripts.article_nll compare --first results/v3-core-256.json --second results/6x512-core-256.json --output results/v3-vs-6x512-core-256.json
-.venv\Scripts\python.exe -m scripts.build_wiki_core_val --used v2=outputs/v2-grouped/splits/train.jsonl --used v3=outputs/v3-expanded/splits/train.jsonl --used 6x512=outputs/continuation-news-augmentation-v2/augmented.jsonl --review configs/wiki-core-val-v1/review.json --out results/wiki-core-val-rebuild
+.venv\Scripts\python.exe -m scripts.analysis.article_nll score --bundle artifacts/models/gpt-quality-v3 --manifest configs/wiki-core-val-v1/manifest-256.json --splits core_person core_city core_country core_science core_history core_culture --output results/v3-core-256.json
+.venv\Scripts\python.exe -m scripts.analysis.article_nll compare --first results/v3-core-256.json --second results/6x512-core-256.json --output results/v3-vs-6x512-core-256.json
+.venv\Scripts\python.exe -m scripts.analysis.build_wiki_core_val --used v2=outputs/v2-grouped/splits/train.jsonl --used v3=outputs/v3-expanded/splits/train.jsonl --used 6x512=outputs/continuation-news-augmentation-v2/augmented.jsonl --review configs/wiki-core-val-v1/review.json --out results/wiki-core-val-rebuild
 ```
 
-Tổng NLL của mỗi nhóm trùng với `scripts.heldout_nll` trên cùng manifest. Khi dựng lại, sáu tệp `core_*.jsonl` và `selection.jsonl` phải trùng hash trong `configs/wiki-core-val-v1/summary.json`; hai manifest khác hash vì ghi đường dẫn thư mục đầu ra. Lệnh dựng cần thêm ba tệp train được phân phối riêng.
+Tổng NLL của mỗi nhóm trùng với `scripts.analysis.heldout_nll` trên cùng manifest. Khi dựng lại, sáu tệp `core_*.jsonl` và `selection.jsonl` phải trùng hash trong `configs/wiki-core-val-v1/summary.json`; hai manifest khác hash vì ghi đường dẫn thư mục đầu ra. Lệnh dựng cần thêm ba tệp train được phân phối riêng.
