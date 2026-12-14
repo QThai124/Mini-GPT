@@ -1,0 +1,51 @@
+{
+  "model": "lstm-v2",
+  "split": "val",
+  "scores": {
+    "sum_nll": 527814.3585510254,
+    "n_scored_tokens": 119909,
+    "mean_nll": 4.401791012776568,
+    "perplexity": 81.59687892550058
+  },
+  "expected": {
+    "model": "lstm",
+    "model_config": {
+      "model_type": "lstm",
+      "vocab_size": 8192,
+      "embedding_dim": 256,
+      "hidden_size": 512,
+      "num_layers": 2,
+      "dropout": 0.1,
+      "pad_token_id": 2
+    },
+    "parameters": 9977856,
+    "split": "val",
+    "checkpoint_sha256": "fc5d9e4a98ff962a54723cb52b120faa6cd568881f538af6aa27599e4f4a0f44",
+    "step": 5600,
+    "seed": 42,
+    "data_version": "v2-grouped",
+    "manifest_path": "outputs/v2-grouped/manifest.json",
+    "manifest_sha256": "dae9aa040dc9151101def83b10ccd715b3c54623c3c1b6fb5034e31c73c873c0",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+      "val": "af72b085e2a0f899a97b3033d692c803c3d539d7947dedbe059eee4337080952",
+      "test": "41a18f1a394de448a168ab96e32027ec68dae17ceb8cf7f8e2c46a6d8ec6451c"
+    },
+    "context_length": 128,
+    "commit": "c1b428282fabc3bafc96ca394d722a671ee29e9e",
+    "dirty": true,
+    "source_sha256": "25a02812a5ca667c1c0b1eff8f2b43f4ecb1ba988c66d3b66d4e5d13922e606f",
+    "purpose": "experiment",
+    "sum_nll": 527814.5178222656,
+    "n_scored_tokens": 119909,
+    "mean_nll": 4.401792341044172,
+    "perplexity": 81.59698730806346
+  },
+  "weights_sha256": "c32b7e9219e1faa4dcad6c8b612b6560ce8835deab1f459a2532b406ec0a44dc",
+  "reference_sha256": "fdf284a645def8a46d56f30ac62e9ba5599eefdff4ffbe697d4427dfa1e715c2",
+  "seconds": 8.436265900003491,
+  "absolute_nll_error": 1.3282676043502306e-06,
+  "absolute_nll_tolerance": 1e-05,
+  "passed": true
+}

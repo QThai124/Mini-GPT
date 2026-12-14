@@ -1,6 +1,7 @@
-"""Run the GPT arm of the W2 lục bát experiment.
+"""Run one fine-tuned arm of the lục bát experiment (GPT by default, or LSTM).
 
-1. Fine-tune GPT-L v2 with seed 1201 at each learning rate in the grid.
+1. Fine-tune the starting model (``--init``) with seed 1201 at each learning
+   rate in the grid (``--grid``; GPT default 3e-5, 1e-4, 3e-4).
 2. Select the learning rate with the lowest validation NLL at the best
    checkpoint; a difference below 0.001 nat goes to the smaller rate.
 3. Fine-tune again with seed 1202 at the selected rate.
@@ -63,10 +64,12 @@ def main():
     parser.add_argument('--config', type=Path, default=Path('configs/experiments/w2_gpt_kieu.json'))
     parser.add_argument('--init', type=Path, default=Path('artifacts/models/gpt-large-v2/model.pt'))
     parser.add_argument('--root', type=Path, default=Path('runs/w2-gpt-kieu'))
+    parser.add_argument('--grid', type=float, nargs=3, default=list(GRID),
+                        help='learning rates tried with seed 1201 (the LSTM arm used 3e-4 1e-3 3e-3)')
     args = parser.parse_args()
     base = json.loads(args.config.read_text(encoding='utf-8'))
     args.root.mkdir(parents=True, exist_ok=True)
-    grid = {rate: best_checkpoint(train(base, rate, SEEDS[0], args.init, args.root)) for rate in GRID}
+    grid = {rate: best_checkpoint(train(base, rate, SEEDS[0], args.init, args.root)) for rate in args.grid}
     rate = select_rate({r: g['best_val_nll'] for r, g in grid.items()})
     second = best_checkpoint(train(base, rate, SEEDS[1], args.init, args.root))
     record = {'grid': [dict(learning_rate=r, **g) for r, g in grid.items()], 'tie_tolerance_nat': TIE,

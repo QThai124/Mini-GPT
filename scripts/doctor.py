@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, default=Path("artifacts/models"))
     parser.add_argument("--require-models", action="store_true")
-    parser.add_argument('--knowledge',type=Path,default=Path('artifacts/knowledge/wiki-reference-v3-alias'))
+    parser.add_argument('--knowledge',type=Path,help='Reference index to check; default: the installed index the app reads')
     parser.add_argument('--require-knowledge',action='store_true')
     parser.add_argument('--require-gui', action='store_true', help='Require the Tkinter dependency for the desktop interface')
     args=parser.parse_args()
@@ -47,11 +47,15 @@ def main():
                 report["errors"].append(f"{path.parent.name}: {error}")
         if args.require_models and not report["bundles"]:
             report["errors"].append("No model bundles found")
-        if args.knowledge.exists() or args.require_knowledge:
+        from inference.grounding import INDEX_ORDER, installed_reference
+        knowledge=installed_reference(args.knowledge) or INDEX_ORDER[0]
+        if knowledge.exists() or args.require_knowledge:
             try:
                 from inference.retrieval import ReferenceSearch
-                search=ReferenceSearch(args.knowledge)
-                report['knowledge']={k:search.meta[k] for k in ('format','articles','passages','corpus_date','database_sha256')}
+                search=ReferenceSearch(knowledge)
+                report['knowledge']={'path':knowledge.as_posix(),**{k:search.meta[k] for k in ('format','articles','passages','corpus_date','database_sha256')}}
+                report['knowledge']['name_store']=getattr(search,'names',None) is not None
+                report['knowledge']['sentence_store']=getattr(search,'deep',None) is not None
                 report['knowledge']['checksum']='verified'
             except Exception as error:
                 report['errors'].append(f'knowledge: {error}')

@@ -1,0 +1,71 @@
+{
+  "split": "test",
+  "prompts": 161,
+  "excluded": [],
+  "primary": {
+    "gpt_base": 0.0020703933747412005,
+    "gpt_finetuned": [
+      0.008281573498964802,
+      0.018633540372670808
+    ],
+    "lstm_finetuned": [
+      0.004140786749482401,
+      0.0020703933747412005
+    ]
+  },
+  "G1": {
+    "difference": 0.011387163561076604,
+    "low": 0.003105590062111801,
+    "high": 0.020703933747412008,
+    "prompts": 161,
+    "resamples": 10000,
+    "seed": 0,
+    "per_seed_difference": [
+      0.006211180124223602,
+      0.016563146997929608
+    ],
+    "verdict": "better",
+    "passed": true
+  },
+  "G2": {
+    "difference": 0.010351966873706004,
+    "low": 0.0020703933747412005,
+    "high": 0.019668737060041408,
+    "prompts": 161,
+    "resamples": 10000,
+    "seed": 0,
+    "per_seed_difference": [
+      0.004140786749482401,
+      0.016563146997929608
+    ],
+    "verdict": "better"
+  },
+  "sources": [
+    {
+      "path": "outputs/luc-bat-v4-20261209/test/gpt-wiki-v4-base-sampling.json",
+      "sha256": "c2245f82dc409df7a155fbce89963537627934e7178ccd4517276591bccfdf20",
+      "checkpoint_sha256": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de"
+    },
+    {
+      "path": "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1201-sampling.json",
+      "sha256": "879c4d270b10f6ae51b7a8a31018c8800fe41a2c00ee687685d10eaf8212f78d",
+      "checkpoint_sha256": "93e7ade301953aa94959987f3a788825ab096f90e50b6fefde74108cf40be1ae"
+    },
+    {
+      "path": "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1202-sampling.json",
+      "sha256": "93bbe89284b3003a3336f3527f9be3eb7300deef25a756e9763e097ad7e976c8",
+      "checkpoint_sha256": "c712a5ce6839f4d845b85cdc85cab61685254784a6132cc33e8a5d379dda40ae"
+    },
+    {
+      "path": "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1201-sampling.json",
+      "sha256": "bcc285670329cd3108d83ad6e37a2e3c2975772628705c43e094c902b91211bb",
+      "checkpoint_sha256": "77bd6435e948f276735f2c458980b0957f3a9e5c429f7dc796e6c26ea61a968f"
+    },
+    {
+      "path": "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1202-sampling.json",
+      "sha256": "2cfe0289ce7a918912ea730840b235aaae21aa26617add11b2906968b915df3a",
+      "checkpoint_sha256": "768a5e4fe178c549addb13e997d0f2f907523d073102d96b137fd3d38be6f1a7"
+    }
+  ],
+  "reference_only": false
+}

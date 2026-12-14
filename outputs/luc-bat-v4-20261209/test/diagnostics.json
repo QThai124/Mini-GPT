@@ -1,0 +1,315 @@
+{
+  "split": "datasets/luc-bat-20261202/prepared/test.jsonl",
+  "chance_shuffled_sixes": {
+    "rhyme_lenient": 0.13136645962732918,
+    "passed": 0.12546583850931678
+  },
+  "real_eight_tones": {
+    "lines": 161,
+    "pattern_ok": 0.9875776397515528,
+    "position_ok": {
+      "2": 1.0,
+      "4": 1.0,
+      "6": 1.0,
+      "8": 0.9875776397515528
+    }
+  },
+  "runs": {
+    "outputs/luc-bat-v4-20261209/test/gpt-wiki-v4-base-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "max_new_tokens": 483
+      },
+      "eight_tones": {
+        "lines": 19,
+        "pattern_ok": 0.10526315789473684,
+        "position_ok": {
+          "2": 0.631578947368421,
+          "4": 0.631578947368421,
+          "6": 0.47368421052631576,
+          "8": 0.631578947368421
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.002070393374741201,
+      "prompt_dependence": {
+        "distinct_share": 0.979296066252588,
+        "repeated_share": 0.039337474120082816,
+        "primary_samples": 1,
+        "primary_from_repeated": 0.0
+      },
+      "real_line_recall": {
+        "samples": 483,
+        "equal_to_real": 0.0,
+        "flagged_samples": 51,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1201-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 470,
+        "max_new_tokens": 13
+      },
+      "eight_tones": {
+        "lines": 200,
+        "pattern_ok": 0.235,
+        "position_ok": {
+          "2": 0.825,
+          "4": 0.445,
+          "6": 0.77,
+          "8": 0.87
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.047619047619047616,
+      "prompt_dependence": {
+        "distinct_share": 0.4865424430641822,
+        "repeated_share": 0.6273291925465838,
+        "primary_samples": 4,
+        "primary_from_repeated": 0.75
+      },
+      "real_line_recall": {
+        "samples": 483,
+        "equal_to_real": 0.0,
+        "flagged_samples": 51,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1202-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 480,
+        "max_new_tokens": 3
+      },
+      "eight_tones": {
+        "lines": 201,
+        "pattern_ok": 0.27860696517412936,
+        "position_ok": {
+          "2": 0.900497512437811,
+          "4": 0.5422885572139303,
+          "6": 0.6417910447761194,
+          "8": 0.7761194029850746
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.014492753623188406,
+      "prompt_dependence": {
+        "distinct_share": 0.5383022774327122,
+        "repeated_share": 0.6066252587991718,
+        "primary_samples": 9,
+        "primary_from_repeated": 0.7777777777777778
+      },
+      "real_line_recall": {
+        "samples": 483,
+        "equal_to_real": 0.0,
+        "flagged_samples": 51,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1201-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 481,
+        "max_new_tokens": 2
+      },
+      "eight_tones": {
+        "lines": 123,
+        "pattern_ok": 0.07317073170731707,
+        "position_ok": {
+          "2": 1.0,
+          "4": 0.5447154471544715,
+          "6": 0.4796747967479675,
+          "8": 0.6097560975609756
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.002070393374741201,
+      "prompt_dependence": {
+        "distinct_share": 0.14699792960662525,
+        "repeated_share": 0.9337474120082816,
+        "primary_samples": 2,
+        "primary_from_repeated": 1.0
+      },
+      "real_line_recall": {
+        "samples": 483,
+        "equal_to_real": 0.0,
+        "flagged_samples": 51,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1202-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 476,
+        "max_new_tokens": 7
+      },
+      "eight_tones": {
+        "lines": 162,
+        "pattern_ok": 0.06790123456790123,
+        "position_ok": {
+          "2": 0.9876543209876543,
+          "4": 0.12345679012345678,
+          "6": 0.5740740740740741,
+          "8": 0.845679012345679
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.0,
+      "prompt_dependence": {
+        "distinct_share": 0.2028985507246377,
+        "repeated_share": 0.8985507246376812,
+        "primary_samples": 1,
+        "primary_from_repeated": 0.0
+      },
+      "real_line_recall": {
+        "samples": 483,
+        "equal_to_real": 0.0,
+        "flagged_samples": 51,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1201-greedy.json": {
+      "samples": 161,
+      "stop": {
+        "eos": 161
+      },
+      "eight_tones": {
+        "lines": 48,
+        "pattern_ok": 0.16666666666666666,
+        "position_ok": {
+          "2": 0.5833333333333334,
+          "4": 0.4791666666666667,
+          "6": 0.7083333333333334,
+          "8": 0.8333333333333334
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.07453416149068323,
+      "prompt_dependence": {
+        "distinct_share": 0.7080745341614907,
+        "repeated_share": 0.40372670807453415,
+        "primary_samples": 0,
+        "primary_from_repeated": null
+      },
+      "real_line_recall": {
+        "samples": 161,
+        "equal_to_real": 0.0,
+        "flagged_samples": 17,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1202-greedy.json": {
+      "samples": 161,
+      "stop": {
+        "eos": 161
+      },
+      "eight_tones": {
+        "lines": 26,
+        "pattern_ok": 0.19230769230769232,
+        "position_ok": {
+          "2": 0.9230769230769231,
+          "4": 0.34615384615384615,
+          "6": 0.8461538461538461,
+          "8": 1.0
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.037267080745341616,
+      "prompt_dependence": {
+        "distinct_share": 0.32298136645962733,
+        "repeated_share": 0.7391304347826086,
+        "primary_samples": 2,
+        "primary_from_repeated": 0.0
+      },
+      "real_line_recall": {
+        "samples": 161,
+        "equal_to_real": 0.0,
+        "flagged_samples": 17,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1201-greedy.json": {
+      "samples": 161,
+      "stop": {
+        "eos": 115,
+        "max_new_tokens": 46
+      },
+      "eight_tones": {
+        "lines": 44,
+        "pattern_ok": 0.3409090909090909,
+        "position_ok": {
+          "2": 1.0,
+          "4": 0.7045454545454546,
+          "6": 0.6136363636363636,
+          "8": 1.0
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.062111801242236024,
+      "prompt_dependence": {
+        "distinct_share": 0.2236024844720497,
+        "repeated_share": 0.8944099378881988,
+        "primary_samples": 3,
+        "primary_from_repeated": 0.6666666666666666
+      },
+      "real_line_recall": {
+        "samples": 161,
+        "equal_to_real": 0.0,
+        "flagged_samples": 17,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1202-greedy.json": {
+      "samples": 161,
+      "stop": {
+        "eos": 158,
+        "max_new_tokens": 3
+      },
+      "eight_tones": {
+        "lines": 21,
+        "pattern_ok": 0.09523809523809523,
+        "position_ok": {
+          "2": 1.0,
+          "4": 0.14285714285714285,
+          "6": 0.8095238095238095,
+          "8": 0.9523809523809523
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.018633540372670808,
+      "prompt_dependence": {
+        "distinct_share": 0.36024844720496896,
+        "repeated_share": 0.7888198757763976,
+        "primary_samples": 1,
+        "primary_from_repeated": 0.0
+      },
+      "real_line_recall": {
+        "samples": 161,
+        "equal_to_real": 0.0,
+        "flagged_samples": 17,
+        "flagged_equal_to_real": 0.0
+      }
+    },
+    "outputs/luc-bat-v4-20261209/test/gpt-wiki-v4-base-greedy.json": {
+      "samples": 161,
+      "stop": {
+        "max_new_tokens": 161
+      },
+      "eight_tones": {
+        "lines": 1,
+        "pattern_ok": 0.0,
+        "position_ok": {
+          "2": 1.0,
+          "4": 0.0,
+          "6": 1.0,
+          "8": 1.0
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.006211180124223602,
+      "prompt_dependence": {
+        "distinct_share": 0.9813664596273292,
+        "repeated_share": 0.031055900621118012,
+        "primary_samples": 0,
+        "primary_from_repeated": null
+      },
+      "real_line_recall": {
+        "samples": 161,
+        "equal_to_real": 0.0,
+        "flagged_samples": 17,
+        "flagged_equal_to_real": 0.0
+      }
+    }
+  }
+}

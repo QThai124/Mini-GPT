@@ -1,6 +1,5 @@
 """Generate all locked instruction cases without retrieving external passages."""
 import argparse
-from collections import defaultdict
 from pathlib import Path
 import time
 import torch

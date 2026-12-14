@@ -210,6 +210,169 @@ class NameIndex:
                     self.last_folded.setdefault(folded, set()).add(article_id)
 
 
+SHORT_MATCHES = ("short article", "redirect to a short article")
+
+
+def title_openers(titles):
+    """How many of ``titles`` written like proper names of two or more words open with each word ("Erich" opens
+    "Erich von Manstein" and "Erich Honecker"): a word that opens several is a given name, not a subject."""
+    counts = {}
+    for title in titles:
+        base = _PARENTHESIS_END.sub("", title).strip()
+        words = base.split()
+        if len(words) >= 2 and proper_name(base):
+            key = written(words[0].strip(",."))
+            counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+class NameStore:
+    """Names the index's own articles do not answer (``names.sqlite`` beside the index, built by
+    scripts/build_name_store.py): Wikipedia's redirects ("Bác Hồ" to Hồ Chí Minh) and the opening of articles
+    the index leaves out as too short.
+
+    A typed name is compared with the redirects as it stands, then with case ignored, then (only in text
+    typed without accents) with accents ignored. With case ignored, a name typed only in capitals meets only
+    redirects written only in capitals, and the other way round ("Nam" is not "NAM"). Redirects that differ
+    only in case or accents and lead to different places decide nothing.
+
+    A short article answers the name it is titled with (case ignored, accents kept, capitals as above) or a
+    name that redirects to it. A name of one word is asked only when a short article can safely answer it: it
+    has at least MIN_LETTERS letters ("Ia", "Pat" are syllables and short forms with many meanings), is not
+    written only in capitals ("GMM": an abbreviation) and does not open GIVEN_TITLES or more of the index's
+    titles written like proper names ("Erich": a given name)."""
+
+    MIN_LETTERS = 4
+    GIVEN_TITLES = 3
+
+    def __init__(self, database):
+        self.database = Path(database)
+
+    def connect(self):
+        return closing(sqlite3.connect("file:" + quote(self.database.as_posix(), safe="/:") + "?mode=ro", uri=True))
+
+    def redirect(self, name, *, accented):
+        """(article id, whether the redirect leads to a section of the article) for ``name``, or None when the
+        redirects do not lead to exactly one place."""
+        clean = " ".join(name.split())
+        typed, folded = name_keys(name)
+        capitals = clean.isupper()
+        with self.connect() as connection:
+            rows = connection.execute("SELECT target,section FROM redirects WHERE source=?", (clean,)).fetchall()
+            if not rows:
+                rows = connection.execute("SELECT DISTINCT target,section FROM redirects WHERE written=? AND "
+                                          "capitals=? LIMIT 2", (typed, capitals)).fetchall()
+            if not rows and not accented:
+                rows = connection.execute("SELECT DISTINCT target,section FROM redirects WHERE folded=? AND "
+                                          "capitals=? LIMIT 2", (folded, capitals)).fetchall()
+        return (rows[0][0], bool(rows[0][1])) if len(rows) == 1 else None
+
+    def refused(self, name):
+        """Why a name of one word is not asked of the short articles ("short", "capitals", "given name"), or
+        None."""
+        if len(name.split()) != 1:
+            return None
+        if sum(c.isalpha() for c in name) < self.MIN_LETTERS:
+            return "short"
+        if name.isupper():
+            return "capitals"
+        with self.connect() as connection:
+            row = connection.execute("SELECT titles FROM openers WHERE written=?", (written(name),)).fetchone()
+        return "given name" if row is not None and row[0] >= self.GIVEN_TITLES else None
+
+    def short(self, name):
+        """(article id, how it was found) of the short article that answers ``name``, or (None, None)."""
+        if self.refused(name) is not None:
+            return None, None
+        clean = " ".join(name.split())
+        with self.connect() as connection:
+            found = connection.execute("SELECT article_id FROM short WHERE written=? AND capitals=? LIMIT 2",
+                                       (name_keys(name)[0], clean.isupper())).fetchall()
+        if len(found) == 1:
+            return found[0][0], "short article"
+        if found:
+            return None, None
+        target = self.redirect(name, accented=True)
+        if target is not None and not target[1] and self.article(target[0]) is not None:
+            return target[0], "redirect to a short article"
+        return None, None
+
+    def article(self, article_id):
+        """(title, url, opening) of a short article, or None."""
+        with self.connect() as connection:
+            return connection.execute("SELECT title,url,body FROM short WHERE article_id=?",
+                                      (article_id,)).fetchone()
+
+
+class DeepStore:
+    """What the index does not hold about its articles (``deep.sqlite`` beside the index): sentences from the
+    body of an article that open with the article's own name, the length of every page, and the pages that a
+    name shared by several of them may mean (a title "Name (…)" or "Name, place", or a line of the name's
+    disambiguation page), longest first."""
+
+    def __init__(self, database):
+        self.database = Path(database)
+
+    def connect(self):
+        return closing(sqlite3.connect("file:" + quote(self.database.as_posix(), safe="/:") + "?mode=ro", uri=True))
+
+    def sentences(self, article_id):
+        """[(kind, sentence)] in the order of the article. Kind "name": the sentence opens with the title, the
+        title without its parenthesis or another name the opening gives; "short": with the last word of a
+        title written like a proper name ("Einstein sinh ra …")."""
+        with self.connect() as connection:
+            return connection.execute("SELECT kind,sentence FROM deep WHERE article_id=? ORDER BY place",
+                                      (article_id,)).fetchall()
+
+    def length(self, article_id):
+        """Characters of the page's whole text; 0 for a page the store does not know."""
+        with self.connect() as connection:
+            row = connection.execute("SELECT characters FROM lengths WHERE article_id=?", (article_id,)).fetchone()
+        return row[0] if row else 0
+
+    def senses(self, name):
+        """[(article_id, title, characters, how)] for the pages ``name`` may mean, longest first."""
+        with self.connect() as connection:
+            return connection.execute("SELECT article_id,title,characters,how FROM senses WHERE written=? "
+                                      "ORDER BY rank", (written(name),)).fetchall()
+
+
+# Words for a kind of place that may be typed before its name ("Thành phố Hà Nội", "Tỉnh Nghệ An").
+KIND_WORDS = ("thành phố", "thị trấn", "thị xã", "quần đảo", "tỉnh", "huyện", "quận", "xã", "phường", "sông",
+              "núi", "hồ", "đảo", "vịnh", "biển", "nước", "bang", "làng")
+_DEFINING = re.compile(r"(?<!\w)là(?!\w)")
+
+
+def kind_and_name(name):
+    """(kind, the rest) when ``name`` opens with a word of KIND_WORDS followed by a name that starts with a
+    capital letter or a digit; else None."""
+    clean = " ".join(name.split())
+    low = clean.casefold()
+    for kind in KIND_WORDS:
+        if low.startswith(kind + " "):
+            rest = clean[len(kind) + 1:]
+            if rest[:1].isupper() or rest[:1].isdigit():
+                return kind, rest
+    return None
+
+
+def defined_as(body, kind, *, words=12):
+    """Whether the opening sentence of ``body`` names ``kind`` among the first ``words`` words after its first
+    "là" outside parentheses ("Hà Nội là thủ đô, thành phố trực thuộc trung ương …" for "thành phố")."""
+    sentence = re.split(r"(?<=[.!?])\s", body.strip(), maxsplit=1)[0]
+    previous = None
+    while previous != sentence:
+        previous, sentence = sentence, re.sub(r"\([^()]*\)", " ", sentence)
+    match = _DEFINING.search(sentence)
+    if match is None:
+        return False
+    after = " ".join(re.findall(r"\w+", sentence[match.end():].casefold())[:words])
+    return re.search(r"(?<!\w)" + re.escape(kind) + r"(?!\w)", after) is not None
+
+
+MEANING_MATCHES = ("best-known meaning", "kind before the name")
+
+
 class ReferenceSearch:
     # Several articles for one name: the best known wins when it is mentioned at least RATIO times as often as
     # the next and at least LEAST times. A short name ("Messi") is tried only when at most SHORT_CANDIDATES
@@ -219,6 +382,17 @@ class ReferenceSearch:
     LEAST = 10
     SHORT_CANDIDATES = 30
     MENTION_LIMIT = 50000
+    # A name that several pages share and no article answers: the longest of the pages it may mean
+    # (``DeepStore.senses``) is taken when it bears the name itself ("Python (ngôn ngữ lập trình)" for "Python"),
+    # the index holds it, and its text has at least SENSE_LEAST characters and SENSE_RATIO times as many as the
+    # next page's: one long article among stubs. On names with two long pages the longer was the wrong one too
+    # often (the writer Sơn Nam against the old province), so those are left without an article.
+    # The rule is off (SHARED_NAMES): on 34 names kept apart, two readers called the page chosen the usual
+    # meaning for 16 and plainly another meaning for 10 (the long article on a class of ships or an album
+    # against the short one on the number, the school subject, the film).
+    SENSE_LEAST = 20000
+    SENSE_RATIO = 5
+    SHARED_NAMES = False
 
     def __init__(self, folder):
         self.folder=Path(folder).resolve()
@@ -230,6 +404,30 @@ class ReferenceSearch:
         self._names = None
         self._names_lock = threading.Lock()
         self._mentions = {}
+        # Redirects and short articles, when the index has them (scripts/build_name_store.py).
+        self.store = None
+        names = self.meta.get("names")
+        if names is not None:
+            if Path(names["file"]).name != names["file"]:
+                raise ValueError("Unsupported name store path")
+            store = self.folder / names["file"]
+            with store.open("rb") as stream:
+                actual = hashlib.file_digest(stream, "sha256").hexdigest()
+            if actual != names["sha256"]:
+                raise ValueError("Name store checksum mismatch")
+            self.store = NameStore(store)
+        # Sentences from the body of the articles and the meanings of shared names, when the index has them.
+        self.deep = None
+        deep = self.meta.get("deep")
+        if deep is not None:
+            if Path(deep["file"]).name != deep["file"]:
+                raise ValueError("Unsupported deep store path")
+            store = self.folder / deep["file"]
+            with store.open("rb") as stream:
+                actual = hashlib.file_digest(stream, "sha256").hexdigest()
+            if actual != deep["sha256"]:
+                raise ValueError("Deep store checksum mismatch")
+            self.deep = DeepStore(store)
 
     def connect(self):
         return closing(sqlite3.connect("file:" + quote(self.database.as_posix(), safe="/:") + "?mode=ro", uri=True))
@@ -255,6 +453,103 @@ class ReferenceSearch:
         with self.connect() as connection:
             return connection.execute('SELECT p.title,p.url,p.body FROM articles a JOIN passages p '
                                       'ON p.rowid=a.first_passage WHERE a.article_id=?', (article_id,)).fetchone()
+
+    def later_passages(self, article_id, count):
+        """The stored paragraphs of an article after its first, at most ``count`` (its rows follow one another)."""
+        with self.connect() as connection:
+            row = connection.execute("SELECT first_passage FROM articles WHERE article_id=?", (article_id,)).fetchone()
+            if row is None:
+                return []
+            found = connection.execute("SELECT article_id,body FROM passages WHERE rowid>? AND rowid<=? ORDER BY rowid",
+                                       (row[0], row[0] + count)).fetchall()
+        bodies = []
+        for owner, body in found:
+            if owner != article_id:
+                break
+            bodies.append(body)
+        return bodies
+
+    def deep_sentences(self, article_id):
+        """[(kind, sentence)] from the body of an article (``DeepStore.sentences``); empty without a deep store."""
+        return self.deep.sentences(article_id) if self.deep is not None else []
+
+    def page_length(self, article_id):
+        """Characters of an article's whole text (``DeepStore.length``); None without a deep store."""
+        return self.deep.length(article_id) if self.deep is not None else None
+
+    def meaning(self, name):
+        """The article a name shared by several pages most likely means, or None: the longest of the pages
+        (``DeepStore.senses``), when its title is the name with a parenthesis, the index holds it and it is
+        long among short ones (SENSE_LEAST, SENSE_RATIO)."""
+        if self.deep is None:
+            return None
+        senses = self.deep.senses(name)
+        if len(senses) < 2 or senses[0][2] < self.SENSE_LEAST or senses[0][2] < self.SENSE_RATIO * senses[1][2] \
+                or written(_PARENTHESIS_END.sub("", senses[0][1])) != written(name):
+            return None
+        return senses[0][0] if self.held(senses[0][0]) else None
+
+    def namesakes(self, name, limit=2):
+        """Titles of the articles titled ``name`` once a closing parenthesis is left out ("Python (ngôn ngữ lập
+        trình)" and "Python (thần thoại)" for "Python"), the longest page first with a deep store, at most
+        ``limit`` of them; [] unless there are two or more. Such a name has pages, though ``lookup`` may settle
+        on none of them."""
+        index = self.names()
+        found = [article_id for article_id, kind in index.written.get(name_keys(name)[0], {}).items()
+                 if kind in ("title", "base")]
+        if len(found) < 2:
+            return []
+        found.sort(key=lambda article_id: (-(self.page_length(article_id) or 0), index.titles[article_id]))
+        return [index.titles[article_id] for article_id in found[:limit]]
+
+    def kinded(self, name):
+        """The article of a name typed after a word for its kind ("Thành phố Hà Nội"), or None: the article
+        titled "<name> (<kind>)", else the article of the name alone (a title or a redirect) when its opening
+        sentence says it is of that kind (``defined_as``)."""
+        parsed = kind_and_name(name)
+        if parsed is None:
+            return None
+        kind, rest = parsed
+        found = self.exact_title(f"{rest} ({kind})")
+        if found is not None:
+            return found
+        found = self.exact_title(rest)
+        if found is None and self.store is not None:
+            target = self.store.redirect(rest, accented=True)
+            if target is not None and not target[1] and self.held(target[0]):
+                found = target[0]
+        if found is None:
+            return None
+        return found if defined_as(self.first_passage(found)[2], kind) else None
+
+    def passages_with(self, phrase, limit):
+        """[(row, article_id, title, url, paragraph, first row of its article)] for at most ``limit`` stored
+        paragraphs that hold the accentless words ``phrase`` one after another."""
+        with self.connect() as connection:
+            return connection.execute(
+                "SELECT p.rowid,p.article_id,p.title,p.url,p.body,a.first_passage FROM passages p "
+                "JOIN articles a ON a.article_id=p.article_id WHERE passages MATCH ? LIMIT ?",
+                ('body_terms : "' + phrase + '"', limit)).fetchall()
+
+    def known_name(self, name, *, accented=None):
+        """Whether the index knows ``name`` as a name of some article - a title, a title without its
+        parenthesis, another name an opening sentence gives, the last words of a proper name, a redirect or a
+        short article - whether or not ``article`` settles on one of them (a name several articles share)."""
+        typed, folded = name_keys(name)
+        if not folded:
+            return False
+        index = self.names()
+        accented = has_accents(name) if accented is None else accented
+        words = name.split()
+        short = len(words) <= 2 and all(word[:1].isupper() for word in words)
+        if typed in index.written or (not accented and folded in index.folded) \
+                or (short and (typed in index.last if accented else folded in index.last_folded)):
+            return True
+        if self.store is None:
+            return False
+        with self.store.connect() as store:
+            return bool(store.execute("SELECT 1 FROM redirects WHERE written=? LIMIT 1", (typed,)).fetchone()
+                        or store.execute("SELECT 1 FROM short WHERE written=? LIMIT 1", (typed,)).fetchone())
 
     def exact_title(self, name):
         """The one article titled exactly ``name``, as ``lookup`` finds it, without building the name table; None
@@ -296,10 +591,46 @@ class ReferenceSearch:
             return None
         return counts[0][1]
 
+    def held(self, article_id):
+        """Whether the index holds the article and it is not a disambiguation page."""
+        row = self.first_passage(article_id)
+        return row is not None and not row[0].endswith(DISAMBIGUATION)
+
     def lookup(self, name, *, accented=None):
-        """(article_id, how it was found) for ``name``, or (None, None). ``accented``: whether the text the name
-        comes from is typed with accents (default: whether ``name`` has any); only text typed without them
-        is matched with names without accents."""
+        """(article_id, how it was found) for ``name``, or (None, None): the names of the index's own articles
+        (``indexed``), then, when the index has a name store (``NameStore``), Wikipedia's redirects and the
+        short articles the index leaves out. ``accented`` as in ``indexed``.
+
+        An article found by its exact title stays. Otherwise a redirect from ``name`` to an article of the
+        index is the answer ("redirect"); a redirect to a section of an article or to a page the index does
+        not hold decides nothing. A name still without an article is asked of the short articles ("short
+        article", "redirect to a short article"), then, unless the text is typed without accents, read as a
+        name after a word for its kind (``kinded``, "kind before the name") and, with SHARED_NAMES, as a name
+        several pages share (``meaning``, "best-known meaning")."""
+        found, how = self.indexed(name, accented=accented)
+        if how == "title":
+            return found, how
+        if self.store is not None:
+            target = self.store.redirect(name, accented=has_accents(name) if accented is None else accented)
+            if target is not None and not target[1] and self.held(target[0]):
+                return target[0], "redirect"
+            if found is None:
+                found, how = self.store.short(name)
+        if found is None and accented is not False:
+            readers = [(self.kinded, "kind before the name")]
+            if self.SHARED_NAMES:
+                readers.append((self.meaning, "best-known meaning"))
+            for reader, label in readers:
+                found = reader(name)
+                if found is not None:
+                    return found, label
+            return None, None
+        return found, how
+
+    def indexed(self, name, *, accented=None):
+        """(article_id, how it was found) for ``name`` among the index's own articles, or (None, None).
+        ``accented``: whether the text the name comes from is typed with accents (default: whether ``name``
+        has any); only text typed without them is matched with names without accents."""
         typed, folded = name_keys(name)
         if not folded:
             return None, None
@@ -345,12 +676,15 @@ class ReferenceSearch:
           SHORT_CANDIDATES titles end in ``name``: then it must be well known. Among several, only the best
           known by a clear margin (``best_known``). A name written only in capitals ("ALI") matches only a name
           typed in capitals.
+        - With a name store (``lookup``): the article a redirect from ``name`` leads to, and for a name still
+          without an article the short article titled ``name`` or reached by a redirect from it; the passage
+          is then that article's opening as the store holds it.
         ``match`` in the result says how the article was found.
         """
         found, match = self.lookup(name, accented=accented)
         if found is None:
             return None
-        title, url, body = self.first_passage(found)
+        title, url, body = self.store.article(found) if match in SHORT_MATCHES else self.first_passage(found)
         return {"article_id": found, "title": title, "url": url, "excerpt": body, "match": match}
 
     def search(self, query, *, limit=3):
@@ -381,7 +715,6 @@ class ReferenceSearch:
             body_words=set(normalize(title+" "+body).split())
             matched=[w for w in words if w in body_words]
             coverage=len(matched)/len(words)
-            title_words=set(normalize(title).split())
             exact_title=normalize(title) in (norm,topic)
             normalized_body=normalize(body)
             aliases=introduction_aliases(body)

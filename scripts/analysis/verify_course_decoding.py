@@ -12,8 +12,8 @@ from scripts.analysis.course_decoding_study import metrics
 def generation_config_matches(recorded, expected):
     """Accept opt-in fields that postdate the frozen study.
 
-    Missing healing, sentence stopping, subject contrast or passage
-    decoding means disabled and a missing repetition scope means the
+    Missing healing, sentence stopping, subject contrast, passage decoding
+    or beam search means disabled and a missing repetition scope means the
     original whole-sequence penalty, as in the original generation path.
     All other fields and explicit values must still match the design.
     """
@@ -23,7 +23,9 @@ def generation_config_matches(recorded, expected):
     recorded.setdefault('stop_at_sentence_end', False)
     for name, value in (('subject_contrast', 0.0), ('subject_contrast_tokens', 4), ('subject_contrast_floor', 0.2),
                         ('passage_contrast', 0.0), ('passage_contrast_floor', 0.1), ('passage_numbers', False),
-                        ('passage_number_words', False), ('passage_claims', False)):
+                        ('passage_number_words', False), ('passage_claims', False),
+                        ('passage_ngrams', False), ('passage_number_context', 0), ('passage_follow', 0.0),
+                        ('passage_follow_place', False), ('beam_width', 0)):
         recorded.setdefault(name, value)
     return (type(recorded['heal_trailing_space']) is bool and type(recorded['stop_at_sentence_end']) is bool
             and type(recorded['repetition_scope']) is str and recorded == expected)

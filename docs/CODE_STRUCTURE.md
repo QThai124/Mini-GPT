@@ -6,7 +6,7 @@ Các lệnh dưới đây chạy từ thư mục gốc repository. Cài môi tr�
 
 1. [RUN_DEMO.cmd](../RUN_DEMO.cmd) mở [scripts/demo_gui.py](../scripts/demo_gui.py). Bản dòng lệnh là [scripts/demo.py](../scripts/demo.py).
 2. [inference/defaults.py](../inference/defaults.py) chọn bundle và cấu hình sinh. [inference/engine.py](../inference/engine.py) kiểm checksum, nạp tokenizer và trọng số.
-3. [inference/grounding.py](../inference/grounding.py) lấy đoạn đầu bài Wikipedia khi có kho tra cứu. Nếu không có kho, mô hình viết tiếp trực tiếp từ prompt.
+3. [inference/grounding.py](../inference/grounding.py) lấy đoạn đầu bài Wikipedia khi có kho tra cứu. [inference/retrieval.py](../inference/retrieval.py) tra tên bài, kể cả tên đổi hướng và bài ngắn khi kho có `names.sqlite`; [inference/passage_choice.py](../inference/passage_choice.py) đặt một câu của bài thay cho đoạn đầu khi prompt hỏi điều đoạn đầu không có. Nếu không có kho, mô hình viết tiếp trực tiếp từ prompt.
 4. [evaluate/generation.py](../evaluate/generation.py) chạy sinh tự hồi quy. [evaluate/gpt_cache.py](../evaluate/gpt_cache.py) cung cấp KV cache cho GPT.
 
 ```powershell
@@ -29,7 +29,7 @@ python -m scripts.demo --prompt "Magnus Carlsen là" --no-reference
 
 `models.factory.create_model(config)` nhận cấu hình dạng mapping; `models.factory.build_model(path)` đọc cấu hình JSON. Import `create_model` từ `train.common` vẫn được hỗ trợ. GPT và LSTM chỉ trả logits, không tự tính loss.
 
-Cấu hình benchmark nằm trong `configs/experiments/`: `lstm_v2.json`, `gpt_small_v2.json`, `gpt_medium_v2.json`, `gpt_large_v2.json`. Cấu hình `smoke_*` dùng để kiểm tra luồng, không dùng làm kết quả benchmark. Xem [hướng dẫn huấn luyện](TRAINING_GUIDE.md) để chuẩn bị dữ liệu và chạy lại.
+Cấu hình benchmark v4 của báo cáo (LSTM, GPT-S/M/L, mỗi mạng ba seed) nằm trong `configs/benchmark-v4/`. Cấu hình benchmark v2 nằm trong `configs/experiments/`: `lstm_v2.json`, `gpt_small_v2.json`, `gpt_medium_v2.json`, `gpt_large_v2.json`. Cấu hình `smoke_*` dùng để kiểm tra luồng, không dùng làm kết quả benchmark. Xem [hướng dẫn huấn luyện](TRAINING_GUIDE.md) để chuẩn bị dữ liệu và chạy lại.
 
 ## Các nhóm thí nghiệm mở rộng
 
@@ -46,7 +46,9 @@ Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduc
 | Nhóm | Module tiêu biểu | Tài liệu |
 |---|---|---|
 | Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |
+| Benchmark v4 của báo cáo | `scripts.training.bigram_v4`, `scripts.analysis.benchmark_v4_lock`, `scripts.analysis.benchmark_v4`, `scripts.analysis.verify_bundles` | [Hướng dẫn huấn luyện](TRAINING_GUIDE.md), [kiểm chứng kết quả](COURSE_TECHNICAL.md) |
 | Benchmark và decoding | `scripts.analysis.reproduce_course_tables`, `scripts.analysis.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
+| Mô hình ứng dụng `gpt-wiki-v5` và kho `wiki-reference-v8` | `experiments/`, `scripts.build_name_store`, `scripts.prepare_redirects`, `scripts.prepare_short_articles` | [Mã dựng](../experiments/README.md), [model card](MODEL_CARD.md) |
 | Viết tiếp bách khoa | `scripts.analysis.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
 | Instruction tuning | `scripts.training.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
 | Dữ liệu mở rộng và continuation | `scripts.training.train_continuation`, `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
@@ -61,10 +63,12 @@ Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cù
 |---|---|
 | `configs/` | Cấu hình mô hình, thí nghiệm và bộ câu hỏi đánh giá |
 | `datasets/` | Dữ liệu có chọn lọc, nguồn và hướng dẫn khôi phục |
+| `experiments/` | Mã dựng mô hình ứng dụng và kho tra cứu hiện hành, giữ nguyên byte vì bundle ghi hash của mã |
 | `outputs/` | Manifest, tokenizer, log, mẫu sinh và số liệu của các thí nghiệm |
 | `artifacts/` | Bundle trọng số và kho tra cứu cục bộ, phân phối riêng |
 | `results/` | Kết quả được lưu từ ứng dụng hoặc lệnh suy luận |
 | `report/` | Nguồn LaTeX và bảng của báo cáo |
+| `slides/` | Nguồn Beamer của slide trình bày |
 | `output/` | PDF, slide và hình đã xuất |
 | `tmp/` | Tệp tạm khi kiểm tra hoặc dựng tài liệu |
 

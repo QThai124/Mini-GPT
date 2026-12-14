@@ -1,0 +1,37 @@
+2026-12-03T07:49:55+07:00 generate gpt-large-v2-base sampling
+{"prompts": 161, "samples": 483, "primary": 0.0, "length_ok": 0.016563146997929608, "tones_ok": 0.004140786749482402, "rhyme_strict": 0.0, "rhyme_lenient": 0.002070393374741201, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:03:27+07:00 generate gpt-large-v2-base greedy
+{"prompts": 161, "samples": 161, "primary": 0.0, "length_ok": 0.024844720496894408, "tones_ok": 0.018633540372670808, "rhyme_strict": 0.0, "rhyme_lenient": 0.0, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:07:35+07:00 generate gpt-ft-lr0.0003-s1201 sampling
+{"prompts": 161, "samples": 483, "primary": 0.012422360248447204, "length_ok": 0.32298136645962733, "tones_ok": 0.10351966873706005, "rhyme_strict": 0.014492753623188406, "rhyme_lenient": 0.047619047619047616, "passed": 0.012422360248447204, "copied": 0.0, "malformed_samples": 1}
+2026-12-03T08:08:58+07:00 generate gpt-ft-lr0.0003-s1201 greedy
+{"prompts": 161, "samples": 161, "primary": 0.012422360248447204, "length_ok": 0.2360248447204969, "tones_ok": 0.13043478260869565, "rhyme_strict": 0.018633540372670808, "rhyme_lenient": 0.037267080745341616, "passed": 0.012422360248447204, "copied": 0.0, "malformed_samples": 2}
+2026-12-03T08:09:21+07:00 generate gpt-ft-lr0.0003-s1202 sampling
+{"prompts": 161, "samples": 483, "primary": 0.010351966873706004, "length_ok": 0.4472049689440994, "tones_ok": 0.10559006211180125, "rhyme_strict": 0.014492753623188406, "rhyme_lenient": 0.07246376811594203, "passed": 0.010351966873706004, "copied": 0.0, "malformed_samples": 1}
+2026-12-03T08:10:36+07:00 generate gpt-ft-lr0.0003-s1202 greedy
+{"prompts": 161, "samples": 161, "primary": 0.006211180124223602, "length_ok": 0.2981366459627329, "tones_ok": 0.062111801242236024, "rhyme_strict": 0.012422360248447204, "rhyme_lenient": 0.031055900621118012, "passed": 0.006211180124223602, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:11:00+07:00 generate lstm-lr0.003-s1201 sampling
+{"prompts": 161, "samples": 483, "primary": 0.012422360248447204, "length_ok": 0.3498964803312629, "tones_ok": 0.2463768115942029, "rhyme_strict": 0.016563146997929608, "rhyme_lenient": 0.039337474120082816, "passed": 0.026915113871635612, "copied": 0.055900621118012424, "malformed_samples": 0}
+2026-12-03T08:11:38+07:00 generate lstm-lr0.003-s1201 greedy
+{"prompts": 161, "samples": 161, "primary": 0.0, "length_ok": 0.037267080745341616, "tones_ok": 0.012422360248447204, "rhyme_strict": 0.0, "rhyme_lenient": 0.006211180124223602, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:11:50+07:00 generate lstm-lr0.003-s1202 sampling
+{"prompts": 161, "samples": 483, "primary": 0.062111801242236024, "length_ok": 0.463768115942029, "tones_ok": 0.33540372670807456, "rhyme_strict": 0.020703933747412008, "rhyme_lenient": 0.08902691511387163, "passed": 0.062111801242236024, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:12:27+07:00 generate lstm-lr0.003-s1202 greedy
+{"prompts": 161, "samples": 161, "primary": 0.0, "length_ok": 0.031055900621118012, "tones_ok": 0.018633540372670808, "rhyme_strict": 0.0, "rhyme_lenient": 0.0, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+2026-12-03T08:12:38+07:00 generate ngram-bigram sampling
+{'prompts': 161, 'samples': 483, 'primary': 0.0, 'length_ok': 0.0, 'tones_ok': 0.0, 'rhyme_strict': 0.0, 'rhyme_lenient': 0.0, 'passed': 0.0, 'copied': 0.0, 'malformed_samples': 0}
+2026-12-03T08:12:51+07:00 generate ngram-bigram greedy
+{'prompts': 161, 'samples': 161, 'primary': 0.0, 'length_ok': 0.0, 'tones_ok': 0.0, 'rhyme_strict': 0.0, 'rhyme_lenient': 0.0, 'passed': 0.0, 'copied': 0.0, 'malformed_samples': 0}
+2026-12-03T08:13:01+07:00 nll gpt-large-v2-base
+{'test': 7.836975}
+2026-12-03T08:13:07+07:00 nll gpt-ft-lr0.0003-s1201
+{'test': 4.776355}
+2026-12-03T08:13:14+07:00 nll gpt-ft-lr0.0003-s1202
+{'test': 4.816057}
+2026-12-03T08:13:20+07:00 nll lstm-lr0.003-s1201
+{'test': 4.791168}
+2026-12-03T08:13:23+07:00 nll lstm-lr0.003-s1202
+{'test': 4.758753}
+2026-12-03T08:13:26+07:00 nll ngram-bigram
+{'sum_nll': 17512.635922438087, 'n_scored_tokens': 3384, 'mean_nll': 5.175128818687378, 'perplexity': 176.81939045118332}
+2026-12-03T08:13:28+07:00 done

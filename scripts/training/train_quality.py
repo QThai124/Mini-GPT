@@ -1,7 +1,8 @@
 """Explicit new-domain warm start: weights only, fresh optimizer and recorded lineage.
 
 Only the context length (longer), the attention backend and the dropout rate may differ from
-the saved model; none of them changes the weights."""
+the saved model; none of them changes the weights. GPT and LSTM models are supported; the
+model type cannot change. Data windows may be shorter than a GPT's context."""
 import argparse
 from pathlib import Path
 
@@ -16,15 +17,16 @@ from train.trainer import TrainConfig, train_model
 
 def initialize(saved, model_config):
     old=saved['model_config']
-    if old.get('model_type')!='gpt' or model_config.get('model_type')!='gpt':
-        raise ValueError('Quality warm start supports GPT only')
+    kind=old.get('model_type','gpt')
+    if kind not in ('gpt','lstm') or model_config.get('model_type','gpt')!=kind:
+        raise ValueError('Warm start keeps the model type, GPT or LSTM')
     for key in set(old)|set(model_config):
         if key not in ('context_length', 'attention_backend', 'dropout') and old.get(key)!=model_config.get(key):raise ValueError(f'Changed architecture: {key}')
-    if model_config['context_length']<old['context_length']:raise ValueError('Context cannot shrink')
     model=create_model(model_config)
     state=dict(saved['model'])
     key='position_embedding.weight'
-    if model_config['context_length']!=old['context_length']:
+    if kind=='gpt' and model_config['context_length']<old['context_length']:raise ValueError('Context cannot shrink')
+    if kind=='gpt' and model_config['context_length']!=old['context_length']:
         original=state[key]
         expanded=model.state_dict()[key].clone()
         expanded[:len(original)]=original
@@ -56,7 +58,8 @@ def main():
     model=initialize(saved,model_config);del saved
     train=NextTokenDataset('train',manifest_path=cfg['manifest'],token_cache_directory=a.token_cache_directory)
     val=NextTokenDataset('val',manifest_path=cfg['manifest'],token_cache_directory=a.token_cache_directory)
-    if train.context_length!=model_config['context_length']:raise ValueError('Context mismatch')
+    if model_config.get('model_type','gpt')=='gpt' and train.context_length>model_config['context_length']:
+        raise ValueError('Data windows are longer than the model context')
     result=train_model(model,train,build_dataloader(val,batch_size=settings.batch_size),settings,a.run_dir,
                        provenance,model_config,resume=a.resume,stop_after_steps=a.stop_after_steps)
     print(result['status'],result['state'],flush=True)

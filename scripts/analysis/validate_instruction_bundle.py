@@ -9,7 +9,7 @@ import torch
 from inference.engine import InferenceEngine
 from inference.instruction import INSTRUCTION_TASKS, answer_question
 from train.checkpoint import load_checkpoint
-from train.common import create_model, file_hash, read_json, write_json
+from train.common import create_model, file_hash, write_json
 
 
 def main():

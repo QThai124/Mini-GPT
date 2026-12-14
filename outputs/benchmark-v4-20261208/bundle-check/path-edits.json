@@ -1,0 +1,25 @@
+{
+  "edit": "absolute work-folder prefixes of the scoring machine removed, leaving paths relative to the run folder; no other byte changed",
+  "files": [
+    {
+      "file": "gpt-medium-v4-val-cpu.json",
+      "sha256_before": "d74e74c38c9d8633d2b12d65091b7dc2cad99051cec748e79f084ac7882ff7d6",
+      "sha256_after": "1ebb171b6ecf5dd208b1abee99f4512cf5a9de3bc44d810fb9a2fd41c20ef9cd"
+    },
+    {
+      "file": "gpt-small-v4-val-cpu.json",
+      "sha256_before": "df36e4b04af62a209d0811fb579a09aad5b5b706347ef00b3d85dd7622db341d",
+      "sha256_after": "f459246bf3a51ddb1c1b32bbf8525bc50f837a33995ecea7eed0eae331b9a130"
+    },
+    {
+      "file": "gpt-wiki-v4-val-cpu.json",
+      "sha256_before": "27d38c8386c2f1c67682c4a0b198ccf5659ad4320f7da0e8caae6b97e12312fe",
+      "sha256_after": "ce61f3017d94942f25cd9b185cb383cde103467f93ed6374f29d9ad531c6e73b"
+    },
+    {
+      "file": "lstm-v4-val-cpu.json",
+      "sha256_before": "63930b95afbafa76bd4f04d27d78b892091bfa2485a08942d311d5b389c3ce44",
+      "sha256_after": "e394c68f9bf62f3a17e5a44b6aec59131fc07b04f884cbff2840de734940c147"
+    }
+  ]
+}

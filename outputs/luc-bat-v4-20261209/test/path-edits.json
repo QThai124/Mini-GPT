@@ -1,0 +1,15 @@
+{
+  "edit": "absolute work-folder prefixes of the scoring machine removed, leaving paths relative to the run folder; no other byte changed",
+  "files": [
+    {
+      "file": "opened.txt",
+      "sha256_before": "083d57b200ca5595defb8e62e8891a5721c74900f052c7c5a737a8a530dc809d",
+      "sha256_after": "f02c38f572144300b8075cc88cd82068133721a239db39800cbdc1131586d3bd"
+    },
+    {
+      "file": "run.log",
+      "sha256_before": "3ae3fb0f997b85cbc3779164725c8f074889e67ceda969e06425aad546be1ccf",
+      "sha256_after": "c04654cbbf8f5e5a47313f390cbc20f2ec42804d77bd3c6ef0764926b40bd046"
+    }
+  ]
+}

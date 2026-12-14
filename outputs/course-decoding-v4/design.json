@@ -1,0 +1,332 @@
+{
+  "models": [
+    "lstm-v4",
+    "gpt-small-v4",
+    "gpt-medium-v4",
+    "gpt-wiki-v4"
+  ],
+  "prompts": [
+    {
+      "id": 0,
+      "group": "encyclopedic",
+      "text": "Hà Nội là",
+      "seed": 4200
+    },
+    {
+      "id": 1,
+      "group": "encyclopedic",
+      "text": "Việt Nam có",
+      "seed": 4201
+    },
+    {
+      "id": 2,
+      "group": "encyclopedic",
+      "text": "Hệ Mặt Trời gồm",
+      "seed": 4202
+    },
+    {
+      "id": 3,
+      "group": "explanation",
+      "text": "Trí tuệ nhân tạo là",
+      "seed": 4203
+    },
+    {
+      "id": 4,
+      "group": "explanation",
+      "text": "Một chương trình máy tính",
+      "seed": 4204
+    },
+    {
+      "id": 5,
+      "group": "explanation",
+      "text": "Quá trình quang hợp",
+      "seed": 4205
+    },
+    {
+      "id": 6,
+      "group": "procedure",
+      "text": "Để chuẩn bị một bài thuyết trình,",
+      "seed": 4206
+    },
+    {
+      "id": 7,
+      "group": "procedure",
+      "text": "Khi làm việc theo nhóm,",
+      "seed": 4207
+    },
+    {
+      "id": 8,
+      "group": "procedure",
+      "text": "Muốn tiết kiệm điện trong gia đình,",
+      "seed": 4208
+    },
+    {
+      "id": 9,
+      "group": "narrative",
+      "text": "Buổi sáng hôm ấy,",
+      "seed": 4209
+    },
+    {
+      "id": 10,
+      "group": "narrative",
+      "text": "Trong khu vườn nhỏ,",
+      "seed": 4210
+    },
+    {
+      "id": 11,
+      "group": "narrative",
+      "text": "Một ngày nọ, người thợ mộc",
+      "seed": 4211
+    }
+  ],
+  "profiles": {
+    "greedy": {
+      "greedy": true
+    },
+    "temperature_0.7": {
+      "temperature": 0.7
+    },
+    "temperature_1.0": {
+      "temperature": 1.0
+    },
+    "temperature_1.3": {
+      "temperature": 1.3
+    },
+    "top_k_40": {
+      "temperature": 1.0,
+      "top_k": 40
+    },
+    "top_p_0.9": {
+      "temperature": 1.0,
+      "top_p": 0.9
+    },
+    "demo_combined": {
+      "temperature": 1.0,
+      "top_k": 40,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true
+    }
+  },
+  "tokens": 48,
+  "context_length": 256,
+  "device": "cpu",
+  "use_kv_cache": false,
+  "bundles": {
+    "lstm-v4": {
+      "format": "mini-gpt-inference-v1",
+      "name": "LSTM v4",
+      "model_config": {
+        "model_type": "lstm",
+        "vocab_size": 8192,
+        "embedding_dim": 256,
+        "hidden_size": 512,
+        "num_layers": 2,
+        "dropout": 0.1,
+        "pad_token_id": 2
+      },
+      "parameters": 9977856,
+      "checkpoint_sha256": "610deb8f368c292df896c7b90d28289c1e90839eeaa2201185cac1a9fc2ddf2b",
+      "source": {
+        "data_version": "v4-wiki-r3-c256",
+        "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+        "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+        "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "split_sha256": {
+          "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+          "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+          "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+          "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+          "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+        },
+        "context_length": 256,
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "0bec533c45762611d85d036ceceee6a9269d12ff05113136928315c9d091cad3",
+        "purpose": "benchmark_v4_r3"
+      },
+      "files": {
+        "model.pt": "eeb22074c23d6536e487a4256eda855360947f630cafb7221f470749cea7dd0b",
+        "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "manifest.json": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31"
+      },
+      "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
+      "limitations": [
+        "Wikipedia text only; may not generalize",
+        "May repeat or invent facts",
+        "Context limited to 256 tokens"
+      ]
+    },
+    "gpt-small-v4": {
+      "format": "mini-gpt-inference-v1",
+      "name": "GPT small v4",
+      "model_config": {
+        "model_type": "gpt",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "n_layer": 4,
+        "n_head": 6,
+        "n_embd": 384,
+        "dropout": 0.1,
+        "pad_token_id": 2
+      },
+      "parameters": 13488384,
+      "checkpoint_sha256": "9ed8777d02b73b92430973a1406d104d072e8ffe6b55a05be4505341b2db15b8",
+      "source": {
+        "data_version": "v4-wiki-r3-c256",
+        "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+        "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+        "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "split_sha256": {
+          "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+          "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+          "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+          "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+          "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+        },
+        "context_length": 256,
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "0bec533c45762611d85d036ceceee6a9269d12ff05113136928315c9d091cad3",
+        "purpose": "benchmark_v4_r3",
+        "initialization": "normal"
+      },
+      "files": {
+        "model.pt": "dcf20b40ff9a300e94e0e5b651f8785e636e8f04789e68aa2b46bbea7fa784bb",
+        "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "manifest.json": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31"
+      },
+      "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
+      "limitations": [
+        "Wikipedia text only; may not generalize",
+        "May repeat or invent facts",
+        "Context limited to 256 tokens"
+      ]
+    },
+    "gpt-medium-v4": {
+      "format": "mini-gpt-inference-v1",
+      "name": "GPT medium v4",
+      "model_config": {
+        "model_type": "gpt",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "n_layer": 8,
+        "n_head": 6,
+        "n_embd": 384,
+        "dropout": 0.1,
+        "pad_token_id": 2
+      },
+      "parameters": 20586240,
+      "checkpoint_sha256": "3d4d63f1bffc4279d8664ddad6bb4b2ee2f6e4ee8a531f58d3983ea1b1367b99",
+      "source": {
+        "data_version": "v4-wiki-r3-c256",
+        "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+        "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+        "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "split_sha256": {
+          "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+          "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+          "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+          "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+          "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+        },
+        "context_length": 256,
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "0bec533c45762611d85d036ceceee6a9269d12ff05113136928315c9d091cad3",
+        "purpose": "benchmark_v4_r3",
+        "initialization": "normal"
+      },
+      "files": {
+        "model.pt": "1d47e18b40e6aedfeccfec0958c3730ce3d76e23adc15f756c7720dad47eedea",
+        "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "manifest.json": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31"
+      },
+      "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
+      "limitations": [
+        "Wikipedia text only; may not generalize",
+        "May repeat or invent facts",
+        "Context limited to 256 tokens"
+      ]
+    },
+    "gpt-wiki-v4": {
+      "format": "mini-gpt-inference-v1",
+      "name": "GPT wiki v4",
+      "model_config": {
+        "model_type": "gpt",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_embd": 384,
+        "dropout": 0.1,
+        "pad_token_id": 2
+      },
+      "parameters": 27684096,
+      "checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+      "source": {
+        "data_version": "v4-wiki-r3-c256",
+        "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+        "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+        "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "split_sha256": {
+          "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+          "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+          "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+          "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+          "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+        },
+        "context_length": 256,
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "86b00e2579cc4d038bfcf9dfaca531607d1ce583bd84e77b1fc20fb3ab474ef7",
+        "purpose": "scratch_v4_r3",
+        "initialization": "normal"
+      },
+      "files": {
+        "model.pt": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de",
+        "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "manifest.json": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31"
+      },
+      "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
+      "limitations": [
+        "Wikipedia text only; may not generalize",
+        "May repeat or invent facts",
+        "Context limited to 256 tokens"
+      ]
+    }
+  },
+  "qualitative_subset": {
+    "prompt_ids": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "neural_profile": "temperature_1.0",
+    "include_bigram": true
+  },
+  "rubric": {
+    "grammar": "0 largely broken; 1 understandable fragments with errors; 2 mostly grammatical",
+    "prompt_connection": "0 unrelated/contradicts; 1 partial relation; 2 sustained connection",
+    "coherence": "0 broken/repetitive; 1 local coherence; 2 sustained coherent continuation",
+    "flags": [
+      "repetition",
+      "topic_drift",
+      "unsupported_assertion",
+      "broken_grammar",
+      "truncated"
+    ]
+  },
+  "purpose": "Diagnostic continuation study; not independent held-out acceptance, human grading, speed benchmark or hyperparameter selection.",
+  "limitations": "12 authored prompts, one sampling seed per prompt shared across models/profiles. Demo changes several constraints together; no single-component attribution. Bigram uses its native categorical sampler, a different RNG implementation.",
+  "sources": {
+    "scripts/course_decoding_study.py": "d7fd2d24395ac800e41c9c3608e7ba1accdd2ff585f68cc63abffa7252c7df27",
+    "evaluate/generation.py": "663df185d566eb9843b878a32f1d349487f976160fe659430954bbde6d550f8a",
+    "evaluate/utf8.py": "19a38aa390df8214fec7a18b67519f37b59c8a85800eaaf27675be70607cd646",
+    "inference/engine.py": "3e4adc422f0d277b7d7b2b26372fd04640c64b06f1c9d3524e3183ee94672f5c",
+    "data/ngram_baseline.py": "296907bdc4ee586da7203dafdd68f6c7ae88daef1f86a1b08aca9a20b0ed278a",
+    "outputs/ngram-v4-r3/bigram.json.gz": "42f04944e47940fa53a1c5ddb732119a31e21661e4956f49a0329b82bf20b34f"
+  }
+}

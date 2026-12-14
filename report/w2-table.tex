@@ -2,15 +2,15 @@
 % outputs/w2-luc-bat-20261203/test/test-real.json 1e452902ec4011f3523508128c84b782326784e65eb58e44c264c5548f28199c
 % outputs/luc-bat-metric-20261202/news-floor.json 79808502e592c2e2ce446daba29150dbd5d2271185b1a6478d79b7eb73cc8de4
 % outputs/w2-luc-bat-20261203/test/ngram-bigram-sampling.json 604700565d2b3b089c47dcd042814c19b6dc095d20aacf054dd946c49e2dd95d
-% outputs/w2-luc-bat-20261203/test/gpt-large-v2-base-sampling.json 9d2db81bcc497e40d10e93063af29311314795d0d8fa072602a40d113852ceec
-% outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1201-sampling.json e18cda88721a27e99af315a7ed74be07d0487927c7a8c4ead472e7dfcd5a8428
-% outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1202-sampling.json c04a71c3b93b2aa99db387bac310070a52242a55d299596d3f164bfd94374d5d
-% outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1201-greedy.json f9ba9bbeabaf9979a3b2b933f281a7c2a987a4c1d1ae7f73dfe2046ba743c45e
-% outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1202-greedy.json d7a2329aa201ba3f0397890cf4e34eee7b671e8843ac616711d8ee1f075ce77b
-% outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1201-sampling.json afa41a04050246edcd677585233ed6eedb3860b09ee58b7b5460eb58c38e81ae
-% outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1202-sampling.json 4731d870affd03cbefb0ee5cf8cade5573d0571a8301abbc0fc1da3af01b7a0d
-% outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1201-greedy.json 2321d717b6b4096a87f03ce6ef06d890a870beb2295ccb8d7e067c36dd9e60be
-% outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1202-greedy.json 33d60a494de1ceb11b3a294a6e8daf47d9f3bf8d34402b3fe3cd4a3f156c2376
+% outputs/luc-bat-v4-20261209/test/gpt-wiki-v4-base-sampling.json c2245f82dc409df7a155fbce89963537627934e7178ccd4517276591bccfdf20
+% outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1201-sampling.json 879c4d270b10f6ae51b7a8a31018c8800fe41a2c00ee687685d10eaf8212f78d
+% outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1202-sampling.json 93bbe89284b3003a3336f3527f9be3eb7300deef25a756e9763e097ad7e976c8
+% outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1201-greedy.json df304951d3a33bf7891efe2c383527b42b3e286f33fc268128fe5de8071834ac
+% outputs/luc-bat-v4-20261209/test/gpt-ft-lr0.0003-s1202-greedy.json bc85fbf2dfde7801c984941b5f0c5573627634b6f4713d1f80fd173666c9304b
+% outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1201-sampling.json bcc285670329cd3108d83ad6e37a2e3c2975772628705c43e094c902b91211bb
+% outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1202-sampling.json 2cfe0289ce7a918912ea730840b235aaae21aa26617add11b2906968b915df3a
+% outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1201-greedy.json 4121a24dc7ab45b17e7b44d79512355d629e3b567bf1ead1e28d73c20a266407
+% outputs/luc-bat-v4-20261209/test/lstm-ft-lr0.003-s1202-greedy.json 42692d6a153c50f05e73229505920cd3c1168a1ea1163261f1c63fe11349e347
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 Nhánh & Giải mã & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới & Chép & \textbf{Chính}\\
@@ -19,10 +19,10 @@ Câu thật & – & 161 & 100,0 & 96,9 & 61,5 & 96,3 & – & \textbf{93,2}\\
 Văn tin tức & – & 5.170 & 100,0 & 0,68 & 2,6 & 6,9 & – & \textbf{0,06}\\
 \midrule
 Bigram & lấy mẫu & 483 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & \textbf{0,0}\\
-GPT-L chưa tinh chỉnh & lấy mẫu & 483 & 1,7 & 0,41 & 0,0 & 0,21 & 0,0 & \textbf{0,0}\\
-GPT-L tinh chỉnh & lấy mẫu & 483 & 38,5 & 10,5 & 1,4 & 6,0 & 0,0 & \textbf{1,1}\\
-GPT-L tinh chỉnh & greedy & 161 & 26,7 & 9,6 & 1,6 & 3,4 & 0,0 & \textbf{0,93}\\
-LSTM tinh chỉnh & lấy mẫu & 483 & 40,7 & 29,1 & 1,9 & 6,4 & 2,8 & \textbf{3,7}\\
-LSTM tinh chỉnh & greedy & 161 & 3,4 & 1,6 & 0,0 & 0,31 & 0,0 & \textbf{0,0}\\
+GPT-L chưa tinh chỉnh & lấy mẫu & 483 & 3,9 & 0,41 & 0,21 & 0,62 & 0,0 & \textbf{0,21}\\
+GPT-L tinh chỉnh & lấy mẫu & 483 & 41,5 & 10,6 & 2,6 & 5,7 & 0,0 & \textbf{1,3}\\
+GPT-L tinh chỉnh & greedy & 161 & 23,0 & 4,0 & 0,93 & 3,1 & 0,0 & \textbf{0,62}\\
+LSTM tinh chỉnh & lấy mẫu & 483 & 29,5 & 2,0 & 0,72 & 3,7 & 0,0 & \textbf{0,31}\\
+LSTM tinh chỉnh & greedy & 161 & 20,2 & 5,3 & 1,6 & 3,4 & 0,0 & \textbf{1,2}\\
 \bottomrule
 \end{tabular}

@@ -181,6 +181,14 @@ class InferenceTests(unittest.TestCase):
         self.assertIsNone(relative_bundle_manifest(self.bundle, ROOT))
         self.assertEqual(before, (self.bundle / "bundle.json").read_bytes())
 
+    def test_distributed_bundle_name(self):
+        from scripts.packaging.build_course_package import named_bundle
+        current = read_json(self.bundle / "bundle.json")["name"]
+        self.assertIsNone(named_bundle(self.bundle, current))
+        record = named_bundle(self.bundle, "gpt-demo")
+        self.assertEqual((record["original"], record["value"]), (current, "gpt-demo"))
+        self.assertEqual(InferenceEngine(self.bundle).info["name"], "gpt-demo")
+
     def test_manifest_edit_record_must_match_manifest_and_weights(self):
         import hashlib
         from scripts.packaging.build_course_package import relative_bundle_manifest

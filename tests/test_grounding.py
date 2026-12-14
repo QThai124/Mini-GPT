@@ -1,6 +1,7 @@
 """Grounded continuation: the subject, the article lookup, the passage and how generation reads it."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -8,10 +9,12 @@ import unittest
 
 import torch
 
-from evaluate.generation import GenerationConfig, generate
+from collections import Counter
+
+from evaluate.generation import GenerationConfig, PassageCopy, generate, repetition_logits
 from evaluate.utf8 import byte_level_tokens
 from inference.grounding import (SEPARATOR, Grounding, fit_passage, generation_budget, strip_parentheses,
-                                 subject_candidates)
+                                 subject_candidates, worded_subject, written_as_name)
 from inference.retrieval import ReferenceSearch, head_names
 from scripts.build_reference_index import build
 from tests.test_prompt_boundary import fixture
@@ -51,6 +54,24 @@ class SubjectTests(unittest.TestCase):
         self.assertEqual(subject_candidates("Ha Noi la thu do"), ["Ha Noi"])
         # With accents elsewhere, "la" is not "là".
         self.assertEqual(subject_candidates("Hà Nội la"), ["Hà Nội"])
+
+    def test_words_between_the_subject_and_la(self):
+        self.assertEqual(worded_subject("Hà Nội hiện là"), ("Hà Nội", "Hà Nội là"))
+        self.assertEqual(worded_subject("Lionel Messi hiện đang là"), ("Lionel Messi", "Lionel Messi là"))
+        self.assertEqual(worded_subject("Nguyễn Du  được coi là nhà thơ"), ("Nguyễn Du", "Nguyễn Du là nhà thơ"))
+        self.assertEqual(worded_subject("Hà Nội, hiện nay là"), ("Hà Nội", "Hà Nội là"))
+        self.assertEqual(worded_subject("Bóng đá được coi là"), ("Bóng đá", "Bóng đá là"))
+        self.assertEqual(worded_subject("Nước Anh vẫn luôn là"), ("Nước Anh", "Nước Anh là"))
+        self.assertEqual(subject_candidates("Hà Nội hiện là"), ["Hà Nội hiện"])  # the lookup that comes first
+
+    def test_words_that_are_not_taken_off(self):
+        for prompt in ("Hà Nội là", "Paris không phải là", "Hà Nội từng là", "Sông Hồng còn được gọi là",
+                       "Nguyên nhân chính là", "Ngày nay cũng là", "Hiện nay là", "Vẫn còn là", "Không còn là",
+                       "Thành phố này hiện là", "Hiện ông đang là", "Ngoài ra, ông cũng là", "Ngoài ra còn là",
+                       "Việt Nam không được coi là", "Ông cũng là", "Ha Noi hien la", "Hà Nội Hiện là",
+                       "Hà Nội hiện", "Nếu được coi là", "Nếu, được coi là", "Ai cũng là"):
+            with self.subTest(prompt=prompt):
+                self.assertIsNone(worded_subject(prompt))
 
 
 class HeadNameTests(unittest.TestCase):
@@ -148,7 +169,7 @@ class RecordingEngine:
 
     def complete(self, prompt, config, *, cancel_event=None, context=None):
         self.calls.append((prompt, context))
-        return {"text": prompt + " x"}
+        return {"prompt": prompt, "continuation": " x", "text": prompt + " x"}
 
 
 class GroundedCompleteTests(unittest.TestCase):
@@ -287,6 +308,50 @@ class NameLookupTests(unittest.TestCase):
         self.assertIsNone(grounding.source("Dung là một cô gái"))  # typed with accents: "Dung" is meant as is
         self.assertEqual(grounding.source("Dung la mot ho")["title"], "Dụng")
 
+    def test_words_before_la_are_taken_off_the_subject(self):
+        grounding = Grounding(search=self.search, words=True)
+        source = grounding.source("Lionel Messi hiện đang là")
+        self.assertEqual((source["subject"], source["title"], source["read_as"]),
+                         ("Lionel Messi", "Lionel Messi", "Lionel Messi là"))
+        self.assertEqual(grounding.source("Sài Gòn vẫn là")["title"], "Thành phố Hồ Chí Minh")
+        self.assertNotIn("read_as", grounding.source("Lionel Messi là"))
+        self.assertIsNone(Grounding(search=self.search).source("Lionel Messi hiện đang là"))  # off unless asked for
+        self.assertIsNone(grounding.source("Câu lạc bộ bóng đá hiện là"))  # no article of that name
+        self.assertEqual(grounding.source("Vương tước cũng là")["match"], "title")  # a title needs no capital
+        self.assertEqual(self.found("Khương duy"), ("Khương Duy", "title"))
+        self.assertIsNone(grounding.source("Khương duy cũng là"))  # the title is a name, the subject is not typed so
+        self.assertEqual(grounding.source("vương tước cũng là")["title"], "Vương tước")
+        self.assertIsNone(grounding.source("Lionel Messi không được coi là"))
+        on = lambda made: made.info["words_before_copula"]
+        self.assertEqual((on(grounding), on(Grounding(search=self.search)),
+                          on(Grounding(search=FakeSearch({}), words=True))), (True, False, False))
+
+    def test_a_lone_word_must_be_written_as_a_name(self):
+        grounding = Grounding(search=self.search, words=True)
+        self.assertTrue(written_as_name(self.search, "Messi"))  # "Lionel Messi", "Leo Messi" … inside sentences
+        self.assertFalse(written_as_name(self.search, "Dụng"))  # once inside a sentence
+        self.assertFalse(written_as_name(self.search, "Bóng"))  # written small: "bóng đá"
+        self.assertEqual(grounding.source("Messi hiện là")["title"], "Lionel Messi")
+        self.assertEqual(grounding.source("Dụng cũng là")["match"], "title")  # the title of its own article
+        self.assertEqual(self.found("Vương"), ("Vương tước", "alias"))
+        self.assertIsNone(grounding.source("Vương cũng là"))  # another name of an article, not written as a name
+
+    def test_the_model_reads_the_prompt_without_the_words(self):
+        tokenizer = fixture()
+        grounding = Grounding(search=self.search, words=True)
+        context, source = grounding.context("Lionel Messi hiện đang là", tokenizer, 400)
+        self.assertEqual(source["read_as"], "Lionel Messi là")
+        self.assertTrue(context.startswith("Lionel Andrés Messi, còn được gọi là Leo Messi"))
+        engine = RecordingEngine(tokenizer)
+        config = GenerationConfig(max_new_tokens=5, context_length=512)
+        result = grounding.complete(engine, "Lionel Messi hiện đang là ", config)
+        self.assertEqual(engine.calls[-1], ("Lionel Messi là ", context))
+        shown = tokenizer.decode(tokenizer.encode("Lionel Messi hiện đang là ", add_special_tokens=False).ids)
+        self.assertEqual((result["prompt"], result["text"]), ("Lionel Messi hiện đang là ", shown + " x"))
+        self.assertEqual(result["grounding"]["subjects"], ["Lionel Messi hiện đang", "Lionel Messi"])
+        grounding.complete(engine, "Lionel Messi là", config)
+        self.assertEqual(engine.calls[-1][0], "Lionel Messi là")
+
 
 class ScriptedModel(torch.nn.Module):
     """Prefers "b" after "a", then ends the text."""
@@ -333,6 +398,79 @@ class ContextGenerationTests(unittest.TestCase):
         _, inline = self.run_with("xab" + SEPARATOR + "a")
         self.assertEqual(grounded["continuation"], "b")
         self.assertEqual(inline["continuation"], "c")  # "a b" was already in the prompt
+
+    def test_passage_ngrams_let_a_repeat_of_the_passage_through(self):
+        _, held = self.run_with("aba", context="xab" + SEPARATOR)
+        self.assertEqual(held["continuation"], "c")  # "a b" is in the prompt: banned
+        self.config = replace(self.config, passage_ngrams=True)
+        _, let = self.run_with("aba", context="xab" + SEPARATOR)
+        self.assertEqual(let["continuation"], "b")  # the passage has "a b" too
+        _, other = self.run_with("aba", context="xyz" + SEPARATOR)
+        self.assertEqual(other["continuation"], "c")  # not an n-gram of this passage
+        _, plain = self.run_with("aba")
+        self.assertEqual(plain["continuation"], "c")  # no passage: the option does nothing
+
+    def test_the_passage_is_copied_as_often_as_it_holds_the_words(self):
+        config = replace(self.config, repetition_penalty=1.0)
+        once, twice = Counter({(5, 6): 1}), Counter({(5, 6): 2})
+        banned = lambda sequence, allowed, start: bool(torch.isinf(
+            repetition_logits(torch.zeros(9), sequence, config, None, allowed, start)[6]))
+        self.assertTrue(banned([5, 6, 5], None, 2))        # the plain ban
+        self.assertFalse(banned([5, 6, 5], once, 2))       # "5 6" stands in the prompt alone: once more
+        self.assertTrue(banned([5, 6, 5, 6, 5], once, 2))  # the new tokens have written it once already
+        self.assertFalse(banned([5, 6, 5, 6, 5], twice, 2))
+        self.assertTrue(banned([5, 6, 5], once, 0))        # no prompt: the first "5 6" was a new token
+        self.assertTrue(banned([5, 6, 5], Counter({(7, 6): 3}), 2))  # another n-gram of the passage
+
+    def test_a_number_is_the_one_that_follows_the_same_tokens_in_the_passage(self):
+        raw = byte_level_tokens(self.tokenizer)
+        ids = lambda text: self.tokenizer.encode(text).ids
+        at = lambda text: ids(text)[0]
+        copy = PassageCopy(ids("xa7 ya8"), replace(self.config, passage_number_context=2), raw, SPECIAL["<eos>"])
+        after = copy.scores(torch.zeros(len(raw)), ids("qxa"), True)
+        self.assertEqual(float(after[at("7")]), 0.0)          # "x a" stands before "7"
+        self.assertTrue(torch.isinf(after[at("8")]))           # the number of another place
+        self.assertTrue(torch.isinf(after[at("3")]))           # a number the passage does not have
+        self.assertEqual(float(after[at("b")]), 0.0)          # words stay free
+        free = copy.scores(torch.zeros(len(raw)), ids("qza"), True)
+        self.assertEqual(float(free[at("3")]), 0.0)           # "z a" is not in the passage: no rule
+
+    def test_passage_follow_prefers_what_comes_next_in_the_passage(self):
+        _, plain = self.run_with("qxa", context="qxac" + SEPARATOR)
+        self.assertEqual(plain["continuation"], "b")  # the model's own choice after "a"
+        self.config = replace(self.config, passage_follow=10.0)
+        _, held = self.run_with("qxa", context="qxac" + SEPARATOR)
+        self.assertEqual(held["continuation"], "c")  # "q x a" stands in the passage before "c"
+        _, other = self.run_with("qxa", context="xac" + SEPARATOR)
+        self.assertEqual(other["continuation"], "b")  # only two of the last three tokens stand there
+        _, alone = self.run_with("qxa")
+        self.assertEqual(alone["continuation"], "b")  # no passage: the option does nothing
+
+    def test_passage_follow_leaves_the_end_of_the_text_to_the_model(self):
+        self.config = replace(self.config, passage_follow=30.0)
+        _, result = self.run_with("qxa", context="qxacc" + SEPARATOR)
+        # After "c" the model ends the text; the passage goes on with another "c", which the bonus
+        # alone would have put first.
+        self.assertEqual(result["continuation"], "c")
+        self.assertEqual(result["stop"], "eos")
+
+    def test_passage_follow_place_stays_with_the_place_being_copied(self):
+        raw = byte_level_tokens(self.tokenizer)
+        ids = lambda text: self.tokenizer.encode(text).ids
+        at = lambda text: ids(text)[0]
+        passage = ids("pqxab zqxac")  # "q x a" stands twice: before "b" and before "c"
+        config = replace(self.config, passage_follow=4.0)
+        both = PassageCopy(passage, config, raw, SPECIAL["<eos>"]).scores(torch.zeros(len(raw)), ids("pqxa"), True)
+        self.assertEqual((float(both[at("b")]), float(both[at("c")])), (4.0, 4.0))
+        copy = PassageCopy(passage, replace(config, passage_follow_place=True), raw, SPECIAL["<eos>"])
+        first = copy.scores(torch.zeros(len(raw)), ids("pqxa"), True)
+        self.assertEqual((float(first[at("b")]), float(first[at("c")])), (4.0, 0.0))   # "p" before: the first place
+        second = copy.scores(torch.zeros(len(raw)), ids("zqxa"), True)
+        self.assertEqual((float(second[at("b")]), float(second[at("c")])), (0.0, 4.0))  # "z" before: the second
+        either = copy.scores(torch.zeros(len(raw)), ids("yqxa"), True)
+        self.assertEqual((float(either[at("b")]), float(either[at("c")])), (4.0, 4.0))  # no longer match: both
+        short = copy.scores(torch.zeros(len(raw)), ids("qxa"), True)
+        self.assertEqual((float(short[at("b")]), float(short[at("c")])), (4.0, 4.0))    # nothing before to compare
 
     def test_without_context_nothing_changes(self):
         _, plain = self.run_with("a")

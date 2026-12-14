@@ -43,6 +43,19 @@ class LucBatGateTests(unittest.TestCase):
         only_g1 = gates(run([0.0] * 12), [run([1.0] * 12)] * 2)
         self.assertEqual((only_g1['G1']['passed'], only_g1['G2']), (True, None))
 
+    def test_excluded_prompts_leave_every_mean(self):
+        # Seed 1 is better than the base only on k0-k2; leaving them out flips G1.
+        base = run([0.0] * 12)
+        gpt = [run([1.0] * 3 + [0.0] * 9), run([1.0] * 3 + [0.0] * 9)]
+        self.assertTrue(gates(base, gpt)['G1']['difference'] > 0)
+        result = gates(base, gpt, excluded=['k0', 'k1', 'k2'])
+        self.assertEqual((result['prompts'], result['excluded']), (9, ['k0', 'k1', 'k2']))
+        self.assertEqual(result['primary']['gpt_finetuned'], [0.0, 0.0])
+        self.assertEqual(result['G1']['difference'], 0.0)
+        self.assertFalse(result['G1']['passed'])
+        with self.assertRaises(ValueError):
+            gates(base, gpt, excluded=['missing'])
+
     def test_load_rejects_greedy_and_subsets(self):
         with tempfile.TemporaryDirectory() as folder:
             def write(name, **fields):

@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "state": {
+    "epoch": 6,
+    "sample_offset": 0,
+    "step": 116124,
+    "tokens_seen": 885938088,
+    "best_val_loss": 3.5250206514230293,
+    "elapsed_seconds": 132883.289825188
+  },
+  "last_validation": {
+    "sum_nll": 2273946.234375,
+    "n_scored_tokens": 644994,
+    "mean_nll": 3.5255308334263575,
+    "perplexity": 33.97180219889783
+  },
+  "provenance": {
+    "data_version": "v4-wiki-r3-c256",
+    "manifest_path": "outputs/v4-wiki-r3/manifest-256.json",
+    "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+    "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "split_sha256": {
+      "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+      "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+      "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+      "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+      "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+    },
+    "context_length": 256,
+    "commit": null,
+    "dirty": true,
+    "source_sha256": "0bec533c45762611d85d036ceceee6a9269d12ff05113136928315c9d091cad3",
+    "purpose": "benchmark_v4_r3"
+  }
+}

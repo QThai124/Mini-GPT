@@ -1,0 +1,38 @@
+{
+  "model_config": "experiments/passage-following/configs/model-d10.json",
+  "manifest": "outputs/v4-wiki-r4-core/arm-G/manifest-256.json",
+  "passage_manifest": "runs/passage-v3/manifest.json",
+  "init_checkpoint": "runs/g-b128-lr2e-3-d10-e24-s3102/last.pt",
+  "init_checkpoint_sha256": "1038ab5f5776e9415433a40f273b9f95a6ab738de8123c9171271b36682594cc",
+  "steps": 4000,
+  "grounded_share": 0.5,
+  "anchor": {
+    "weight": 0.1
+  },
+  "prompt_only": {
+    "share": 0.1,
+    "manifest": "runs/prompt-only-v1/manifest.json",
+    "base": "M2",
+    "target": "teacher"
+  },
+  "train": {
+    "epochs": 1,
+    "batch_size": 128,
+    "grad_accumulation": 1,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 3102,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 1000,
+    "checkpoint_every": 2000,
+    "max_steps": null,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true
+  },
+  "purpose": "passage_following_round4_20261211"
+}
