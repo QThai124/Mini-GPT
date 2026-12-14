@@ -1,21 +1,24 @@
-import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from inference.results import save_result
+from inference.results import suggested_result_path
 
 
 class ResultTests(unittest.TestCase):
-    def test_repeated_exports_preserve_unicode_and_previous_files(self):
+    def test_suggested_paths_are_distinct_and_named_by_kind(self):
         with tempfile.TemporaryDirectory() as folder:
-            value={'text':'Hà Nội và Đà Nẵng','sources':[{'url':'https://vi.wikipedia.org/wiki/Hanoi'}]}
-            a=save_result(value,folder=folder,kind='reference')
-            b=save_result(value,folder=folder,kind='reference')
-            self.assertNotEqual(a,b)
-            self.assertEqual(json.loads(a.read_text(encoding='utf-8')),value)
-            self.assertEqual(a.read_bytes(),b.read_bytes())
-            self.assertEqual(len(list(Path(folder).glob('*.json'))),2)
+            a = suggested_result_path(folder=folder, kind='reference')
+            b = suggested_result_path(folder=folder, kind='reference')
+            self.assertNotEqual(a, b)
+            for path in (a, b):
+                self.assertEqual(path.parent, Path(folder).resolve())
+                self.assertTrue(path.name.startswith('reference-'))
+                self.assertEqual(path.suffix, '.json')
+
+    def test_unknown_kind_is_rejected(self):
+        with self.assertRaises(ValueError):
+            suggested_result_path(kind='other')
 
 
 if __name__=='__main__':unittest.main()

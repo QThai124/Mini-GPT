@@ -4,7 +4,7 @@ from pathlib import Path
 
 from data.ngram_baseline import NGram
 from data.vi_tokenizer import load_text_tokenizer
-from scripts.luc_bat_generate import MAX_NEW_TOKENS, SAMPLE_SEEDS, score, stanzas
+from scripts.analysis.luc_bat_generate import MAX_NEW_TOKENS, SAMPLE_SEEDS, score, stanzas
 from train.common import file_hash, read_json, write_json
 
 

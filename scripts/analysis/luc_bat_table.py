@@ -1,8 +1,8 @@
 """Build the LaTeX rows of the lục bát form table from saved result files.
 
 Each ``--row`` gives a label, a decoding name and one or more result files. A
-file is either the output of ``scripts.luc_bat_generate`` (rates under
-``summary``) or of ``evaluate.luc_bat`` / ``scripts.luc_bat_prose_floor``
+file is either the output of ``scripts.analysis.luc_bat_generate`` (rates under
+``summary``) or of ``evaluate.luc_bat`` / ``scripts.analysis.luc_bat_prose_floor``
 (rates at the top level, one couplet per prompt). Several files in one row are
 runs with different training seeds; the row shows their mean. ``--rule``
 inserts a horizontal rule. Only the ``tabular`` is written; the caption stays

@@ -45,7 +45,7 @@ FP32 và được đánh dấu `w2_pilot_not_experiment`; không đưa vào ch�
 
 ## Sinh validation
 
-Dùng `scripts/luc_bat_generate.py` đã khóa với best.pt,
+Dùng `scripts/analysis/luc_bat_generate.py` đã khóa với best.pt,
 split val, cả sampling và greedy. Đặt `torch.set_num_threads(2)` khi gọi từ
 Python để tránh quá nhiều CPU thread; không đổi bộ giải mã.
 

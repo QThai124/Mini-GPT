@@ -74,7 +74,7 @@ def diagnose(package, output):
     package, output = Path(package), Path(output)
     if output.exists():
         raise FileExistsError(output)
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     preparation = package / 'outputs/member-c-preparation-20261201'
     sample_path = preparation / 'development-regression-samples.json'
     error_path = preparation / 'error-analysis-v2.json'
@@ -205,7 +205,7 @@ def diagnose(package, output):
         'checkpoint_sha256': file_hash(checkpoint), 'tokenizer_sha256': file_hash(tokenizer_path),
         'samples_sha256': file_hash(sample_path), 'error_analysis_sha256': file_hash(error_path),
         'source_hashes': {name: file_hash(root / name) for name in (
-            'models/gpt.py', 'evaluate/generation.py', 'evaluate/gpt_cache.py', 'tests/diagnose_continuation.py')},
+            'models/gpt.py', 'evaluate/generation.py', 'evaluate/gpt_cache.py', 'scripts/analysis/diagnose_continuation.py')},
         'runtime': {'python': platform.python_version(), 'torch': torch.__version__,
                     'tokenizers': tokenizers.__version__, 'device': 'cpu', 'precision': 'fp32', 'threads': 2},
         'tolerance': {'atol': ATOL, 'rtol': RTOL}, 'elapsed_seconds': time.perf_counter() - started,

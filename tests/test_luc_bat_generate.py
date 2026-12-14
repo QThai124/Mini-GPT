@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.luc_bat_generate import generation_configs, paired_bootstrap, score
+from scripts.analysis.luc_bat_generate import generation_configs, paired_bootstrap, score
 
 SIX = 'Trăm năm trong cõi người ta,'
 EIGHT = 'Chữ tài chữ mệnh khéo là ghét nhau.'

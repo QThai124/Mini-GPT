@@ -4,8 +4,6 @@
 /tmp/
 /runs/
 /results/
-/outputs/diverse-vi-100m/
-/datasets/diverse-vi-100m/*.gz
 /datasets/paired-news-20261202/*/train.jsonl
 __pycache__/
 *.py[cod]

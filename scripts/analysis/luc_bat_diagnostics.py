@@ -107,7 +107,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--split', type=Path, required=True, help='Stanza JSONL used for the chance level')
     parser.add_argument('--train', type=Path, required=True, help='Training stanza JSONL')
-    parser.add_argument('results', type=Path, nargs='+', help='Outputs of scripts.luc_bat_generate')
+    parser.add_argument('results', type=Path, nargs='+', help='Outputs of scripts.analysis.luc_bat_generate')
     parser.add_argument('--flagged', type=Path,
                         help='JSON list of stanza ids (or an object with flagged_test_stanzas) seen in pretraining')
     parser.add_argument('--output', type=Path, required=True)

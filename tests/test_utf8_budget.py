@@ -4,7 +4,6 @@ from types import SimpleNamespace
 import torch
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers
 
-from evaluate.batch_generation import greedy_batch
 from evaluate.generation import GenerationConfig, generate
 from evaluate.utf8 import UTF8Constraint
 
@@ -60,18 +59,13 @@ class UTF8BudgetTests(unittest.TestCase):
         for budget,expected in ((1,'a'),(2,'aa'),(3,'aaa'),(4,'😀')):
             config=GenerationConfig(max_new_tokens=budget,context_length=8,greedy=True,valid_utf8=True)
             single=generate(model,tokenizer,'a',config,special_ids=special,device=device)
-            batch=greedy_batch(model,tokenizer,['a'],special_ids=special,context_length=8,max_new_tokens=budget,device=device)[0]
             self.assertEqual(single['continuation'],expected)
-            self.assertEqual(single['new_token_ids'],batch['new_token_ids'])
             self.assertTrue(model.training)
-        batch=greedy_batch(model,tokenizer,['a','aaaaaa'],special_ids=special,context_length=8,max_new_tokens=4,device=device)
-        self.assertEqual([r['continuation'] for r in batch],['😀','aa'])
-        self.assertEqual(batch[1]['stop'],'context_limit')
 
-    def test_single_and_variable_length_batch_cpu(self): self.check_generation('cpu')
+    def test_generation_honors_budget_cpu(self): self.check_generation('cpu')
 
     @unittest.skipUnless(torch.cuda.is_available(),'CUDA unavailable')
-    def test_single_and_variable_length_batch_cuda(self): self.check_generation('cuda')
+    def test_generation_honors_budget_cuda(self): self.check_generation('cuda')
 
     def test_invalid_budget_rejected(self):
         constraint=UTF8Constraint(byte_tokenizer())

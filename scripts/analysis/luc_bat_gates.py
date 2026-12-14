@@ -1,6 +1,6 @@
 """Gates G1 and G2 of the lục bát experiment from saved generation results.
 
-Inputs are outputs of ``scripts.luc_bat_generate`` with the sampling profile:
+Inputs are outputs of ``scripts.analysis.luc_bat_generate`` with the sampling profile:
 one file for GPT-L without fine-tuning, and one file per training seed for the
 fine-tuned GPT-L and LSTM, in the same seed order.
 
@@ -23,7 +23,7 @@ import argparse
 import json
 from pathlib import Path
 
-from scripts.luc_bat_generate import paired_bootstrap
+from scripts.analysis.luc_bat_generate import paired_bootstrap
 from train.common import file_hash
 
 RESAMPLES = 10000

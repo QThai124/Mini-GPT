@@ -77,7 +77,7 @@ def check(root, checkpoint, expected_hash, manifest_path, output):
                     'tokenizers': tokenizers.__version__, 'device': 'cpu', 'precision': 'fp32', 'threads': 2},
         'source_hashes': {name: file_hash(root / name) for name in (
             'models/gpt.py', 'data/next_token_dataset.py', 'data/next_token_loader.py',
-            'tests/check_model_handoff.py')},
+            'scripts/analysis/check_model_handoff.py')},
     }
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / 'model-config.json', {'model_type': 'gpt', **asdict(model.config)})

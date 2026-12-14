@@ -18,10 +18,10 @@ Gói không có đoạn tiếp nối đúng do người viết cung cấp. Vì v
 
 ## Tái kiểm và bằng chứng
 
-Script: `tests/diagnose_continuation.py`. Thay `<thu-muc-goi-ban-giao>` bằng thư mục đã giải nén và dùng thư mục kết quả mới:
+Script: `scripts/analysis/diagnose_continuation.py`. Thay `<thu-muc-goi-ban-giao>` bằng thư mục đã giải nén và dùng thư mục kết quả mới:
 
 ```powershell
-python -B -m tests.diagnose_continuation --package "<thu-muc-goi-ban-giao>" --output outputs/member-b-error-analysis-new
+python -B -m scripts.analysis.diagnose_continuation --package "<thu-muc-goi-ban-giao>" --output outputs/member-b-error-analysis-new
 ```
 
 Script chỉ suy luận, không optimizer step; kiểm trọng số không đổi ở cuối. Mỗi JSON theo ID chứa mẫu lịch sử, nhãn nguồn, cấu hình, sai số, phân phối và bốn mẫu CPU đầy đủ. `summary.json` lưu hash đầu vào/mã nguồn và môi trường chạy. Chỉ dùng lại với gói có đúng cấu trúc và hash đã xác minh; nếu C gửi bản r2 khác thì cần đối chiếu hash trước.

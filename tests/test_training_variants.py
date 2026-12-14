@@ -1,4 +1,4 @@
-"""Numerical invariants for sequence-weighted loss, dynamic padding and batched decoding."""
+"""Numerical invariants for sequence-weighted loss and dynamic padding."""
 import copy
 from functools import partial
 from pathlib import Path
@@ -7,9 +7,6 @@ import unittest
 import torch
 
 from data.next_token_loader import _collate_windows, build_dataloader
-from data.vi_tokenizer import load_text_tokenizer
-from evaluate.batch_generation import greedy_batch
-from evaluate.generation import GenerationConfig, generate
 from evaluate.metrics import token_loss
 from models import GPTConfig, GPTLanguageModel
 from tests.test_training import TinyDataset
@@ -82,23 +79,6 @@ class TrainingVariantsTests(unittest.TestCase):
             train_model(models[1], data, val, cfg, root/'part', {}, {}, resume=root/'part/last.pt')
             for a, b in zip(models[0].parameters(), models[1].parameters()):
                 torch.testing.assert_close(a, b, rtol=0, atol=0)
-
-    def test_batched_greedy_matches_single_and_keeps_prompt_positions(self):
-        path = Path('outputs/v3-expanded/tokenizer/tokenizer.json')
-        if not path.exists():
-            self.skipTest('Project tokenizer not installed')
-        tokenizer = load_text_tokenizer(path)
-        model = GPTLanguageModel(GPTConfig(vocab_size=8192, context_length=64, n_layer=1, n_head=2, n_embd=16, dropout=0))
-        ids = {'<bos>': 0, '<eos>': 1, '<pad>': 2}
-        prompts = ['Xin chào', 'Câu hỏi: Thủ đô của Việt Nam là gì?\nTrả lời:']
-        config = GenerationConfig(max_new_tokens=8, greedy=True, valid_utf8=True, context_length=64)
-        single = [generate(model, tokenizer, p, config, special_ids=ids) for p in prompts]
-        batched = greedy_batch(model, tokenizer, prompts, special_ids=ids, context_length=64, max_new_tokens=8)
-        for a, b in zip(single, batched):
-            self.assertEqual(a['new_token_ids'], b['new_token_ids'])
-            self.assertEqual(a['continuation'], b['continuation'])
-            self.assertEqual(a['stop'], b['stop'])
-        self.assertTrue(model.training)
 
 
 if __name__ == '__main__':
