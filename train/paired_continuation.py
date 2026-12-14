@@ -2,7 +2,6 @@
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
-import hashlib
 import json
 
 import torch

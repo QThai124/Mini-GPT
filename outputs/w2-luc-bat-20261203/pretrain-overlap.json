@@ -1,0 +1,31 @@
+{
+ "purpose": "Check whether Kieu verse lines occur in the v2 pretraining corpus used by GPT-L v2 and LSTM v2",
+ "pretraining_corpus": {
+  "file": "outputs/v2-grouped/splits/train.jsonl",
+  "sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350"
+ },
+ "method": "NFC, casefold, punctuation to space, split on whitespace; a verse line is flagged when any run of 5 consecutive syllables also occurs in a v2 train article",
+ "splits": {
+  "train": {
+   "file": "datasets/luc-bat-20261202/prepared/train.jsonl",
+   "sha256": "7ee876b734962874d54fb564e453b36ae19da3d096fe3744da6e24661ba2901a",
+   "verse_lines": 2598,
+   "lines_with_shared_5_syllable_run": 0,
+   "ids": []
+  },
+  "val": {
+   "file": "datasets/luc-bat-20261202/prepared/val.jsonl",
+   "sha256": "c45ec5fc78904d54dfe488d22544b0633d0b93192de94189e571aaed57578537",
+   "verse_lines": 314,
+   "lines_with_shared_5_syllable_run": 0,
+   "ids": []
+  },
+  "test": {
+   "file": "datasets/luc-bat-20261202/prepared/test.jsonl",
+   "sha256": "2fb6cea9ea375028ce23e183e762003d920faf13f71dd4880b414f3fabf73e09",
+   "verse_lines": 322,
+   "lines_with_shared_5_syllable_run": 0,
+   "ids": []
+  }
+ }
+}

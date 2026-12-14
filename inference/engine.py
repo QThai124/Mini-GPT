@@ -6,7 +6,7 @@ import threading
 import torch
 
 from data.vi_tokenizer import load_text_tokenizer
-from evaluate.generation import GenerationConfig, generate
+from evaluate.generation import GenerationConfig, generate, generate_beam
 from evaluate.next_token import next_token_distribution
 from inference.prompt_check import judge, load_thresholds, prompt_nll
 from train.common import create_model, file_hash, read_json, resolve_device
@@ -124,10 +124,17 @@ class InferenceEngine:
         settings = config or self.default_settings()
         if settings.max_new_tokens > 256:
             raise ValueError("Local demo allows at most 256 generated tokens per request")
+        # Beam search only where it was measured: greedy decoding of a prompt alone, up to a sentence end.
+        beam = settings.beam_width > 1 and context is None and settings.greedy and settings.stop_at_sentence_end
         with self._lock:
-            result = generate(self.model, self.tokenizer, prompt, settings,
-                              special_ids=self.manifest["tokenizer"]["special_token_ids"], device=self.device,
-                              cancel_event=cancel_event, context=context)
+            if beam:
+                result = generate_beam(self.model, self.tokenizer, prompt, settings,
+                                       special_ids=self.manifest["tokenizer"]["special_token_ids"],
+                                       device=self.device, cancel_event=cancel_event)
+            else:
+                result = generate(self.model, self.tokenizer, prompt, settings,
+                                  special_ids=self.manifest["tokenizer"]["special_token_ids"], device=self.device,
+                                  cancel_event=cancel_event, context=context)
         result["bundle"] = self.info["name"]
         result['model_checkpoint_sha256']=self.info['checkpoint_sha256']
         result['weights_sha256']=self.info['files']['model.pt']

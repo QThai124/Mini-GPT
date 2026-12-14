@@ -1,0 +1,350 @@
+[
+  {
+    "model": "LSTM",
+    "architecture": "lstm",
+    "seed": 3101,
+    "parameters": 9977856,
+    "checkpoint_sha256": "610deb8f368c292df896c7b90d28289c1e90839eeaa2201185cac1a9fc2ddf2b",
+    "test": {
+      "sum_nll": 6161458.406738281,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.4910912725462224,
+      "perplexity": 32.821745639964156
+    },
+    "test_splits": {
+      "test": 32.58267055449163,
+      "test_new": 32.99919083615244
+    },
+    "validation": {
+      "sum_nll": 6719281.6181640625,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.5673724757154157,
+      "perplexity": 35.42339493452536
+    },
+    "best_val_step": 116000,
+    "best_val_nll": 3.5250206514230293,
+    "final_val_nll": 3.5255308334263575,
+    "hours": 36.91202495144111,
+    "targets": 885938088,
+    "peak_vram_gb": 2.4612903594970703
+  },
+  {
+    "model": "LSTM",
+    "architecture": "lstm",
+    "seed": 3102,
+    "parameters": 9977856,
+    "checkpoint_sha256": "34d16c9a51645930c84686c85760f8af841b09167f73a7b7efa8bb097d0dcfd6",
+    "test": {
+      "sum_nll": 6186474.94921875,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.5052656818106485,
+      "perplexity": 33.2902873013872
+    },
+    "test_splits": {
+      "test": 33.028348693342544,
+      "test_new": 33.48480158407092
+    },
+    "validation": {
+      "sum_nll": 6743720.8271484375,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.580347636813506,
+      "perplexity": 35.88601397842622
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 3.5373907367235744,
+    "final_val_nll": 3.5373907367235744,
+    "hours": 37.37945182760833,
+    "targets": 885938088,
+    "peak_vram_gb": 2.4612903594970703
+  },
+  {
+    "model": "LSTM",
+    "architecture": "lstm",
+    "seed": 3103,
+    "parameters": 9977856,
+    "checkpoint_sha256": "f8f86f2edf7426559557bb2f4a76b5d6e89165be01d33f7876b4cfbefb042b63",
+    "test": {
+      "sum_nll": 6183487.566894531,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.5035730266515333,
+      "perplexity": 33.233985987634995
+    },
+    "test_splits": {
+      "test": 32.986312302653104,
+      "test_new": 33.417840279097874
+    },
+    "validation": {
+      "sum_nll": 6736731.978515625,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.5766371469625913,
+      "perplexity": 35.75310601707709
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 3.536238822184356,
+    "final_val_nll": 3.536238822184356,
+    "hours": 37.55465310708694,
+    "targets": 885938088,
+    "peak_vram_gb": 2.4612903594970703
+  },
+  {
+    "model": "GPT-S",
+    "architecture": "gpt-s",
+    "seed": 3101,
+    "parameters": 13488384,
+    "checkpoint_sha256": "9ed8777d02b73b92430973a1406d104d072e8ffe6b55a05be4505341b2db15b8",
+    "test": {
+      "sum_nll": 5347141.84765625,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.0296983287275716,
+      "perplexity": 20.690989770585407
+    },
+    "test_splits": {
+      "test": 20.566055029656965,
+      "test_new": 20.78361729361432
+    },
+    "validation": {
+      "sum_nll": 5840065.692871094,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.10058288862295,
+      "perplexity": 22.210893986407672
+    },
+    "best_val_step": 115000,
+    "best_val_nll": 3.0526634653045224,
+    "final_val_nll": 3.053331286779957,
+    "hours": 5.882694944665278,
+    "targets": 885938088,
+    "peak_vram_gb": 1.0646743774414062
+  },
+  {
+    "model": "GPT-S",
+    "architecture": "gpt-s",
+    "seed": 3102,
+    "parameters": 13488384,
+    "checkpoint_sha256": "cc9031dce6fdbb42b71c0bd6036dd5c453da8c4fdfbd5c0153cd9f76712071f8",
+    "test": {
+      "sum_nll": 5340864.322753906,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.0261414740102217,
+      "perplexity": 20.61752565405882
+    },
+    "test_splits": {
+      "test": 20.508645437652934,
+      "test_new": 20.698196864495255
+    },
+    "validation": {
+      "sum_nll": 5832883.33203125,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.0967696600924697,
+      "perplexity": 22.126360047816387
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 3.049066532241361,
+    "final_val_nll": 3.049066532241361,
+    "hours": 5.8690009535802785,
+    "targets": 885938088,
+    "peak_vram_gb": 1.0646743774414062
+  },
+  {
+    "model": "GPT-S",
+    "architecture": "gpt-s",
+    "seed": 3103,
+    "parameters": 13488384,
+    "checkpoint_sha256": "384cc4474300c5ede5336720e01412d42bf50cacf15fa8d1c31bc47e62823185",
+    "test": {
+      "sum_nll": 5335855.8505859375,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 3.0233036664133603,
+      "perplexity": 20.559100022688728
+    },
+    "test_splits": {
+      "test": 20.426953667757896,
+      "test_new": 20.6571076466804
+    },
+    "validation": {
+      "sum_nll": 5827310.7685546875,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 3.0938110983450757,
+      "perplexity": 22.060994586925077
+    },
+    "best_val_step": 114000,
+    "best_val_nll": 3.0452726265822094,
+    "final_val_nll": 3.0463117127530936,
+    "hours": 5.880592187416667,
+    "targets": 885938088,
+    "peak_vram_gb": 1.0646743774414062
+  },
+  {
+    "model": "GPT-M",
+    "architecture": "gpt-m",
+    "seed": 3101,
+    "parameters": 20586240,
+    "checkpoint_sha256": "3d4d63f1bffc4279d8664ddad6bb4b2ee2f6e4ee8a531f58d3983ea1b1367b99",
+    "test": {
+      "sum_nll": 5096788.3232421875,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.887847658571738,
+      "perplexity": 17.954623503643646
+    },
+    "test_splits": {
+      "test": 17.833482941685983,
+      "test_new": 18.04449366711339
+    },
+    "validation": {
+      "sum_nll": 5561609.943359375,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.952746344039449,
+      "perplexity": 19.158497368802756
+    },
+    "best_val_step": 116000,
+    "best_val_nll": 2.9062104182856556,
+    "final_val_nll": 2.9067348574770837,
+    "hours": 8.794609337108332,
+    "targets": 885938088,
+    "peak_vram_gb": 1.5841975212097168
+  },
+  {
+    "model": "GPT-M",
+    "architecture": "gpt-m",
+    "seed": 3102,
+    "parameters": 20586240,
+    "checkpoint_sha256": "0cc6ccaa40a1a3529fdaf29fa3c04d54d8b7c1990eb7a63c3cb61aa418e13510",
+    "test": {
+      "sum_nll": 5101331.0341796875,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.8904215651796705,
+      "perplexity": 18.000896553430366
+    },
+    "test_splits": {
+      "test": 17.9189365582616,
+      "test_new": 18.06158354512408
+    },
+    "validation": {
+      "sum_nll": 5569089.9423828125,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.9567175933709926,
+      "perplexity": 19.23473181147179
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 2.9115676539928024,
+    "final_val_nll": 2.9115676539928024,
+    "hours": 8.82672759621639,
+    "targets": 885938088,
+    "peak_vram_gb": 1.5841975212097168
+  },
+  {
+    "model": "GPT-M",
+    "architecture": "gpt-m",
+    "seed": 3103,
+    "parameters": 20586240,
+    "checkpoint_sha256": "6d805a097da7fe824fb4254a5608211e4b873a01de4499c640a86576a97fe3cb",
+    "test": {
+      "sum_nll": 5101382.243652344,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.8904505805411747,
+      "perplexity": 18.001418863528734
+    },
+    "test_splits": {
+      "test": 17.88046142369883,
+      "test_new": 18.09115100044878
+    },
+    "validation": {
+      "sum_nll": 5570727.896972656,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.957587209269288,
+      "perplexity": 19.25146591512121
+    },
+    "best_val_step": 116000,
+    "best_val_nll": 2.912863261104615,
+    "final_val_nll": 2.913227739573843,
+    "hours": 8.811108713409165,
+    "targets": 885938088,
+    "peak_vram_gb": 1.5841975212097168
+  },
+  {
+    "model": "GPT-L",
+    "architecture": "gpt-l",
+    "seed": 3101,
+    "parameters": 27684096,
+    "checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+    "test": {
+      "sum_nll": 4981054.68359375,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.8222728104359773,
+      "perplexity": 16.81502463809161
+    },
+    "test_splits": {
+      "test": 16.710453482598588,
+      "test_new": 16.892566700924196
+    },
+    "validation": {
+      "sum_nll": 5437224.3173828125,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.8867080554694478,
+      "perplexity": 17.93417401336286
+    },
+    "best_val_step": 116000,
+    "best_val_nll": 2.8418591552850203,
+    "final_val_nll": 2.842229574943236,
+    "hours": 8.686260380161386,
+    "targets": 885938088,
+    "peak_vram_gb": 2.0998764038085938
+  },
+  {
+    "model": "GPT-L",
+    "architecture": "gpt-l",
+    "seed": 3102,
+    "parameters": 27684096,
+    "checkpoint_sha256": "4fe8d865cbf274db108c901ef3117c2a8d30e0357ef34431e68206f84fba42a9",
+    "test": {
+      "sum_nll": 4988252.2392578125,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.8263509559177344,
+      "perplexity": 16.883738772730347
+    },
+    "test_splits": {
+      "test": 16.783402094563254,
+      "test_new": 16.958122917908707
+    },
+    "validation": {
+      "sum_nll": 5441824.5859375,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.8891504105239716,
+      "perplexity": 17.97802916704121
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 2.8447775193807217,
+    "final_val_nll": 2.8447775193807217,
+    "hours": 8.677176055254721,
+    "targets": 885938088,
+    "peak_vram_gb": 2.0998764038085938
+  },
+  {
+    "model": "GPT-L",
+    "architecture": "gpt-l",
+    "seed": 3103,
+    "parameters": 27684096,
+    "checkpoint_sha256": "8aabfddfb9aeeb195798793700b2494284941b545f02374a1a546e0e1f09f043",
+    "test": {
+      "sum_nll": 4986334.96484375,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 2.8252646254530687,
+      "perplexity": 16.8654074117048
+    },
+    "test_splits": {
+      "test": 16.748692030500326,
+      "test_new": 16.95200780799581
+    },
+    "validation": {
+      "sum_nll": 5441853.8515625,
+      "n_scored_tokens": 1883538,
+      "mean_nll": 2.889165948105374,
+      "perplexity": 17.978308504302955
+    },
+    "best_val_step": 116124,
+    "best_val_nll": 2.8436040682206807,
+    "final_val_nll": 2.8436040682206807,
+    "hours": 10.193571958724444,
+    "targets": 885938088,
+    "peak_vram_gb": 2.1003642082214355
+  }
+]

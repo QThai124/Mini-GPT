@@ -133,7 +133,7 @@ Câu hỏi của w5: ứng dụng dùng một bundle cho cả câu hỏi có đo
 | Thủ đô của Việt Nam là thành phố nào? | — | **Sai:** "Thủ đô của Việt Nam là thành phố ở phía đông quốc gia Việt Nam…", không nêu tên thành phố. |
 | Phở là gì? | "Phở là một món ăn truyền thống của Việt Nam, gồm bánh phở, nước dùng và thịt bò hoặc gà." | Chép đúng câu của đoạn. |
 
-Với ví dụ đọc đoạn về Hà Nội và Sao Hỏa, `gpt-instruction-v4` trả "Hà Nội là thủ đô của Việt Nam là hành tinh thứ tư tính từ Mặt Trời.". Đây là lỗi trộn hai thực thể đã ghi ở [RESULTS_V4](RESULTS_V4.md); v5 không mắc lỗi này ở ví dụ đó.
+Với ví dụ đọc đoạn về Hà Nội và Sao Hỏa, `gpt-instruction-v4` trả "Hà Nội là thủ đô của Việt Nam là hành tinh thứ tư tính từ Mặt Trời.". Đây là lỗi trộn hai thực thể đã ghi ở [RESULTS_INSTRUCTION_V4](RESULTS_INSTRUCTION_V4.md); v5 không mắc lỗi này ở ví dụ đó.
 
 ## Cách dùng
 

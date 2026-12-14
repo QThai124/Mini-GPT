@@ -1,0 +1,29 @@
+{
+  "purpose": "luc_bat_v4_gpt_finetune",
+  "model_config": "configs/benchmark-v4/model-gpt-l.json",
+  "manifest": "datasets/luc-bat-20261202/prepared/manifest.json",
+  "source_hash_schema": 2,
+  "train": {
+    "epochs": 20,
+    "batch_size": 16,
+    "grad_accumulation": 1,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "warmup_steps": 41,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 1201,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 41,
+    "checkpoint_every": 82,
+    "max_steps": null,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true,
+    "dynamic_padding": true,
+    "loss_reduction": "token_mean"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pretraining overlap of the v4 corpus (pretrain-overlap-v4.json): a test or val stanza is flagged when one of its lines shares a run of 5 consecutive syllables with the 87,018 v4 train articles",
+  "flagged_test_stanzas": [
+    "kieu-3069-3070",
+    "kieu-3071-3072",
+    "kieu-3095-3096",
+    "kieu-3121-3122",
+    "kieu-3123-3124",
+    "kieu-3161-3162",
+    "kieu-3175-3176",
+    "kieu-3181-3182",
+    "kieu-3199-3200",
+    "kieu-3201-3202",
+    "kieu-3209-3210",
+    "kieu-3221-3222",
+    "kieu-3223-3224",
+    "kieu-3237-3238",
+    "kieu-3241-3242",
+    "kieu-3243-3244",
+    "kieu-3249-3250"
+  ],
+  "flagged_val_stanzas": [
+    "kieu-2619-2620",
+    "kieu-2625-2626",
+    "kieu-2657-2658",
+    "kieu-2757-2758",
+    "kieu-2789-2790",
+    "kieu-2795-2796",
+    "kieu-2797-2798"
+  ]
+}

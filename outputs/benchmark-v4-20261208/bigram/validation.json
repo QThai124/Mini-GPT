@@ -1,0 +1,91 @@
+{
+  "selection": "val+val_new pooled",
+  "alpha": 0.1,
+  "k_selected": 20,
+  "candidates": [
+    {
+      "k": 1,
+      "pooled": {
+        "sum_nll": 9285740.1656095,
+        "n_scored_tokens": 1883538,
+        "mean_nll": 4.92994575400629,
+        "perplexity": 138.37200600940074
+      },
+      "val": {
+        "sum_nll": 3151186.6817187364,
+        "n_scored_tokens": 644994,
+        "mean_nll": 4.8856061943502365,
+        "perplexity": 132.37068337837664
+      },
+      "val_new": {
+        "sum_nll": 6134553.483890763,
+        "n_scored_tokens": 1238544,
+        "mean_nll": 4.953036374881121,
+        "perplexity": 141.6042754813504
+      }
+    },
+    {
+      "k": 5,
+      "pooled": {
+        "sum_nll": 9243164.715388833,
+        "n_scored_tokens": 1883538,
+        "mean_nll": 4.907341776693028,
+        "perplexity": 135.27933335569625
+      },
+      "val": {
+        "sum_nll": 3137495.8962123008,
+        "n_scored_tokens": 644994,
+        "mean_nll": 4.864379972856027,
+        "perplexity": 129.59056402987142
+      },
+      "val_new": {
+        "sum_nll": 6105668.819176532,
+        "n_scored_tokens": 1238544,
+        "mean_nll": 4.929714906516468,
+        "perplexity": 138.34006686582916
+      }
+    },
+    {
+      "k": 20,
+      "pooled": {
+        "sum_nll": 9207224.377365356,
+        "n_scored_tokens": 1883538,
+        "mean_nll": 4.888260484983768,
+        "perplexity": 132.7225003491136
+      },
+      "val": {
+        "sum_nll": 3125951.1681310833,
+        "n_scored_tokens": 644994,
+        "mean_nll": 4.84648100312729,
+        "perplexity": 127.29166181297698
+      },
+      "val_new": {
+        "sum_nll": 6081273.209234272,
+        "n_scored_tokens": 1238544,
+        "mean_nll": 4.910017899432133,
+        "perplexity": 135.64184229868684
+      }
+    }
+  ],
+  "unigram_pooled": {
+    "sum_nll": 13697378.132514717,
+    "n_scored_tokens": 1883538,
+    "mean_nll": 7.272153857535509,
+    "perplexity": 1439.6479126008726
+  },
+  "train_targets": 147656348,
+  "distinct_train_pairs": 4403664,
+  "train_count_seconds": 295.0361819267273,
+  "data_version": "v4-wiki-r3-c256",
+  "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+  "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+  "split_sha256": {
+    "train": "7bffbde631bb15e4cdf078e45ab4d2e8d060838d8777b69f09b781a36524b4af",
+    "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+    "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+    "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+    "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+  },
+  "context_length": 256,
+  "model_sha256": "42f04944e47940fa53a1c5ddb732119a31e21661e4956f49a0329b82bf20b34f"
+}

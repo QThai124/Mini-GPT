@@ -33,7 +33,7 @@ V3 dùng cùng môi trường CUDA ở trên, nguồn frozen SHA256 `c3715b77896
 
 Kho tra cứu dùng SQLite FTS5 có trong Python đã kiểm thử, không cần dịch vụ ngoài. Lần nạp kiểm hash tệp gần 1 GB; tránh đặt kho trên ổ mạng chậm. Gói chạy trên CPU, không bắt buộc GPU. Thư mục cài phải có quyền ghi nếu muốn lưu kết quả.
 
-Báo cáo được dựng từ nguồn LaTeX theo [hướng dẫn báo cáo](../report/README.md). `requirements-report.txt` cung cấp thư viện dựng biểu đồ và xem log huấn luyện; không cần các thư viện này để chạy demo. Trình dựng PDF v3 và trình đóng gói các bản phát hành cũ nằm trong [snapshot edcca8e](https://github.com/QThai124/Mini-GPT/tree/edcca8e4e32c4e9dd7a6cb1a301bcdcb42dcc165/scripts/packaging). Gói sản phẩm hiện hành dùng `python -m scripts.packaging.build_course_package --output dist/course-new`.
+Báo cáo dựng bằng XeLaTeX theo `report/README.md`. `requirements-report.txt` chỉ cần khi dựng lại hình (matplotlib) hoặc đọc log TensorBoard; chạy demo không cần các thư viện này. Trình dựng PDF v3 và trình đóng gói các bản phát hành cũ nằm trong [snapshot edcca8e](https://github.com/QThai124/Mini-GPT/tree/edcca8e4e32c4e9dd7a6cb1a301bcdcb42dcc165/scripts/packaging). Gói sản phẩm hiện hành dùng `python -m scripts.packaging.build_course_package --output dist/course-new`.
 
 
 ## Báo cáo v4 — 16/11/2026

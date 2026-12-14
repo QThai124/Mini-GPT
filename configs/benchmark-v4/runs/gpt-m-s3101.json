@@ -1,0 +1,25 @@
+{
+  "model_config": "configs/benchmark-v4/model-gpt-m.json",
+  "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+  "initialization": "normal",
+  "train": {
+    "epochs": 6,
+    "batch_size": 16,
+    "grad_accumulation": 2,
+    "learning_rate": 0.0006,
+    "weight_decay": 0.01,
+    "warmup_steps": 1000,
+    "min_lr_ratio": 0.1,
+    "clip_norm": 1.0,
+    "seed": 3101,
+    "device": "cuda",
+    "precision": "bf16",
+    "eval_every": 1000,
+    "checkpoint_every": 1000,
+    "max_steps": null,
+    "deterministic": true,
+    "allow_tf32": false,
+    "cudnn_enabled": true
+  },
+  "purpose": "benchmark_v4_r3"
+}

@@ -30,6 +30,21 @@ def build_model(model_config, initialization="default", *, resume=None):
     return model
 
 
+def check_contract(model_config, manifest):
+    """Raise unless the model matches the manifest's tokenizer and window length.
+
+    A GPT config names its context length (128 when absent, as in the first
+    configs). An LSTM has no position limit, so it reads the manifest's windows.
+    """
+    tokenizer, context = manifest["tokenizer"], manifest["batch_contract"]["context_length"]
+    model_context = (model_config.get("context_length", 128) if model_config.get("model_type", "gpt") == "gpt"
+                     else context)
+    if (model_config["vocab_size"] != tokenizer["vocab_size"]
+            or model_config["pad_token_id"] != tokenizer["special_token_ids"]["<pad>"]
+            or model_context != context):
+        raise ValueError("Model/tokenizer/context contract mismatch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -46,10 +61,7 @@ def main():
     model_config = read_json(root / config["model_config"])
     manifest_path = config["manifest"]
     manifest = read_json(root / manifest_path)
-    if (model_config["vocab_size"] != manifest["tokenizer"]["vocab_size"]
-            or model_config["pad_token_id"] != manifest["tokenizer"]["special_token_ids"]["<pad>"]
-            or model_config.get("context_length", 128) != manifest["batch_contract"]["context_length"]):
-        raise ValueError("Model/tokenizer/context contract mismatch")
+    check_contract(model_config, manifest)
     train = NextTokenDataset("train", root, manifest_path=manifest_path)
     val = NextTokenDataset("val", root, manifest_path=manifest_path)
     validation = build_dataloader(val, batch_size=settings.batch_size)

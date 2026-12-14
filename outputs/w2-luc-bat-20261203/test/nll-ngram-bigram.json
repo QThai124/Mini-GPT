@@ -1,0 +1,14 @@
+{
+  "model": "runs/w2-lstm-kieu/ngram/bigram.json.gz",
+  "model_sha256": "78099a87a05defc5d3d0570c2ccfcf258d764ea4aa66cf435b79e1c7d5a25089",
+  "manifest_sha256": "aa394b9766f97779ae8e47767719511c17df9e16fc0432bb3534c167e8a389c6",
+  "split": "test",
+  "k": 20,
+  "alpha": 0.1,
+  "test": {
+    "sum_nll": 17512.635922438087,
+    "n_scored_tokens": 3384,
+    "mean_nll": 5.175128818687378,
+    "perplexity": 176.81939045118332
+  }
+}

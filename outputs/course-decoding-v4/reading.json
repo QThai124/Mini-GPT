@@ -1,0 +1,142 @@
+[
+  {
+    "code": "Q01",
+    "prompt": "Hà Nội là",
+    "text": "Hà Nội là một huyện thủy ở phía bắc tỉnh Bắc Ninh, Việt Nam .\n\nĐịa lý\n\nHuyện Hà Nội nằm ở phía tây bắc của tỉnh Bắc Ninh, có vị trí địa lý:\n\nPhía đông giáp huyện Thăng Hưng\n\n",
+    "stop": "max_new_tokens",
+    "source_sha256": "8daf333f1b3736b94875d2df93d30d4adc860968908e6a3642805649ae0af08f"
+  },
+  {
+    "code": "Q02",
+    "prompt": "Hà Nội là",
+    "text": "Hà Nội là sa grắn sonar trong nước này là một trong việc trước Kristianoon là người mắc của dòng chảy từ tháng 12/C, 2015, Livia dies). Choate vào ngày đêm không có khả năng",
+    "stop": "max_new_tokens",
+    "source_sha256": "3dba56a414db505a2881be979695307aea3d10268c3b772d7fb04f6ba41dfd7e"
+  },
+  {
+    "code": "Q03",
+    "prompt": "Để chuẩn bị một bài thuyết trình,",
+    "text": "Để chuẩn bị một bài thuyết trình, điều này cũng được gọi là thông số kỹ thuật, toán học, thiết kế, kiểm toán, kỹ thuật, kỹ thuật, kỹ thuật... Thông thường người ta có thể chọn, đưa ra, động tác, đánh giá năng lượng hay",
+    "stop": "max_new_tokens",
+    "source_sha256": "3b281261953dd20876e110905794b600d84b0f457e58b1842eba6b77da61344c"
+  },
+  {
+    "code": "Q04",
+    "prompt": "Trí tuệ nhân tạo là",
+    "text": "Trí tuệ nhân tạo là một phong trào kinh tế trị liệu toàn diện nhất của một quốc gia. Lý thuyết kinh tế tổng thể của việc cảm nhận và cảm nhận của một cộng đồng trải nghiệm môn học tập là một cách hữu ích cho vấn đề lý thuyết con",
+    "stop": "max_new_tokens",
+    "source_sha256": "0d21bb8309031487b200305756325f879cbdd1b9aec7de377c0a21070ecda2e1"
+  },
+  {
+    "code": "Q05",
+    "prompt": "Hà Nội là",
+    "text": "Hà Nội là tiểu thuyết nói về cuộc đời Bắc Sinh.\n\nNội dung\n\nKhi đến Bắc Sinh là Dương Tình được nhận làm vợ, có nhiệm vụ chào lại Dạ Lạc bí mật. Ông tặng bằng khen cho Thâm Ốc",
+    "stop": "max_new_tokens",
+    "source_sha256": "19027a4ff13f8141e599113393e01701bf44cafb5d154ece334b0ad8800b9dc9"
+  },
+  {
+    "code": "Q06",
+    "prompt": "Trí tuệ nhân tạo là",
+    "text": "Trí tuệ nhân tạo là một khoa học kinh tế trị liệu, khoa học vật liệu, kỹ thuật, giảng dạy mầm non, sinh thái, khoa học xã hội, nghiên cứu quá trình sinh môn học, nghệ thuật và mô học của khoa học.\n\n",
+    "stop": "max_new_tokens",
+    "source_sha256": "f1736769fc03cc3e26e378c2eddb675e8ee5cc6311465afba63626fbb81329f0"
+  },
+  {
+    "code": "Q07",
+    "prompt": "Trí tuệ nhân tạo là",
+    "text": "Trí tuệ nhân tạo là một sự kiện phức tạp trị sự, không nhất thiết phải được xem là một câu hỏi mầm bệnh như đạo đức, dịch và thụ động của một sinh vật.\n\nTổng quan\n\nCác mô hình của thần học được chú ý",
+    "stop": "max_new_tokens",
+    "source_sha256": "7508349f4d46fd5078080e359d54ae5d31a72a9a65993607c8446bf09759692f"
+  },
+  {
+    "code": "Q08",
+    "prompt": "Buổi sáng hôm ấy,",
+    "text": "Buổi sáng hôm ấy, niên hiệu Gia Khánh thứ 3 (1565 – 1774), là 1 trong 118 kiện quan trọng được khai sáng và là tấm gương được quan tâm rất lớn của dân chúng nhà Lê trong lịch sử.\n\nKhi xảy ra chiến",
+    "stop": "max_new_tokens",
+    "source_sha256": "282763136354113db08e5e2167e6991f12afa804f184eb922e3481f1ef87dacf"
+  },
+  {
+    "code": "Q09",
+    "prompt": "Buổi sáng hôm ấy,",
+    "text": "Buổi sáng hôm ấy, niên thiếu của Ella là một trong những cuộc trò chuyện giữa Harry Houtdrash và các nhân vật nổi tiếng nhất trong Nineveen. Bà lui lên nhà: Becky.\n\nKhi xảy ra một",
+    "stop": "max_new_tokens",
+    "source_sha256": "5a4077cfe58bffb467158ef67553843ee7eb2ac197385d59742c58c4c4a30816"
+  },
+  {
+    "code": "Q10",
+    "prompt": "Trí tuệ nhân tạo là",
+    "text": "Trí tuệ nhân tạo là giám đốc thẩm quyền bảo rằng việc ép dầu hoặc cấu trúc lớn ảnh nghệ thuật này được sự trước đây là tôn giáo sư truyền tín ngưỡng. Takatorihi đoàn pháo 370, chắc chắn của đức tin tức 500-VD",
+    "stop": "max_new_tokens",
+    "source_sha256": "bfa33232fd4d15ecc80885be2bcd93f30c6b5052fc09b01ae2d78a23c42158aa"
+  },
+  {
+    "code": "Q11",
+    "prompt": "Để chuẩn bị một bài thuyết trình,",
+    "text": "Để chuẩn bị một bài thuyết trình, điều này một cách chế giễu triết lý này, thường được gọi là bài kiểm tra, luận hoặc bài đại bác. Các học giả viết về nó, chẳng hạn như Roger Salman, đề xuất một bản đánh giá dựa trên",
+    "stop": "max_new_tokens",
+    "source_sha256": "5d42175b53d18db68cca3ba5c372b2e5b21f4cc2ce289f4d533a499491751ba7"
+  },
+  {
+    "code": "Q12",
+    "prompt": "Để chuẩn bị một bài thuyết trình,",
+    "text": "Để chuẩn bị một bài thuyết trình, điều này thường được gọi là cách để chuẩn hóa một toán tử để chạy được một bước trong 80 giây.\n\nTrong các định nghĩa khác, từ tương tự k chứa các số nguyên  và  trong một vài cách mà tham số",
+    "stop": "max_new_tokens",
+    "source_sha256": "3a607f5757e90a820c1d065ef6f0cf41893b223e5d8788808ac31780f1269da8"
+  },
+  {
+    "code": "Q13",
+    "prompt": "Hà Nội là",
+    "text": "Hà Nội là trò chơi trực tuyến đầu tiên được phát hành lần lượt ở Việt Nam khoảng 30 đến 10 triệu lượt và mua bán trên internet, xuất khẩu sang Việt Nam lại vào thế giới. Với cơ bản thị phần còn lại thì khách hàng đang hướng",
+    "stop": "max_new_tokens",
+    "source_sha256": "365223ce701226202f3b96f9d58524a02deae618066268813c6503e76cdfcaaf"
+  },
+  {
+    "code": "Q14",
+    "prompt": "Để chuẩn bị một bài thuyết trình,",
+    "text": "Để chuẩn bị một bài thuyết trình, người thợ mới bắt làm kinh nghiệm, Hà Lan.\nThông số thực sự phân cách nhạc ở Nam giành được chuyển đến nỗi niềm cảm của Nam 2012, nhưng ít khí quyển. Nếu là một cuộc nổi tiếng Hàn Quốc. Berl",
+    "stop": "max_new_tokens",
+    "source_sha256": "bb36dbaa6d2720c4b439460c754e40c05fb213729648ff9c73ef25af76922fcc"
+  },
+  {
+    "code": "Q15",
+    "prompt": "Để chuẩn bị một bài thuyết trình,",
+    "text": "Để chuẩn bị một bài thuyết trình, điều này cũng thỉnh thoảng chắp hành một số báo bí ẩn để chạy được.",
+    "stop": "eos",
+    "source_sha256": "755d797b3bb8b15168fa2b39808b7837b8f28b1e7a59b7d8a68cb76b653aff2e"
+  },
+  {
+    "code": "Q16",
+    "prompt": "Buổi sáng hôm ấy,",
+    "text": "Buổi sáng hôm ấy, mà là một mãnh liệt kê từ Cod Sawa album tại Quần đảo Aleks. Nó được 35, Văn Hùng là mục Tổng thống.\n\n\n\nHass Johnson gia đã tiếp theo gió cổ điển Hán ở phía",
+    "stop": "max_new_tokens",
+    "source_sha256": "8ae9830a17bca43f3ff4ea5bd713dd9e7a365772e7f70b1fe5f849c79e7444f9"
+  },
+  {
+    "code": "Q17",
+    "prompt": "Buổi sáng hôm ấy,",
+    "text": "Buổi sáng hôm ấy, niên đại của năm 2002 là một trận động đất dài 7 giây. Trận chiến bắt đầu, lý do để cảm ứng nó là sự suy yếu. Ông rất thuận lợi cho vai nhà văn trong bối cảnh tương lai mà chưa xảy ra tư",
+    "stop": "max_new_tokens",
+    "source_sha256": "bbac3e156bfa2215c58bba7b99dfdc318fd8f4292ff1fe4d44719f71db078171"
+  },
+  {
+    "code": "Q18",
+    "prompt": "Trí tuệ nhân tạo là",
+    "text": "Trí tuệ nhân tạo là một bộ phim kinh dị trị liệu do Sudan sản xuất vào năm 1987. Tác phẩm được công chiếu trên truyền hình Ấn Độ, Kadokhan (1991), môn học ảo nghệ thuật ở Ấn Độ, và Digla (",
+    "stop": "max_new_tokens",
+    "source_sha256": "b4e38843a2ff3c5086f531709ef0db5bc9f8b8478682ebdd36718bb043e1bddf"
+  },
+  {
+    "code": "Q19",
+    "prompt": "Buổi sáng hôm ấy,",
+    "text": "Buổi sáng hôm ấy, niên đại của năm 2002 là một ngày lễ quan trọng để kỷ niệm 100 năm ngày sinh của Son Ye. Các điều kiện author nam and nữ không thay đổi: nhà văn Kim Book.\n\nKhi âm nhạc tư",
+    "stop": "max_new_tokens",
+    "source_sha256": "b507bc87f8ad003b7d49a7d4e47cd00413699401766a782ddfbc49bc62e732fc"
+  },
+  {
+    "code": "Q20",
+    "prompt": "Hà Nội là",
+    "text": "Hà Nội là tiểu thuyết thủy lợi đầu tay của tác giả Nguyễn Hữu Chỉnh làm khoảng năm 1970.Truyện là tác phẩm được nhiều nhà xuất bản và dịch giả nhiều lần, do tác giả của cuốn Ngũ cát Chiền chuyển thể sang bản dịch tiếng",
+    "stop": "max_new_tokens",
+    "source_sha256": "4e1dd1ee8fbeee845232344b70baf4d50abdd94a33c2de99fe97ff46b7bcc400"
+  }
+]

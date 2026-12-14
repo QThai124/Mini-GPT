@@ -155,6 +155,25 @@
    "holdout_false_positive_rate": 0.0538,
    "out_of_domain_flag_rate": 0.4722,
    "typed_in_domain_flag_rate": 0.05
+  },
+  "843cc77cec858779c682c1cbbc04cc56f7b085ca1c30bfcfe6620c40c9e97721": {
+   "bundle": "gpt-wiki-v5",
+   "val_file": "outputs/v4-wiki-r4-core/shared/val.jsonl",
+   "val_sha256": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+   "own_val_split": true,
+   "articles": 458,
+   "calibration_prompts": 3397,
+   "quantile": 0.95,
+   "thresholds": [
+    7.1038,
+    6.3254,
+    5.5381,
+    4.6853,
+    4.2592
+   ],
+   "holdout_false_positive_rate": 0.0814,
+   "out_of_domain_flag_rate": 0.75,
+   "typed_in_domain_flag_rate": 0.0
   }
  }
 }

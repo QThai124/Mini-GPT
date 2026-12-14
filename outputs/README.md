@@ -4,11 +4,12 @@
 
 | Nội dung | Điểm bắt đầu |
 |---|---|
-| Benchmark LSTM/GPT, ba seed | [multiseed-5090/aggregate.json](multiseed-5090/aggregate.json), [kết quả và cách đọc](../docs/RESULTS_MULTISEED.md) |
-| So sánh cách sinh | [course-decoding-balanced-20261129/results.json](course-decoding-balanced-20261129/results.json), [sampling-study/samples.md](sampling-study/samples.md) |
+| Benchmark v4 của báo cáo: bigram, LSTM, GPT-S/M/L, ba seed | [benchmark-v4-tables/aggregate.json](benchmark-v4-tables/aggregate.json), hồ sơ từng run trong [benchmark-v4-20261208](benchmark-v4-20261208/), [cách kiểm](../docs/COURSE_TECHNICAL.md) |
+| Benchmark v2 LSTM/GPT, ba seed | [multiseed-5090/aggregate.json](multiseed-5090/aggregate.json), [kết quả và cách đọc](../docs/RESULTS_MULTISEED.md) |
+| So sánh cách sinh | v4: [course-decoding-v4/summary.json](course-decoding-v4/summary.json); bản 29/11: [course-decoding-balanced-20261129/results.json](course-decoding-balanced-20261129/results.json), [sampling-study/samples.md](sampling-study/samples.md) |
 | Mô hình viết tiếp đang dùng | [kết quả Wikipedia](../docs/RESULTS_WIKI_EVAL.md), [model card](../docs/MODEL_CARD.md) |
 | Dữ liệu mở rộng và hỏi đáp | [v3](../docs/RESULTS_V3.md), [instruction v5](../docs/RESULTS_INSTRUCTION_V5.md) |
-| Thơ lục bát | [thiết kế và tiêu chí đánh giá](../docs/w2/W2_DESIGN.md) |
+| Thơ lục bát | [thiết kế và tiêu chí đánh giá](../docs/w2/W2_DESIGN.md), kết quả test v4 trong [luc-bat-v4-20261209/test](luc-bat-v4-20261209/test/) |
 
 ## Hồ sơ chi tiết
 
@@ -21,6 +22,8 @@ Các gói `.tar.gz` giữ nguyên byte của tệp gốc, tên tương đối v�
 ```powershell
 python -m scripts.analysis.reproduce_course_tables --output results/tables-new
 python -m scripts.analysis.verify_course_decoding outputs/course-decoding-balanced-20261129
+python -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
+python -m scripts.analysis.verify_course_decoding outputs/course-decoding-v4
 ```
 
 Khi cần đọc log lịch sử, giải nén vào một thư mục mới, ví dụ:

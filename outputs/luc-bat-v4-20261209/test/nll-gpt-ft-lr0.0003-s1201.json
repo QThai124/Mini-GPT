@@ -1,0 +1,26 @@
+{
+  "schema": "checkpoint-split-nll-v1",
+  "checkpoint": "runs/gpt/lr0.0003-s1201/best.pt",
+  "checkpoint_sha256": "93e7ade301953aa94959987f3a788825ab096f90e50b6fefde74108cf40be1ae",
+  "step": 164,
+  "tokens_seen": 55860,
+  "manifest": "datasets/luc-bat-20261202/prepared/manifest.json",
+  "manifest_sha256": "aa394b9766f97779ae8e47767719511c17df9e16fc0432bb3534c167e8a389c6",
+  "metrics": {
+    "test": {
+      "sum_nll": 14480.323509216309,
+      "n_scored_tokens": 3384,
+      "mean_nll": 4.279055410524914,
+      "perplexity": 72.17223466611395,
+      "articles": 161,
+      "targets": 3384
+    }
+  },
+  "device": "cpu",
+  "attention_backend": "manual",
+  "precision": "fp32",
+  "tf32": false,
+  "torch": "2.10.0+cu128",
+  "python": "3.12.3",
+  "seconds": 6.0
+}

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mini-gpt-vi"
-version = "1.2.1"
-description = "Project-trained Vietnamese definitions, supplied-passage reading and reproducible language-model experiments"
+version = "1.5.0"
+description = "Vietnamese language models trained from scratch (bigram, LSTM, GPT) with a text-continuation app"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = ["torch>=2.10,<3", "numpy>=2.3,<3", "tokenizers==0.23.3"]

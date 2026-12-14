@@ -214,7 +214,8 @@ class PassageDecodingTests(unittest.TestCase):
 
     def test_without_a_passage_nothing_changes(self):
         for fields in ({"passage_contrast": 1.0}, {"passage_numbers": True}, {"passage_number_words": True},
-                       {"passage_claims": True}):
+                       {"passage_claims": True}, {"passage_ngrams": True}, {"passage_number_context": 3},
+                       {"passage_follow": 2.0}, {"passage_follow": 2.0, "passage_follow_place": True}):
             with self.subTest(fields=fields):
                 model, result = self.run_with("a", **fields)
                 _, plain = self.run_with("a")
@@ -225,7 +226,10 @@ class PassageDecodingTests(unittest.TestCase):
         for fields in ({"passage_contrast": -1.0}, {"passage_contrast": float("nan")},
                        {"passage_contrast": True}, {"passage_contrast_floor": 0.0},
                        {"passage_contrast_floor": 1.5}, {"passage_numbers": 1}, {"passage_number_words": 1},
-                       {"passage_claims": "yes"}):
+                       {"passage_claims": "yes"}, {"passage_ngrams": 1}, {"passage_number_context": -1},
+                       {"passage_number_context": 1.5}, {"passage_number_context": True},
+                       {"passage_follow": -1.0}, {"passage_follow": float("nan")}, {"passage_follow": True},
+                       {"passage_follow_place": 1}):
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 GenerationConfig(**fields)
 
