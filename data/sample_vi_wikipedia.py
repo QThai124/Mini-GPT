@@ -84,17 +84,19 @@ def main():
             f"| {label} | {len(group)} | {min(lengths):,}–{max(lengths):,} | "
             f"[{title}]({example['url']}) (ID `{example['id']}`) |"
         )
-    lines.extend([
-        "",
-        f"Kiểm tra trên toàn mẫu phát hiện {markup_count}/{len(rows)} bài có ít nhất một dấu hiệu template, bảng hoặc thẻ wiki và {non_nfc_count}/{len(rows)} bài có văn bản ngoài NFC. Các dấu hiệu này dùng để chọn trường hợp cần xem khi làm sạch.",
-        "",
-        "Chạy lại từ thư mục dự án với `huggingface-hub` và `pyarrow` đã cài trong `.venv`.",
-        "",
-        "```powershell",
-        ".\\.venv\\Scripts\\python.exe .\\data\\sample_vi_wikipedia.py",
-        "```",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            f"Kiểm tra trên toàn mẫu phát hiện {markup_count}/{len(rows)} bài có ít nhất một dấu hiệu template, bảng hoặc thẻ wiki và {non_nfc_count}/{len(rows)} bài có văn bản ngoài NFC. Các dấu hiệu này dùng để chọn trường hợp cần xem khi làm sạch.",
+            "",
+            "Chạy lại từ thư mục dự án với `huggingface-hub` và `pyarrow` đã cài trong `.venv`.",
+            "",
+            "```powershell",
+            ".\\.venv\\Scripts\\python.exe .\\data\\sample_vi_wikipedia.py",
+            "```",
+            "",
+        ]
+    )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "wiki-vi-mau-tho.jsonl").write_bytes(corpus)

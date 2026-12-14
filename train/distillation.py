@@ -39,7 +39,10 @@ def load_teachers(paths, hashes, tokenizer_sha256, model_config):
         if saved["provenance"].get("tokenizer_sha256") != tokenizer_sha256:
             raise ValueError(f"Teacher tokenizer differs from the manifest: {path}")
         config = dict(saved["model_config"])
-        if (config["vocab_size"], config["context_length"]) != (model_config["vocab_size"], model_config["context_length"]):
+        if (config["vocab_size"], config["context_length"]) != (
+            model_config["vocab_size"],
+            model_config["context_length"],
+        ):
             raise ValueError(f"Teacher vocabulary or context differs from the student: {path}")
         if config.get("model_type", "gpt") == "gpt":
             config["attention_backend"] = model_config.get("attention_backend", "manual")
@@ -74,7 +77,7 @@ def soft_target_loss(logits, probabilities, targets, temperature=1.0, ignore_ind
         raise ValueError("Expected logits and probabilities [B,T,V] and targets [B,T]")
     keep = targets != ignore_index
     student = F.log_softmax(logits.float()[keep] / temperature, dim=-1)
-    loss = -(probabilities[keep] * student).sum() * temperature ** 2
+    loss = -(probabilities[keep] * student).sum() * temperature**2
     if not torch.isfinite(loss):
         raise ValueError("Non-finite distillation loss")
     return loss

@@ -1,20 +1,21 @@
 """Build the LaTeX rows of the lục bát form table from saved result files.
 
 Each ``--row`` gives a label, a decoding name and one or more result files. A
-file is either the output of ``scripts.luc_bat_generate`` (rates under
-``summary``) or of ``evaluate.luc_bat`` / ``scripts.luc_bat_prose_floor``
+file is either the output of ``scripts.analysis.luc_bat_generate`` (rates under
+``summary``) or of ``evaluate.luc_bat`` / ``scripts.analysis.luc_bat_prose_floor``
 (rates at the top level, one couplet per prompt). Several files in one row are
 runs with different training seeds; the row shows their mean. ``--rule``
 inserts a horizontal rule. Only the ``tabular`` is written; the caption stays
 in the report source.
 """
+
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
 COLUMNS = ('length_ok', 'tones_ok', 'rhyme_strict', 'rhyme_lenient', 'copied', 'primary')
-HEADER = (r'Nhánh & Giải mã & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới & Chép & \textbf{Chính}\\')
+HEADER = r'Nhánh & Giải mã & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới & Chép & \textbf{Chính}\\'
 
 
 def rates(path):
@@ -67,10 +68,12 @@ def table(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--row', dest='rows', nargs='+', action='append', metavar='ITEM',
-                        help='LABEL DECODING FILE [FILE ...]')
-    parser.add_argument('--rule', dest='rows', action='append_const', const=['---'],
-                        help='Horizontal rule at this position')
+    parser.add_argument(
+        '--row', dest='rows', nargs='+', action='append', metavar='ITEM', help='LABEL DECODING FILE [FILE ...]'
+    )
+    parser.add_argument(
+        '--rule', dest='rows', action='append_const', const=['---'], help='Horizontal rule at this position'
+    )
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if not args.rows:

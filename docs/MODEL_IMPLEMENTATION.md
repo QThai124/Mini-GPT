@@ -66,7 +66,7 @@ Corpus gần 100 triệu token được phân phối riêng. Phép kiểm chưa 
 
 Thêm `tests/test_paired_inputs.py` với 9 test hồi quy. Chạy cùng hai module paired hiện có: **18/18 test đạt**. Các ca gồm tokenizer khác ánh xạ, file bị đổi, cấu hình lệch thiết kế, bản nháp chưa được duyệt, cả hai seed đúng và cùng tokenizer tại đường dẫn khác. Sai learning rate bị chặn trước khi nạp parent.
 
-Kiểm thêm parent thật với lô của A bằng `tests/check_model_handoff.py`: nạp strict 77 tensor, 27.435.008 tham số; batch `[2,256]` có 307 target hợp lệ, logits `[2,256,8192]`, loss `3.823646068572998`, logits/loss/gradient hữu hạn. Không optimizer step, weights giữ nguyên; đây không phải điểm validation hoặc kết quả cải thiện chất lượng. Toàn lô có 6.060 target đúng như manifest.
+Kiểm thêm parent thật với lô của A bằng `scripts/analysis/check_model_handoff.py`: nạp strict 77 tensor, 27.435.008 tham số; batch `[2,256]` có 307 target hợp lệ, logits `[2,256,8192]`, loss `3.823646068572998`, logits/loss/gradient hữu hạn. Không optimizer step, weights giữ nguyên; đây không phải điểm validation hoặc kết quả cải thiện chất lượng. Toàn lô có 6.060 target đúng như manifest.
 
 Tài liệu bàn giao: [model, checkpoint/cache, patch và lệnh kiểm](MEMBER_B_HANDOFF.md). Config, log và số liệu nằm trong [outputs/member-b-integration-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-integration-20261202). Bản sửa runner cần C review và khóa source hash mới trước thí nghiệm. Chưa nghiệm thu GPU, chấm độc lập đầu ra đối chứng hoặc đổi bundle mặc định.
 

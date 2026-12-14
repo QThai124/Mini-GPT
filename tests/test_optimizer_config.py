@@ -1,4 +1,5 @@
 """Optimizer ablations must affect updates and survive exact checkpoint resume."""
+
 import copy
 from dataclasses import replace
 import json
@@ -37,12 +38,20 @@ class OptimizerConfigTests(unittest.TestCase):
         template = nn.Sequential(nn.Embedding(8, 6), nn.Linear(6, 8))
         endings = []
         for beta2 in (0.999, 0.95):
-            config = TrainConfig(epochs=1, batch_size=2, learning_rate=0.01, warmup_steps=0,
-                                 clip_norm=1e6, device='cpu', adam_beta2=beta2)
+            config = TrainConfig(
+                epochs=1,
+                batch_size=2,
+                learning_rate=0.01,
+                warmup_steps=0,
+                clip_norm=1e6,
+                device='cpu',
+                adam_beta2=beta2,
+            )
             actual, reference = copy.deepcopy(template), copy.deepcopy(template)
             optimizer_args = {} if beta2 == 0.999 else {'betas': (0.9, beta2)}
-            optimizer = torch.optim.AdamW(reference.parameters(), lr=config.learning_rate,
-                                          weight_decay=config.weight_decay, **optimizer_args)
+            optimizer = torch.optim.AdamW(
+                reference.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay, **optimizer_args
+            )
             batches = list(epoch_loader(self.data, config, 0, 0))
             for step, batch in enumerate(batches):
                 for group in optimizer.param_groups:
@@ -63,8 +72,16 @@ class OptimizerConfigTests(unittest.TestCase):
         self.assertTrue(any(not torch.equal(endings[0][k], endings[1][k]) for k in endings[0]))
 
     def test_custom_beta_resume_exact_and_rejects_changed_beta(self):
-        config = TrainConfig(epochs=2, batch_size=2, grad_accumulation=2, warmup_steps=1,
-                             device='cpu', eval_every=2, checkpoint_every=2, adam_beta2=0.95)
+        config = TrainConfig(
+            epochs=2,
+            batch_size=2,
+            grad_accumulation=2,
+            warmup_steps=1,
+            device='cpu',
+            eval_every=2,
+            checkpoint_every=2,
+            adam_beta2=0.95,
+        )
         template = nn.Sequential(nn.Embedding(8, 6), nn.Dropout(0.2), nn.Linear(6, 8))
         full, paused = copy.deepcopy(template), copy.deepcopy(template)
         seed_everything(82)
@@ -73,8 +90,16 @@ class OptimizerConfigTests(unittest.TestCase):
         train_model(paused, self.data, self.val, config, self.root / 'resumed', {}, {}, stop_after_steps=1)
         checkpoint = self.root / 'resumed/last.pt'
         with self.assertRaisesRegex(ValueError, 'Resume config'):
-            train_model(paused, self.data, self.val, replace(config, adam_beta2=0.999),
-                        checkpoint.parent, {}, {}, resume=checkpoint)
+            train_model(
+                paused,
+                self.data,
+                self.val,
+                replace(config, adam_beta2=0.999),
+                checkpoint.parent,
+                {},
+                {},
+                resume=checkpoint,
+            )
         seed_everything(999)
         train_model(paused, self.data, self.val, config, checkpoint.parent, {}, {}, resume=checkpoint)
         first, second = (load_checkpoint(self.root / part / 'last.pt') for part in ('full', 'resumed'))
@@ -83,8 +108,10 @@ class OptimizerConfigTests(unittest.TestCase):
         for param, state in first['optimizer']['state'].items():
             for key, value in state.items():
                 torch.testing.assert_close(value, second['optimizer']['state'][param][key], rtol=0, atol=0)
-        records = [[json.loads(line)['train'] for line in (self.root / part / 'metrics.jsonl').read_text().splitlines()]
-                   for part in ('full', 'resumed')]
+        records = [
+            [json.loads(line)['train'] for line in (self.root / part / 'metrics.jsonl').read_text().splitlines()]
+            for part in ('full', 'resumed')
+        ]
         self.assertEqual(*records)
 
 

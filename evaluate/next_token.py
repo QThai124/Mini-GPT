@@ -35,8 +35,9 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
             healed_spaces = len(prompt) - len(core)
             model_prompt = core
             prompt_ids = tokenizer.encode(core, add_special_tokens=False).ids
-            space_tokens = torch.tensor([raw.startswith(b" ") for raw in byte_level_tokens(tokenizer)],
-                                        dtype=torch.bool, device=device)
+            space_tokens = torch.tensor(
+                [raw.startswith(b" ") for raw in byte_level_tokens(tokenizer)], dtype=torch.bool, device=device
+            )
             space_tokens[eos] = True
     if not set(original_ids + prompt_ids).isdisjoint((bos, eos, pad)):
         raise ValueError("Prompt must encode control-token spellings as ordinary text")
@@ -45,13 +46,14 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
         raise ValueError("Generation context exceeds model context")
     null_ids = contrast_ids(tokenizer, model_prompt, config, (bos, eos, pad))
     sequence = [bos, *prompt_ids]
-    window = sequence[-config.context_length:]
+    window = sequence[-config.context_length :]
     was_training = model.training
     model.eval()
     try:
         x = torch.tensor([window], dtype=torch.long, device=device)
         if config.use_kv_cache:
             from .gpt_cache import GPTDecodeCache
+
             logits = GPTDecodeCache(model, config.context_length).forward(x)[0].float()
         else:
             logits = model(x)[0, -1].float()
@@ -59,22 +61,23 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
             raise ValueError("Non-finite generation logits")
         raw = torch.softmax(logits, dim=-1)
         if null_ids is not None:
-            null = torch.tensor([[bos, *null_ids][-config.context_length:]], dtype=torch.long, device=device)
+            null = torch.tensor([[bos, *null_ids][-config.context_length :]], dtype=torch.long, device=device)
             null_logits = model(null)[0, -1].float()
             if not torch.isfinite(null_logits).all():
                 raise ValueError("Non-finite generation logits")
-            logits = subject_contrast_scores(logits, null_logits, config.subject_contrast,
-                                             config.subject_contrast_floor)
+            logits = subject_contrast_scores(
+                logits, null_logits, config.subject_contrast, config.subject_contrast_floor
+            )
         # No token has been generated yet, so a "generated" scope penalises nothing.
-        values = repetition_logits(logits, sequence[1:], config,
-                                   [] if config.repetition_scope == "generated" else None)
+        values = repetition_logits(logits, sequence[1:], config, [] if config.repetition_scope == "generated" else None)
         values[bos] = values[pad] = -torch.inf
         if space_tokens is not None:
             values.masked_fill_(~space_tokens, -torch.inf)
         if config.valid_utf8:
             utf8 = UTF8Constraint(tokenizer)
-            allowed = torch.tensor(utf8.allowed(remaining_tokens=config.max_new_tokens),
-                                   dtype=torch.bool, device=device)
+            allowed = torch.tensor(
+                utf8.allowed(remaining_tokens=config.max_new_tokens), dtype=torch.bool, device=device
+            )
             values.masked_fill_(~allowed, -torch.inf)
             if not utf8.complete:
                 values[eos] = -torch.inf
@@ -83,9 +86,15 @@ def next_token_probabilities(model, tokenizer, prompt, config, *, special_ids, d
         processed = torch.softmax(values, dim=-1)
     finally:
         model.train(was_training)
-    return {"raw": raw, "processed": processed, "greedy_token": greedy_token,
-            "model_prompt": model_prompt, "healed_ascii_spaces": healed_spaces,
-            "context_tokens": len(window), "context_truncated": len(sequence) > config.context_length}
+    return {
+        "raw": raw,
+        "processed": processed,
+        "greedy_token": greedy_token,
+        "model_prompt": model_prompt,
+        "healed_ascii_spaces": healed_spaces,
+        "context_tokens": len(window),
+        "context_truncated": len(sequence) > config.context_length,
+    }
 
 
 def entropy_nats(probabilities):
@@ -132,36 +141,53 @@ def next_token_distribution(model, tokenizer, prompt, config, *, special_ids, de
     tokens = []
     for token_id in rows:
         text, partial = token_label(token_bytes[token_id], token_id, special_names)
-        tokens.append({"token_id": token_id, "text": text, "partial_utf8": partial,
-                       "special": token_id in special_names,
-                       "raw_probability": float(raw[token_id]), "raw_rank": int(raw_ranks[token_id]),
-                       "processed_probability": float(processed[token_id]),
-                       "processed_rank": int(processed_ranks[token_id]) if available[token_id] else None,
-                       "greedy_choice": token_id == chosen})
-    return {"prompt": prompt, "model_prompt": result["model_prompt"],
-            "healed_ascii_spaces": result["healed_ascii_spaces"],
-            "context_tokens": result["context_tokens"], "context_truncated": result["context_truncated"],
-            "config": asdict(config), "selection": "argmax" if config.greedy else "sampling",
-            "greedy_token_id": chosen,
-            "raw_entropy_nats": entropy_nats(raw), "processed_entropy_nats": entropy_nats(processed),
-            "processed_support": int(available.sum()),
-            "raw_mass_removed": float(raw[~available].double().sum()),
-            "tokens": tokens}
+        tokens.append(
+            {
+                "token_id": token_id,
+                "text": text,
+                "partial_utf8": partial,
+                "special": token_id in special_names,
+                "raw_probability": float(raw[token_id]),
+                "raw_rank": int(raw_ranks[token_id]),
+                "processed_probability": float(processed[token_id]),
+                "processed_rank": int(processed_ranks[token_id]) if available[token_id] else None,
+                "greedy_choice": token_id == chosen,
+            }
+        )
+    return {
+        "prompt": prompt,
+        "model_prompt": result["model_prompt"],
+        "healed_ascii_spaces": result["healed_ascii_spaces"],
+        "context_tokens": result["context_tokens"],
+        "context_truncated": result["context_truncated"],
+        "config": asdict(config),
+        "selection": "argmax" if config.greedy else "sampling",
+        "greedy_token_id": chosen,
+        "raw_entropy_nats": entropy_nats(raw),
+        "processed_entropy_nats": entropy_nats(processed),
+        "processed_support": int(available.sum()),
+        "raw_mass_removed": float(raw[~available].double().sum()),
+        "tokens": tokens,
+    }
 
 
 def format_distribution(result):
     """Plain-text table for terminals."""
-    lines =[f"Token tiếp theo sau: {result['model_prompt']!r}"
-             + (f" (đã bỏ {result['healed_ascii_spaces']} dấu cách cuối)" if result["healed_ascii_spaces"] else ""),
-             f"Entropy thô (T=1): {result['raw_entropy_nats']:.3f} nat · sau xử lý: "
-             f"{result['processed_entropy_nats']:.3f} nat · còn {result['processed_support']} token · "
-             f"xác suất thô bị loại: {result['raw_mass_removed']:.1%}",
-             f"{'Hạng thô':>8} {'Thô T=1':>9} {'Sau xử lý':>10}  Token"]
+    lines = [
+        f"Token tiếp theo sau: {result['model_prompt']!r}"
+        + (f" (đã bỏ {result['healed_ascii_spaces']} dấu cách cuối)" if result["healed_ascii_spaces"] else ""),
+        f"Entropy thô (T=1): {result['raw_entropy_nats']:.3f} nat · sau xử lý: "
+        f"{result['processed_entropy_nats']:.3f} nat · còn {result['processed_support']} token · "
+        f"xác suất thô bị loại: {result['raw_mass_removed']:.1%}",
+        f"{'Hạng thô':>8} {'Thô T=1':>9} {'Sau xử lý':>10}  Token",
+    ]
     chosen = " ← greedy chọn" if result["selection"] == "argmax" else " ← cao nhất sau xử lý"
     for row in result["tokens"]:
         mark = chosen if row["greedy_choice"] else ""
-        lines.append(f"{row['raw_rank']:>8} {row['raw_probability']:>9.2%} {row['processed_probability']:>10.2%}  "
-                     f"{display_token(row)}{mark}")
+        lines.append(
+            f"{row['raw_rank']:>8} {row['raw_probability']:>9.2%} {row['processed_probability']:>10.2%}  "
+            f"{display_token(row)}{mark}"
+        )
     return "\n".join(lines)
 
 

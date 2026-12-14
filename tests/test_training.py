@@ -32,8 +32,12 @@ class TinyDataset(Dataset):
         self.samples = []
         for i in range(count):
             length = i % 4 + 1
-            self.samples.append({"input_ids": torch.tensor([0] + [3 + i % 3] * (length - 1)),
-                                 "targets": torch.tensor([3 + i % 3] * (length - 1) + [1])})
+            self.samples.append(
+                {
+                    "input_ids": torch.tensor([0] + [3 + i % 3] * (length - 1)),
+                    "targets": torch.tensor([3 + i % 3] * (length - 1) + [1]),
+                }
+            )
         self.target_count = sum(len(sample["targets"]) for sample in self.samples)
 
     def __len__(self):
@@ -54,21 +58,39 @@ class TrainingTests(unittest.TestCase):
         self.val = build_dataloader(TinyDataset("val"), 3)
 
     def test_resume_matches_uninterrupted_training_with_dropout(self):
-        config = TrainConfig(epochs=3, batch_size=2, grad_accumulation=2, warmup_steps=1,
-                             seed=7, device="cpu", eval_every=2, checkpoint_every=2)
-        original = LSTMLanguageModel(LSTMConfig(vocab_size=8, embedding_dim=8, hidden_size=12,
-                                               num_layers=2, dropout=0.2))
+        config = TrainConfig(
+            epochs=3,
+            batch_size=2,
+            grad_accumulation=2,
+            warmup_steps=1,
+            seed=7,
+            device="cpu",
+            eval_every=2,
+            checkpoint_every=2,
+        )
+        original = LSTMLanguageModel(
+            LSTMConfig(vocab_size=8, embedding_dim=8, hidden_size=12, num_layers=2, dropout=0.2)
+        )
         uninterrupted, interrupted = copy.deepcopy(original), copy.deepcopy(original)
         seed_everything(9)
         full = train_model(uninterrupted, self.data, self.val, config, self.root / "full", {"data": "fixture"}, {})
         seed_everything(9)
-        pause = train_model(interrupted, self.data, self.val, config, self.root / "resume", {"data": "fixture"}, {},
-                            stop_after_steps=3)
+        pause = train_model(
+            interrupted, self.data, self.val, config, self.root / "resume", {"data": "fixture"}, {}, stop_after_steps=3
+        )
         self.assertEqual(pause["status"], "paused")
         # Perturb every relevant RNG to prove restoration comes from checkpoint.
         seed_everything(888)
-        resumed = train_model(interrupted, self.data, self.val, config, self.root / "resume", {"data": "fixture"}, {},
-                              resume=self.root / "resume/last.pt")
+        resumed = train_model(
+            interrupted,
+            self.data,
+            self.val,
+            config,
+            self.root / "resume",
+            {"data": "fixture"},
+            {},
+            resume=self.root / "resume/last.pt",
+        )
         self.assertEqual(resumed["status"], "completed")
         self.assertEqual(full["state"]["tokens_seen"], resumed["state"]["tokens_seen"])
         for name, value in uninterrupted.state_dict().items():
@@ -87,11 +109,10 @@ class TrainingTests(unittest.TestCase):
         data = TinyDataset(count=5)
         model = nn.Sequential(nn.Embedding(8, 6), nn.Linear(6, 8))
         combined, accumulated = copy.deepcopy(model), copy.deepcopy(model)
-        for name, candidate, batch, accumulation in (
-            ("combined", combined, 5, 1), ("accumulated", accumulated, 2, 3)
-        ):
-            config = TrainConfig(epochs=1, batch_size=batch, grad_accumulation=accumulation,
-                                 seed=7, device="cpu", warmup_steps=0)
+        for name, candidate, batch, accumulation in (("combined", combined, 5, 1), ("accumulated", accumulated, 2, 3)):
+            config = TrainConfig(
+                epochs=1, batch_size=batch, grad_accumulation=accumulation, seed=7, device="cpu", warmup_steps=0
+            )
             train_model(candidate, data, self.val, config, self.root / name, {}, {})
         for a, b in zip(combined.parameters(), accumulated.parameters()):
             torch.testing.assert_close(a, b, rtol=1e-5, atol=1e-7)
@@ -101,8 +122,16 @@ class TrainingTests(unittest.TestCase):
         model = nn.Sequential(nn.Embedding(8, 6), nn.Linear(6, 8))
         train_model(model, self.data, self.val, config, self.root / "run", {"hash": "old"}, {}, stop_after_steps=1)
         with self.assertRaisesRegex(ValueError, "provenance"):
-            train_model(model, self.data, self.val, config, self.root / "run", {"hash": "new"}, {},
-                        resume=self.root / "run/last.pt")
+            train_model(
+                model,
+                self.data,
+                self.val,
+                config,
+                self.root / "run",
+                {"hash": "new"},
+                {},
+                resume=self.root / "run/last.pt",
+            )
 
     def test_resume_refuses_changed_backend_and_legacy_metadata(self):
         config = TrainConfig(epochs=2, batch_size=2, device="cpu")
@@ -127,22 +156,26 @@ class TrainingTests(unittest.TestCase):
         train_model(model, self.data, self.val, config, directory, {}, {}, stop_after_steps=2)
         path = directory / "metrics.jsonl"
         original = path.read_bytes()
-        for raw, message in ((original + b'{"step":', "Incomplete metrics"),
-                             (original.splitlines()[0] + b"\n", "Logs end before")):
+        for raw, message in (
+            (original + b'{"step":', "Incomplete metrics"),
+            (original.splitlines()[0] + b"\n", "Logs end before"),
+        ):
             path.write_bytes(raw)
             with self.assertRaisesRegex(ValueError, message):
                 train_model(model, self.data, self.val, config, directory, {}, {}, resume=directory / "last.pt")
             self.assertEqual(path.read_bytes(), raw)
 
     def test_loss_ignores_padding_and_evaluation_weights_tokens(self):
-        logits = torch.tensor([[[0., 1., 2.], [100., -100., 0.]]])
+        logits = torch.tensor([[[0.0, 1.0, 2.0], [100.0, -100.0, 0.0]]])
         nll, count = token_loss(logits, torch.tensor([[2, -100]]))
         self.assertEqual(count, 1)
         self.assertAlmostEqual(nll.item(), math.log(1 + math.exp(1) + math.exp(2)) - 2, places=6)
         model = nn.Sequential(nn.Embedding(8, 6), nn.Linear(6, 8)).train()
         dataset = TinyDataset("val")
-        results = [evaluate(model, build_dataloader(dataset, batch), expected_targets=dataset.target_count)
-                   for batch in (1, 3, 7)]
+        results = [
+            evaluate(model, build_dataloader(dataset, batch), expected_targets=dataset.target_count)
+            for batch in (1, 3, 7)
+        ]
         self.assertTrue(model.training)
         for result in results[1:]:
             self.assertAlmostEqual(result["mean_nll"], results[0]["mean_nll"], places=6)
@@ -171,25 +204,29 @@ class ConstantModel(nn.Module):
 
     def forward(self, x):
         self.lengths.append(x.shape[1])
-        values = torch.tensor([100., 90. if self.eos else -100., 99., 5., 4., 3.], device=x.device)
+        values = torch.tensor([100.0, 90.0 if self.eos else -100.0, 99.0, 5.0, 4.0, 3.0], device=x.device)
         return values.expand(*x.shape, 6).clone()
 
 
 class SamplingTests(unittest.TestCase):
     def test_repetition_penalty_handles_sign_and_ngram_blocking(self):
-        values = repetition_logits(torch.tensor([2., -2., 3., 4.]), [0, 1],
-                                   GenerationConfig(repetition_penalty=2.))
-        torch.testing.assert_close(values, torch.tensor([1., -4., 3., 4.]))
-        values = repetition_logits(torch.zeros(8), [3, 4, 5, 3, 4],
-                                   GenerationConfig(no_repeat_ngram_size=3))
+        values = repetition_logits(
+            torch.tensor([2.0, -2.0, 3.0, 4.0]), [0, 1], GenerationConfig(repetition_penalty=2.0)
+        )
+        torch.testing.assert_close(values, torch.tensor([1.0, -4.0, 3.0, 4.0]))
+        values = repetition_logits(torch.zeros(8), [3, 4, 5, 3, 4], GenerationConfig(no_repeat_ngram_size=3))
         self.assertFalse(torch.isfinite(values[5]))
         self.assertTrue(torch.isfinite(values[6]))
 
     def test_ngram_generation_does_not_repeat_and_restores_model_mode(self):
         model = ConstantModel().train()
-        result = generate(model, FakeTokenizer(), "a", GenerationConfig(greedy=True, max_new_tokens=12,
-                          context_length=4, no_repeat_ngram_size=2),
-                          special_ids={"<bos>": 0, "<eos>": 1, "<pad>": 2})
+        result = generate(
+            model,
+            FakeTokenizer(),
+            "a",
+            GenerationConfig(greedy=True, max_new_tokens=12, context_length=4, no_repeat_ngram_size=2),
+            special_ids={"<bos>": 0, "<eos>": 1, "<pad>": 2},
+        )
         tokens = [3, *result["new_token_ids"]]
         bigrams = list(zip(tokens, tokens[1:]))
         self.assertEqual(len(bigrams), len(set(bigrams)))
@@ -197,8 +234,10 @@ class SamplingTests(unittest.TestCase):
 
     def test_utf8_constraint_rejects_invalid_and_unfinished_sequences(self):
         from data.vi_tokenizer import load_text_tokenizer
-        tokenizer = load_text_tokenizer(Path(__file__).resolve().parents[1] /
-                                        "outputs/v2-grouped/tokenizer/tokenizer.json")
+
+        tokenizer = load_text_tokenizer(
+            Path(__file__).resolve().parents[1] / "outputs/v2-grouped/tokenizer/tokenizer.json"
+        )
         constraint = UTF8Constraint(tokenizer)
         index = {raw: token for token, raw in enumerate(constraint.tokens)}
         first = index[b"\xe1"]
@@ -215,23 +254,30 @@ class SamplingTests(unittest.TestCase):
 
     def test_generated_scope_penalizes_only_new_tokens(self):
         special = {"<bos>": 0, "<eos>": 1, "<pad>": 2}
-        settings = dict(greedy=True, context_length=4, max_new_tokens=3, repetition_penalty=2.)
+        settings = dict(greedy=True, context_length=4, max_new_tokens=3, repetition_penalty=2.0)
         # Logits a=5, b=4, c=3. A penalized prompt token "a" drops to 2.5.
         whole = generate(ConstantModel(), FakeTokenizer(), "a", GenerationConfig(**settings), special_ids=special)
         self.assertEqual(whole["config"]["repetition_scope"], "sequence")
         self.assertEqual(whole["continuation"], "bca")
-        new = generate(ConstantModel(), FakeTokenizer(), "a",
-                       GenerationConfig(**settings, repetition_scope="generated"), special_ids=special)
+        new = generate(
+            ConstantModel(),
+            FakeTokenizer(),
+            "a",
+            GenerationConfig(**settings, repetition_scope="generated"),
+            special_ids=special,
+        )
         self.assertEqual(new["continuation"], "abc")
         self.assertEqual(new["config"]["repetition_scope"], "generated")
-        values = repetition_logits(torch.tensor([2., -2., 3., 4.]), [0, 1],
-                                   GenerationConfig(repetition_penalty=2.), penalized=[])
-        torch.testing.assert_close(values, torch.tensor([2., -2., 3., 4.]))
+        values = repetition_logits(
+            torch.tensor([2.0, -2.0, 3.0, 4.0]), [0, 1], GenerationConfig(repetition_penalty=2.0), penalized=[]
+        )
+        torch.testing.assert_close(values, torch.tensor([2.0, -2.0, 3.0, 4.0]))
 
     def test_generated_scope_keeps_prompt_ngram_ban(self):
         special = {"<bos>": 0, "<eos>": 1, "<pad>": 2}
-        config = GenerationConfig(greedy=True, context_length=4, max_new_tokens=1, no_repeat_ngram_size=2,
-                                  repetition_scope="generated")
+        config = GenerationConfig(
+            greedy=True, context_length=4, max_new_tokens=1, no_repeat_ngram_size=2, repetition_scope="generated"
+        )
         result = generate(ConstantModel(), FakeTokenizer(), "aa", config, special_ids=special)
         self.assertEqual(result["continuation"], "b")
         for value in ("prompt", "", None, 1):
@@ -257,12 +303,20 @@ class SamplingTests(unittest.TestCase):
     def test_generation_stops_at_eos_and_masks_bos_pad(self):
         special = {"<bos>": 0, "<eos>": 1, "<pad>": 2}
         model = ConstantModel(eos=True).train()
-        result = generate(model, FakeTokenizer(), "", GenerationConfig(greedy=True, context_length=4), special_ids=special)
+        result = generate(
+            model, FakeTokenizer(), "", GenerationConfig(greedy=True, context_length=4), special_ids=special
+        )
         self.assertEqual(result["stop"], "eos")
         self.assertEqual(result["new_token_ids"], [])
         self.assertTrue(model.training)
         model = ConstantModel().train()
-        result = generate(model, FakeTokenizer(), "abcabc", GenerationConfig(greedy=True, context_length=4, max_new_tokens=3), special_ids=special)
+        result = generate(
+            model,
+            FakeTokenizer(),
+            "abcabc",
+            GenerationConfig(greedy=True, context_length=4, max_new_tokens=3),
+            special_ids=special,
+        )
         self.assertEqual(result["continuation"], "aaa")
         self.assertEqual(result["text"], "abcabcaaa")
         self.assertTrue(all(length <= 4 for length in model.lengths))

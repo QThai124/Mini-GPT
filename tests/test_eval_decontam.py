@@ -24,16 +24,30 @@ class DecontaminationTests(unittest.TestCase):
         self.eval.mkdir()
         source = {"article_id": "25821", "title": "Abraham Lincoln", "url": "u", "sentence": SENTENCE}
         write_jsonl(self.eval / "cloze.jsonl", [{"id": "nationality-1", "split": "test", "source": source}])
-        write_jsonl(self.eval / "prompts.jsonl", [{"id": "person-1", "split": "dev", "source": {
-            "article_id": "7", "title": "Hà Nội", "url": "u", "sentence": "Hà Nội là thủ đô của nước Việt Nam."}}])
+        write_jsonl(
+            self.eval / "prompts.jsonl",
+            [
+                {
+                    "id": "person-1",
+                    "split": "dev",
+                    "source": {
+                        "article_id": "7",
+                        "title": "Hà Nội",
+                        "url": "u",
+                        "sentence": "Hà Nội là thủ đô của nước Việt Nam.",
+                    },
+                }
+            ],
+        )
         sentences, self.sources = load_eval(self.eval)
         self.match = Matcher(sentences)
 
     def test_sentence_matches_through_spacing_case_and_brackets(self):
         decomposed = unicodedata.normalize("NFD", SENTENCE.replace(" là", "  là"))
         self.assertEqual(self.match(decomposed), {"nationality-1"})
-        self.assertEqual(self.match("ABRAHAM LINCOLN (sinh 1809) là một chính khách và luật sư người Mỹ. Ông..."),
-                         {"nationality-1"})
+        self.assertEqual(
+            self.match("ABRAHAM LINCOLN (sinh 1809) là một chính khách và luật sư người Mỹ. Ông..."), {"nationality-1"}
+        )
         self.assertEqual(self.match("Abraham Lincoln là tổng thống thứ 16 của Hoa Kỳ."), set())
         self.assertEqual(self.match("Hà Nội (Thăng Long) là thủ đô của nước Việt Nam."), {"person-1"})
         # A bracket-free form too short to be specific is not a key.
@@ -45,8 +59,9 @@ class DecontaminationTests(unittest.TestCase):
         article = {"id": "1", "title": "Tổng thống Hoa Kỳ", "text": f"Mở đầu.\n{SENTENCE} Thêm.\nKết."}
         cleaned, record = clean_article(article, self.match, self.sources, False)
         self.assertEqual(cleaned["text"], "Mở đầu.\nKết.")
-        self.assertEqual(record["paragraphs"], [{"paragraph": 1, "chars": len(SENTENCE) + 6,
-                                                 "items": ["nationality-1"]}])
+        self.assertEqual(
+            record["paragraphs"], [{"paragraph": 1, "chars": len(SENTENCE) + 6, "items": ["nationality-1"]}]
+        )
         untouched = {"id": "2", "title": "Khác", "text": "Không liên quan."}
         self.assertEqual(clean_article(untouched, self.match, self.sources, False), (untouched, None))
         alone = {"id": "3", "title": "Chỉ một câu", "text": SENTENCE}
@@ -57,14 +72,17 @@ class DecontaminationTests(unittest.TestCase):
 
     def test_run_writes_new_files_and_counts(self):
         articles = self.root / "train.jsonl"
-        write_jsonl(articles, [{"id": "1", "title": "A", "text": f"{SENTENCE}\nGiữ."},
-                               {"id": "2", "title": "B", "text": "Giữ nguyên."}])
+        write_jsonl(
+            articles,
+            [{"id": "1", "title": "A", "text": f"{SENTENCE}\nGiữ."}, {"id": "2", "title": "B", "text": "Giữ nguyên."}],
+        )
         output = self.root / "clean.jsonl"
         report = run(self.eval, articles, output)
         self.assertEqual((report["articles_in"], report["articles_out"], report["articles_changed"]), (2, 2, 1))
         self.assertEqual(report["eval_items_matched"], 1)
-        self.assertEqual([json.loads(l)["text"] for l in output.read_text(encoding="utf-8").splitlines()],
-                         ["Giữ.", "Giữ nguyên."])
+        self.assertEqual(
+            [json.loads(l)["text"] for l in output.read_text(encoding="utf-8").splitlines()], ["Giữ.", "Giữ nguyên."]
+        )
         with self.assertRaises(FileExistsError):
             run(self.eval, articles, output)
         dry = run(self.eval, articles, None)

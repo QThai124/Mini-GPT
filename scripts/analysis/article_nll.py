@@ -9,6 +9,7 @@ diagnostics, not gates.
         --manifest runs/.../manifest-256.json --splits core_person core_city --output v3-256.json
     python -m scripts.analysis.article_nll compare --first v3-256.json --second 6x512-256.json --output cmp.json
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -51,18 +52,32 @@ def score(args):
         file = manifest["split"]["files"][split]["file"]
         with open(file, encoding="utf-8") as stream:
             ids = [json.loads(line)["id"] for line in stream]
-        sums, counts = article_sums(model, build_dataloader(data, batch_size=args.batch_size), owner,
-                                    data.article_count)
+        sums, counts = article_sums(
+            model, build_dataloader(data, batch_size=args.batch_size), owner, data.article_count
+        )
         if sum(counts) != data.target_count:
             raise ValueError(f"Scored {sum(counts)} targets; manifest requires {data.target_count}")
         metrics[split] = split_record(ids, sums, counts)
     bundle = read_json(args.bundle / "bundle.json")
-    write_json(args.output, dict(
-        schema="article-nll-v1", model=bundle.get("name", args.bundle.name), bundle=args.bundle.as_posix(),
-        weights_sha256=file_hash(weights), manifest=args.manifest.as_posix(), manifest_sha256=file_hash(args.manifest),
-        context_length=manifest["batch_contract"]["context_length"], metrics=metrics, precision="fp32", tf32=False,
-        attention_backend=config.get("attention_backend"), torch=torch.__version__,
-        python=platform.python_version(), seconds=round(time.time() - began, 1)))
+    write_json(
+        args.output,
+        dict(
+            schema="article-nll-v1",
+            model=bundle.get("name", args.bundle.name),
+            bundle=args.bundle.as_posix(),
+            weights_sha256=file_hash(weights),
+            manifest=args.manifest.as_posix(),
+            manifest_sha256=file_hash(args.manifest),
+            context_length=manifest["batch_contract"]["context_length"],
+            metrics=metrics,
+            precision="fp32",
+            tf32=False,
+            attention_backend=config.get("attention_backend"),
+            torch=torch.__version__,
+            python=platform.python_version(),
+            seconds=round(time.time() - began, 1),
+        ),
+    )
     print({split: round(record["mean_nll"], 4) for split, record in metrics.items()})
 
 
@@ -73,11 +88,18 @@ def compare_reports(args):
     if first["manifest_sha256"] != second["manifest_sha256"]:
         raise ValueError("Reports use different manifests")
     result = compare(first, second, resamples=args.resamples, seed=args.seed)
-    result["inputs"] = {"first": args.first.as_posix(), "second": args.second.as_posix(),
-                        "manifest_sha256": first["manifest_sha256"]}
+    result["inputs"] = {
+        "first": args.first.as_posix(),
+        "second": args.second.as_posix(),
+        "manifest_sha256": first["manifest_sha256"],
+    }
     write_json(args.output, result)
-    print({split: (round(r["difference"], 4), r["verdict"]) for split, r in result["by_split"].items()},
-          "pooled", round(result["pooled"]["difference"], 4), result["pooled"]["verdict"])
+    print(
+        {split: (round(r["difference"], 4), r["verdict"]) for split, r in result["by_split"].items()},
+        "pooled",
+        round(result["pooled"]["difference"], 4),
+        result["pooled"]["verdict"],
+    )
 
 
 def main():

@@ -13,8 +13,7 @@ MIN_CHARS = 80
 REVIEW_SEED = 42
 REVIEW_COUNT = 30
 CONTROL_CHARS = dict.fromkeys(
-    [code for code in (*range(32), *range(127, 160)) if code not in (9, 10)]
-    + [0x00AD, 0x200B, 0xFEFF]
+    [code for code in (*range(32), *range(127, 160)) if code not in (9, 10)] + [0x00AD, 0x200B, 0xFEFF]
 )
 REFERENCES = re.compile(r"<ref\b[^<>]*?/\s*>|<ref\b[^<>]*>(?:(?!<ref\b).)*?</ref\s*>", re.I | re.S)
 TABLE_MARKER = re.compile(r"^[ \t]*(\{\||\|\})[^\n]*", re.M)
@@ -91,14 +90,16 @@ def clean_text(raw, trace=None):
     trimmed = re.sub(r"[ \t]+$", "", with_link_labels, flags=re.M).strip()
     changes["whitespace"] = int(trimmed != with_link_labels)
     if trace is not None:
-        trace.update({
-            "Ký tự vô hình": (text, without_controls),
-            "Chú thích": (without_controls, without_refs),
-            "Bảng wiki": (without_refs, without_tables),
-            "Template trích dẫn": (without_tables, without_templates),
-            "Template thông tin": (without_tables, without_templates),
-            "Dòng metadata wiki": (without_templates, without_metadata),
-        })
+        trace.update(
+            {
+                "Ký tự vô hình": (text, without_controls),
+                "Chú thích": (without_controls, without_refs),
+                "Bảng wiki": (without_refs, without_tables),
+                "Template trích dẫn": (without_tables, without_templates),
+                "Template thông tin": (without_tables, without_templates),
+                "Dòng metadata wiki": (without_templates, without_metadata),
+            }
+        )
     return unicodedata.normalize("NFC", trimmed), changes
 
 
@@ -128,7 +129,7 @@ def choose_review(rows):
         (row for row in rows if row["article"]["id"] not in used),
         key=lambda row: hashlib.sha256(f"review:{REVIEW_SEED}:{row['article']['id']}".encode()).digest(),
     )
-    review.extend(("Mẫu ngẫu nhiên theo hash", row) for row in remaining[:REVIEW_COUNT - len(review)])
+    review.extend(("Mẫu ngẫu nhiên theo hash", row) for row in remaining[: REVIEW_COUNT - len(review)])
     return review
 
 
@@ -151,8 +152,12 @@ def review_excerpt(label, row):
         before_match, after_match = pattern.search(before), pattern.search(after)
         if before_match is not None and after_match is not None:
             return preview(before, before_match.start()), preview(after, after_match.start())
-    offset = 0 if before == after else next(
-        (i for i, (left, right) in enumerate(zip(before, after)) if left != right), min(len(before), len(after))
+    offset = (
+        0
+        if before == after
+        else next(
+            (i for i, (left, right) in enumerate(zip(before, after)) if left != right), min(len(before), len(after))
+        )
     )
     return preview(before, offset), preview(after, offset)
 
@@ -176,24 +181,32 @@ def build_report(rows, review, input_bytes, output_bytes):
         "| Quy tắc | Số bài có thay đổi |",
         "|---|---:|",
     ]
-    lines.extend(f"| {label} | {sum(row['changes'][key] > 0 for row in rows):,} |" for key, label in CHANGE_NAMES.items())
-    lines.extend([
-        "",
-        f"Sau làm sạch còn **{len(residual)} bài** có dấu hiệu wiki cần xem lại. Pipeline giữ các đoạn chưa xác định được ranh giới để tránh xóa văn xuôi. Còn {sum(HTML_TAG.search(row['cleaned']) is not None for row in kept)} bài chứa chuỗi giống thẻ HTML, gồm các ví dụ mã hoặc ký hiệu khoa học.",
-        "",
-        "| ID | Bài còn dấu hiệu wiki |",
-        "|---|---|",
-    ])
-    lines.extend(f"| {row['article']['id']} | [{row['article']['title']}]({row['article']['url']}) |" for row in residual)
-    lines.extend([
-        "",
-        "## Đối chiếu trước–sau",
-        "",
-        f"Bảng có {len(review)} bài, gồm các trường hợp cần rà và mẫu bổ sung chọn theo hash với seed `{REVIEW_SEED}`. Các dòng có quy tắc cụ thể trích đoạn ngay trước và sau quy tắc đó. Ký hiệu `↵` biểu diễn xuống dòng.",
-        "",
-        "| ID và bài nguồn | Lý do chọn | Ký tự trước → sau | Trước | Sau | Kết quả |",
-        "|---|---|---:|---|---|---|",
-    ])
+    lines.extend(
+        f"| {label} | {sum(row['changes'][key] > 0 for row in rows):,} |" for key, label in CHANGE_NAMES.items()
+    )
+    lines.extend(
+        [
+            "",
+            f"Sau làm sạch còn **{len(residual)} bài** có dấu hiệu wiki cần xem lại. Pipeline giữ các đoạn chưa xác định được ranh giới để tránh xóa văn xuôi. Còn {sum(HTML_TAG.search(row['cleaned']) is not None for row in kept)} bài chứa chuỗi giống thẻ HTML, gồm các ví dụ mã hoặc ký hiệu khoa học.",
+            "",
+            "| ID | Bài còn dấu hiệu wiki |",
+            "|---|---|",
+        ]
+    )
+    lines.extend(
+        f"| {row['article']['id']} | [{row['article']['title']}]({row['article']['url']}) |" for row in residual
+    )
+    lines.extend(
+        [
+            "",
+            "## Đối chiếu trước–sau",
+            "",
+            f"Bảng có {len(review)} bài, gồm các trường hợp cần rà và mẫu bổ sung chọn theo hash với seed `{REVIEW_SEED}`. Các dòng có quy tắc cụ thể trích đoạn ngay trước và sau quy tắc đó. Ký hiệu `↵` biểu diễn xuống dòng.",
+            "",
+            "| ID và bài nguồn | Lý do chọn | Ký tự trước → sau | Trước | Sau | Kết quả |",
+            "|---|---|---:|---|---|---|",
+        ]
+    )
     for label, row in review:
         article = row["article"]
         before, after = article["text"], row["cleaned"]
@@ -204,15 +217,17 @@ def build_report(rows, review, input_bytes, output_bytes):
             f"| [{article['id']} · {title}]({article['url']}) | {label} | {len(before):,} → {len(after):,} | "
             f"{before_snippet} | {after_snippet} | {result} |"
         )
-    lines.extend([
-        "",
-        "Chạy lại từ thư mục dự án.",
-        "",
-        "```powershell",
-        ".\\.venv\\Scripts\\python.exe -B .\\data\\clean_vi_wikipedia.py",
-        "```",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "Chạy lại từ thư mục dự án.",
+            "",
+            "```powershell",
+            ".\\.venv\\Scripts\\python.exe -B .\\data\\clean_vi_wikipedia.py",
+            "```",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 

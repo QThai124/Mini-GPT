@@ -47,7 +47,9 @@ class GateTests(unittest.TestCase):
     def lock(self):
         out = self.root / 'lock.json'
         with mock.patch.object(cmp, 'EXPECTED', self.expected):
-            cmp.lock(Namespace(manifest=self.manifest, checkpoint=[f'{k}={v}' for k, v in self.paths.items()], output=out))
+            cmp.lock(
+                Namespace(manifest=self.manifest, checkpoint=[f'{k}={v}' for k, v in self.paths.items()], output=out)
+            )
         return out
 
     def evaluation(self, label, f1, eos=True):
@@ -55,14 +57,44 @@ class GateTests(unittest.TestCase):
         for suite, n in SUITES.items():
             for i in range(n):
                 value = f1[suite] if i % 4 else f1[suite] - 0.1
-                rows.append({'suite': suite, 'article_id': f'{suite}{i}', 'question_template': 't', 'in_v4_train': i % 2 == 0,
-                             'prediction': 'X là món ăn.', 'response': ' X là một món ăn.', 'stop': 'eos' if eos else 'max_tokens',
-                             'scores': {'token_f1': value, 'exact_match': 0.0, 'replacement_characters': 0, 'word_trigram_repeat': 0.0}})
-        rows.append({'suite': 'unanswerable', 'article_id': 'u', 'question_template': 't', 'in_v4_train': False,
-                     'prediction': 'Y', 'response': None, 'stop': 'eos', 'scores': None})
-        return self.write(self.root / f'{label}-{len(list(self.root.iterdir()))}.json',
-                          {'split': 'test', 'checkpoint_sha256': self.expected[label],
-                           'manifest_sha256': file_hash(self.manifest), 'results': rows})
+                rows.append(
+                    {
+                        'suite': suite,
+                        'article_id': f'{suite}{i}',
+                        'question_template': 't',
+                        'in_v4_train': i % 2 == 0,
+                        'prediction': 'X là món ăn.',
+                        'response': ' X là một món ăn.',
+                        'stop': 'eos' if eos else 'max_tokens',
+                        'scores': {
+                            'token_f1': value,
+                            'exact_match': 0.0,
+                            'replacement_characters': 0,
+                            'word_trigram_repeat': 0.0,
+                        },
+                    }
+                )
+        rows.append(
+            {
+                'suite': 'unanswerable',
+                'article_id': 'u',
+                'question_template': 't',
+                'in_v4_train': False,
+                'prediction': 'Y',
+                'response': None,
+                'stop': 'eos',
+                'scores': None,
+            }
+        )
+        return self.write(
+            self.root / f'{label}-{len(list(self.root.iterdir()))}.json',
+            {
+                'split': 'test',
+                'checkpoint_sha256': self.expected[label],
+                'manifest_sha256': file_hash(self.manifest),
+                'results': rows,
+            },
+        )
 
     def compare(self, lock, files):
         out = self.root / f'result-{len(list(self.root.iterdir()))}.json'
@@ -74,7 +106,11 @@ class GateTests(unittest.TestCase):
         lock = self.lock()
         base = {'reading_pair': 0.8, 'reading_lead': 0.7, 'known': 0.7, 'pretrain': 0.3}
         better = {**base, 'reading_pair': 0.95, 'reading_lead': 0.85}
-        files = {'A1': self.evaluation('A1', better), 'A2': self.evaluation('A2', better), 'D': self.evaluation('D', base)}
+        files = {
+            'A1': self.evaluation('A1', better),
+            'A2': self.evaluation('A2', better),
+            'D': self.evaluation('D', base),
+        }
         result = self.compare(lock, files)
         self.assertTrue(result['gate']['passed'])
         self.assertEqual(result['gate']['deploy'], 'A2')
@@ -89,7 +125,9 @@ class GateTests(unittest.TestCase):
         self.assertFalse(no_eos['R4'])
         self.assertIsNone(no_eos['deploy'])
 
-        same = self.compare(lock, {**files, 'A1': self.evaluation('A1', base), 'A2': self.evaluation('A2', base)})['gate']
+        same = self.compare(lock, {**files, 'A1': self.evaluation('A1', base), 'A2': self.evaluation('A2', base)})[
+            'gate'
+        ]
         self.assertFalse(same['R1'])
         self.assertTrue(same['R2'] and same['R3'] and same['R1L'])
 

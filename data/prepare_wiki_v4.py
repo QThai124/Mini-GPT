@@ -95,10 +95,14 @@ def count_targets(text):
 def prepare(row):
     """(row or None, record): one article after decontamination, with its target count."""
     text, held_out = drop_paragraphs(row["text"], _STATE["protected"])
-    cleaned, decontam = clean_article({**row, "text": text}, _STATE["matcher"], _STATE["sources"],
-                                      _STATE["drop_sources"])
-    record = {"id": row["id"], "held_out_paragraphs": held_out,
-              "eval_paragraphs": len(decontam.get("paragraphs", [])) if decontam else 0}
+    cleaned, decontam = clean_article(
+        {**row, "text": text}, _STATE["matcher"], _STATE["sources"], _STATE["drop_sources"]
+    )
+    record = {
+        "id": row["id"],
+        "held_out_paragraphs": held_out,
+        "eval_paragraphs": len(decontam.get("paragraphs", [])) if decontam else 0,
+    }
     if cleaned is None:
         record["dropped"] = decontam["reason"]
     elif not long_enough(cleaned["text"]):
@@ -214,8 +218,10 @@ def trim_stubs(train, meta, share):
     """Drop the latest-ranked new stubs until stub text is within ``share`` of ``train``; ids dropped."""
     total = sum(len(r["text"]) for r in train)
     stub_total = sum(len(r["text"]) for r in train if is_stub(meta[r["id"]]["stub"]))
-    new_stubs = sorted((r for r in train if meta[r["id"]]["part"] == "new" and is_stub(meta[r["id"]]["stub"])),
-                       key=lambda r: meta[r["id"]]["rank"])
+    new_stubs = sorted(
+        (r for r in train if meta[r["id"]]["part"] == "new" and is_stub(meta[r["id"]]["stub"])),
+        key=lambda r: meta[r["id"]]["rank"],
+    )
     trimmed = set()
     while new_stubs and stub_total > share * total:
         row = new_stubs.pop()
@@ -254,9 +260,14 @@ def main():
     parser.add_argument("--held-out", type=Path, nargs="+", required=True)
     parser.add_argument("--target-tokens", type=int, default=150_000_000)
     parser.add_argument("--stub-share", type=float, default=0.05)
-    parser.add_argument("--held-per-mille", type=int, default=10, help="share of new groups for each of val_new, test_new")
-    parser.add_argument("--drop-source-articles", action="store_true",
-                        help="drop the articles evaluation items were taken from, not only their matching paragraphs")
+    parser.add_argument(
+        "--held-per-mille", type=int, default=10, help="share of new groups for each of val_new, test_new"
+    )
+    parser.add_argument(
+        "--drop-source-articles",
+        action="store_true",
+        help="drop the articles evaluation items were taken from, not only their matching paragraphs",
+    )
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="new directory, relative to --out-root")
@@ -276,9 +287,14 @@ def main():
         for row in wiki_rows(path):
             if row.get("text"):
                 protected |= paragraph_hashes(row["text"])
-    state = {"protected": protected, "matcher": Matcher(sentences), "sources": set(sources),
-             "drop_sources": args.drop_source_articles,
-             "tokenizer": tokenizer, "special": token_config["special_token_ids"]}
+    state = {
+        "protected": protected,
+        "matcher": Matcher(sentences),
+        "sources": set(sources),
+        "drop_sources": args.drop_source_articles,
+        "tokenizer": tokenizer,
+        "special": token_config["special_token_ids"],
+    }
 
     inventory = {r["id"]: r for r in read_jsonl(args.scan / "inventory.jsonl")}
     popularity = {r["id"]: r["popularity"] for r in read_jsonl(args.popularity)}
@@ -296,10 +312,14 @@ def main():
     v3_targets = sum(r["targets"] for r in kept_v3)
     v3_stub_chars = sum(len(r["text"]) for r in kept_v3 if is_stub(meta[r["id"]]["stub"]))
     stub_room = args.stub_share * args.target_tokens * v3_chars / v3_targets - v3_stub_chars
-    print(json.dumps({"v3_articles": len(kept_v3), "v3_targets": v3_targets, "stub_room": round(stub_room)}), flush=True)
+    print(
+        json.dumps({"v3_articles": len(kept_v3), "v3_targets": v3_targets, "stub_room": round(stub_room)}), flush=True
+    )
 
-    ranked = sorted(({**inventory[i], "popularity": popularity[i]} for i in popularity
-                     if inventory[i]["status"] == "candidate"), key=rank_key)
+    ranked = sorted(
+        ({**inventory[i], "popularity": popularity[i]} for i in popularity if inventory[i]["status"] == "candidate"),
+        key=rank_key,
+    )
     texts = {r["id"]: {k: r[k] for k in FIELDS} for r in read_jsonl(args.scan / "candidates.jsonl")}
     assert not set(texts) & v3_ids and all(m["id"] in texts for m in ranked)
     with closing(mapped(prepare, (texts[m["id"]] for m in ranked), args.workers, state)) as results:
@@ -329,47 +349,85 @@ def main():
         raw = "".join(json.dumps({k: r[k] for k in FIELDS}, ensure_ascii=False) + "\n" for r in splits[name]).encode()
         (args.out_root / target).write_bytes(raw)
         texts_only = [r["text"] for r in splits[name]]
-        files[name] = {"file": target.as_posix(), "sha256": digest(raw), "articles": len(texts_only),
-                       "text_bytes_utf8": sum(len(t.encode()) for t in texts_only),
-                       "expected_targets_with_eos": sum(mapped(count_targets, texts_only, args.workers, state))}
+        files[name] = {
+            "file": target.as_posix(),
+            "sha256": digest(raw),
+            "articles": len(texts_only),
+            "text_bytes_utf8": sum(len(t.encode()) for t in texts_only),
+            "expected_targets_with_eos": sum(mapped(count_targets, texts_only, args.workers, state)),
+        }
         print(name, json.dumps(files[name]), flush=True)
 
     in_split = {r["id"]: name for name, part in splits.items() for r in part}
     with open(output / "selection.jsonl", "x", encoding="utf-8", newline="\n") as out:
         for m, row in chosen:
-            out.write(json.dumps({"rank": meta[row["id"]]["rank"], "id": row["id"], "title": row["title"],
-                                  "popularity": m["popularity"], "vietnam": m["vietnam"], "stub": m["stub"],
-                                  "chars": len(row["text"]), "split": in_split.get(row["id"], "dropped")},
-                                 ensure_ascii=False) + "\n")
+            out.write(
+                json.dumps(
+                    {
+                        "rank": meta[row["id"]]["rank"],
+                        "id": row["id"],
+                        "title": row["title"],
+                        "popularity": m["popularity"],
+                        "vietnam": m["vietnam"],
+                        "stub": m["stub"],
+                        "chars": len(row["text"]),
+                        "split": in_split.get(row["id"], "dropped"),
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
     last = chosen[-1][0] if chosen else None
     design = {
-        "version": "v4-wiki", "seed": SEED,
+        "version": "v4-wiki",
+        "seed": SEED,
         "base": {"manifest": args.v3_manifest, "sha256": file_hash(args.v3_root / args.v3_manifest)},
-        "inputs": {"inventory": file_hash(args.scan / "inventory.jsonl"),
-                   "candidates": file_hash(args.scan / "candidates.jsonl"), "popularity": file_hash(args.popularity),
-                   "eval": {p.name: file_hash(p) for p in sorted(args.eval.glob("*.jsonl"))},
-                   "held_out": {short_name(p): file_hash(p) for p in args.held_out}},
+        "inputs": {
+            "inventory": file_hash(args.scan / "inventory.jsonl"),
+            "candidates": file_hash(args.scan / "candidates.jsonl"),
+            "popularity": file_hash(args.popularity),
+            "eval": {p.name: file_hash(p) for p in sorted(args.eval.glob("*.jsonl"))},
+            "held_out": {short_name(p): file_hash(p) for p in args.held_out},
+        },
         "order": "non-stub articles with a Việt Nam opening first, then popularity (descending), then SHA256 of the id",
-        "target_tokens": args.target_tokens, "stub_types": list(STUBS), "stub_share_max": args.stub_share,
-        "held_per_mille": args.held_per_mille, "ubiquitous_over": UBIQUITOUS,
-        "length_rules": {"min_chars": MIN_CHARS, "min_long_paragraphs": MIN_LONG_PARAGRAPHS,
-                         "long_paragraph_chars": LONG_PARAGRAPH},
+        "target_tokens": args.target_tokens,
+        "stub_types": list(STUBS),
+        "stub_share_max": args.stub_share,
+        "held_per_mille": args.held_per_mille,
+        "ubiquitous_over": UBIQUITOUS,
+        "length_rules": {
+            "min_chars": MIN_CHARS,
+            "min_long_paragraphs": MIN_LONG_PARAGRAPHS,
+            "long_paragraph_chars": LONG_PARAGRAPH,
+        },
         "decontamination": "paragraphs holding an evaluation sentence removed; long paragraphs shared with a "
-                           "held-out file removed",
+        "held-out file removed",
         "drop_source_articles": args.drop_source_articles,
         "test_policy": "Do not evaluate test or test_new before model and configuration selection is locked",
     }
     audit = {
-        "v3": {"articles_in": len(v3_rows), "articles_kept": len(kept_v3), "targets_before_split": v3_targets,
-               "stub_chars": v3_stub_chars},
-        "selection": {**counts, "candidates": len(ranked), "targets_before_split": new_targets,
-                      "stub_room_chars": round(stub_room),
-                      "last_chosen": {k: last[k] for k in ("id", "title", "popularity", "vietnam")} if last else None},
-        "cleaning": {"held_out_paragraphs_removed": sum(r["held_out_paragraphs"] for r in records),
-                     "eval_paragraphs_removed": sum(r["eval_paragraphs"] for r in records),
-                     "dropped": dict(Counter(f"{r['part']}:{r['dropped']}" for r in records if "dropped" in r)),
-                     "ubiquitous_paragraphs": ubiquitous, "articles_changed_by_ubiquitous": ubiquitous_changed,
-                     "dropped_short_after_ubiquitous": short, "stubs_trimmed_after_split": len(trimmed)},
+        "v3": {
+            "articles_in": len(v3_rows),
+            "articles_kept": len(kept_v3),
+            "targets_before_split": v3_targets,
+            "stub_chars": v3_stub_chars,
+        },
+        "selection": {
+            **counts,
+            "candidates": len(ranked),
+            "targets_before_split": new_targets,
+            "stub_room_chars": round(stub_room),
+            "last_chosen": {k: last[k] for k in ("id", "title", "popularity", "vietnam")} if last else None,
+        },
+        "cleaning": {
+            "held_out_paragraphs_removed": sum(r["held_out_paragraphs"] for r in records),
+            "eval_paragraphs_removed": sum(r["eval_paragraphs"] for r in records),
+            "dropped": dict(Counter(f"{r['part']}:{r['dropped']}" for r in records if "dropped" in r)),
+            "ubiquitous_paragraphs": ubiquitous,
+            "articles_changed_by_ubiquitous": ubiquitous_changed,
+            "dropped_short_after_ubiquitous": short,
+            "stubs_trimmed_after_split": len(trimmed),
+        },
         "grouping": grouping,
         "composition": {name: composition(splits[name], meta) for name in ("train", "val_new", "test_new")},
         "records": records,
@@ -378,16 +436,29 @@ def main():
     (output / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     order = ("train", "val", "val_new", "test", "test_new")
     for context in (128, 256):
-        manifest = {"version": f"v4-wiki-c{context}", "source": v3_manifest["source"], "selection": design,
-                    "split": {"seed": SEED, "files": {name: files[name] for name in order}, "audit": "audit.json",
-                              "selection": "selection.jsonl"},
-                    "tokenizer": {**token_config, "file": tokenizer_path.as_posix()},
-                    "batch_contract": {"context_length": context, "target_ignore_index": -100, "padding_side": "right"}}
-        (output / f"manifest-{context}.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-                                                         encoding="utf-8")
-    summary = {"files": {n: {k: files[n].get(k) for k in ("articles", "expected_targets_with_eos")} for n in order},
-               "stub_share_train": audit["composition"]["train"]["stub_share"], "selection": audit["selection"],
-               "cleaning": audit["cleaning"], "grouping": grouping}
+        manifest = {
+            "version": f"v4-wiki-c{context}",
+            "source": v3_manifest["source"],
+            "selection": design,
+            "split": {
+                "seed": SEED,
+                "files": {name: files[name] for name in order},
+                "audit": "audit.json",
+                "selection": "selection.jsonl",
+            },
+            "tokenizer": {**token_config, "file": tokenizer_path.as_posix()},
+            "batch_contract": {"context_length": context, "target_ignore_index": -100, "padding_side": "right"},
+        }
+        (output / f"manifest-{context}.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    summary = {
+        "files": {n: {k: files[n].get(k) for k in ("articles", "expected_targets_with_eos")} for n in order},
+        "stub_share_train": audit["composition"]["train"]["stub_share"],
+        "selection": audit["selection"],
+        "cleaning": audit["cleaning"],
+        "grouping": grouping,
+    }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     print("DATASET_READY", flush=True)
 

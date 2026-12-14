@@ -34,7 +34,10 @@ def main():
     if tokenizer_sha256 != config["tokenizer_sha256"] or tokenizer_sha256 != audit["tokenizer_sha256"]:
         raise ValueError("Tokenizer configuration, audit, and file do not match")
     split_sha256 = digest(split_bytes)
-    if split_sha256 != config["training_input"]["split_manifest_sha256"] or split_sha256 != audit["split_manifest_sha256"]:
+    if (
+        split_sha256 != config["training_input"]["split_manifest_sha256"]
+        or split_sha256 != audit["split_manifest_sha256"]
+    ):
         raise ValueError("The tokenizer configuration and audit refer to a different split manifest")
     if any(any(counts.values()) for counts in split_metadata["exact_overlap_checks"].values()):
         raise ValueError("The split manifest records overlap")
@@ -68,7 +71,11 @@ def main():
         raise ValueError("Vocabulary or special IDs do not match configuration")
     probe = audit["probes"]["literal_special_tokens"]
     ids = tokenizer.encode(probe["text"], add_special_tokens=False).ids
-    if ids != probe["ids"] or tokenizer.decode(ids) != probe["decoded"] or not set(ids).isdisjoint(special_ids.values()):
+    if (
+        ids != probe["ids"]
+        or tokenizer.decode(ids) != probe["decoded"]
+        or not set(ids).isdisjoint(special_ids.values())
+    ):
         raise ValueError("Tokenizer load behavior does not match the v1 audit")
 
     manifest = {
@@ -115,8 +122,10 @@ def main():
     (ROOT / "manifest-v1.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n"
     )
-    print(f"v1 verified. Vocab={tokenizer.get_vocab_size():,}. Split article counts:",
-          {name: record["articles"] for name, record in split_records.items()})
+    print(
+        f"v1 verified. Vocab={tokenizer.get_vocab_size():,}. Split article counts:",
+        {name: record["articles"] for name, record in split_records.items()},
+    )
 
 
 if __name__ == "__main__":

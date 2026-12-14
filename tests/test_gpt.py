@@ -11,8 +11,7 @@ from models.gpt import GPTConfig, GPTLanguageModel
 class GPTTests(unittest.TestCase):
     def setUp(self) -> None:
         torch.manual_seed(42)
-        self.config = GPTConfig(vocab_size=32, context_length=8, n_layer=2,
-                                n_head=2, n_embd=16, dropout=0)
+        self.config = GPTConfig(vocab_size=32, context_length=8, n_layer=2, n_head=2, n_embd=16, dropout=0)
 
     def test_shape_and_causal_independence(self) -> None:
         model = GPTLanguageModel(self.config).eval()
@@ -43,8 +42,7 @@ class GPTTests(unittest.TestCase):
         for _ in range(8):
             optimizer.zero_grad()
             logits = model(inputs)
-            loss = F.cross_entropy(logits.reshape(-1, 32), targets.reshape(-1),
-                                   ignore_index=-100)
+            loss = F.cross_entropy(logits.reshape(-1, 32), targets.reshape(-1), ignore_index=-100)
             self.assertTrue(torch.isfinite(loss).item())
             losses.append(loss.item())
             loss.backward()

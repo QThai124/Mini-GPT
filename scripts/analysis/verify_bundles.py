@@ -39,32 +39,55 @@ def verify(root, output, references, splits, *, models_dir='artifacts/models', t
         if expected['checkpoint_sha256'] != engine.info['checkpoint_sha256']:
             raise ValueError(f'{name}: the reference scores another checkpoint')
         manifest = engine.info['source']['manifest_path']
-        if sha256(root / manifest) != engine.info['files']['manifest.json'] \
-                or expected['manifest_sha256'] != engine.info['files']['manifest.json']:
+        if (
+            sha256(root / manifest) != engine.info['files']['manifest.json']
+            or expected['manifest_sha256'] != engine.info['files']['manifest.json']
+        ):
             raise ValueError(f'{name}: dataset manifest differs')
         for split in splits:
             data = NextTokenDataset(split, root, manifest_path=manifest)
             start = time.perf_counter()
-            scores = evaluate(engine.model, build_dataloader(data, batch_size), device='cpu',
-                              expected_targets=data.target_count)
+            scores = evaluate(
+                engine.model, build_dataloader(data, batch_size), device='cpu', expected_targets=data.target_count
+            )
             saved = expected['metrics'][split]
             error = abs(scores['mean_nll'] - saved['mean_nll'])
-            result = {'model': name, 'split': split, 'scores': scores, 'expected': saved,
-                      'checkpoint_sha256': engine.info['checkpoint_sha256'],
-                      'weights_sha256': engine.info['files']['model.pt'], 'reference_sha256': sha256(reference),
-                      'seconds': time.perf_counter() - start, 'absolute_nll_error': error,
-                      'absolute_nll_tolerance': tolerance,
-                      'passed': error <= tolerance and scores['n_scored_tokens'] == saved['n_scored_tokens']}
+            result = {
+                'model': name,
+                'split': split,
+                'scores': scores,
+                'expected': saved,
+                'checkpoint_sha256': engine.info['checkpoint_sha256'],
+                'weights_sha256': engine.info['files']['model.pt'],
+                'reference_sha256': sha256(reference),
+                'seconds': time.perf_counter() - start,
+                'absolute_nll_error': error,
+                'absolute_nll_tolerance': tolerance,
+                'passed': error <= tolerance and scores['n_scored_tokens'] == saved['n_scored_tokens'],
+            }
             results.append(result)
-            print(name, split, 'NLL error', error, 'targets', scores['n_scored_tokens'], 'passed', result['passed'],
-                  flush=True)
+            print(
+                name,
+                split,
+                'NLL error',
+                error,
+                'targets',
+                scores['n_scored_tokens'],
+                'passed',
+                result['passed'],
+                flush=True,
+            )
             if not result['passed']:
                 raise ValueError(f'{name} {split}: exported bundle does not reproduce the saved score')
         del engine
-    record = {'passed': True, 'models': len(references), 'splits': list(splits),
-              'scope': f'Fresh CPU FP32 scores from inference bundles, tolerance {tolerance:g} absolute mean NLL '
-                       'vs the saved CUDA FP32 score of the same checkpoint. Validation only.',
-              'results': results}
+    record = {
+        'passed': True,
+        'models': len(references),
+        'splits': list(splits),
+        'scope': f'Fresh CPU FP32 scores from inference bundles, tolerance {tolerance:g} absolute mean NLL '
+        'vs the saved CUDA FP32 score of the same checkpoint. Validation only.',
+        'results': results,
+    }
     (output / 'verification.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     return record
 

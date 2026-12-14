@@ -136,10 +136,14 @@ def run(eval_dir, input_path, output_path, *, drop_source_articles=False):
         "output_sha256": file_hash(output_path) if output_path else None,
         "drop_source_articles": drop_source_articles,
         "eval_sentences": len(sentences),
-        "articles_in": articles, "articles_out": kept, "chars_in": chars_in, "chars_out": chars_out,
+        "articles_in": articles,
+        "articles_out": kept,
+        "chars_in": chars_in,
+        "chars_out": chars_out,
         "articles_changed": sum(r["reason"] == "eval_sentence" for r in records),
-        "articles_removed": {reason: sum(r["reason"] == reason for r in records)
-                             for reason in ("source_article", "eval_sentence_only")},
+        "articles_removed": {
+            reason: sum(r["reason"] == reason for r in records) for reason in ("source_article", "eval_sentence_only")
+        },
         "paragraphs_removed": sum(len(r.get("paragraphs", [])) for r in records),
         "eval_items_matched": len(matched),
         "records": records,

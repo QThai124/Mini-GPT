@@ -96,8 +96,7 @@ def main():
             "stop_rule": "Lấy theo thứ tự hash đến bài đầu tiên làm tổng byte UTF-8 của trường text đạt ngân sách.",
             "project_split_note": "Ngày 2 chia tập sau làm sạch và loại trùng. Dùng hash độc lập với bước lấy mẫu.",
             "shards": {
-                shard: {**counts, "selected_rows": selected_counts[shard]}
-                for shard, counts in shard_counts.items()
+                shard: {**counts, "selected_rows": selected_counts[shard]} for shard, counts in shard_counts.items()
             },
         },
         "size_estimate": {
@@ -129,7 +128,9 @@ def main():
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(f"Selected {len(rows):,} rows, {text_bytes:,} UTF-8 text bytes, SHA-256 {manifest['output']['sha256']}")
-    print(f"Estimated train tokens before cleaning: {manifest['size_estimate']['estimated_train_tokens_before_cleaning']:,}")
+    print(
+        f"Estimated train tokens before cleaning: {manifest['size_estimate']['estimated_train_tokens_before_cleaning']:,}"
+    )
 
 
 if __name__ == "__main__":

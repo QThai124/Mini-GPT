@@ -12,10 +12,12 @@ from train.common import create_model, data_provenance
 
 def rng_state():
     state = np.random.get_state()
-    return {"python": random.getstate(),
-            "numpy": [state[0], state[1].tolist(), int(state[2]), int(state[3]), float(state[4])],
-            "torch": torch.get_rng_state(),
-            "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []}
+    return {
+        "python": random.getstate(),
+        "numpy": [state[0], state[1].tolist(), int(state[2]), int(state[3]), float(state[4])],
+        "torch": torch.get_rng_state(),
+        "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+    }
 
 
 def restore_rng(state):

@@ -19,11 +19,14 @@ class InventoryTests(unittest.TestCase):
 
     def test_rows_and_summary(self):
         used = {"v3": {"1"}}
-        rows = [describe({"id": 1, "title": "A", "text": "A là một loài cá."}, used),
-                describe({"id": 2, "title": "B", "text": "B là một thành phố ở Việt Nam."}, used),
-                describe({"id": 3, "title": "C", "text": "C là nhà văn người Pháp, viết nhiều tiểu thuyết."}, used)]
-        self.assertEqual(rows[0], {"id": "1", "title": "A", "chars": 17, "stub": "species", "vietnam": False,
-                                   "used": ["v3"]})
+        rows = [
+            describe({"id": 1, "title": "A", "text": "A là một loài cá."}, used),
+            describe({"id": 2, "title": "B", "text": "B là một thành phố ở Việt Nam."}, used),
+            describe({"id": 3, "title": "C", "text": "C là nhà văn người Pháp, viết nhiều tiểu thuyết."}, used),
+        ]
+        self.assertEqual(
+            rows[0], {"id": "1", "title": "A", "chars": 17, "stub": "species", "vietnam": False, "used": ["v3"]}
+        )
         self.assertTrue(rows[1]["vietnam"])
         summary = summarize(rows)
         self.assertEqual(summary["all"]["articles"], 3)
@@ -38,13 +41,19 @@ class InventoryTests(unittest.TestCase):
             path = Path(directory) / "k.sqlite"
             with closing(sqlite3.connect(path)) as connection:
                 connection.execute("CREATE TABLE passages_content (id INTEGER PRIMARY KEY, c0, c1, c2, c3, c4, c5)")
-                connection.executemany("INSERT INTO passages_content VALUES (?, ?, ?, 'u', ?, '', '')",
-                                       [(1, "7", "Bảy", "Đoạn một."), (2, "7", "Bảy", "Đoạn hai."),
-                                        (3, "8", "Tám", "Một đoạn.")])
+                connection.executemany(
+                    "INSERT INTO passages_content VALUES (?, ?, ?, 'u', ?, '', '')",
+                    [(1, "7", "Bảy", "Đoạn một."), (2, "7", "Bảy", "Đoạn hai."), (3, "8", "Tám", "Một đoạn.")],
+                )
                 connection.commit()
             articles = list(read_database(path))
-        self.assertEqual(articles, [{"id": "7", "title": "Bảy", "text": "Đoạn một.\nĐoạn hai."},
-                                    {"id": "8", "title": "Tám", "text": "Một đoạn."}])
+        self.assertEqual(
+            articles,
+            [
+                {"id": "7", "title": "Bảy", "text": "Đoạn một.\nĐoạn hai."},
+                {"id": "8", "title": "Tám", "text": "Một đoạn."},
+            ],
+        )
 
 
 if __name__ == "__main__":

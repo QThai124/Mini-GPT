@@ -11,10 +11,12 @@ class CourseReferenceTests(unittest.TestCase):
             root = Path(folder)
             suffix = Path('runs/quality-v3-plateau/phase-8-context-256/validation-matched-batch.json')
             evidence = root / 'outputs/quality-v3/evidence' / suffix
-            evidence.parent.mkdir(parents=True); evidence.write_text('{}')
+            evidence.parent.mkdir(parents=True)
+            evidence.write_text('{}')
             self.assertEqual(reference_path(root, 'gpt-quality-v3', None), evidence)
             original = root / suffix
-            original.parent.mkdir(parents=True); original.write_text('{}')
+            original.parent.mkdir(parents=True)
+            original.write_text('{}')
             self.assertEqual(reference_path(root, 'gpt-quality-v3', None), original)
 
     def test_explicit_reference_directory_never_falls_back(self):

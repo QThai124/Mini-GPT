@@ -37,11 +37,14 @@ def check_contract(model_config, manifest):
     configs). An LSTM has no position limit, so it reads the manifest's windows.
     """
     tokenizer, context = manifest["tokenizer"], manifest["batch_contract"]["context_length"]
-    model_context = (model_config.get("context_length", 128) if model_config.get("model_type", "gpt") == "gpt"
-                     else context)
-    if (model_config["vocab_size"] != tokenizer["vocab_size"]
-            or model_config["pad_token_id"] != tokenizer["special_token_ids"]["<pad>"]
-            or model_context != context):
+    model_context = (
+        model_config.get("context_length", 128) if model_config.get("model_type", "gpt") == "gpt" else context
+    )
+    if (
+        model_config["vocab_size"] != tokenizer["vocab_size"]
+        or model_config["pad_token_id"] != tokenizer["special_token_ids"]["<pad>"]
+        or model_context != context
+    ):
         raise ValueError("Model/tokenizer/context contract mismatch")
 
 
@@ -66,15 +69,28 @@ def main():
     val = NextTokenDataset("val", root, manifest_path=manifest_path)
     validation = build_dataloader(val, batch_size=settings.batch_size)
     initialization = config.get("initialization", "default")
-    provenance = {**data_provenance(root, manifest_path), **source_provenance(root),
-                  "purpose": config.get("purpose", "experiment")}
+    provenance = {
+        **data_provenance(root, manifest_path),
+        **source_provenance(root),
+        "purpose": config.get("purpose", "experiment"),
+    }
     if initialization != "default":
         provenance["initialization"] = initialization
     model = build_model(model_config, initialization, resume=args.resume)
-    result = train_model(model, train, validation, settings, args.run_dir,
-                         provenance, model_config, resume=args.resume, stop_after_steps=args.stop_after_steps)
-    print(result["status"], "updates:", result["state"]["step"],
-          "best validation NLL:", result["state"]["best_val_loss"])
+    result = train_model(
+        model,
+        train,
+        validation,
+        settings,
+        args.run_dir,
+        provenance,
+        model_config,
+        resume=args.resume,
+        stop_after_steps=args.stop_after_steps,
+    )
+    print(
+        result["status"], "updates:", result["state"]["step"], "best validation NLL:", result["state"]["best_val_loss"]
+    )
 
 
 if __name__ == "__main__":

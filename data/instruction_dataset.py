@@ -1,4 +1,5 @@
 """Answer-only causal examples; prompts remain visible but never become targets."""
+
 import json
 from pathlib import Path
 
@@ -21,7 +22,7 @@ def encode_pair(tokenizer, prompt, response, context_length, special_ids):
         raise ValueError('Instruction example exceeds context; never silently truncate answers')
     x = torch.tensor(ids[:-1], dtype=torch.long)
     y = torch.tensor(ids[1:], dtype=torch.long)
-    y[:len(p)] = -100
+    y[: len(p)] = -100
     return {'input_ids': x, 'targets': y}
 
 
@@ -49,11 +50,17 @@ class InstructionDataset(Dataset):
         with path.open(encoding='utf-8') as stream:
             for line in stream:
                 item = json.loads(line)
-                encoded = encode_pair(self.tokenizer, item['prompt'], item['response'], self.context_length, self.special_token_ids)
+                encoded = encode_pair(
+                    self.tokenizer, item['prompt'], item['response'], self.context_length, self.special_token_ids
+                )
                 self.examples.append(encoded)
                 self.records.append(item)
                 self.target_count += int((encoded['targets'] != -100).sum())
-        if not self.examples or len(self.examples) != record['examples'] or self.target_count != record['expected_targets_with_eos']:
+        if (
+            not self.examples
+            or len(self.examples) != record['examples']
+            or self.target_count != record['expected_targets_with_eos']
+        ):
             raise ValueError('Instruction example/answer target count differs from manifest')
 
     def __len__(self):

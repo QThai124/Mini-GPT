@@ -14,7 +14,11 @@ from itertools import combinations
 from pathlib import Path
 
 from .split_vi_wikipedia import (
-    deduplicate, digest, normalize_for_comparison, review_repeated_templates, text_hash,
+    deduplicate,
+    digest,
+    normalize_for_comparison,
+    review_repeated_templates,
+    text_hash,
 )
 
 SPLIT_SHARES = {"train": 0.90, "val": 0.05, "test": 0.05}
@@ -55,12 +59,12 @@ def grouped_split(articles, seed=42):
     if len(groups) < 3:
         raise ValueError("At least three independent groups are needed for nonempty train/val/test")
 
-    sizes = {key: (len(rows), sum(len(row["text"].encode("utf-8")) for row in rows))
-             for key, rows in groups.items()}
+    sizes = {key: (len(rows), sum(len(row["text"].encode("utf-8")) for row in rows)) for key, rows in groups.items()}
     total_count = len(articles)
     total_bytes = sum(size[1] for size in sizes.values())
-    ordered = sorted(groups, key=lambda key: (
-        -max(sizes[key][0] / total_count, sizes[key][1] / total_bytes), stable_rank(key, seed)))
+    ordered = sorted(
+        groups, key=lambda key: (-max(sizes[key][0] / total_count, sizes[key][1] / total_bytes), stable_rank(key, seed))
+    )
     assigned = {name: [] for name in SPLIT_SHARES}
     totals = {name: [0, 0] for name in SPLIT_SHARES}
     membership = {}
@@ -90,8 +94,13 @@ def grouped_split(articles, seed=42):
     for rows in assigned.values():
         rows.sort(key=lambda row: stable_rank(row["id"], seed))
     group_records = [
-        {"key": key, "split": membership[key], "article_count": sizes[key][0],
-         "text_bytes": sizes[key][1], "article_ids": sorted(row["id"] for row in groups[key])}
+        {
+            "key": key,
+            "split": membership[key],
+            "article_count": sizes[key][0],
+            "text_bytes": sizes[key][1],
+            "article_ids": sorted(row["id"] for row in groups[key]),
+        }
         for key in sorted(groups)
     ]
     return assigned, group_records
@@ -111,8 +120,7 @@ def audit_splits(splits):
         for left, right in combinations(splits, 2)
     }
     legacy_review = review_repeated_templates(splits)
-    if (any(any(record.values()) for record in overlaps.values())
-            or legacy_review["templates_present_across_splits"]):
+    if any(any(record.values()) for record in overlaps.values()) or legacy_review["templates_present_across_splits"]:
         raise ValueError("Cross-split overlap detected; no output should be published")
     return overlaps, legacy_review
 
@@ -135,8 +143,11 @@ def read_source(input_path, v1_splits_dir, reference_path, source_path):
                     raise ValueError("Duplicate article ID in supplied v1 splits")
                 articles[row["id"]] = row
         # v1 splits keep complete articles. Recover their original corpus order.
-        ordered = [articles.pop(article_id) for article_id in source["output"]["article_ids_in_file_order"]
-                   if article_id in articles]
+        ordered = [
+            articles.pop(article_id)
+            for article_id in source["output"]["article_ids_in_file_order"]
+            if article_id in articles
+        ]
         if articles:
             raise ValueError("The v1 splits contain IDs absent from the source manifest")
         raw = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in ordered).encode("utf-8")
@@ -150,24 +161,30 @@ def create_splits(raw, output_dir, seed=42):
     articles = [json.loads(line) for line in raw.splitlines()]
     validate_articles(articles)
     # Canonical input order makes duplicate retention deterministic as well.
-    unique, removed = deduplicate(sorted(articles, key=lambda row: (
-        row["id"], row["text"], row["title"], row["url"])))
+    unique, removed = deduplicate(sorted(articles, key=lambda row: (row["id"], row["text"], row["title"], row["url"])))
     splits, groups = grouped_split(unique, seed)
     overlaps, legacy_review = audit_splits(splits)
     if sum(map(len, splits.values())) != len(unique):
         raise ValueError("Articles were lost or repeated during assignment")
     total_bytes = sum(len(row["text"].encode("utf-8")) for row in unique)
     manifest = {
-        "version": "v2-grouped", "status": "splits_only_requires_new_tokenizer_and_baseline",
-        "input_sha256": digest(raw), "input_articles": len(articles), "seed": seed,
+        "version": "v2-grouped",
+        "status": "splits_only_requires_new_tokenizer_and_baseline",
+        "input_sha256": digest(raw),
+        "input_articles": len(articles),
+        "seed": seed,
         "split_rule": "Whole short-template groups; greedy balance of relative article and UTF-8 byte target errors",
         "target_shares": SPLIT_SHARES,
-        "group_rule": {"maximum_text_length_exclusive": MAX_TEMPLATE_CHARS,
-                       "normalization": "NFC; literal title replacement; collapse whitespace",
-                       "scope": "Exact normalized templates of short articles; not semantic near-duplicate detection"},
+        "group_rule": {
+            "maximum_text_length_exclusive": MAX_TEMPLATE_CHARS,
+            "normalization": "NFC; literal title replacement; collapse whitespace",
+            "scope": "Exact normalized templates of short articles; not semantic near-duplicate detection",
+        },
         "deduplication": {"removed_articles": removed},
-        "exact_overlap_checks": overlaps, "repeated_template_review": legacy_review,
-        "groups": groups, "splits": {},
+        "exact_overlap_checks": overlaps,
+        "repeated_template_review": legacy_review,
+        "groups": groups,
+        "splits": {},
     }
     encoded = {}
     for name, rows in splits.items():
@@ -175,9 +192,13 @@ def create_splits(raw, output_dir, seed=42):
         article_ids = [row["id"] for row in rows]
         byte_count = sum(len(row["text"].encode("utf-8")) for row in rows)
         manifest["splits"][name] = {
-            "file": f"{name}.jsonl", "article_count": len(rows), "article_share": len(rows) / len(unique),
-            "text_bytes": byte_count, "text_byte_share": byte_count / total_bytes,
-            "sha256": digest(data), "ordered_article_ids_sha256": digest("\n".join(article_ids).encode("utf-8")),
+            "file": f"{name}.jsonl",
+            "article_count": len(rows),
+            "article_share": len(rows) / len(unique),
+            "text_bytes": byte_count,
+            "text_byte_share": byte_count / total_bytes,
+            "sha256": digest(data),
+            "ordered_article_ids_sha256": digest("\n".join(article_ids).encode("utf-8")),
             "article_ids": article_ids,
         }
         encoded[f"{name}.jsonl"] = data
@@ -201,10 +222,20 @@ def main():
     args = parser.parse_args()
     raw = read_source(args.input, args.from_v1_splits, args.reference_manifest, args.source_manifest)
     manifest = create_splits(raw, args.output_dir, args.seed)
-    print(json.dumps({"version": manifest["version"], "status": manifest["status"],
-                      "groups": len(manifest["groups"]),
-                      "templates_present_across_splits": manifest["repeated_template_review"]["templates_present_across_splits"],
-                      "articles": {name: item["article_count"] for name, item in manifest["splits"].items()}}, indent=2))
+    print(
+        json.dumps(
+            {
+                "version": manifest["version"],
+                "status": manifest["status"],
+                "groups": len(manifest["groups"]),
+                "templates_present_across_splits": manifest["repeated_template_review"][
+                    "templates_present_across_splits"
+                ],
+                "articles": {name: item["article_count"] for name, item in manifest["splits"].items()},
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -40,11 +40,21 @@ def app_settings(context_length, *, max_new_tokens=64, stop_at_sentence_end=True
     get a bonus of 2 (``passage_follow``). Up to 64 new tokens, so that a long
     opening sentence of an article is not cut.
     """
-    return GenerationConfig(max_new_tokens=max_new_tokens, greedy=True, temperature=0.8,
-                            repetition_penalty=1.15, no_repeat_ngram_size=3, valid_utf8=True,
-                            context_length=context_length, use_kv_cache=use_kv_cache,
-                            heal_trailing_space=True, stop_at_sentence_end=stop_at_sentence_end,
-                            passage_ngrams=True, passage_number_context=3, passage_follow=2.0)
+    return GenerationConfig(
+        max_new_tokens=max_new_tokens,
+        greedy=True,
+        temperature=0.8,
+        repetition_penalty=1.15,
+        no_repeat_ngram_size=3,
+        valid_utf8=True,
+        context_length=context_length,
+        use_kv_cache=use_kv_cache,
+        heal_trailing_space=True,
+        stop_at_sentence_end=stop_at_sentence_end,
+        passage_ngrams=True,
+        passage_number_context=3,
+        passage_follow=2.0,
+    )
 
 
 # Bonus of ``passage_follow`` when the passage is one sentence that opens with the prompt's own words.
@@ -81,4 +91,5 @@ def app_grounding(index):
     followed by words before "là" ("Hà Nội hiện là") is looked up without them; without "là" the leading words
     that an article is titled with are the subject (LEADING_TITLES)."""
     from inference.grounding import Grounding
+
     return Grounding(index, clean=False, words=True, titles=LEADING_TITLES)

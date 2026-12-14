@@ -1,15 +1,28 @@
 import unittest
 
-from data.wiki_v4_scan import (article_keys, base_title, counted_text, describe, mentions, name_tables,
-                               popularity_targets)
+from data.wiki_v4_scan import (
+    article_keys,
+    base_title,
+    counted_text,
+    describe,
+    mentions,
+    name_tables,
+    popularity_targets,
+)
 
-PARAGRAPH = ("Thành phố này nằm bên bờ một con sông lớn, có lịch sử hơn một nghìn năm, là trung tâm chính trị, "
-             "văn hóa và giáo dục của cả vùng, với nhiều di tích, đền chùa, trường học và chợ truyền thống.")
+PARAGRAPH = (
+    "Thành phố này nằm bên bờ một con sông lớn, có lịch sử hơn một nghìn năm, là trung tâm chính trị, "
+    "văn hóa và giáo dục của cả vùng, với nhiều di tích, đền chùa, trường học và chợ truyền thống."
+)
 
 
 def article(article_id, title, paragraphs):
-    return {"id": article_id, "url": f"https://vi.wikipedia.org/wiki/{article_id}", "title": title,
-            "text": "\n\n".join(paragraphs)}
+    return {
+        "id": article_id,
+        "url": f"https://vi.wikipedia.org/wiki/{article_id}",
+        "title": title,
+        "text": "\n\n".join(paragraphs),
+    }
 
 
 def long_article(article_id, title, first=PARAGRAPH):
@@ -39,11 +52,26 @@ class DescribeTests(unittest.TestCase):
 class NameTests(unittest.TestCase):
     def test_bare_names_and_ambiguity(self):
         self.assertEqual(base_title("Paris (thần thoại)"), "Paris")
-        dump = ["Paris", "Paris (thần thoại)", "Lý Huyền Bá (nhà thơ)", "Chiến tranh Việt Nam", "X Y (phim)",
-                "X Y (album)", "Liên kết (toán học)", "Chú (nước)"]
-        candidates = [("1", "Paris"), ("2", "Paris (thần thoại)"), ("3", "Lý Huyền Bá (nhà thơ)"),
-                      ("4", "Chiến tranh Việt Nam"), ("5", "X Y (phim)"), ("6", "X Y (album)"),
-                      ("7", "Liên kết (toán học)"), ("8", "Chú (nước)")]
+        dump = [
+            "Paris",
+            "Paris (thần thoại)",
+            "Lý Huyền Bá (nhà thơ)",
+            "Chiến tranh Việt Nam",
+            "X Y (phim)",
+            "X Y (album)",
+            "Liên kết (toán học)",
+            "Chú (nước)",
+        ]
+        candidates = [
+            ("1", "Paris"),
+            ("2", "Paris (thần thoại)"),
+            ("3", "Lý Huyền Bá (nhà thơ)"),
+            ("4", "Chiến tranh Việt Nam"),
+            ("5", "X Y (phim)"),
+            ("6", "X Y (album)"),
+            ("7", "Liên kết (toán học)"),
+            ("8", "Chú (nước)"),
+        ]
         runs, phrases, ambiguous = name_tables(candidates, dump)
         self.assertEqual(runs, {"Paris": "1", "Lý Huyền Bá": "3"})
         self.assertEqual(phrases, {"Chiến tranh Việt Nam": "4", "chiến tranh Việt Nam": "4"})
@@ -62,9 +90,11 @@ class NameTests(unittest.TestCase):
         self.assertEqual(mentions(text, runs, phrases, [3, 4]), {"2", "3"})
 
     def test_popularity_targets(self):
-        inventory = [{"id": "1", "title": "Hà Nội", "status": "used"},
-                     {"id": "2", "title": "Huế", "status": "candidate"},
-                     {"id": "3", "title": "Ngắn", "status": "filtered"}]
+        inventory = [
+            {"id": "1", "title": "Hà Nội", "status": "used"},
+            {"id": "2", "title": "Huế", "status": "candidate"},
+            {"id": "3", "title": "Ngắn", "status": "filtered"},
+        ]
         titles, targets, missing = popularity_targets(iter(inventory))
         self.assertEqual((titles, targets, missing), (["Hà Nội", "Huế", "Ngắn"], [("2", "Huế")], set()))
         titles, targets, missing = popularity_targets(iter(inventory), {"1", "2", "9"})

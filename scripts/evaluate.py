@@ -25,12 +25,20 @@ def main():
     device = resolve_device(args.device)
     model, saved = verified_checkpoint(args.checkpoint, Path.cwd(), args.manifest, device)
     dataset = NextTokenDataset(args.split, manifest_path=args.manifest)
-    scores = evaluate(model, build_dataloader(dataset, args.batch_size), device=device,
-                      expected_targets=dataset.target_count)
-    result = {"model": saved["model_config"]["model_type"], "model_config": saved["model_config"],
-              "parameters": sum(p.numel() for p in model.parameters()), "split": args.split,
-              "checkpoint_sha256": file_hash(args.checkpoint), "step": saved["state"]["step"],
-              "seed": saved["train_config"]["seed"], **saved["provenance"], **scores}
+    scores = evaluate(
+        model, build_dataloader(dataset, args.batch_size), device=device, expected_targets=dataset.target_count
+    )
+    result = {
+        "model": saved["model_config"]["model_type"],
+        "model_config": saved["model_config"],
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "split": args.split,
+        "checkpoint_sha256": file_hash(args.checkpoint),
+        "step": saved["state"]["step"],
+        "seed": saved["train_config"]["seed"],
+        **saved["provenance"],
+        **scores,
+    }
     write_json(args.output, result)
     print(f"{args.split}: {scores['n_scored_tokens']} targets; PPL {scores['perplexity']:.6f}")
 

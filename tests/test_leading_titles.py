@@ -19,22 +19,30 @@ from scripts.build_reference_index import build
 from tests.test_beam_search import SPECIAL, StopModel
 from tests.test_prompt_boundary import fixture
 
-OPENING = ("Cá thử xanh là một loài cá lớn sống ở vùng biển lạnh phía nam, có thân dài và lớp da màu xanh xám. "
-           "Cá thử xanh ăn các loài tôm nhỏ và có thể lặn sâu hàng trăm mét để tìm mồi trong mùa đông.")
+OPENING = (
+    "Cá thử xanh là một loài cá lớn sống ở vùng biển lạnh phía nam, có thân dài và lớp da màu xanh xám. "
+    "Cá thử xanh ăn các loài tôm nhỏ và có thể lặn sâu hàng trăm mét để tìm mồi trong mùa đông."
+)
 PORT = "Morvan là một thành phố cảng nằm ở cửa sông lớn, nổi tiếng với nghề đóng tàu gỗ có từ nhiều thế kỷ trước."
 ARTICLES = [
     ("1", "Cá thử xanh", [OPENING]),
-    ("2", "Morvan", [
-        PORT,
-        "Người dân ở Morvan sống bằng nghề cá. Từ trung tâm Morvan có đường sắt chạy về phía bắc. Cảng của Morvan "
-        "đón tàu lớn quanh năm. Ngôi trường đầu tiên ở Morvan được mở từ rất sớm. Chợ của Morvan họp vào mỗi sáng."]),
+    (
+        "2",
+        "Morvan",
+        [
+            PORT,
+            "Người dân ở Morvan sống bằng nghề cá. Từ trung tâm Morvan có đường sắt chạy về phía bắc. Cảng của Morvan "
+            "đón tàu lớn quanh năm. Ngôi trường đầu tiên ở Morvan được mở từ rất sớm. Chợ của Morvan họp vào mỗi sáng.",
+        ],
+    ),
 ]
 
 
 class LeadingWordsTests(unittest.TestCase):
     def test_runs_that_may_be_a_title(self):
-        self.assertEqual(leading_titles("Cá thử xanh có thể"),
-                         [("Cá thử xanh có", True), ("Cá thử xanh", True), ("Cá thử", True)])
+        self.assertEqual(
+            leading_titles("Cá thử xanh có thể"), [("Cá thử xanh có", True), ("Cá thử xanh", True), ("Cá thử", True)]
+        )
         self.assertEqual(leading_titles("Máy thử được"), [("Máy thử", True)])
         # After the run a capitalized word belongs to a name, and "của", "ở", "này" go on with a longer name;
         # "cho" opens a statement only as the first word of a verb.
@@ -44,13 +52,24 @@ class LeadingWordsTests(unittest.TestCase):
         self.assertEqual(leading_titles("Máy thử cho phép"), [("Máy thử cho", True), ("Máy thử", True)])
         self.assertEqual(leading_titles("Máy thử cho trẻ"), [("Máy thử cho", True), ("Máy thử", False)])
         self.assertEqual(len(leading_titles("Một hai ba bốn năm sáu bảy tám chín")), 5)  # two to six words
-        for prompt in ("Cá thử xanh là", "Ca thu xanh co the", "cá thử xanh có thể", "Cá thử",
-                       "Cá thử, xanh có thể", "Con mèo nhà tôi rất thích", "Cá thử xanh hôm nay có"):
+        for prompt in (
+            "Cá thử xanh là",
+            "Ca thu xanh co the",
+            "cá thử xanh có thể",
+            "Cá thử",
+            "Cá thử, xanh có thể",
+            "Con mèo nhà tôi rất thích",
+            "Cá thử xanh hôm nay có",
+        ):
             self.assertEqual(leading_titles(prompt), [], prompt)
 
     def test_the_writers_own_day(self):
-        for prompt in ("Con mèo nhà tôi rất thích", "Mùa xuân năm ấy, cả làng", "Cà phê sáng nay hơi",
-                       "Bóng đá chiều nay bị hoãn vì"):
+        for prompt in (
+            "Con mèo nhà tôi rất thích",
+            "Mùa xuân năm ấy, cả làng",
+            "Cà phê sáng nay hơi",
+            "Bóng đá chiều nay bị hoãn vì",
+        ):
             self.assertTrue(own_day(prompt), prompt)
         for prompt in ("Anh có nhiều thành phố lớn", "Cá thử xanh có thể", "Tôi"):
             self.assertFalse(own_day(prompt), prompt)
@@ -110,9 +129,22 @@ class TitledTests(unittest.TestCase):
         cls.addClassCleanup(cls.temporary.cleanup)
         root = Path(cls.temporary.name)
         corpus = root / "data.jsonl"
-        corpus.write_text("".join(json.dumps({"id": i, "title": title, "url": "https://vi.wikipedia.org/wiki/T" + i,
-                                              "text": "\n".join(paragraphs)}, ensure_ascii=False) + "\n"
-                                  for i, title, paragraphs in ARTICLES), encoding="utf-8")
+        corpus.write_text(
+            "".join(
+                json.dumps(
+                    {
+                        "id": i,
+                        "title": title,
+                        "url": "https://vi.wikipedia.org/wiki/T" + i,
+                        "text": "\n".join(paragraphs),
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+                for i, title, paragraphs in ARTICLES
+            ),
+            encoding="utf-8",
+        )
         cls.index = root / "index"
         build([corpus], cls.index)
         cls.search = ReferenceSearch(cls.index)
@@ -131,14 +163,21 @@ class TitledTests(unittest.TestCase):
     def test_the_leading_words_are_a_title(self):
         passage, record = self.passage("Cá thử xanh thường")
         self.assertEqual(passage, OPENING)
-        self.assertEqual((record["subject"], record["title"], record["match"], record["found_by"]),
-                         ("Cá thử xanh", "Cá thử xanh", "leading title", "title"))
+        self.assertEqual(
+            (record["subject"], record["title"], record["match"], record["found_by"]),
+            ("Cá thử xanh", "Cá thử xanh", "leading title", "title"),
+        )
         self.assertNotIn("sentence", record)
         # Not without the setting, for other words, for a prompt of the writer's own day or with a mark inside,
         # and not when the title is part of a longer name.
         self.assertEqual(self.passage("Cá thử xanh thường", Grounding(search=self.search, words=True)), (None, None))
-        for prompt in ("Cá thử đỏ thường", "Cá thử xanh hôm nay thường", "Cá thử xanh, thường",
-                       "Cá thử xanh của vùng này", "Cá thử xanh ở biển thường"):
+        for prompt in (
+            "Cá thử đỏ thường",
+            "Cá thử xanh hôm nay thường",
+            "Cá thử xanh, thường",
+            "Cá thử xanh của vùng này",
+            "Cá thử xanh ở biển thường",
+        ):
             self.assertEqual(self.passage(prompt), (None, None), prompt)
 
     def test_a_stored_sentence_that_opens_with_the_prompt_comes_first(self):
@@ -149,8 +188,10 @@ class TitledTests(unittest.TestCase):
     def test_one_leading_word_written_as_a_name(self):
         passage, record = self.passage("Morvan trải")
         self.assertEqual(passage, PORT)
-        self.assertEqual((record["subject"], record["title"], record["match"], record["found_by"]),
-                         ("Morvan", "Morvan", "leading name", "title"))
+        self.assertEqual(
+            (record["subject"], record["title"], record["match"], record["found_by"]),
+            ("Morvan", "Morvan", "leading name", "title"),
+        )
         # "Cá" opens sentences as an ordinary word, after "Morvan" a name goes on or a word that opens no
         # statement, and a prompt typed without accents is not read so.
         for prompt in ("Cá trải", "Morvan Bay có", "Morvan của tôi", "Morvan ở phía", "Morvan bay"):
@@ -162,8 +203,10 @@ class TitledTests(unittest.TestCase):
         self.assertEqual(result["text"], "Cá thử xanh sống ở vùng biển lạnh phía nam.")
         self.assertEqual(engine.calls, [("Cá thử xanh sống", OPENING + SEPARATOR, self.config)])
         grounding = result["grounding"]
-        self.assertEqual((grounding["source"]["title"], grounding["source"]["match"], grounding["subjects"]),
-                         ("Cá thử xanh", "leading title", ["Cá thử xanh"]))
+        self.assertEqual(
+            (grounding["source"]["title"], grounding["source"]["match"], grounding["subjects"]),
+            ("Cá thử xanh", "leading title", ["Cá thử xanh"]),
+        )
         self.assertTrue(grounding["leading_titles"])
         self.assertNotIn("leading_title_declined", grounding)
 
@@ -171,18 +214,29 @@ class TitledTests(unittest.TestCase):
         engine = Writer(self.tokenizer, " sống ở vùng biển ấm phía bắc.")
         result = self.grounding.complete(engine, "Cá thử xanh thường", self.config)
         self.assertEqual(result["text"], "Cá thử xanh thường tự viết.")
-        self.assertEqual([call[1:] for call in engine.calls],
-                         [(OPENING + SEPARATOR, self.config), (None, free_settings(self.config))])
+        self.assertEqual(
+            [call[1:] for call in engine.calls],
+            [(OPENING + SEPARATOR, self.config), (None, free_settings(self.config))],
+        )
         grounding = result["grounding"]
         self.assertEqual((grounding["source"], grounding["subjects"]), (None, []))
-        self.assertEqual(grounding["leading_title_declined"],
-                         {"subject": "Cá thử xanh", "article_id": "1", "title": "Cá thử xanh",
-                          "match": "leading title", "found_by": "title"})
+        self.assertEqual(
+            grounding["leading_title_declined"],
+            {
+                "subject": "Cá thử xanh",
+                "article_id": "1",
+                "title": "Cá thử xanh",
+                "match": "leading title",
+                "found_by": "title",
+            },
+        )
         # The article's definition after the prompt's other words is not kept either, nor a copy that the
         # passage does not reach from the prompt's own words.
-        for copy, prompt in ((" là một loài cá lớn sống ở vùng biển lạnh phía nam.", "Cá thử xanh thường"),
-                             (" sống ở vùng biển lạnh phía nam.", "Cá thử xanh thường"),
-                             (" ở vùng biển lạnh phía nam.", "Cá thử xanh nhỏ sống")):
+        for copy, prompt in (
+            (" là một loài cá lớn sống ở vùng biển lạnh phía nam.", "Cá thử xanh thường"),
+            (" sống ở vùng biển lạnh phía nam.", "Cá thử xanh thường"),
+            (" ở vùng biển lạnh phía nam.", "Cá thử xanh nhỏ sống"),
+        ):
             engine = Writer(self.tokenizer, copy)
             result = self.grounding.complete(engine, prompt, self.config)
             self.assertEqual((result["text"], len(engine.calls)), (prompt + " tự viết.", 2), (copy, prompt))
@@ -233,8 +287,13 @@ class WordFirstTests(unittest.TestCase):
         result = generate(EndModel(self.tokenizer), self.tokenizer, "q", self.config, special_ids=SPECIAL)
         self.assertEqual((result["continuation"], result["stop"]), ("b.", "eos"))
         # Without the stop at a sentence end the text may end at once, as before.
-        result = generate(EndModel(self.tokenizer), self.tokenizer, "q",
-                          replace(self.config, stop_at_sentence_end=False), special_ids=SPECIAL)
+        result = generate(
+            EndModel(self.tokenizer),
+            self.tokenizer,
+            "q",
+            replace(self.config, stop_at_sentence_end=False),
+            special_ids=SPECIAL,
+        )
         self.assertEqual((result["continuation"], result["stop"]), ("", "eos"))
 
 

@@ -17,8 +17,16 @@ from train.common import file_hash, seed_everything
 from train.distillation import load_teachers, soft_target_loss, teacher_probabilities, validate
 from train.trainer import TrainConfig, train_model
 
-MODEL = {"model_type": "gpt", "vocab_size": 12, "context_length": 6, "n_layer": 1, "n_head": 2, "n_embd": 16,
-         "dropout": 0.1, "pad_token_id": 2}
+MODEL = {
+    "model_type": "gpt",
+    "vocab_size": 12,
+    "context_length": 6,
+    "n_layer": 1,
+    "n_head": 2,
+    "n_embd": 16,
+    "dropout": 0.1,
+    "pad_token_id": 2,
+}
 
 
 def new_model(seed):
@@ -37,8 +45,12 @@ class Windows(Dataset):
         self.samples = []
         for index in range(count):
             body = torch.randint(3, 12, (index % 6 + 1,), generator=generator)
-            self.samples.append({"input_ids": torch.cat([torch.tensor([0]), body[:-1]]) if len(body) > 1
-                                 else torch.tensor([0]), "targets": body if len(body) > 1 else torch.tensor([1])})
+            self.samples.append(
+                {
+                    "input_ids": torch.cat([torch.tensor([0]), body[:-1]]) if len(body) > 1 else torch.tensor([0]),
+                    "targets": body if len(body) > 1 else torch.tensor([1]),
+                }
+            )
         self.target_count = sum(len(sample["targets"]) for sample in self.samples)
 
     def __len__(self):
@@ -98,8 +110,15 @@ class DistillationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(bad)
         path = self.root / "teacher.pt"
-        save_checkpoint(path, {"model": self.teachers[0].state_dict(), "model_config": MODEL,
-                               "provenance": {"tokenizer_sha256": "tok"}, "state": {"step": 1}})
+        save_checkpoint(
+            path,
+            {
+                "model": self.teachers[0].state_dict(),
+                "model_config": MODEL,
+                "provenance": {"tokenizer_sha256": "tok"},
+                "state": {"step": 1},
+            },
+        )
         loaded = load_teachers([path], [file_hash(path)], "tok", MODEL)
         self.assertFalse(loaded[0].training)
         self.assertTrue(all(not p.requires_grad for p in loaded[0].parameters()))
@@ -114,13 +133,24 @@ class DistillationTests(unittest.TestCase):
             load_teachers([], [], "tok", MODEL)
 
     def train(self, name, model, *, teachers=None, weight=0.0, stop=None, resume=None, seed=9):
-        config = TrainConfig(epochs=3, batch_size=3, warmup_steps=1, seed=7, device="cpu", eval_every=2,
-                             checkpoint_every=2)
+        config = TrainConfig(
+            epochs=3, batch_size=3, warmup_steps=1, seed=7, device="cpu", eval_every=2, checkpoint_every=2
+        )
         provenance = {"data": "fixture", **({"distillation": weight} if teachers else {})}
         seed_everything(seed)
-        return train_model(model, Windows(), build_dataloader(Windows("val", 5), 3), config, self.root / name,
-                           provenance, MODEL, teachers=teachers, distillation_weight=weight, stop_after_steps=stop,
-                           resume=resume)
+        return train_model(
+            model,
+            Windows(),
+            build_dataloader(Windows("val", 5), 3),
+            config,
+            self.root / name,
+            provenance,
+            MODEL,
+            teachers=teachers,
+            distillation_weight=weight,
+            stop_after_steps=stop,
+            resume=resume,
+        )
 
     def test_training_uses_the_teachers_and_resumes_exactly(self):
         original = new_model(31)
@@ -132,14 +162,16 @@ class DistillationTests(unittest.TestCase):
         before = [p.clone() for t in self.teachers for p in t.parameters()]
         pause = self.train("resume", paused, teachers=self.teachers, weight=0.5, stop=5)
         self.assertEqual(pause["status"], "paused")
-        resumed = self.train("resume", paused, teachers=self.teachers, weight=0.5,
-                             resume=self.root / "resume/last.pt", seed=888)
+        resumed = self.train(
+            "resume", paused, teachers=self.teachers, weight=0.5, resume=self.root / "resume/last.pt", seed=888
+        )
         self.assertEqual(resumed["status"], "completed")
         for a, b in zip(distilled.parameters(), paused.parameters()):
             torch.testing.assert_close(a, b, rtol=0, atol=0)
         for a, b in zip(before, (p for t in self.teachers for p in t.parameters())):
             self.assertTrue(torch.equal(a, b))  # teachers are never updated
         import json
+
         events = [json.loads(line) for line in (self.root / "full/metrics.jsonl").read_text().splitlines()]
         self.assertTrue(all(math.isfinite(e["distillation"]["mean_soft_loss"]) for e in events))
         self.assertEqual(full["state"]["tokens_seen"], 3 * Windows().target_count)

@@ -36,8 +36,9 @@ def seed_everything(seed):
 
 
 def resolve_device(requested):
-    device = torch.device("cuda" if requested == "auto" and torch.cuda.is_available()
-                          else "cpu" if requested == "auto" else requested)
+    device = torch.device(
+        "cuda" if requested == "auto" and torch.cuda.is_available() else "cpu" if requested == "auto" else requested
+    )
     if device.type not in ("cpu", "cuda"):
         raise ValueError("Only CPU and CUDA are supported")
     if device.type == "cuda" and not torch.cuda.is_available():
@@ -60,11 +61,11 @@ def source_provenance(root, schema=1):
         paths.extend(sorted((root / folder).glob("**/*.py")))
     if schema == 2:
         digest.update(b'Mini-GPT source schema 2\0')
-        paths.extend(sorted((root/'inference').glob('**/*.py')))
-        paths.extend(sorted((root/'configs').glob('**/*.json')))
+        paths.extend(sorted((root / 'inference').glob('**/*.py')))
+        paths.extend(sorted((root / 'configs').glob('**/*.json')))
         paths.extend(sorted(root.glob('requirements*.txt')))
-        if (root/'pyproject.toml').exists():
-            paths.append(root/'pyproject.toml')
+        if (root / 'pyproject.toml').exists():
+            paths.append(root / 'pyproject.toml')
     for path in paths:
         digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0")
         digest.update(path.read_bytes())
@@ -85,7 +86,11 @@ def data_provenance(root, manifest_path):
     tokenizer_sha = file_hash(root / manifest["tokenizer"]["file"])
     if tokenizer_sha != manifest["tokenizer"]["sha256"]:
         raise ValueError("Tokenizer checksum differs from the dataset manifest")
-    return {"data_version": manifest["version"], "manifest_path": str(manifest_path),
-            "manifest_sha256": file_hash(root / manifest_path), "tokenizer_sha256": tokenizer_sha,
-            "split_sha256": {name: record["sha256"] for name, record in manifest["split"]["files"].items()},
-            "context_length": manifest["batch_contract"]["context_length"]}
+    return {
+        "data_version": manifest["version"],
+        "manifest_path": str(manifest_path),
+        "manifest_sha256": file_hash(root / manifest_path),
+        "tokenizer_sha256": tokenizer_sha,
+        "split_sha256": {name: record["sha256"] for name, record in manifest["split"]["files"].items()},
+        "context_length": manifest["batch_contract"]["context_length"],
+    }

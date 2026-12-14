@@ -1,4 +1,5 @@
 """Offline source retrieval. Returned prose is quoted evidence, never invented answers."""
+
 import hashlib
 from contextlib import closing
 import gc
@@ -10,7 +11,9 @@ import threading
 import unicodedata
 from urllib.parse import quote
 
-STOP = set("la gi cua co va cac mot nhung cho o duoc nay do hay nhu ve voi thi ai bao nhieu the nao tai sao toi ban hay cho biet xin hoi".split())
+STOP = set(
+    "la gi cua co va cac mot nhung cho o duoc nay do hay nhu ve voi thi ai bao nhieu the nao tai sao toi ban hay cho biet xin hoi".split()
+)
 CURRENT = ("hom nay", "hien nay", "moi nhat", "bay gio", "truc tiep", "du bao thoi tiet", "gia bitcoin", "ty gia")
 
 
@@ -35,13 +38,13 @@ def normalize(text):
 
 
 def terms(text):
-    return list(dict.fromkeys(t for t in normalize(text).split() if t not in STOP and len(t)>1))[:24]
+    return list(dict.fromkeys(t for t in normalize(text).split() if t not in STOP and len(t) > 1))[:24]
 
 
 def introduction_aliases(text):
-    prefix=re.split(r'\(|,| là ',text.casefold(),maxsplit=1)[0]
-    parts=re.split(r'\s+(?:hay|hoặc|còn gọi là)\s+',prefix)
-    return {normalize(part.strip()) for part in parts if 1<len(part.strip())<=100} if len(parts)>1 else set()
+    prefix = re.split(r'\(|,| là ', text.casefold(), maxsplit=1)[0]
+    parts = re.split(r'\s+(?:hay|hoặc|còn gọi là)\s+', prefix)
+    return {normalize(part.strip()) for part in parts if 1 < len(part.strip()) <= 100} if len(parts) > 1 else set()
 
 
 def written(text):
@@ -56,7 +59,8 @@ def has_accents(text):
 _NAME_MARKERS = re.compile(
     r"(?<!\w)(?:hay còn được gọi là|hay còn gọi là|còn được gọi là|còn gọi là|thường được gọi là|thường gọi là|"
     r"được gọi là|gọi tắt là|ngắn gọn là|tên gọi khác là|tên khác là|tên đầy đủ là|tên chính thức là|"
-    r"viết tắt là|tức là|hay|hoặc)(?!\w)")
+    r"viết tắt là|tức là|hay|hoặc)(?!\w)"
+)
 _INNER_NAMES = re.compile(r"(tiếng [^:;()]{1,25}?:|viết tắt:?|tên khác:?)\s*([^:;]+)")
 _PART_EDGE = " \t,;:.-–—\"'“”‘’«»"
 
@@ -66,8 +70,11 @@ def _name(part, *, capital_first):
     words = part.split()
     if not (1 < len(part) <= 60 and 0 < len(words) <= 6):
         return None
-    return part if (part[:1].isupper() or part[:1].isdigit() if capital_first
-                    else any(word[:1].isupper() for word in words)) else None
+    return (
+        part
+        if (part[:1].isupper() or part[:1].isdigit() if capital_first else any(word[:1].isupper() for word in words))
+        else None
+    )
 
 
 # Single words that open a sentence about something already named: pronouns, "Cha" (father), "Tuy" (though).
@@ -103,33 +110,54 @@ def head_names(text, *, translations=True, title=None):
             if found.group(1).startswith("tiếng") and not translations:
                 continue
             parts = re.split(r",|(?<!\w)(?:hoặc|hay)(?!\w)", found.group(2))
-            if inner[found.end():found.end() + 1] == ":":
+            if inner[found.end() : found.end() + 1] == ":":
                 parts = parts[:-1]
             for part in parts:
-                if (name := _name(part, capital_first=True)):
+                if name := _name(part, capital_first=True):
                     names.append(name)
     previous = None
     while previous != sentence:
         previous, sentence = sentence, re.sub(r"\([^()]*\)", " ", sentence)
     copula = re.search(r"(?<!\w)là(?!\w)", _NAME_MARKERS.sub(lambda m: "|" * len(m.group()), sentence))
     if title is not None and normalize(title):
-        lead = re.split(r"[,;]", _NAME_MARKERS.split(sentence[:copula.start()] if copula else sentence,
-                                                     maxsplit=1)[0])[0].strip()
+        lead = re.split(
+            r"[,;]", _NAME_MARKERS.split(sentence[: copula.start()] if copula else sentence, maxsplit=1)[0]
+        )[0].strip()
         if _sentence_word(lead) and not set(normalize(lead).split()) & set(normalize(title).split()):
             return []
     if copula:
-        head = sentence[:copula.start()]
-        if (name := _name(re.split(r"[,;]", _NAME_MARKERS.split(head, maxsplit=1)[0])[0], capital_first=False)):
+        head = sentence[: copula.start()]
+        if name := _name(re.split(r"[,;]", _NAME_MARKERS.split(head, maxsplit=1)[0])[0], capital_first=False):
             names.append(name)
         for marker in _NAME_MARKERS.finditer(head):
-            following = _NAME_MARKERS.split(head[marker.end():], maxsplit=1)[0]
-            if (name := _name(re.split(r"[,;]", following)[0], capital_first=False)):
+            following = _NAME_MARKERS.split(head[marker.end() :], maxsplit=1)[0]
+            if name := _name(re.split(r"[,;]", following)[0], capital_first=False):
                 names.append(name)
     return list(dict.fromkeys(names))
 
 
-PARTICLES = {"van", "von", "de", "da", "di", "du", "del", "della", "der", "den", "la", "le", "bin", "ibn", "al",
-             "y", "e", "dos", "das", "do"}
+PARTICLES = {
+    "van",
+    "von",
+    "de",
+    "da",
+    "di",
+    "du",
+    "del",
+    "della",
+    "der",
+    "den",
+    "la",
+    "le",
+    "bin",
+    "ibn",
+    "al",
+    "y",
+    "e",
+    "dos",
+    "das",
+    "do",
+}
 
 
 def proper_name(name):
@@ -155,8 +183,11 @@ def article_names(title, body, keys=name_keys):
     base = _PARENTHESIS_END.sub("", title).strip()
     typed_title = keys(title)[0]
     # "London" is not another name of "London, Ontario".
-    aliases = [name for name in head_names(body, translations=proper_name(base), title=base)
-               if not typed_title.startswith(keys(name)[0] + ",")]
+    aliases = [
+        name
+        for name in head_names(body, translations=proper_name(base), title=base)
+        if not typed_title.startswith(keys(name)[0] + ",")
+    ]
     names = [(title, "title"), (base, "base"), *((name, "alias") for name in aliases)]
     upper = {key for name, _ in names if name.isupper() for key in keys(name)}
     plain = {key for name, _ in names if not name.isupper() for key in keys(name)}
@@ -184,7 +215,8 @@ class NameIndex:
             return seen[name]
 
         for article_id, title, body in connection.execute(
-                'SELECT a.article_id,p.title,p.body FROM articles a JOIN passages p ON p.rowid=a.first_passage'):
+            'SELECT a.article_id,p.title,p.body FROM articles a JOIN passages p ON p.rowid=a.first_passage'
+        ):
             if title.endswith(DISAMBIGUATION):
                 continue
             self.titles[article_id] = title
@@ -260,11 +292,15 @@ class NameStore:
         with self.connect() as connection:
             rows = connection.execute("SELECT target,section FROM redirects WHERE source=?", (clean,)).fetchall()
             if not rows:
-                rows = connection.execute("SELECT DISTINCT target,section FROM redirects WHERE written=? AND "
-                                          "capitals=? LIMIT 2", (typed, capitals)).fetchall()
+                rows = connection.execute(
+                    "SELECT DISTINCT target,section FROM redirects WHERE written=? AND " "capitals=? LIMIT 2",
+                    (typed, capitals),
+                ).fetchall()
             if not rows and not accented:
-                rows = connection.execute("SELECT DISTINCT target,section FROM redirects WHERE folded=? AND "
-                                          "capitals=? LIMIT 2", (folded, capitals)).fetchall()
+                rows = connection.execute(
+                    "SELECT DISTINCT target,section FROM redirects WHERE folded=? AND " "capitals=? LIMIT 2",
+                    (folded, capitals),
+                ).fetchall()
         return (rows[0][0], bool(rows[0][1])) if len(rows) == 1 else None
 
     def refused(self, name):
@@ -286,8 +322,10 @@ class NameStore:
             return None, None
         clean = " ".join(name.split())
         with self.connect() as connection:
-            found = connection.execute("SELECT article_id FROM short WHERE written=? AND capitals=? LIMIT 2",
-                                       (name_keys(name)[0], clean.isupper())).fetchall()
+            found = connection.execute(
+                "SELECT article_id FROM short WHERE written=? AND capitals=? LIMIT 2",
+                (name_keys(name)[0], clean.isupper()),
+            ).fetchall()
         if len(found) == 1:
             return found[0][0], "short article"
         if found:
@@ -300,8 +338,7 @@ class NameStore:
     def article(self, article_id):
         """(title, url, opening) of a short article, or None."""
         with self.connect() as connection:
-            return connection.execute("SELECT title,url,body FROM short WHERE article_id=?",
-                                      (article_id,)).fetchone()
+            return connection.execute("SELECT title,url,body FROM short WHERE article_id=?", (article_id,)).fetchone()
 
 
 class DeepStore:
@@ -321,8 +358,9 @@ class DeepStore:
         title without its parenthesis or another name the opening gives; "short": with the last word of a
         title written like a proper name ("Einstein sinh ra …")."""
         with self.connect() as connection:
-            return connection.execute("SELECT kind,sentence FROM deep WHERE article_id=? ORDER BY place",
-                                      (article_id,)).fetchall()
+            return connection.execute(
+                "SELECT kind,sentence FROM deep WHERE article_id=? ORDER BY place", (article_id,)
+            ).fetchall()
 
     def length(self, article_id):
         """Characters of the page's whole text; 0 for a page the store does not know."""
@@ -333,13 +371,32 @@ class DeepStore:
     def senses(self, name):
         """[(article_id, title, characters, how)] for the pages ``name`` may mean, longest first."""
         with self.connect() as connection:
-            return connection.execute("SELECT article_id,title,characters,how FROM senses WHERE written=? "
-                                      "ORDER BY rank", (written(name),)).fetchall()
+            return connection.execute(
+                "SELECT article_id,title,characters,how FROM senses WHERE written=? " "ORDER BY rank", (written(name),)
+            ).fetchall()
 
 
 # Words for a kind of place that may be typed before its name ("Thành phố Hà Nội", "Tỉnh Nghệ An").
-KIND_WORDS = ("thành phố", "thị trấn", "thị xã", "quần đảo", "tỉnh", "huyện", "quận", "xã", "phường", "sông",
-              "núi", "hồ", "đảo", "vịnh", "biển", "nước", "bang", "làng")
+KIND_WORDS = (
+    "thành phố",
+    "thị trấn",
+    "thị xã",
+    "quần đảo",
+    "tỉnh",
+    "huyện",
+    "quận",
+    "xã",
+    "phường",
+    "sông",
+    "núi",
+    "hồ",
+    "đảo",
+    "vịnh",
+    "biển",
+    "nước",
+    "bang",
+    "làng",
+)
 _DEFINING = re.compile(r"(?<!\w)là(?!\w)")
 
 
@@ -350,7 +407,7 @@ def kind_and_name(name):
     low = clean.casefold()
     for kind in KIND_WORDS:
         if low.startswith(kind + " "):
-            rest = clean[len(kind) + 1:]
+            rest = clean[len(kind) + 1 :]
             if rest[:1].isupper() or rest[:1].isdigit():
                 return kind, rest
     return None
@@ -366,7 +423,7 @@ def defined_as(body, kind, *, words=12):
     match = _DEFINING.search(sentence)
     if match is None:
         return False
-    after = " ".join(re.findall(r"\w+", sentence[match.end():].casefold())[:words])
+    after = " ".join(re.findall(r"\w+", sentence[match.end() :].casefold())[:words])
     return re.search(r"(?<!\w)" + re.escape(kind) + r"(?!\w)", after) is not None
 
 
@@ -395,12 +452,15 @@ class ReferenceSearch:
     SHARED_NAMES = False
 
     def __init__(self, folder):
-        self.folder=Path(folder).resolve()
-        self.meta=json.loads((self.folder/"index.json").read_text(encoding="utf-8"))
-        if self.meta.get("format")!="mini-gpt-reference-v3":raise ValueError("Unsupported reference index")
-        self.database=self.folder/"knowledge.sqlite"
-        with self.database.open("rb") as stream:actual=hashlib.file_digest(stream,"sha256").hexdigest()
-        if actual!=self.meta["database_sha256"]:raise ValueError("Reference index checksum mismatch")
+        self.folder = Path(folder).resolve()
+        self.meta = json.loads((self.folder / "index.json").read_text(encoding="utf-8"))
+        if self.meta.get("format") != "mini-gpt-reference-v3":
+            raise ValueError("Unsupported reference index")
+        self.database = self.folder / "knowledge.sqlite"
+        with self.database.open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != self.meta["database_sha256"]:
+            raise ValueError("Reference index checksum mismatch")
         self._names = None
         self._names_lock = threading.Lock()
         self._mentions = {}
@@ -451,8 +511,11 @@ class ReferenceSearch:
     def first_passage(self, article_id):
         """(title, url, opening passage) of an article."""
         with self.connect() as connection:
-            return connection.execute('SELECT p.title,p.url,p.body FROM articles a JOIN passages p '
-                                      'ON p.rowid=a.first_passage WHERE a.article_id=?', (article_id,)).fetchone()
+            return connection.execute(
+                'SELECT p.title,p.url,p.body FROM articles a JOIN passages p '
+                'ON p.rowid=a.first_passage WHERE a.article_id=?',
+                (article_id,),
+            ).fetchone()
 
     def later_passages(self, article_id, count):
         """The stored paragraphs of an article after its first, at most ``count`` (its rows follow one another)."""
@@ -460,8 +523,10 @@ class ReferenceSearch:
             row = connection.execute("SELECT first_passage FROM articles WHERE article_id=?", (article_id,)).fetchone()
             if row is None:
                 return []
-            found = connection.execute("SELECT article_id,body FROM passages WHERE rowid>? AND rowid<=? ORDER BY rowid",
-                                       (row[0], row[0] + count)).fetchall()
+            found = connection.execute(
+                "SELECT article_id,body FROM passages WHERE rowid>? AND rowid<=? ORDER BY rowid",
+                (row[0], row[0] + count),
+            ).fetchall()
         bodies = []
         for owner, body in found:
             if owner != article_id:
@@ -484,8 +549,12 @@ class ReferenceSearch:
         if self.deep is None:
             return None
         senses = self.deep.senses(name)
-        if len(senses) < 2 or senses[0][2] < self.SENSE_LEAST or senses[0][2] < self.SENSE_RATIO * senses[1][2] \
-                or written(_PARENTHESIS_END.sub("", senses[0][1])) != written(name):
+        if (
+            len(senses) < 2
+            or senses[0][2] < self.SENSE_LEAST
+            or senses[0][2] < self.SENSE_RATIO * senses[1][2]
+            or written(_PARENTHESIS_END.sub("", senses[0][1])) != written(name)
+        ):
             return None
         return senses[0][0] if self.held(senses[0][0]) else None
 
@@ -495,8 +564,11 @@ class ReferenceSearch:
         ``limit`` of them; [] unless there are two or more. Such a name has pages, though ``lookup`` may settle
         on none of them."""
         index = self.names()
-        found = [article_id for article_id, kind in index.written.get(name_keys(name)[0], {}).items()
-                 if kind in ("title", "base")]
+        found = [
+            article_id
+            for article_id, kind in index.written.get(name_keys(name)[0], {}).items()
+            if kind in ("title", "base")
+        ]
         if len(found) < 2:
             return []
         found.sort(key=lambda article_id: (-(self.page_length(article_id) or 0), index.titles[article_id]))
@@ -529,7 +601,8 @@ class ReferenceSearch:
             return connection.execute(
                 "SELECT p.rowid,p.article_id,p.title,p.url,p.body,a.first_passage FROM passages p "
                 "JOIN articles a ON a.article_id=p.article_id WHERE passages MATCH ? LIMIT ?",
-                ('body_terms : "' + phrase + '"', limit)).fetchall()
+                ('body_terms : "' + phrase + '"', limit),
+            ).fetchall()
 
     def known_name(self, name, *, accented=None):
         """Whether the index knows ``name`` as a name of some article - a title, a title without its
@@ -542,14 +615,19 @@ class ReferenceSearch:
         accented = has_accents(name) if accented is None else accented
         words = name.split()
         short = len(words) <= 2 and all(word[:1].isupper() for word in words)
-        if typed in index.written or (not accented and folded in index.folded) \
-                or (short and (typed in index.last if accented else folded in index.last_folded)):
+        if (
+            typed in index.written
+            or (not accented and folded in index.folded)
+            or (short and (typed in index.last if accented else folded in index.last_folded))
+        ):
             return True
         if self.store is None:
             return False
         with self.store.connect() as store:
-            return bool(store.execute("SELECT 1 FROM redirects WHERE written=? LIMIT 1", (typed,)).fetchone()
-                        or store.execute("SELECT 1 FROM short WHERE written=? LIMIT 1", (typed,)).fetchone())
+            return bool(
+                store.execute("SELECT 1 FROM redirects WHERE written=? LIMIT 1", (typed,)).fetchone()
+                or store.execute("SELECT 1 FROM short WHERE written=? LIMIT 1", (typed,)).fetchone()
+            )
 
     def exact_title(self, name):
         """The one article titled exactly ``name``, as ``lookup`` finds it, without building the name table; None
@@ -560,11 +638,18 @@ class ReferenceSearch:
         if not folded or normalize(typed) != folded:
             return None
         with self.connect() as connection:
-            rows = connection.execute('SELECT a.article_id,p.title,p.body FROM articles a JOIN passages p '
-                                      'ON p.rowid=a.first_passage WHERE a.title_norm=?', (folded,)).fetchall()
-        found = [article_id for article_id, title, body in rows
-                 if written(title) == typed and not title.endswith(DISAMBIGUATION)
-                 and (name.isupper() or typed not in article_names(title, body)[1])]
+            rows = connection.execute(
+                'SELECT a.article_id,p.title,p.body FROM articles a JOIN passages p '
+                'ON p.rowid=a.first_passage WHERE a.title_norm=?',
+                (folded,),
+            ).fetchall()
+        found = [
+            article_id
+            for article_id, title, body in rows
+            if written(title) == typed
+            and not title.endswith(DISAMBIGUATION)
+            and (name.isupper() or typed not in article_names(title, body)[1])
+        ]
         return found[0] if len(found) == 1 else None
 
     def mentions(self, article_id):
@@ -578,8 +663,10 @@ class ReferenceSearch:
             count = 0
             if phrase:
                 with self.connect() as connection:
-                    rows = connection.execute("SELECT body FROM passages WHERE passages MATCH ? LIMIT ?",
-                                              ('body_terms : "' + phrase + '"', self.MENTION_LIMIT))
+                    rows = connection.execute(
+                        "SELECT body FROM passages WHERE passages MATCH ? LIMIT ?",
+                        ('body_terms : "' + phrase + '"', self.MENTION_LIMIT),
+                    )
                     count = sum(1 for (body,) in rows if target.search(written(body)))
             self._mentions[article_id] = count
         return self._mentions[article_id]
@@ -640,8 +727,9 @@ class ReferenceSearch:
         index = self.names()
         accented = has_accents(name) if accented is None else accented
         capitals = name.isupper()
-        matches = lambda table, key: [(i, kind) for i, kind in table.get(key, {}).items()
-                                      if capitals or key not in index.acronyms.get(i, ())]
+        matches = lambda table, key: [
+            (i, kind) for i, kind in table.get(key, {}).items() if capitals or key not in index.acronyms.get(i, ())
+        ]
         exact = [i for i, kind in matches(index.written, typed) if kind == "title"]
         if len(exact) == 1:
             return exact[0], "title"
@@ -688,51 +776,102 @@ class ReferenceSearch:
         return {"article_id": found, "title": title, "url": url, "excerpt": body, "match": match}
 
     def search(self, query, *, limit=3):
-        if not isinstance(query,str) or not query.strip() or len(query)>800:
+        if not isinstance(query, str) or not query.strip() or len(query) > 800:
             raise ValueError("Nhập câu hỏi từ 1 đến 800 ký tự.")
-        if type(limit) is not int or not 1<=limit<=5:raise ValueError("limit must be 1..5")
-        base={"mode":"quoted_reference_search","query":query,"corpus_date":self.meta['corpus_date'],
-              "sources":[],"model_generated":False,'index_sha256':self.meta['database_sha256']}
-        norm=normalize(query)
-        if any(p in norm for p in CURRENT) or any(int(y)>2023 for y in re.findall(r"\b20\d{2}\b",norm)):
-            return {**base,"status":"needs_current_source","text":"Kho tài liệu này chốt năm 2023, không đủ để xác nhận thông tin hiện tại. Hãy tra nguồn cập nhật cho câu hỏi này."}
-        words=terms(query)
-        if not words:return {**base,"status":"not_found","text":"Hãy nhập tên hoặc chủ đề cụ thể cần tra cứu."}
-        expression=" OR ".join('"'+word+'"' for word in words)
-        uri="file:"+quote(self.database.as_posix(),safe="/:")+"?mode=ro"
-        with closing(sqlite3.connect(uri,uri=True)) as connection:
-            topic=re.sub(r'^(?:cho biet|tim hieu ve|gioi thieu ve|thong tin ve) ','',norm)
-            topic=re.sub(r' (?:la gi|la ai)$','',topic)
-            exact=connection.execute('SELECT p.article_id,p.title,p.url,p.body,0 FROM articles a JOIN passages p ON p.rowid=a.first_passage WHERE a.title_norm IN (?,?)',(topic,norm)).fetchall()
-            accented_topic=re.sub(r'\s+(?:là gì|là ai|la gi|la ai)[\s?!.]*$','',query.casefold()).strip(' ?!.,')
-            accented=[row for row in exact if row[1].casefold()==accented_topic]
-            if accented:exact=accented
+        if type(limit) is not int or not 1 <= limit <= 5:
+            raise ValueError("limit must be 1..5")
+        base = {
+            "mode": "quoted_reference_search",
+            "query": query,
+            "corpus_date": self.meta['corpus_date'],
+            "sources": [],
+            "model_generated": False,
+            'index_sha256': self.meta['database_sha256'],
+        }
+        norm = normalize(query)
+        if any(p in norm for p in CURRENT) or any(int(y) > 2023 for y in re.findall(r"\b20\d{2}\b", norm)):
+            return {
+                **base,
+                "status": "needs_current_source",
+                "text": "Kho tài liệu này chốt năm 2023, không đủ để xác nhận thông tin hiện tại. Hãy tra nguồn cập nhật cho câu hỏi này.",
+            }
+        words = terms(query)
+        if not words:
+            return {**base, "status": "not_found", "text": "Hãy nhập tên hoặc chủ đề cụ thể cần tra cứu."}
+        expression = " OR ".join('"' + word + '"' for word in words)
+        uri = "file:" + quote(self.database.as_posix(), safe="/:") + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as connection:
+            topic = re.sub(r'^(?:cho biet|tim hieu ve|gioi thieu ve|thong tin ve) ', '', norm)
+            topic = re.sub(r' (?:la gi|la ai)$', '', topic)
+            exact = connection.execute(
+                'SELECT p.article_id,p.title,p.url,p.body,0 FROM articles a JOIN passages p ON p.rowid=a.first_passage WHERE a.title_norm IN (?,?)',
+                (topic, norm),
+            ).fetchall()
+            accented_topic = re.sub(r'\s+(?:là gì|là ai|la gi|la ai)[\s?!.]*$', '', query.casefold()).strip(' ?!.,')
+            accented = [row for row in exact if row[1].casefold() == accented_topic]
+            if accented:
+                exact = accented
             if not exact:
-                exact=connection.execute('SELECT p.article_id,p.title,p.url,p.body,0 FROM aliases x JOIN articles a ON a.article_id=x.article_id JOIN passages p ON p.rowid=a.first_passage WHERE x.alias_norm=?',(topic,)).fetchall()
-            candidates=exact or connection.execute("SELECT article_id,title,url,body,bm25(passages,0,0,0,0,2,1) FROM passages WHERE passages MATCH ? ORDER BY bm25(passages,0,0,0,0,2,1) LIMIT 160",(expression,)).fetchall()
-        accepted=[]
-        for article_id,title,url,body,rank in candidates:
-            body_words=set(normalize(title+" "+body).split())
-            matched=[w for w in words if w in body_words]
-            coverage=len(matched)/len(words)
-            exact_title=normalize(title) in (norm,topic)
-            normalized_body=normalize(body)
-            aliases=introduction_aliases(body)
-            explicit_alias=' '.join(words) in aliases and len(aliases)>1
-            adjacent=sum(' '.join(words[i:i+2]) in normalize(title)+' '+normalized_body for i in range(len(words)-1))
-            if not (exact_title or explicit_alias) and (coverage<(1.0 if len(words)<=4 else 0.8) or len(words)==1 or adjacent==0):continue
+                exact = connection.execute(
+                    'SELECT p.article_id,p.title,p.url,p.body,0 FROM aliases x JOIN articles a ON a.article_id=x.article_id JOIN passages p ON p.rowid=a.first_passage WHERE x.alias_norm=?',
+                    (topic,),
+                ).fetchall()
+            candidates = (
+                exact
+                or connection.execute(
+                    "SELECT article_id,title,url,body,bm25(passages,0,0,0,0,2,1) FROM passages WHERE passages MATCH ? ORDER BY bm25(passages,0,0,0,0,2,1) LIMIT 160",
+                    (expression,),
+                ).fetchall()
+            )
+        accepted = []
+        for article_id, title, url, body, rank in candidates:
+            body_words = set(normalize(title + " " + body).split())
+            matched = [w for w in words if w in body_words]
+            coverage = len(matched) / len(words)
+            exact_title = normalize(title) in (norm, topic)
+            normalized_body = normalize(body)
+            aliases = introduction_aliases(body)
+            explicit_alias = ' '.join(words) in aliases and len(aliases) > 1
+            adjacent = sum(
+                ' '.join(words[i : i + 2]) in normalize(title) + ' ' + normalized_body for i in range(len(words) - 1)
+            )
+            if not (exact_title or explicit_alias) and (
+                coverage < (1.0 if len(words) <= 4 else 0.8) or len(words) == 1 or adjacent == 0
+            ):
+                continue
             # Short topic queries must occur as a phrase, not unrelated homophones.
-            if not exact_title and len(words)<=3 and ' '.join(words) not in normalize(title)+' '+normalized_body:continue
-            score=-rank*(0.5+coverage)+(20 if exact_title else 10 if explicit_alias else 0)+adjacent
-            accepted.append((score,{"article_id":article_id,"title":title,"url":url,
-                         "excerpt":body,"matched_terms":matched,"coverage":coverage}))
-        selected=[];seen=set()
-        for _,result in sorted(accepted,key=lambda x:-x[0]):
-            if result['article_id'] in seen:continue
-            seen.add(result['article_id']);selected.append(result)
-            if len(selected)==limit:break
+            if not exact_title and len(words) <= 3 and ' '.join(words) not in normalize(title) + ' ' + normalized_body:
+                continue
+            score = -rank * (0.5 + coverage) + (20 if exact_title else 10 if explicit_alias else 0) + adjacent
+            accepted.append(
+                (
+                    score,
+                    {
+                        "article_id": article_id,
+                        "title": title,
+                        "url": url,
+                        "excerpt": body,
+                        "matched_terms": matched,
+                        "coverage": coverage,
+                    },
+                )
+            )
+        selected = []
+        seen = set()
+        for _, result in sorted(accepted, key=lambda x: -x[0]):
+            if result['article_id'] in seen:
+                continue
+            seen.add(result['article_id'])
+            selected.append(result)
+            if len(selected) == limit:
+                break
         if not selected:
-            return {**base,"status":"not_found","text":"Chưa tìm thấy đoạn tài liệu đủ phù hợp trong kho cục bộ. Tôi không có căn cứ để tự tạo câu trả lời; hãy thử tên chủ đề cụ thể hơn."}
-        text=["Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):"]
-        for i,r in enumerate(selected,1):text += [f"\n[{i}] {r['title']}",r['excerpt'],r['url']]
-        return {**base,"status":"found","sources":selected,"text":"\n".join(text)}
+            return {
+                **base,
+                "status": "not_found",
+                "text": "Chưa tìm thấy đoạn tài liệu đủ phù hợp trong kho cục bộ. Tôi không có căn cứ để tự tạo câu trả lời; hãy thử tên chủ đề cụ thể hơn.",
+            }
+        text = ["Các đoạn trích từ tài liệu đã lưu (Wikipedia 2023):"]
+        for i, r in enumerate(selected, 1):
+            text += [f"\n[{i}] {r['title']}", r['excerpt'], r['url']]
+        return {**base, "status": "found", "sources": selected, "text": "\n".join(text)}

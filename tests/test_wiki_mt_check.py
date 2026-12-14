@@ -1,7 +1,19 @@
 import unittest
 
-from data.wiki_mt_check import (auc, cell_of, excerpt, features, fit_logistic, predict, rate, recall_threshold,
-                                stratified, tier_of, weighted_rates, wilson)
+from data.wiki_mt_check import (
+    auc,
+    cell_of,
+    excerpt,
+    features,
+    fit_logistic,
+    predict,
+    rate,
+    recall_threshold,
+    stratified,
+    tier_of,
+    weighted_rates,
+    wilson,
+)
 
 
 class TextTests(unittest.TestCase):
@@ -65,12 +77,16 @@ class MeasureTests(unittest.TestCase):
 
     def test_weighted_rates(self):
         cells = {"tier0/vn0/stub0": {"articles": 100, "chars": 0}, "tier0/vn1/stub0": {"articles": 10, "chars": 0}}
-        rows = [{"popularity": 0, "vietnam": False, "stub": None, "label": "mt", "chars": 100},
-                {"popularity": 0, "vietnam": False, "stub": None, "label": "clean", "chars": 300},
-                {"popularity": 0, "vietnam": True, "stub": None, "label": "clean", "chars": 200}]
+        rows = [
+            {"popularity": 0, "vietnam": False, "stub": None, "label": "mt", "chars": 100},
+            {"popularity": 0, "vietnam": False, "stub": None, "label": "clean", "chars": 300},
+            {"popularity": 0, "vietnam": True, "stub": None, "label": "clean", "chars": 200},
+        ]
         result = weighted_rates(rows, [True, False, False], cells)
-        self.assertEqual(result["articles"], {"mt_share_before": 0.4545, "dropped_share": 0.4545,
-                                              "mt_share_after": 0.0, "mt_removed_share": 1.0})
+        self.assertEqual(
+            result["articles"],
+            {"mt_share_before": 0.4545, "dropped_share": 0.4545, "mt_share_after": 0.0, "mt_removed_share": 1.0},
+        )
         self.assertEqual(result["chars"]["mt_share_before"], 0.2273)
         self.assertEqual(weighted_rates(rows, [False] * 3, cells)["chars"]["mt_removed_share"], 0.0)
 

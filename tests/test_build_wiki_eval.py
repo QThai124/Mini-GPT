@@ -5,8 +5,17 @@ import json
 from pathlib import Path
 import unittest
 
-from scripts.analysis.build_wiki_eval import (GROUPS, assign_split, birth_year, blocks_of, capitalized_runs, compatible,
-                                     diverse, occupation_class, word_ngrams)
+from scripts.analysis.build_wiki_eval import (
+    GROUPS,
+    assign_split,
+    birth_year,
+    blocks_of,
+    capitalized_runs,
+    compatible,
+    diverse,
+    occupation_class,
+    word_ngrams,
+)
 
 
 def row(relation, gold, sentence="", title="X"):
@@ -26,8 +35,9 @@ class SourceRulesTests(unittest.TestCase):
         runs = list(capitalized_runs("Tàu đi qua Thái Bình Dương. Bình Dương là một tỉnh."))
         self.assertIn("Thái Bình Dương", runs)
         self.assertEqual(runs.count("Bình Dương"), 1)
-        self.assertEqual(word_ngrams("trong chiến tranh Việt Nam.", [4]),
-                         {"trong chiến tranh Việt", "chiến tranh Việt Nam"})
+        self.assertEqual(
+            word_ngrams("trong chiến tranh Việt Nam.", [4]), {"trong chiến tranh Việt", "chiến tranh Việt Nam"}
+        )
 
     def test_occupation_and_groups(self):
         self.assertEqual(occupation_class("nữ diễn viên điện ảnh"), "diễn viên")
@@ -41,8 +51,12 @@ class BlockTests(unittest.TestCase):
     def test_answers_that_can_both_be_true_never_share_a_block(self):
         self.assertFalse(compatible(row("occupation", " vận động viên"), row("occupation", " cầu thủ bóng đá")))
         self.assertFalse(compatible(row("nationality", " Mỹ"), row("nationality", " Hoa Kỳ")))
-        self.assertFalse(compatible(row("occupation", " nhà vật lý"),
-                                    row("occupation", " nhà hóa học", "là một nhà hóa học và nhà vật lý học")))
+        self.assertFalse(
+            compatible(
+                row("occupation", " nhà vật lý"),
+                row("occupation", " nhà hóa học", "là một nhà hóa học và nhà vật lý học"),
+            )
+        )
         self.assertTrue(compatible(row("occupation", " ca sĩ"), row("occupation", " họa sĩ")))
 
     def test_birth_years_share_a_century_and_differ_by_five(self):
@@ -58,8 +72,16 @@ class BlockTests(unittest.TestCase):
 
 class SelectionTests(unittest.TestCase):
     def test_diverse_alternates_families_then_kinds(self):
-        items = [{"kind": kind, "title": title} for kind, title in
-                 [("đại dương", "A"), ("đại dương", "B"), ("lục địa", "C"), ("nguyên tố", "D"), ("ngành khoa học", "F")]]
+        items = [
+            {"kind": kind, "title": title}
+            for kind, title in [
+                ("đại dương", "A"),
+                ("đại dương", "B"),
+                ("lục địa", "C"),
+                ("nguyên tố", "D"),
+                ("ngành khoa học", "F"),
+            ]
+        ]
         self.assertEqual([i["title"] for i in diverse(items, 4)], ["A", "D", "C", "F"])
         self.assertEqual(len(diverse(items, 10)), 5)
 
@@ -128,8 +150,10 @@ class LockedTestSetV2Tests(unittest.TestCase):
     def test_files_match_the_recorded_hashes(self):
         for name, digest in self.summary["outputs_sha256"].items():
             self.assertEqual(self.digest(self.directory / name), digest, name)
-        self.assertEqual(self.digest(self.directory / "review.json"),
-                         self.summary["inputs_sha256"]["configs/wiki-eval-v2-test/review.json"])
+        self.assertEqual(
+            self.digest(self.directory / "review.json"),
+            self.summary["inputs_sha256"]["configs/wiki-eval-v2-test/review.json"],
+        )
         exposure = json.loads((self.directory / "exposure-v4.json").read_text(encoding="utf-8"))
         self.assertEqual(exposure["inputs_sha256"], self.summary["outputs_sha256"])
         self.assertEqual(set(exposure["cloze"]), {row["id"] for row in self.cloze})
@@ -139,9 +163,12 @@ class LockedTestSetV2Tests(unittest.TestCase):
         self.assertTrue(self.summary["all_test"])
         self.assertEqual({row["split"] for row in (*self.cloze, *self.prompts)}, {"test"})
         v1_review = json.loads((self.v1 / "review.json").read_text(encoding="utf-8"))
-        v1_subjects = ({row["subject"] for row in read_jsonl(self.v1 / "cloze.jsonl")}
-                       | {row["source"]["title"] for row in read_jsonl(self.v1 / "prompts.jsonl")}
-                       | set(v1_review["subjects"]) | set(v1_review["dev_only"]))
+        v1_subjects = (
+            {row["subject"] for row in read_jsonl(self.v1 / "cloze.jsonl")}
+            | {row["source"]["title"] for row in read_jsonl(self.v1 / "prompts.jsonl")}
+            | set(v1_review["subjects"])
+            | set(v1_review["dev_only"])
+        )
         review = json.loads((self.directory / "review.json").read_text(encoding="utf-8"))
         self.assertEqual(set(review), {"subjects"})
         self.assertLessEqual(v1_subjects, set(review["subjects"]))
@@ -170,16 +197,22 @@ class LockedTestSetV3Tests(LockedTestSetV2Tests):
     def test_files_match_the_recorded_hashes(self):
         for name, digest in self.summary["outputs_sha256"].items():
             self.assertEqual(self.digest(self.directory / name), digest, name)
-        self.assertEqual(self.digest(self.directory / "review.json"),
-                         self.summary["inputs_sha256"]["configs/wiki-eval-v3-test/review.json"])
-        self.assertEqual(json.loads((self.directory / "prompt-halves.json").read_text(encoding="utf-8"))
-                         ["prompts_sha256"], self.summary["outputs_sha256"]["prompts.jsonl"])
+        self.assertEqual(
+            self.digest(self.directory / "review.json"),
+            self.summary["inputs_sha256"]["configs/wiki-eval-v3-test/review.json"],
+        )
+        self.assertEqual(
+            json.loads((self.directory / "prompt-halves.json").read_text(encoding="utf-8"))["prompts_sha256"],
+            self.summary["outputs_sha256"]["prompts.jsonl"],
+        )
 
     def test_no_subject_of_v2_returns(self):
         review = json.loads((self.directory / "review.json").read_text(encoding="utf-8"))
-        v2_subjects = ({row["subject"] for row in read_jsonl(self.v2 / "cloze.jsonl")}
-                       | {row["source"]["title"] for row in read_jsonl(self.v2 / "prompts.jsonl")}
-                       | set(json.loads((self.v2 / "review.json").read_text(encoding="utf-8"))["subjects"]))
+        v2_subjects = (
+            {row["subject"] for row in read_jsonl(self.v2 / "cloze.jsonl")}
+            | {row["source"]["title"] for row in read_jsonl(self.v2 / "prompts.jsonl")}
+            | set(json.loads((self.v2 / "review.json").read_text(encoding="utf-8"))["subjects"])
+        )
         self.assertLessEqual(v2_subjects, set(review["subjects"]))
 
     def test_prompt_halves_follow_the_rule(self):
@@ -188,10 +221,12 @@ class LockedTestSetV3Tests(LockedTestSetV2Tests):
         self.assertIn(salt, halves["rule"])
         expected = {"A": [], "B": []}
         for group in sorted({row["group"] for row in self.prompts}):
-            rows = sorted((row for row in self.prompts if row["group"] == group),
-                          key=lambda row: hashlib.sha256(f"{salt}:{row['id']}".encode()).hexdigest())
-            expected["A"] += [row["id"] for row in rows[:len(rows) // 2]]
-            expected["B"] += [row["id"] for row in rows[len(rows) // 2:]]
+            rows = sorted(
+                (row for row in self.prompts if row["group"] == group),
+                key=lambda row: hashlib.sha256(f"{salt}:{row['id']}".encode()).hexdigest(),
+            )
+            expected["A"] += [row["id"] for row in rows[: len(rows) // 2]]
+            expected["B"] += [row["id"] for row in rows[len(rows) // 2 :]]
         self.assertEqual({key: halves[key] for key in "AB"}, expected)
         self.assertEqual(len(halves["A"]), 60)
         self.assertFalse(set(halves["A"]) & set(halves["B"]))

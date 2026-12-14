@@ -10,10 +10,13 @@ from scripts.analysis.reproduce_course_tables import reproduce
 class CourseTablesTests(unittest.TestCase):
     def test_rejects_validation_or_training_corruption_before_writing(self):
         source = Path(__file__).resolve().parents[1] / 'outputs/multiseed-5090/lstm-seed42'
-        cases = [('validation', 'tokenizer_sha256', 'different'),
-                 ('validation', 'seed', 43), ('validation', 'step', 9000),
-                 ('validation', 'perplexity', 1),
-                 ('summary', 'provenance', {'source_sha256': 'different'})]
+        cases = [
+            ('validation', 'tokenizer_sha256', 'different'),
+            ('validation', 'seed', 43),
+            ('validation', 'step', 9000),
+            ('validation', 'perplexity', 1),
+            ('summary', 'provenance', {'source_sha256': 'different'}),
+        ]
         for filename, key, value in cases:
             with self.subTest(file=filename, key=key), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
@@ -52,7 +55,8 @@ class CourseTablesTests(unittest.TestCase):
                 for name in ('test', 'validation', 'summary'):
                     shutil.copyfile(source / f'lstm-seed{seed}/{name}.json', folder / f'{name}.json')
             path = root / 'outputs/multiseed-5090/lstm-seed43/test.json'
-            data = json.loads(path.read_text()); data['tokenizer_sha256'] = 'different'
+            data = json.loads(path.read_text())
+            data['tokenizer_sha256'] = 'different'
             path.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'Mixed evaluation provenance'):
                 reproduce(root, root / 'result')

@@ -24,7 +24,9 @@ class NGram:
     pairs: Counter
 
     def __post_init__(self):
-        if self.vocab_size <= 0 or not (math.isfinite(self.alpha) and self.alpha > 0 and math.isfinite(self.k) and self.k > 0):
+        if self.vocab_size <= 0 or not (
+            math.isfinite(self.alpha) and self.alpha > 0 and math.isfinite(self.k) and self.k > 0
+        ):
             raise ValueError("Vocab size, alpha and k must be positive")
         self.histories = Counter()
         self.unigrams = Counter()
@@ -39,13 +41,17 @@ class NGram:
         )
 
     def probability(self, previous, target):
-        return (self.pairs[previous, target] + self.k * self.unigram_probabilities[target]) / (self.histories[previous] + self.k)
+        return (self.pairs[previous, target] + self.k * self.unigram_probabilities[target]) / (
+            self.histories[previous] + self.k
+        )
 
     def score(self, observed_pairs, *, order=2):
         if order not in (1, 2) or not observed_pairs:
             raise ValueError("Score requires observed pairs and order 1 or 2")
         if order == 1:
-            total = math.fsum(-count * math.log(self.unigram_probabilities[y]) for (_, y), count in observed_pairs.items())
+            total = math.fsum(
+                -count * math.log(self.unigram_probabilities[y]) for (_, y), count in observed_pairs.items()
+            )
         else:
             total = math.fsum(-count * math.log(self.probability(x, y)) for (x, y), count in observed_pairs.items())
         n = observed_pairs.total()
@@ -54,7 +60,9 @@ class NGram:
 
     def save(self, path, provenance):
         payload = {
-            "vocab_size": self.vocab_size, "alpha": self.alpha, "k": self.k,
+            "vocab_size": self.vocab_size,
+            "alpha": self.alpha,
+            "k": self.k,
             "provenance": provenance,
             "counts": [[x, y, count] for (x, y), count in sorted(self.pairs.items())],
         }
@@ -88,5 +96,10 @@ class NGram:
         normalized_prompt = tokenizer.decode(prompt_ids)
         if not text.startswith(normalized_prompt):
             raise ValueError("Decoded generation did not preserve its prompt")
-        return {"prompt": prompt, "seed": seed, "stop": stop, "new_token_ids": generated,
-                "continuation": text[len(normalized_prompt):]}
+        return {
+            "prompt": prompt,
+            "seed": seed,
+            "stop": stop,
+            "new_token_ids": generated,
+            "continuation": text[len(normalized_prompt) :],
+        }

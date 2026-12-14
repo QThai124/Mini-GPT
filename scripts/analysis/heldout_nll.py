@@ -7,6 +7,7 @@ state) are both accepted. The output is a diagnostic record; it does not
 select checkpoints and is not a gate unless the locked design names the split
 as one.
 """
+
 import argparse
 from pathlib import Path
 import platform
@@ -57,15 +58,30 @@ def main():
     metrics = {}
     for split in a.splits:
         data = NextTokenDataset(split, ".", manifest_path=a.manifest.as_posix(), token_cache_directory=a.cache)
-        result = evaluate(model, build_dataloader(data, batch_size=32), device=a.device,
-                          expected_targets=data.target_count)
+        result = evaluate(
+            model, build_dataloader(data, batch_size=32), device=a.device, expected_targets=data.target_count
+        )
         metrics[split] = {**result, "articles": data.article_count, "targets": data.target_count}
-    write_json(a.output, dict(
-        schema="checkpoint-split-nll-v1", checkpoint=a.checkpoint.as_posix(), checkpoint_sha256=a.checkpoint_sha256,
-        step=saved.get("state", {}).get("step"), tokens_seen=saved.get("state", {}).get("tokens_seen"),
-        manifest=a.manifest.as_posix(), manifest_sha256=a.manifest_sha256, metrics=metrics,
-        device=a.device, attention_backend=config.get("attention_backend"), precision="fp32", tf32=False,
-        torch=torch.__version__, python=platform.python_version(), seconds=round(time.time() - began, 1)))
+    write_json(
+        a.output,
+        dict(
+            schema="checkpoint-split-nll-v1",
+            checkpoint=a.checkpoint.as_posix(),
+            checkpoint_sha256=a.checkpoint_sha256,
+            step=saved.get("state", {}).get("step"),
+            tokens_seen=saved.get("state", {}).get("tokens_seen"),
+            manifest=a.manifest.as_posix(),
+            manifest_sha256=a.manifest_sha256,
+            metrics=metrics,
+            device=a.device,
+            attention_backend=config.get("attention_backend"),
+            precision="fp32",
+            tf32=False,
+            torch=torch.__version__,
+            python=platform.python_version(),
+            seconds=round(time.time() - began, 1),
+        ),
+    )
     print({k: round(v["mean_nll"], 6) for k, v in metrics.items()})
 
 

@@ -1,4 +1,5 @@
 """Download the four pinned public Wikipedia shards and verify LFS hashes."""
+
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -42,5 +43,9 @@ def fetch(item):
 if __name__ == "__main__":
     with ThreadPoolExecutor(max_workers=2) as pool:
         records = list(pool.map(fetch, SHARDS))
-    Path("runs/wiki-shards-v3/source.json").write_text(json.dumps({"repository": "wikimedia/wikipedia",
-        "revision": REVISION, "config": "20231101.vi", "files": records}, indent=2))
+    Path("runs/wiki-shards-v3/source.json").write_text(
+        json.dumps(
+            {"repository": "wikimedia/wikipedia", "revision": REVISION, "config": "20231101.vi", "files": records},
+            indent=2,
+        )
+    )

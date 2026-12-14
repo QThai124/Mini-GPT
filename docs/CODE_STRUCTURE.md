@@ -43,6 +43,8 @@ Cấu hình benchmark v4 của báo cáo (LSTM, GPT-S/M/L, mỗi mạng ba seed)
 
 Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduce_course_tables --output results/tables-new`. Các lệnh demo, train và evaluate chính vẫn nằm trực tiếp trong `scripts/`.
 
+Mã Python được định dạng bằng black 25.11.0 theo cấu hình trong `pyproject.toml`; chạy `python -m black .` từ gốc dự án. Thư mục `experiments/` được giữ nguyên vì bundle của ứng dụng ghi hash từng tệp mã trong đó; `outputs/` và `datasets/` chứa hồ sơ đã lưu nên cũng không được định dạng lại.
+
 | Nhóm | Module tiêu biểu | Tài liệu |
 |---|---|---|
 | Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |
@@ -53,7 +55,7 @@ Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduc
 | Instruction tuning | `scripts.training.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
 | Dữ liệu mở rộng | `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
 | Đối chứng văn kể | `scripts.analysis.paired_continuation`, `scripts.analysis.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
-| Thơ lục bát | `scripts.training.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+| Thơ lục bát | `scripts.training.train_luc_bat`, `scripts.analysis.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
 
 Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cùng các công cụ chạy thử lịch sử, có trong [snapshot 34c2c94](https://github.com/QThai124/Mini-GPT/tree/34c2c94ea8fe52b55d11345db13fee5780738500). Các thử nghiệm này khác với bundle hỏi đáp `gpt-instruction-v5`; mã huấn luyện, suy luận và kết quả kiểm định của bundle hỏi đáp vẫn nằm trong repository hiện hành. Khi tái lập một thí nghiệm lịch sử, dùng snapshot tương ứng với khóa nguồn của thí nghiệm.
 

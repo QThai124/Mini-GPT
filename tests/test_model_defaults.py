@@ -54,10 +54,20 @@ class ReferenceOrderTests(unittest.TestCase):
 class AppSettingsTests(unittest.TestCase):
     def test_matches_the_profile_chosen_on_dev(self):
         # The "greedy-norep" profile measured on the wiki-eval-v1 dev prompts with gpt-wiki-v4.
-        measured = {"temperature": 0.8, "top_k": 0, "top_p": 1.0, "greedy": True,
-                    "context_length": 256, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3,
-                    "valid_utf8": True, "heal_trailing_space": True, "repetition_scope": "sequence",
-                    "stop_at_sentence_end": True, "subject_contrast": 0.0}
+        measured = {
+            "temperature": 0.8,
+            "top_k": 0,
+            "top_p": 1.0,
+            "greedy": True,
+            "context_length": 256,
+            "repetition_penalty": 1.15,
+            "no_repeat_ngram_size": 3,
+            "valid_utf8": True,
+            "heal_trailing_space": True,
+            "repetition_scope": "sequence",
+            "stop_at_sentence_end": True,
+            "subject_contrast": 0.0,
+        }
         # Added with the passage-following study: three rules that act only with a passage before the
         # prompt, and 64 new tokens at most where the profile had 48.
         measured.update(passage_ngrams=True, passage_number_context=3, passage_follow=2.0, max_new_tokens=64)

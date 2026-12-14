@@ -1,4 +1,5 @@
 """Check a parent checkpoint against a received train manifest on CPU."""
+
 import argparse
 from dataclasses import asdict
 import platform
@@ -26,8 +27,11 @@ def check(root, checkpoint, expected_hash, manifest_path, output):
         raise ValueError('Checkpoint and dataset tokenizers differ')
     config = saved['model_config']
     data = NextTokenDataset('train', root, manifest_path=manifest_path)
-    if (config['vocab_size'] != data.vocab_size or config['context_length'] != data.context_length
-            or config['pad_token_id'] != data.special_token_ids['<pad>']):
+    if (
+        config['vocab_size'] != data.vocab_size
+        or config['context_length'] != data.context_length
+        or config['pad_token_id'] != data.special_token_ids['<pad>']
+    ):
         raise ValueError('Model and data contracts differ')
     torch.set_num_threads(2)
     torch.manual_seed(42)
@@ -47,7 +51,7 @@ def check(root, checkpoint, expected_hash, manifest_path, output):
         assert inputs.shape == labels.shape
         for x, y in zip(inputs, labels):
             valid = int(y.ne(-100).sum())
-            assert torch.equal(x[1:valid], y[:valid-1])
+            assert torch.equal(x[1:valid], y[: valid - 1])
             assert x[valid:].eq(data.special_token_ids['<pad>']).all()
         inventory['windows'] += len(inputs)
         inventory['targets'] += int(labels.ne(-100).sum())
@@ -65,24 +69,48 @@ def check(root, checkpoint, expected_hash, manifest_path, output):
     assert any(g.ne(0).any() for g in gradients)
     assert all(torch.equal(value, saved['model'][name]) for name, value in model.state_dict().items())
     receipt = {
-        'checkpoint_sha256': expected_hash, 'manifest_sha256': file_hash(root / manifest_path),
-        'tokenizer_sha256': manifest['tokenizer']['sha256'], 'model_config': asdict(model.config),
-        'parameters': parameters, 'state_tensors': len(model.state_dict()),
-        'articles': data.article_count, 'inventory': inventory, 'logits_shape': list(logits.shape),
-        'first_batch_targets': int(first['targets'].ne(-100).sum()), 'first_batch_loss': float(loss.detach()),
-        'strict_load': True, 'finite_logits_loss_gradients': True, 'weights_unchanged': True,
-        'optimizer_steps': 0, 'dropout_during_check': False, 'quality_evaluation': False,
+        'checkpoint_sha256': expected_hash,
+        'manifest_sha256': file_hash(root / manifest_path),
+        'tokenizer_sha256': manifest['tokenizer']['sha256'],
+        'model_config': asdict(model.config),
+        'parameters': parameters,
+        'state_tensors': len(model.state_dict()),
+        'articles': data.article_count,
+        'inventory': inventory,
+        'logits_shape': list(logits.shape),
+        'first_batch_targets': int(first['targets'].ne(-100).sum()),
+        'first_batch_loss': float(loss.detach()),
+        'strict_load': True,
+        'finite_logits_loss_gradients': True,
+        'weights_unchanged': True,
+        'optimizer_steps': 0,
+        'dropout_during_check': False,
+        'quality_evaluation': False,
         'exact_training_resume_available': 'optimizer' in saved and 'rng' in saved,
-        'runtime': {'python': platform.python_version(), 'torch': torch.__version__,
-                    'tokenizers': tokenizers.__version__, 'device': 'cpu', 'precision': 'fp32', 'threads': 2},
-        'source_hashes': {name: file_hash(root / name) for name in (
-            'models/gpt.py', 'data/next_token_dataset.py', 'data/next_token_loader.py',
-            'tests/check_model_handoff.py')},
+        'runtime': {
+            'python': platform.python_version(),
+            'torch': torch.__version__,
+            'tokenizers': tokenizers.__version__,
+            'device': 'cpu',
+            'precision': 'fp32',
+            'threads': 2,
+        },
+        'source_hashes': {
+            name: file_hash(root / name)
+            for name in (
+                'models/gpt.py',
+                'data/next_token_dataset.py',
+                'data/next_token_loader.py',
+                'scripts/analysis/check_model_handoff.py',
+            )
+        },
     }
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / 'model-config.json', {'model_type': 'gpt', **asdict(model.config)})
     write_json(output / 'integration.json', receipt)
-    print(f'PASS: {parameters:,} parameters; {inventory["targets"]} targets; finite forward/backward; no optimizer step')
+    print(
+        f'PASS: {parameters:,} parameters; {inventory["targets"]} targets; finite forward/backward; no optimizer step'
+    )
     return receipt
 
 

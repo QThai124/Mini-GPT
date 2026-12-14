@@ -13,8 +13,7 @@ def token_loss(logits, targets, ignore_index=-100):
     if count == 0:
         raise ValueError("No scored targets in batch")
     # FP32 cross entropy even when model inference uses BF16.
-    loss = F.cross_entropy(logits.float().flatten(0, 1), targets.flatten(),
-                           ignore_index=ignore_index, reduction="sum")
+    loss = F.cross_entropy(logits.float().flatten(0, 1), targets.flatten(), ignore_index=ignore_index, reduction="sum")
     if not torch.isfinite(loss):
         raise ValueError("Non-finite token loss")
     return loss, count
@@ -27,8 +26,9 @@ def sequence_loss(logits, targets, ignore_index=-100):
     counts = (targets != ignore_index).sum(dim=1)
     if (counts == 0).any():
         raise ValueError('Each sequence must contain a scored target')
-    losses = F.cross_entropy(logits.float().flatten(0, 1), targets.flatten(),
-                             ignore_index=ignore_index, reduction='none').view_as(targets)
+    losses = F.cross_entropy(
+        logits.float().flatten(0, 1), targets.flatten(), ignore_index=ignore_index, reduction='none'
+    ).view_as(targets)
     nll = losses.sum()
     if not torch.isfinite(nll):
         raise ValueError('Non-finite sequence loss')
@@ -41,8 +41,7 @@ def metrics_from_totals(sum_nll, count):
     mean = sum_nll / count
     if mean > 700:
         raise ValueError("Perplexity would overflow; inspect logits and training stability")
-    return {"sum_nll": sum_nll, "n_scored_tokens": count,
-            "mean_nll": mean, "perplexity": math.exp(mean)}
+    return {"sum_nll": sum_nll, "n_scored_tokens": count, "mean_nll": mean, "perplexity": math.exp(mean)}
 
 
 @torch.no_grad()

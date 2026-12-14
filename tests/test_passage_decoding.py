@@ -25,8 +25,14 @@ class NumberConstraintTests(unittest.TestCase):
         return None if banned is None else self.ids[token] not in banned
 
     def test_numbers_must_come_from_the_passage(self):
-        cases = [("năm ", "1", True), ("năm ", "2", False), ("năm 19", "9", True), ("năm 19", "8", False),
-                 ("năm 1990", "0", False), ("x", "a", True)]
+        cases = [
+            ("năm ", "1", True),
+            ("năm ", "2", False),
+            ("năm 19", "9", True),
+            ("năm 19", "8", False),
+            ("năm 1990", "0", False),
+            ("x", "a", True),
+        ]
         for written, token, expected in cases:
             with self.subTest(written=written, token=token):
                 self.assertEqual(self.allowed(written, token), expected)
@@ -58,8 +64,10 @@ class NumberConstraintTests(unittest.TestCase):
         self.assertIn(one, constraint.banned("thế kỷ "))  # "1990" follows "năm" in the passage
         self.assertNotIn(one, constraint.banned("có "))
         self.assertNotIn(self.ids["9"], constraint.banned("năm 1"))
-        self.assertEqual(number_words("Sinh năm 1990, có 1.000 người (27 tháng 1)"),
-                         [("năm", "1990"), ("có", "1.000"), ("người", "27"), ("tháng", "1")])
+        self.assertEqual(
+            number_words("Sinh năm 1990, có 1.000 người (27 tháng 1)"),
+            [("năm", "1990"), ("có", "1.000"), ("người", "27"), ("tháng", "1")],
+        )
 
 
 def word_tokenizer(words):
@@ -77,9 +85,9 @@ def word_tokenizer(words):
     for word in words:
         text = "".join(spell[b] for b in (" " + word).encode("utf-8"))
         for k in range(1, len(text)):
-            if text[:k + 1] not in vocab:
+            if text[: k + 1] not in vocab:
                 merges.append((text[:k], text[k]))
-                vocab[text[:k + 1]] = len(vocab)
+                vocab[text[: k + 1]] = len(vocab)
     tokenizer = Tokenizer(models.BPE(vocab=vocab, merges=merges))
     tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tokenizer.decoder = decoders.ByteLevel()
@@ -144,8 +152,7 @@ class ClaimDecodingTests(unittest.TestCase):
     def run_with(self, context, **fields):
         tokenizer = word_tokenizer(CLAIM_WORDS)
         config = GenerationConfig(max_new_tokens=3, greedy=True, context_length=64, **fields)
-        return generate(ClaimModel(tokenizer), tokenizer, "thành phố lớn", config, special_ids=SPECIAL,
-                        context=context)
+        return generate(ClaimModel(tokenizer), tokenizer, "thành phố lớn", config, special_ids=SPECIAL, context=context)
 
     def test_a_superlative_needs_the_passage(self):
         self.assertEqual(self.run_with("y" + SEPARATOR)["continuation"], " nhất")
@@ -213,9 +220,16 @@ class PassageDecodingTests(unittest.TestCase):
         self.assertEqual(kept["continuation"], "b")  # p(c) is about 0.27 of p(b), below the floor
 
     def test_without_a_passage_nothing_changes(self):
-        for fields in ({"passage_contrast": 1.0}, {"passage_numbers": True}, {"passage_number_words": True},
-                       {"passage_claims": True}, {"passage_ngrams": True}, {"passage_number_context": 3},
-                       {"passage_follow": 2.0}, {"passage_follow": 2.0, "passage_follow_place": True}):
+        for fields in (
+            {"passage_contrast": 1.0},
+            {"passage_numbers": True},
+            {"passage_number_words": True},
+            {"passage_claims": True},
+            {"passage_ngrams": True},
+            {"passage_number_context": 3},
+            {"passage_follow": 2.0},
+            {"passage_follow": 2.0, "passage_follow_place": True},
+        ):
             with self.subTest(fields=fields):
                 model, result = self.run_with("a", **fields)
                 _, plain = self.run_with("a")
@@ -223,19 +237,32 @@ class PassageDecodingTests(unittest.TestCase):
                 self.assertEqual(len(model.inputs), len(result["new_token_ids"]) + (result["stop"] == "eos"))
 
     def test_settings_are_checked(self):
-        for fields in ({"passage_contrast": -1.0}, {"passage_contrast": float("nan")},
-                       {"passage_contrast": True}, {"passage_contrast_floor": 0.0},
-                       {"passage_contrast_floor": 1.5}, {"passage_numbers": 1}, {"passage_number_words": 1},
-                       {"passage_claims": "yes"}, {"passage_ngrams": 1}, {"passage_number_context": -1},
-                       {"passage_number_context": 1.5}, {"passage_number_context": True},
-                       {"passage_follow": -1.0}, {"passage_follow": float("nan")}, {"passage_follow": True},
-                       {"passage_follow_place": 1}):
+        for fields in (
+            {"passage_contrast": -1.0},
+            {"passage_contrast": float("nan")},
+            {"passage_contrast": True},
+            {"passage_contrast_floor": 0.0},
+            {"passage_contrast_floor": 1.5},
+            {"passage_numbers": 1},
+            {"passage_number_words": 1},
+            {"passage_claims": "yes"},
+            {"passage_ngrams": 1},
+            {"passage_number_context": -1},
+            {"passage_number_context": 1.5},
+            {"passage_number_context": True},
+            {"passage_follow": -1.0},
+            {"passage_follow": float("nan")},
+            {"passage_follow": True},
+            {"passage_follow_place": 1},
+        ):
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 GenerationConfig(**fields)
 
 
-PASSAGE = ("Hà Nội là thủ đô của Việt Nam, thành phố lớn thứ hai với 8.053.663 người năm 2019. "
-           "Đây là một trong những đô thị cổ nhất.")
+PASSAGE = (
+    "Hà Nội là thủ đô của Việt Nam, thành phố lớn thứ hai với 8.053.663 người năm 2019. "
+    "Đây là một trong những đô thị cổ nhất."
+)
 
 
 class PassageDetailTests(unittest.TestCase):
@@ -273,8 +300,17 @@ class PassageDetailTests(unittest.TestCase):
     def test_summary_and_profile_comparison(self):
         def row(prompt_id, profile, text):
             checks = passage_details(text, PASSAGE)
-            return {"id": prompt_id, "profile": profile, "off_template": [], "repeated_4gram_ratio": 0.0,
-                    "replacement_characters": 0, "kind_hit": None, "junk_symbols": 0, **checks}
+            return {
+                "id": prompt_id,
+                "profile": profile,
+                "off_template": [],
+                "repeated_4gram_ratio": 0.0,
+                "replacement_characters": 0,
+                "kind_hit": None,
+                "junk_symbols": 0,
+                **checks,
+            }
+
         outputs = []
         for i in range(12):
             outputs.append(row(f"p{i}", "base", " lớn nhất năm 1990."))
@@ -282,8 +318,15 @@ class PassageDetailTests(unittest.TestCase):
         summary = summarize_continuations([o for o in outputs if o["profile"] == "base"])
         self.assertEqual(summary["outputs_with_unsupported_detail"], 12)
         self.assertEqual(summary["unsupported_numbers"], 12)
-        report = {"task": "generate", "bundle": "b", "split": "dev", "data_sha256": "0", "limit": None,
-                  "profiles": {"base": {}, "new": {}}, "outputs": outputs}
+        report = {
+            "task": "generate",
+            "bundle": "b",
+            "split": "dev",
+            "data_sha256": "0",
+            "limit": None,
+            "profiles": {"base": {}, "new": {}},
+            "outputs": outputs,
+        }
         compared = compare_profiles(report, ["new"], ["base"], resamples=200)
         self.assertEqual(compared["unsupported_detail_rate_by_profile"], {"new": 0.0, "base": 1.0})
         self.assertEqual(compared["unsupported_detail_verdict"], "first lower")

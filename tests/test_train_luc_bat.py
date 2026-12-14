@@ -1,4 +1,5 @@
 """W2 protocol guards and validation-only LR tie breaking."""
+
 import unittest
 from scripts.training.train_luc_bat import choose_lr, settings
 
@@ -11,8 +12,10 @@ class W2TrainingTests(unittest.TestCase):
         self.assertEqual(settings(0.001, 1201).precision, 'bf16')
 
     def test_lr_uses_global_minimum_then_smaller_near_tie(self):
-        rows = [{'learning_rate': lr, 'best_val_nll': loss} for lr, loss in
-                ((0.0003, 3.0015), (0.001, 3.0007), (0.003, 3.0))]
+        rows = [
+            {'learning_rate': lr, 'best_val_nll': loss}
+            for lr, loss in ((0.0003, 3.0015), (0.001, 3.0007), (0.003, 3.0))
+        ]
         self.assertEqual(choose_lr(rows)['learning_rate'], 0.001)
         rows[0]['best_val_nll'] = 3.0009
         self.assertEqual(choose_lr(rows)['learning_rate'], 0.0003)

@@ -13,8 +13,16 @@ from collections import Counter
 
 from evaluate.generation import GenerationConfig, PassageCopy, generate, repetition_logits
 from evaluate.utf8 import byte_level_tokens
-from inference.grounding import (SEPARATOR, Grounding, fit_passage, generation_budget, strip_parentheses,
-                                 subject_candidates, worded_subject, written_as_name)
+from inference.grounding import (
+    SEPARATOR,
+    Grounding,
+    fit_passage,
+    generation_budget,
+    strip_parentheses,
+    subject_candidates,
+    worded_subject,
+    written_as_name,
+)
 from inference.retrieval import ReferenceSearch, head_names
 from scripts.build_reference_index import build
 from tests.test_prompt_boundary import fixture
@@ -41,8 +49,16 @@ class SubjectTests(unittest.TestCase):
                 self.assertEqual(subject_candidates(prompt), [])
 
     def test_pronouns_and_everyday_subjects_are_not_names(self):
-        for prompt in ("Tôi là sinh viên", "Anh là người tốt", "Chúng ta là", "Mẹ tôi là", "Cô ấy là",
-                       "Hôm nay là ngày", "Toi la sinh vien", "Anh la nguoi tot"):
+        for prompt in (
+            "Tôi là sinh viên",
+            "Anh là người tốt",
+            "Chúng ta là",
+            "Mẹ tôi là",
+            "Cô ấy là",
+            "Hôm nay là ngày",
+            "Toi la sinh vien",
+            "Anh la nguoi tot",
+        ):
             with self.subTest(prompt=prompt):
                 self.assertEqual(subject_candidates(prompt), [])
 
@@ -65,48 +81,86 @@ class SubjectTests(unittest.TestCase):
         self.assertEqual(subject_candidates("Hà Nội hiện là"), ["Hà Nội hiện"])  # the lookup that comes first
 
     def test_words_that_are_not_taken_off(self):
-        for prompt in ("Hà Nội là", "Paris không phải là", "Hà Nội từng là", "Sông Hồng còn được gọi là",
-                       "Nguyên nhân chính là", "Ngày nay cũng là", "Hiện nay là", "Vẫn còn là", "Không còn là",
-                       "Thành phố này hiện là", "Hiện ông đang là", "Ngoài ra, ông cũng là", "Ngoài ra còn là",
-                       "Việt Nam không được coi là", "Ông cũng là", "Ha Noi hien la", "Hà Nội Hiện là",
-                       "Hà Nội hiện", "Nếu được coi là", "Nếu, được coi là", "Ai cũng là"):
+        for prompt in (
+            "Hà Nội là",
+            "Paris không phải là",
+            "Hà Nội từng là",
+            "Sông Hồng còn được gọi là",
+            "Nguyên nhân chính là",
+            "Ngày nay cũng là",
+            "Hiện nay là",
+            "Vẫn còn là",
+            "Không còn là",
+            "Thành phố này hiện là",
+            "Hiện ông đang là",
+            "Ngoài ra, ông cũng là",
+            "Ngoài ra còn là",
+            "Việt Nam không được coi là",
+            "Ông cũng là",
+            "Ha Noi hien la",
+            "Hà Nội Hiện là",
+            "Hà Nội hiện",
+            "Nếu được coi là",
+            "Nếu, được coi là",
+            "Ai cũng là",
+        ):
             with self.subTest(prompt=prompt):
                 self.assertIsNone(worded_subject(prompt))
 
 
 class HeadNameTests(unittest.TestCase):
     def test_names_the_opening_sentence_gives(self):
-        self.assertEqual(head_names("Thành phố Hồ Chí Minh (viết tắt TP.HCM) hay Sài Gòn, là thành phố lớn."),
-                         ["TP.HCM", "Thành phố Hồ Chí Minh", "Sài Gòn"])
-        self.assertEqual(head_names("Hợp chúng quốc Hoa Kỳ (), gọi tắt là Hoa Kỳ (tiếng Anh: United States), "
-                                    "hoặc ngắn gọn là Mỹ, là một quốc gia."),
-                         ["United States", "Hợp chúng quốc Hoa Kỳ", "Hoa Kỳ", "Mỹ"])
+        self.assertEqual(
+            head_names("Thành phố Hồ Chí Minh (viết tắt TP.HCM) hay Sài Gòn, là thành phố lớn."),
+            ["TP.HCM", "Thành phố Hồ Chí Minh", "Sài Gòn"],
+        )
+        self.assertEqual(
+            head_names(
+                "Hợp chúng quốc Hoa Kỳ (), gọi tắt là Hoa Kỳ (tiếng Anh: United States), "
+                "hoặc ngắn gọn là Mỹ, là một quốc gia."
+            ),
+            ["United States", "Hợp chúng quốc Hoa Kỳ", "Hoa Kỳ", "Mỹ"],
+        )
         self.assertEqual(head_names("Carbon hay Cacbon là một nguyên tố."), ["Carbon", "Cacbon"])
 
     def test_places_and_translations_are_not_names(self):
         self.assertEqual(head_names("Mã Tô, sinh tại Cáp Nhĩ Tân, Trung Quốc, là một diễn viên."), ["Mã Tô"])
         self.assertEqual(head_names("Bóng đá (tiếng Anh-Anh football) là một môn thể thao."), ["Bóng đá"])
-        self.assertEqual(head_names("Vương (tiếng Anh: King) hay Chúa là một tước vị.", translations=False),
-                         ["Vương", "Chúa"])
+        self.assertEqual(
+            head_names("Vương (tiếng Anh: King) hay Chúa là một tước vị.", translations=False), ["Vương", "Chúa"]
+        )
         self.assertEqual(head_names("Không có hệ từ trong câu này."), [])
 
     def test_a_label_before_a_colon_is_not_a_name(self):
-        self.assertEqual(head_names("Twice (; tiếng Nhật: トゥワイス, Hepburn: To~uwaisu; thường được viết cách điệu "
-                                    "là TWICE) là một nhóm nhạc nữ Hàn Quốc."), ["Twice"])
+        self.assertEqual(
+            head_names(
+                "Twice (; tiếng Nhật: トゥワイス, Hepburn: To~uwaisu; thường được viết cách điệu "
+                "là TWICE) là một nhóm nhạc nữ Hàn Quốc."
+            ),
+            ["Twice"],
+        )
 
     def test_a_sentence_about_another_name_gives_none(self):
         text = "Nguyên là một quan nhỏ của Tào Ngụy, sau theo Thục Hán."
         self.assertEqual(head_names(text), ["Nguyên"])
         self.assertEqual(head_names(text, title="Khương Duy"), [])
-        self.assertEqual(head_names("Hợp chúng quốc Hoa Kỳ, gọi tắt là Hoa Kỳ, hoặc ngắn gọn là Mỹ, là một quốc gia.",
-                                    title="Hoa Kỳ"), ["Hợp chúng quốc Hoa Kỳ", "Hoa Kỳ", "Mỹ"])
-        self.assertEqual(head_names("Жук (tên khác: Zhuk) là một loài.", title="Жук"), ["Zhuk", "Жук"])  # no word to compare
+        self.assertEqual(
+            head_names(
+                "Hợp chúng quốc Hoa Kỳ, gọi tắt là Hoa Kỳ, hoặc ngắn gọn là Mỹ, là một quốc gia.", title="Hoa Kỳ"
+            ),
+            ["Hợp chúng quốc Hoa Kỳ", "Hoa Kỳ", "Mỹ"],
+        )
+        self.assertEqual(
+            head_names("Жук (tên khác: Zhuk) là một loài.", title="Жук"), ["Zhuk", "Жук"]
+        )  # no word to compare
 
 
 class PassageTests(unittest.TestCase):
     def test_parentheses_are_dropped(self):
-        self.assertEqual(strip_parentheses("Hans Zimmer (; sinh ngày 12 tháng 9 năm 1957) là một nhạc sĩ."),
-                         "Hans Zimmer là một nhạc sĩ.")
+        self.assertEqual(
+            strip_parentheses("Hans Zimmer (; sinh ngày 12 tháng 9 năm 1957) là một nhạc sĩ."),
+            "Hans Zimmer là một nhạc sĩ.",
+        )
         self.assertEqual(strip_parentheses("A (b (c) d) là x (y), z."), "A là x, z.")
 
     def test_whole_sentences_within_the_budget(self):
@@ -138,8 +192,12 @@ class FakeSearch:
 
 class GroundingTests(unittest.TestCase):
     def setUp(self):
-        article = {"article_id": "7", "title": "Stephen King", "url": "u",
-                   "excerpt": "Stephen King (sinh 1947) là nhà văn. Ông viết nhiều truyện."}
+        article = {
+            "article_id": "7",
+            "title": "Stephen King",
+            "url": "u",
+            "excerpt": "Stephen King (sinh 1947) là nhà văn. Ông viết nhiều truyện.",
+        }
         self.search = FakeSearch({"Stephen King": article})
         self.tokenizer = fixture()
 
@@ -147,7 +205,9 @@ class GroundingTests(unittest.TestCase):
         grounding = Grounding(search=self.search)
         context, source = grounding.context("Stephen King là", self.tokenizer, 200)
         self.assertEqual(context, "Stephen King (sinh 1947) là nhà văn. Ông viết nhiều truyện." + SEPARATOR)
-        self.assertEqual((source["title"], source["subject"], source["article_id"]), ("Stephen King", "Stephen King", "7"))
+        self.assertEqual(
+            (source["title"], source["subject"], source["article_id"]), ("Stephen King", "Stephen King", "7")
+        )
         self.assertIsNone(source["match"])  # a search that does not say how it found the article
         clean, _ = Grounding(search=self.search, clean=True).context("Stephen King sinh năm", self.tokenizer, 200)
         self.assertEqual(clean, "Stephen King là nhà văn. Ông viết nhiều truyện." + SEPARATOR)
@@ -180,11 +240,14 @@ class GroundedCompleteTests(unittest.TestCase):
         config = GenerationConfig(max_new_tokens=5, context_length=128)
         found = grounding.complete(engine, "Stephen King là", config)
         self.assertEqual(engine.calls[-1], ("Stephen King là", "Stephen King là nhà văn." + SEPARATOR))
-        self.assertEqual((found["grounding"]["subjects"], found["grounding"]["source"]["title"]),
-                         (["Stephen King"], "Stephen King"))
+        self.assertEqual(
+            (found["grounding"]["subjects"], found["grounding"]["source"]["title"]), (["Stephen King"], "Stephen King")
+        )
         missing = grounding.complete(engine, "Ông Ba là", config)
-        self.assertEqual((engine.calls[-1][1], missing["grounding"]["subjects"], missing["grounding"]["source"]),
-                         (None, ["Ông Ba"], None))
+        self.assertEqual(
+            (engine.calls[-1][1], missing["grounding"]["subjects"], missing["grounding"]["source"]),
+            (None, ["Ông Ba"], None),
+        )
         story = grounding.complete(engine, "Ngày xửa ngày xưa", config)
         self.assertEqual((story["grounding"]["subjects"], story["grounding"]["source"]), ([], None))
 
@@ -194,10 +257,32 @@ class ArticleLookupTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
-        rows = [{"id": "1", "title": "Đà Nẵng", "url": "https://vi.wikipedia.org/wiki/Da_Nang", "text": "Đà Nẵng là một thành phố ở Việt Nam. Đoạn văn kiểm thử đủ dài để được lập chỉ mục và giữ nguyên."},
-                {"id": "2", "title": "Dã Năng", "url": "https://vi.wikipedia.org/wiki/Da_Nang_2", "text": "Dã Năng là một tên dùng trong dữ liệu kiểm thử, trùng chữ với Đà Nẵng khi bỏ dấu."},
-                {"id": "3", "title": "Carbon", "url": "https://vi.wikipedia.org/wiki/Carbon", "text": "Carbon hay Cacbon (tên gọi trong dữ liệu mẫu), là một nguyên tố hóa học. Đoạn này kiểm tra tên đồng nghĩa."},
-                {"id": "4", "title": "Ông bà", "url": "https://vi.wikipedia.org/wiki/Ong_ba", "text": "Ông bà là cách gọi cha mẹ của cha hoặc mẹ. Đoạn văn kiểm thử đủ dài để được lập chỉ mục."}]
+        rows = [
+            {
+                "id": "1",
+                "title": "Đà Nẵng",
+                "url": "https://vi.wikipedia.org/wiki/Da_Nang",
+                "text": "Đà Nẵng là một thành phố ở Việt Nam. Đoạn văn kiểm thử đủ dài để được lập chỉ mục và giữ nguyên.",
+            },
+            {
+                "id": "2",
+                "title": "Dã Năng",
+                "url": "https://vi.wikipedia.org/wiki/Da_Nang_2",
+                "text": "Dã Năng là một tên dùng trong dữ liệu kiểm thử, trùng chữ với Đà Nẵng khi bỏ dấu.",
+            },
+            {
+                "id": "3",
+                "title": "Carbon",
+                "url": "https://vi.wikipedia.org/wiki/Carbon",
+                "text": "Carbon hay Cacbon (tên gọi trong dữ liệu mẫu), là một nguyên tố hóa học. Đoạn này kiểm tra tên đồng nghĩa.",
+            },
+            {
+                "id": "4",
+                "title": "Ông bà",
+                "url": "https://vi.wikipedia.org/wiki/Ong_ba",
+                "text": "Ông bà là cách gọi cha mẹ của cha hoặc mẹ. Đoạn văn kiểm thử đủ dài để được lập chỉ mục.",
+            },
+        ]
         corpus = root / "data.jsonl"
         corpus.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         build([corpus], root / "index")
@@ -223,22 +308,36 @@ class NameLookupTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         tail = " Đoạn văn kiểm thử này đủ dài để được lập chỉ mục trong bộ tra cứu."
-        rows = [("1", "Lionel Messi", "Lionel Andrés Messi, còn được gọi là Leo Messi, là một cầu thủ bóng đá."),
-                ("2", "Messi (phim 2014)", "Messi là một bộ phim tài liệu năm 2014 về một cầu thủ bóng đá."),
-                ("3", "Rodrigo Messi", "Rodrigo Messi là anh trai và người đại diện của một cầu thủ bóng đá."),
-                ("4", "FC Barcelona", "FC Barcelona là một câu lạc bộ bóng đá, nơi Lionel Messi chơi nhiều năm."),
-                ("5", "Inter Miami", "Inter Miami là một câu lạc bộ bóng đá, nơi Lionel Messi chơi từ năm 2023."),
-                ("6", "Argentina", "Argentina là một quốc gia ở Nam Mỹ, đội tuyển có Lionel Messi làm đội trưởng."),
-                ("7", "Thành phố Hồ Chí Minh",
-                 "Thành phố Hồ Chí Minh (viết tắt TP.HCM) hay Sài Gòn, là thành phố lớn nhất Việt Nam."),
-                ("8", "Vương tước", "Vương (tiếng Anh: King) hay Chúa là một tước vị của chế độ phong kiến."),
-                ("9", "ALI (ban nhạc)", "ALI là một ban nhạc Nhật Bản thành lập tại Tokyo vào năm 2016."),
-                ("10", "UNESCO", "UNESCO là một tổ chức của Liên Hợp Quốc về giáo dục, khoa học và văn hóa."),
-                ("11", "Dụng", "Dụng là một họ của người Trung Quốc, bắt nguồn từ tên nước Dụng thời cổ."),
-                ("12", "Khương Duy", "Nguyên là một quan nhỏ của Tào Ngụy, sau theo Thục Hán và làm đại tướng.")]
+        rows = [
+            ("1", "Lionel Messi", "Lionel Andrés Messi, còn được gọi là Leo Messi, là một cầu thủ bóng đá."),
+            ("2", "Messi (phim 2014)", "Messi là một bộ phim tài liệu năm 2014 về một cầu thủ bóng đá."),
+            ("3", "Rodrigo Messi", "Rodrigo Messi là anh trai và người đại diện của một cầu thủ bóng đá."),
+            ("4", "FC Barcelona", "FC Barcelona là một câu lạc bộ bóng đá, nơi Lionel Messi chơi nhiều năm."),
+            ("5", "Inter Miami", "Inter Miami là một câu lạc bộ bóng đá, nơi Lionel Messi chơi từ năm 2023."),
+            ("6", "Argentina", "Argentina là một quốc gia ở Nam Mỹ, đội tuyển có Lionel Messi làm đội trưởng."),
+            (
+                "7",
+                "Thành phố Hồ Chí Minh",
+                "Thành phố Hồ Chí Minh (viết tắt TP.HCM) hay Sài Gòn, là thành phố lớn nhất Việt Nam.",
+            ),
+            ("8", "Vương tước", "Vương (tiếng Anh: King) hay Chúa là một tước vị của chế độ phong kiến."),
+            ("9", "ALI (ban nhạc)", "ALI là một ban nhạc Nhật Bản thành lập tại Tokyo vào năm 2016."),
+            ("10", "UNESCO", "UNESCO là một tổ chức của Liên Hợp Quốc về giáo dục, khoa học và văn hóa."),
+            ("11", "Dụng", "Dụng là một họ của người Trung Quốc, bắt nguồn từ tên nước Dụng thời cổ."),
+            ("12", "Khương Duy", "Nguyên là một quan nhỏ của Tào Ngụy, sau theo Thục Hán và làm đại tướng."),
+        ]
         corpus = root / "data.jsonl"
-        corpus.write_text("".join(json.dumps({"id": i, "title": t, "url": "https://vi.wikipedia.org/wiki/T" + i, "text": text + tail},
-                                             ensure_ascii=False) + "\n" for i, t, text in rows), encoding="utf-8")
+        corpus.write_text(
+            "".join(
+                json.dumps(
+                    {"id": i, "title": t, "url": "https://vi.wikipedia.org/wiki/T" + i, "text": text + tail},
+                    ensure_ascii=False,
+                )
+                + "\n"
+                for i, t, text in rows
+            ),
+            encoding="utf-8",
+        )
         build([corpus], root / "index")
         self.search = ReferenceSearch(root / "index")
         self.search.LEAST = 1  # a handful of mentions in this index stands for a well-known article
@@ -311,8 +410,9 @@ class NameLookupTests(unittest.TestCase):
     def test_words_before_la_are_taken_off_the_subject(self):
         grounding = Grounding(search=self.search, words=True)
         source = grounding.source("Lionel Messi hiện đang là")
-        self.assertEqual((source["subject"], source["title"], source["read_as"]),
-                         ("Lionel Messi", "Lionel Messi", "Lionel Messi là"))
+        self.assertEqual(
+            (source["subject"], source["title"], source["read_as"]), ("Lionel Messi", "Lionel Messi", "Lionel Messi là")
+        )
         self.assertEqual(grounding.source("Sài Gòn vẫn là")["title"], "Thành phố Hồ Chí Minh")
         self.assertNotIn("read_as", grounding.source("Lionel Messi là"))
         self.assertIsNone(Grounding(search=self.search).source("Lionel Messi hiện đang là"))  # off unless asked for
@@ -323,8 +423,10 @@ class NameLookupTests(unittest.TestCase):
         self.assertEqual(grounding.source("vương tước cũng là")["title"], "Vương tước")
         self.assertIsNone(grounding.source("Lionel Messi không được coi là"))
         on = lambda made: made.info["words_before_copula"]
-        self.assertEqual((on(grounding), on(Grounding(search=self.search)),
-                          on(Grounding(search=FakeSearch({}), words=True))), (True, False, False))
+        self.assertEqual(
+            (on(grounding), on(Grounding(search=self.search)), on(Grounding(search=FakeSearch({}), words=True))),
+            (True, False, False),
+        )
 
     def test_a_lone_word_must_be_written_as_a_name(self):
         grounding = Grounding(search=self.search, words=True)
@@ -377,8 +479,9 @@ class ScriptedModel(torch.nn.Module):
 class ContextGenerationTests(unittest.TestCase):
     def setUp(self):
         self.tokenizer = fixture()
-        self.config = GenerationConfig(max_new_tokens=3, greedy=True, context_length=64, no_repeat_ngram_size=2,
-                                       repetition_penalty=1.5)
+        self.config = GenerationConfig(
+            max_new_tokens=3, greedy=True, context_length=64, no_repeat_ngram_size=2, repetition_penalty=1.5
+        )
 
     def run_with(self, prompt, context=None):
         model = ScriptedModel(self.tokenizer)
@@ -413,13 +516,14 @@ class ContextGenerationTests(unittest.TestCase):
     def test_the_passage_is_copied_as_often_as_it_holds_the_words(self):
         config = replace(self.config, repetition_penalty=1.0)
         once, twice = Counter({(5, 6): 1}), Counter({(5, 6): 2})
-        banned = lambda sequence, allowed, start: bool(torch.isinf(
-            repetition_logits(torch.zeros(9), sequence, config, None, allowed, start)[6]))
-        self.assertTrue(banned([5, 6, 5], None, 2))        # the plain ban
-        self.assertFalse(banned([5, 6, 5], once, 2))       # "5 6" stands in the prompt alone: once more
+        banned = lambda sequence, allowed, start: bool(
+            torch.isinf(repetition_logits(torch.zeros(9), sequence, config, None, allowed, start)[6])
+        )
+        self.assertTrue(banned([5, 6, 5], None, 2))  # the plain ban
+        self.assertFalse(banned([5, 6, 5], once, 2))  # "5 6" stands in the prompt alone: once more
         self.assertTrue(banned([5, 6, 5, 6, 5], once, 2))  # the new tokens have written it once already
         self.assertFalse(banned([5, 6, 5, 6, 5], twice, 2))
-        self.assertTrue(banned([5, 6, 5], once, 0))        # no prompt: the first "5 6" was a new token
+        self.assertTrue(banned([5, 6, 5], once, 0))  # no prompt: the first "5 6" was a new token
         self.assertTrue(banned([5, 6, 5], Counter({(7, 6): 3}), 2))  # another n-gram of the passage
 
     def test_a_number_is_the_one_that_follows_the_same_tokens_in_the_passage(self):
@@ -428,12 +532,12 @@ class ContextGenerationTests(unittest.TestCase):
         at = lambda text: ids(text)[0]
         copy = PassageCopy(ids("xa7 ya8"), replace(self.config, passage_number_context=2), raw, SPECIAL["<eos>"])
         after = copy.scores(torch.zeros(len(raw)), ids("qxa"), True)
-        self.assertEqual(float(after[at("7")]), 0.0)          # "x a" stands before "7"
-        self.assertTrue(torch.isinf(after[at("8")]))           # the number of another place
-        self.assertTrue(torch.isinf(after[at("3")]))           # a number the passage does not have
-        self.assertEqual(float(after[at("b")]), 0.0)          # words stay free
+        self.assertEqual(float(after[at("7")]), 0.0)  # "x a" stands before "7"
+        self.assertTrue(torch.isinf(after[at("8")]))  # the number of another place
+        self.assertTrue(torch.isinf(after[at("3")]))  # a number the passage does not have
+        self.assertEqual(float(after[at("b")]), 0.0)  # words stay free
         free = copy.scores(torch.zeros(len(raw)), ids("qza"), True)
-        self.assertEqual(float(free[at("3")]), 0.0)           # "z a" is not in the passage: no rule
+        self.assertEqual(float(free[at("3")]), 0.0)  # "z a" is not in the passage: no rule
 
     def test_passage_follow_prefers_what_comes_next_in_the_passage(self):
         _, plain = self.run_with("qxa", context="qxac" + SEPARATOR)
@@ -464,13 +568,13 @@ class ContextGenerationTests(unittest.TestCase):
         self.assertEqual((float(both[at("b")]), float(both[at("c")])), (4.0, 4.0))
         copy = PassageCopy(passage, replace(config, passage_follow_place=True), raw, SPECIAL["<eos>"])
         first = copy.scores(torch.zeros(len(raw)), ids("pqxa"), True)
-        self.assertEqual((float(first[at("b")]), float(first[at("c")])), (4.0, 0.0))   # "p" before: the first place
+        self.assertEqual((float(first[at("b")]), float(first[at("c")])), (4.0, 0.0))  # "p" before: the first place
         second = copy.scores(torch.zeros(len(raw)), ids("zqxa"), True)
         self.assertEqual((float(second[at("b")]), float(second[at("c")])), (0.0, 4.0))  # "z" before: the second
         either = copy.scores(torch.zeros(len(raw)), ids("yqxa"), True)
         self.assertEqual((float(either[at("b")]), float(either[at("c")])), (4.0, 4.0))  # no longer match: both
         short = copy.scores(torch.zeros(len(raw)), ids("qxa"), True)
-        self.assertEqual((float(short[at("b")]), float(short[at("c")])), (4.0, 4.0))    # nothing before to compare
+        self.assertEqual((float(short[at("b")]), float(short[at("c")])), (4.0, 4.0))  # nothing before to compare
 
     def test_without_context_nothing_changes(self):
         _, plain = self.run_with("a")
@@ -483,8 +587,14 @@ class ContextGenerationTests(unittest.TestCase):
                 self.run_with("a", context=context)
         config = GenerationConfig(max_new_tokens=2, greedy=True, context_length=64, subject_contrast=1.0)
         with self.assertRaises(ValueError):
-            generate(ScriptedModel(self.tokenizer), self.tokenizer, "a là", config, special_ids=SPECIAL,
-                     context="x" + SEPARATOR)
+            generate(
+                ScriptedModel(self.tokenizer),
+                self.tokenizer,
+                "a là",
+                config,
+                special_ids=SPECIAL,
+                context="x" + SEPARATOR,
+            )
 
 
 if __name__ == "__main__":

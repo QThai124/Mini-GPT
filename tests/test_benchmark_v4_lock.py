@@ -28,7 +28,8 @@ class BenchmarkLockTest(unittest.TestCase):
             (run / "summary.json").write_text(json.dumps({"status": "completed", "state": {"step": 116124}}))
             (self.work / "eval").mkdir(exist_ok=True)
             (self.work / "eval" / f"{name}-val.json").write_text(
-                json.dumps({"checkpoint_sha256": sha(run / "last.pt"), "step": 116124}))
+                json.dumps({"checkpoint_sha256": sha(run / "last.pt"), "step": 116124})
+            )
         (self.work / "bigram").mkdir()
         (self.work / "bigram" / "bigram.json.gz").write_bytes(b"bigram")
         (self.work / "bigram" / "validation.json").write_text(json.dumps({"manifest_sha256": "m", "k_selected": 5}))
@@ -57,7 +58,8 @@ class BenchmarkLockTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_lock()
         (self.work / "runs/lstm-s3102/summary.json").write_text(
-            json.dumps({"status": "completed", "state": {"step": 116124}}))
+            json.dumps({"status": "completed", "state": {"step": 116124}})
+        )
         (self.work / "runs/gpt-m-s3101/last.pt").write_bytes(b"another checkpoint")
         with self.assertRaises(SystemExit):
             self.run_lock()

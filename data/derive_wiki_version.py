@@ -81,9 +81,10 @@ def choose_repeated(rows, popularity, share):
         raise ValueError(f"{len(missing)} train articles have no popularity score")
     sizes = {r["id"]: len(r["text"].encode("utf-8")) for r in rows}
     budget = share * sum(sizes.values())
-    ranked = sorted((r["id"] for r in rows if not popularity[r["id"]]["ambiguous"]
-                     and popularity[r["id"]]["popularity"] > 0),
-                    key=lambda i: (-popularity[i]["popularity"], id_order(i)))
+    ranked = sorted(
+        (r["id"] for r in rows if not popularity[r["id"]]["ambiguous"] and popularity[r["id"]]["popularity"] > 0),
+        key=lambda i: (-popularity[i]["popularity"], id_order(i)),
+    )
     chosen, total = [], 0
     for article_id in ranked:
         if total >= budget:
@@ -93,8 +94,18 @@ def choose_repeated(rows, popularity, share):
     return chosen
 
 
-def derive(base_path, output, *, root=Path("."), eval_dir=None, popularity_path=None, repeat=1,
-           repeat_share=0.0, workers=1, version=None):
+def derive(
+    base_path,
+    output,
+    *,
+    root=Path("."),
+    eval_dir=None,
+    popularity_path=None,
+    repeat=1,
+    repeat_share=0.0,
+    workers=1,
+    version=None,
+):
     root, output = Path(root), Path(output)
     if (root / output).exists():
         raise FileExistsError(f"Refusing to overwrite {root / output}")
@@ -143,21 +154,28 @@ def derive(base_path, output, *, root=Path("."), eval_dir=None, popularity_path=
     shutil.copyfile(tokenizer_source, root / tokenizer_path)
     if file_hash(root / tokenizer_path) != token_config["sha256"]:
         raise ValueError("Tokenizer copy differs from the base manifest")
-    state = {"tokenizer_path": str(root / tokenizer_path), "tokenizer_sha256": token_config["sha256"],
-             "special": token_config["special_token_ids"]}
+    state = {
+        "tokenizer_path": str(root / tokenizer_path),
+        "tokenizer_sha256": token_config["sha256"],
+        "special": token_config["special_token_ids"],
+    }
     targets = list(mapped(_count, (r["text"] for r in rows), workers, state))
     train_path = output / "splits" / "train.jsonl"
     with open(root / train_path, "x", encoding="utf-8", newline="\n") as stream:
         for row in rows:
             line = json.dumps(row, ensure_ascii=False) + "\n"
             stream.write(line * copies.get(row["id"], 1))
-    new_files = {"train": {
-        "file": train_path.as_posix(), "sha256": file_hash(root / train_path),
-        "articles": sum(copies.get(r["id"], 1) for r in rows),
-        "unique_articles": len(rows),
-        "text_bytes_utf8": sum(len(r["text"].encode("utf-8")) * copies.get(r["id"], 1) for r in rows),
-        "expected_targets_with_eos": sum(t * copies.get(r["id"], 1) for r, t in zip(rows, targets)),
-        "origin": files["train"]["file"]}}
+    new_files = {
+        "train": {
+            "file": train_path.as_posix(),
+            "sha256": file_hash(root / train_path),
+            "articles": sum(copies.get(r["id"], 1) for r in rows),
+            "unique_articles": len(rows),
+            "text_bytes_utf8": sum(len(r["text"].encode("utf-8")) * copies.get(r["id"], 1) for r in rows),
+            "expected_targets_with_eos": sum(t * copies.get(r["id"], 1) for r, t in zip(rows, targets)),
+            "origin": files["train"]["file"],
+        }
+    }
     for name, record in files.items():
         if name == "train":
             continue
@@ -171,42 +189,72 @@ def derive(base_path, output, *, root=Path("."), eval_dir=None, popularity_path=
     with open(root / output / "repeated.jsonl", "x", encoding="utf-8", newline="\n") as stream:
         for rank, article_id in enumerate(repeated, 1):
             row, count = by_id[article_id]
-            stream.write(json.dumps({"rank": rank, "id": article_id, "title": row["title"],
-                                     "popularity": popularity[article_id]["popularity"], "copies": repeat,
-                                     "text_bytes_utf8": len(row["text"].encode("utf-8")), "targets": count},
-                                    ensure_ascii=False) + "\n")
+            stream.write(
+                json.dumps(
+                    {
+                        "rank": rank,
+                        "id": article_id,
+                        "title": row["title"],
+                        "popularity": popularity[article_id]["popularity"],
+                        "copies": repeat,
+                        "text_bytes_utf8": len(row["text"].encode("utf-8")),
+                        "targets": count,
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
     base_bytes = sum(len(r["text"].encode("utf-8")) for r in rows)
     repeated_bytes = sum(len(by_id[i][0]["text"].encode("utf-8")) for i in repeated)
     changes = {
-        "eval_decontamination": None if eval_dir is None else {
-            "eval": str(eval_dir), "eval_sha256": eval_hashes,
-            "rule": "paragraphs holding an evaluation source sentence removed (data.eval_decontam); "
-                    "the rest of the article kept"},
-        "repeat": None if repeat == 1 else {
-            "popularity": str(popularity_path), "popularity_sha256": popularity_hash,
-            "copies": repeat, "share": repeat_share,
-            "rule": "popularity descending, ties by SHA-256 of the id, ambiguous or zero popularity skipped; "
-                    "shortest prefix reaching the share of train UTF-8 text",
-            "articles": len(repeated), "text_share": repeated_bytes / base_bytes if base_bytes else 0.0,
-            "lowest_popularity": popularity[repeated[-1]]["popularity"] if repeated else None},
+        "eval_decontamination": (
+            None
+            if eval_dir is None
+            else {
+                "eval": str(eval_dir),
+                "eval_sha256": eval_hashes,
+                "rule": "paragraphs holding an evaluation source sentence removed (data.eval_decontam); "
+                "the rest of the article kept",
+            }
+        ),
+        "repeat": (
+            None
+            if repeat == 1
+            else {
+                "popularity": str(popularity_path),
+                "popularity_sha256": popularity_hash,
+                "copies": repeat,
+                "share": repeat_share,
+                "rule": "popularity descending, ties by SHA-256 of the id, ambiguous or zero popularity skipped; "
+                "shortest prefix reaching the share of train UTF-8 text",
+                "articles": len(repeated),
+                "text_share": repeated_bytes / base_bytes if base_bytes else 0.0,
+                "lowest_popularity": popularity[repeated[-1]]["popularity"] if repeated else None,
+            }
+        ),
     }
     audit = {
-        "base": {"manifest": str(base_path), "sha256": file_hash(root / base_path),
-                 "train_articles": files["train"]["articles"]},
+        "base": {
+            "manifest": str(base_path),
+            "sha256": file_hash(root / base_path),
+            "train_articles": files["train"]["articles"],
+        },
         "changes": changes,
         "decontamination": {
             "articles_changed": sum(r["reason"] == "eval_sentence" for r in records),
             "articles_removed": sum(r["reason"] == "eval_sentence_only" for r in records),
             "paragraphs_removed": sum(len(r.get("paragraphs", [])) for r in records),
             "eval_items_matched": len({i for r in records for p in r.get("paragraphs", []) for i in p["items"]}),
-            "records": records},
+            "records": records,
+        },
         "train": {k: v for k, v in new_files["train"].items() if k != "file"},
     }
     with open(root / output / "derivation.json", "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(audit, ensure_ascii=False, indent=1) + "\n")
     context = base["batch_contract"]["context_length"]
     manifest = {
-        "version": version or f"{output.name}-c{context}", "source": base["source"],
+        "version": version or f"{output.name}-c{context}",
+        "source": base["source"],
         "selection": {"derived_from": audit["base"], "changes": changes, "base_selection": base["selection"]},
         "split": {**base["split"], "files": new_files, "audit": "derivation.json", "selection": "repeated.jsonl"},
         "tokenizer": {**token_config, "file": tokenizer_path.as_posix()},
@@ -215,9 +263,13 @@ def derive(base_path, output, *, root=Path("."), eval_dir=None, popularity_path=
     manifest_path = root / output / f"manifest-{context}.json"
     with open(manifest_path, "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    return {"manifest": (output / manifest_path.name).as_posix(), "manifest_sha256": file_hash(manifest_path),
-            "train": audit["train"], "changes": changes,
-            "decontamination": {k: v for k, v in audit["decontamination"].items() if k != "records"}}
+    return {
+        "manifest": (output / manifest_path.name).as_posix(),
+        "manifest_sha256": file_hash(manifest_path),
+        "train": audit["train"],
+        "changes": changes,
+        "decontamination": {k: v for k, v in audit["decontamination"].items() if k != "records"},
+    }
 
 
 def main():
@@ -235,9 +287,17 @@ def main():
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     try:
-        summary = derive(args.base, args.output, root=args.root, eval_dir=args.eval,
-                         popularity_path=args.popularity, repeat=args.repeat, repeat_share=args.repeat_share,
-                         workers=args.workers, version=args.version)
+        summary = derive(
+            args.base,
+            args.output,
+            root=args.root,
+            eval_dir=args.eval,
+            popularity_path=args.popularity,
+            repeat=args.repeat,
+            repeat_share=args.repeat_share,
+            workers=args.workers,
+            version=args.version,
+        )
     except (FileExistsError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(summary, ensure_ascii=False, indent=1))

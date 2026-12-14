@@ -19,8 +19,12 @@ class CategoryTests(unittest.TestCase):
         self.assertEqual(definition_category('Phở là một loại nhạc cụ dân tộc.'), ('nhạc', 'cụ'))
         self.assertEqual(definition_category('Hà Nội là thủ đô của Việt Nam.'), ('thủ', 'đô'))
         self.assertIsNone(definition_category('Không có mệnh đề định nghĩa'))
-        self.assertEqual(definition_category('MyAnimeList, thường được viết tắt là MAL, là một trang web.'), ('trang', 'web'))
-        self.assertEqual(definition_category('Trịnh Sảng, húy là Tần, hiệu Hối Đường là con thứ của Trịnh Kinh.'), ('con', 'thứ'))
+        self.assertEqual(
+            definition_category('MyAnimeList, thường được viết tắt là MAL, là một trang web.'), ('trang', 'web')
+        )
+        self.assertEqual(
+            definition_category('Trịnh Sảng, húy là Tần, hiệu Hối Đường là con thứ của Trịnh Kinh.'), ('con', 'thứ')
+        )
         self.assertIsNone(definition_category('Jin Lee-han, tên thật là Kim Hyeon-joong, sinh năm 1978.'))
 
     def test_match_compares_the_named_kind(self):
@@ -38,7 +42,10 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(len(set(TEST_TEMPLATES)), 8)
 
     def test_take_respects_quotas_groups_and_taken_ids(self):
-        pool = [{'article_id': str(i), 'group': f'g{i % 6}', 'category': 'people' if i % 2 else 'general'} for i in range(12)]
+        pool = [
+            {'article_id': str(i), 'group': f'g{i % 6}', 'category': 'people' if i % 2 else 'general'}
+            for i in range(12)
+        ]
         taken = {'0'}
         chosen = take(pool, {'general': 2, 'people': 2}, 'salt:', taken)
         self.assertEqual(len(chosen), 4)
@@ -60,15 +67,38 @@ class CompareTests(unittest.TestCase):
             manifest = self.write(root / 'manifest.json', {'version': 'x'})
             runs, fixed = {}, {}
             for label in ('A1', 'A2', 'B'):
-                run = root / label; run.mkdir()
-                checkpoint = run / 'last.pt'; checkpoint.write_bytes(label.encode())
-                self.write(run / 'selection-lock.json', {'manifest_sha256': file_hash(manifest), 'stop_reason': 'test',
-                    'selected': {'checkpoint': str(checkpoint), 'sha256': file_hash(checkpoint), 'label': 'phase-2-last', 'score': 0.5}})
+                run = root / label
+                run.mkdir()
+                checkpoint = run / 'last.pt'
+                checkpoint.write_bytes(label.encode())
+                self.write(
+                    run / 'selection-lock.json',
+                    {
+                        'manifest_sha256': file_hash(manifest),
+                        'stop_reason': 'test',
+                        'selected': {
+                            'checkpoint': str(checkpoint),
+                            'sha256': file_hash(checkpoint),
+                            'label': 'phase-2-last',
+                            'score': 0.5,
+                        },
+                    },
+                )
                 runs[label] = run
-            fixed['D'] = root / 'd.pt'; fixed['D'].write_bytes(b'D')
+            fixed['D'] = root / 'd.pt'
+            fixed['D'].write_bytes(b'D')
             lock_path = root / 'lock.json'
-            cmp.lock(Namespace(manifest=manifest, run=[f'{k}={v}' for k, v in runs.items()], checkpoint=[f'D={fixed["D"]}'],
-                               candidates=['A1', 'A2'], control='B', reference='D', output=lock_path))
+            cmp.lock(
+                Namespace(
+                    manifest=manifest,
+                    run=[f'{k}={v}' for k, v in runs.items()],
+                    checkpoint=[f'D={fixed["D"]}'],
+                    candidates=['A1', 'A2'],
+                    control='B',
+                    reference='D',
+                    output=lock_path,
+                )
+            )
             lock = json.loads(lock_path.read_text(encoding='utf-8'))
             self.assertEqual(len(lock['test_checkpoint_sha256']), 4)
 
@@ -77,14 +107,44 @@ class CompareTests(unittest.TestCase):
                 for suite in ('known', 'reading', 'pretrain', 'v4only'):
                     for i in range(40):
                         value = f1[suite] if i % 4 else f1[suite] - 0.1
-                        rows.append({'suite': suite, 'article_id': f'{suite}{i}', 'question_template': 't', 'prediction': 'X là món ăn.',
-                                     'response': ' X là một món ăn.', 'scores': {'token_f1': value, 'exact_match': 0.0}})
-                rows.append({'suite': 'natural', 'article_id': 'p', 'question_template': None, 'prediction': '', 'response': None, 'scores': None})
-                return self.write(root / f'{label}-test.json', {'split': 'test', 'checkpoint_sha256': lock['checkpoints'][label]['sha256'],
-                                                                 'manifest_sha256': lock['manifest_sha256'], 'results': rows})
+                        rows.append(
+                            {
+                                'suite': suite,
+                                'article_id': f'{suite}{i}',
+                                'question_template': 't',
+                                'prediction': 'X là món ăn.',
+                                'response': ' X là một món ăn.',
+                                'scores': {'token_f1': value, 'exact_match': 0.0},
+                            }
+                        )
+                rows.append(
+                    {
+                        'suite': 'natural',
+                        'article_id': 'p',
+                        'question_template': None,
+                        'prediction': '',
+                        'response': None,
+                        'scores': None,
+                    }
+                )
+                return self.write(
+                    root / f'{label}-test.json',
+                    {
+                        'split': 'test',
+                        'checkpoint_sha256': lock['checkpoints'][label]['sha256'],
+                        'manifest_sha256': lock['manifest_sha256'],
+                        'results': rows,
+                    },
+                )
+
             base = {'known': 0.7, 'reading': 0.8, 'pretrain': 0.2, 'v4only': 0.1}
             better = {**base, 'pretrain': 0.4}
-            files = {'A1': evaluation('A1', better), 'A2': evaluation('A2', better), 'B': evaluation('B', base), 'D': evaluation('D', base)}
+            files = {
+                'A1': evaluation('A1', better),
+                'A2': evaluation('A2', better),
+                'B': evaluation('B', base),
+                'D': evaluation('D', base),
+            }
             out = root / 'result.json'
             cmp.compare(Namespace(lock=lock_path, eval=[f'{k}={v}' for k, v in files.items()], output=out))
             result = json.loads(out.read_text(encoding='utf-8'))
@@ -104,9 +164,21 @@ class CompareTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             manifest = self.write(root / 'manifest.json', {'version': 'x'})
-            lock = self.write(root / 'lock.json', {'manifest': str(manifest), 'manifest_sha256': file_hash(manifest),
-                                                   'checkpoints': {'A1': {'sha256': 'a'}}, 'candidates': ['A1'], 'control': 'A1', 'reference': 'A1'})
-            evaluation = self.write(root / 'e.json', {'split': 'test', 'checkpoint_sha256': 'other', 'manifest_sha256': file_hash(manifest), 'results': []})
+            lock = self.write(
+                root / 'lock.json',
+                {
+                    'manifest': str(manifest),
+                    'manifest_sha256': file_hash(manifest),
+                    'checkpoints': {'A1': {'sha256': 'a'}},
+                    'candidates': ['A1'],
+                    'control': 'A1',
+                    'reference': 'A1',
+                },
+            )
+            evaluation = self.write(
+                root / 'e.json',
+                {'split': 'test', 'checkpoint_sha256': 'other', 'manifest_sha256': file_hash(manifest), 'results': []},
+            )
             with self.assertRaises(ValueError):
                 cmp.compare(Namespace(lock=lock, eval=[f'A1={evaluation}'], output=root / 'r.json'))
 

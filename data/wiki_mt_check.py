@@ -32,8 +32,10 @@ TIERS = ((0, 0), (1, 4), (5, 19), (20, None))
 EXCERPT_CHARS = 2000
 STUBS = ("species", "commune", "region", "asteroid", "film", "comune")
 
-ENGLISH = frozenset("the of and in is was to for with by on from as at which that are were be this an or it its "
-                    "has have had not but also who their they".split())
+ENGLISH = frozenset(
+    "the of and in is was to for with by on from as at which that are were be this an or it its "
+    "has have had not but also who their they".split()
+)
 WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
 NO_PRONOUN = re.compile(r"(?:^|[.!?]\s+|,\s+)Nó\b|\bnó\b")
@@ -55,7 +57,7 @@ def excerpt(text, limit=EXCERPT_CHARS):
     if len(text) <= limit:
         return text
     cut = text[:limit]
-    return cut[:cut.rfind(" ")] if " " in cut else cut
+    return cut[: cut.rfind(" ")] if " " in cut else cut
 
 
 def features(text):
@@ -92,8 +94,11 @@ def file_hash(path):
 
 def candidate_index(scan, popularity):
     pop = {r["id"]: r["popularity"] for r in read_jsonl(popularity)}
-    return {r["id"]: {**r, "popularity": pop[r["id"]]}
-            for r in read_jsonl(Path(scan) / "inventory.jsonl") if r["status"] == "candidate"}
+    return {
+        r["id"]: {**r, "popularity": pop[r["id"]]}
+        for r in read_jsonl(Path(scan) / "inventory.jsonl")
+        if r["status"] == "candidate"
+    }
 
 
 def stratified(index, count, seed):
@@ -120,18 +125,32 @@ def run_sample(args):
     for article in read_jsonl(Path(args.scan) / "candidates.jsonl"):
         if article["id"] in chosen:
             meta = index[article["id"]]
-            rows[article["id"]] = {"id": article["id"], "title": article["title"], "url": article["url"],
-                                   "popularity": meta["popularity"], "tier": tier_of(meta["popularity"]),
-                                   "vietnam": meta["vietnam"], "stub": meta["stub"], "chars": meta["chars"],
-                                   "excerpt": excerpt(article["text"])}
+            rows[article["id"]] = {
+                "id": article["id"],
+                "title": article["title"],
+                "url": article["url"],
+                "popularity": meta["popularity"],
+                "tier": tier_of(meta["popularity"]),
+                "vietnam": meta["vietnam"],
+                "stub": meta["stub"],
+                "chars": meta["chars"],
+                "excerpt": excerpt(article["text"]),
+            }
     ordered = sorted(rows.values(), key=lambda r: h("mt-order", args.seed, r["id"]))
     with open(args.out, "x", encoding="utf-8", newline="\n") as stream:
         for number, row in enumerate(ordered, 1):
             stream.write(json.dumps({"n": number, **row}, ensure_ascii=False) + "\n")
     cells = Counter((r["tier"], r["vietnam"], r["stub"] in STUBS) for r in ordered)
-    print(json.dumps({"sampled": len(ordered), "sha256": file_hash(args.out),
-                      "cells": {f"tier{t}/vn{int(v)}/stub{int(s)}": c for (t, v, s), c in sorted(cells.items())}},
-                     indent=1))
+    print(
+        json.dumps(
+            {
+                "sampled": len(ordered),
+                "sha256": file_hash(args.out),
+                "cells": {f"tier{t}/vn{int(v)}/stub{int(s)}": c for (t, v, s), c in sorted(cells.items())},
+            },
+            indent=1,
+        )
+    )
 
 
 def run_score(args):
@@ -176,12 +195,23 @@ def run_cells(args):
         cell["chars"] += row["chars"]
     with open(args.out, "x", encoding="utf-8", newline="\n") as stream:
         json.dump(dict(sorted(cells.items())), stream, indent=1)
-    print(json.dumps({"cells": len(cells), "articles": sum(c["articles"] for c in cells.values()),
-                      "sha256": file_hash(args.out)}))
+    print(
+        json.dumps(
+            {"cells": len(cells), "articles": sum(c["articles"] for c in cells.values()), "sha256": file_hash(args.out)}
+        )
+    )
 
 
-FEATURES = ("english", "no_pronoun", "passive_by", "bad_spacing", "unmarked", "ascii_long", "sentence_words",
-            "capitalized")
+FEATURES = (
+    "english",
+    "no_pronoun",
+    "passive_by",
+    "bad_spacing",
+    "unmarked",
+    "ascii_long",
+    "sentence_words",
+    "capitalized",
+)
 METADATA = ("foreign", "stub")
 
 
@@ -192,6 +222,7 @@ def design_row(scores, vietnam, stub):
 def fit_logistic(rows, targets, l2=1.0, steps=30):
     """L2-penalised logistic regression on standardised columns, fitted by Newton steps."""
     import numpy as np
+
     x, y = np.asarray(rows, dtype=float), np.asarray(targets, dtype=float)
     mean, scale = x.mean(0), x.std(0)
     scale[scale == 0] = 1.0
@@ -208,6 +239,7 @@ def fit_logistic(rows, targets, l2=1.0, steps=30):
 
 def predict(model, rows):
     import numpy as np
+
     z = (np.asarray(rows, dtype=float) - model["mean"]) / model["scale"]
     return (1 / (1 + np.exp(-(model["weights"][0] + z @ np.asarray(model["weights"][1:]))))).tolist()
 
@@ -223,8 +255,15 @@ def labelled(sample, labels):
     rows = []
     for label in read_jsonl(labels):
         article = excerpts[label["id"]]
-        rows.append({**label, "features": features(article["excerpt"]), "vietnam": article["vietnam"],
-                     "stub": article["stub"], "popularity": article["popularity"]})
+        rows.append(
+            {
+                **label,
+                "features": features(article["excerpt"]),
+                "vietnam": article["vietnam"],
+                "stub": article["stub"],
+                "popularity": article["popularity"],
+            }
+        )
     return rows
 
 
@@ -233,22 +272,30 @@ def weighted_rates(rows, flagged, cells):
     counts = Counter(cell_of(r) for r in rows)
     result = {}
     for unit in ("articles", "chars"):
-        weight = [cells[cell_of(r)]["articles"] / counts[cell_of(r)] * (r["chars"] if unit == "chars" else 1)
-                  for r in rows]
+        weight = [
+            cells[cell_of(r)]["articles"] / counts[cell_of(r)] * (r["chars"] if unit == "chars" else 1) for r in rows
+        ]
         total = sum(weight)
         mt = sum(w for w, r in zip(weight, rows) if r["label"] == "mt")
         dropped = sum(w for w, f in zip(weight, flagged) if f)
         kept_mt = sum(w for w, r, f in zip(weight, rows, flagged) if r["label"] == "mt" and not f)
         kept = total - dropped
-        result[unit] = {"mt_share_before": round(mt / total, 4), "dropped_share": round(dropped / total, 4),
-                        "mt_share_after": round(kept_mt / kept, 4) if kept else None,
-                        "mt_removed_share": round(1 - kept_mt / mt, 4) if mt else None}
+        result[unit] = {
+            "mt_share_before": round(mt / total, 4),
+            "dropped_share": round(dropped / total, 4),
+            "mt_share_after": round(kept_mt / kept, 4) if kept else None,
+            "mt_removed_share": round(1 - kept_mt / mt, 4) if mt else None,
+        }
     return result
 
 
 def rate(successes, total):
-    return {"k": successes, "n": total, "rate": round(successes / total, 4) if total else None,
-            "ci95": wilson(successes, total)}
+    return {
+        "k": successes,
+        "n": total,
+        "rate": round(successes / total, 4) if total else None,
+        "ci95": wilson(successes, total),
+    }
 
 
 def run_evaluate(args):
@@ -257,21 +304,30 @@ def run_evaluate(args):
         sys.exit(f"Refusing to overwrite {args.out}")
     rows = [r for r in labelled(args.sample, args.labels) if r["label"] in ("mt", "clean")]
     target = [r["label"] == "mt" for r in rows]
-    report = {"labels": file_hash(args.labels), "sample": file_hash(args.sample), "mt": sum(target),
-              "clean": len(target) - sum(target), "feature_auc": {}, "feature_auc_foreign": {}}
+    report = {
+        "labels": file_hash(args.labels),
+        "sample": file_hash(args.sample),
+        "mt": sum(target),
+        "clean": len(target) - sum(target),
+        "feature_auc": {},
+        "feature_auc_foreign": {},
+    }
     foreign = [i for i, r in enumerate(rows) if not r["vietnam"]]
     for name in FEATURES:
         values = [r["features"][name] for r in rows]
-        report["feature_auc"][name] = round(auc([v for v, t in zip(values, target) if t],
-                                                [v for v, t in zip(values, target) if not t]), 4)
-        report["feature_auc_foreign"][name] = round(auc([values[i] for i in foreign if target[i]],
-                                                        [values[i] for i in foreign if not target[i]]), 4)
+        report["feature_auc"][name] = round(
+            auc([v for v, t in zip(values, target) if t], [v for v, t in zip(values, target) if not t]), 4
+        )
+        report["feature_auc_foreign"][name] = round(
+            auc([values[i] for i in foreign if target[i]], [values[i] for i in foreign if not target[i]]), 4
+        )
     matrix = [design_row(r["features"], r["vietnam"], r["stub"]) for r in rows]
     cells = json.loads(Path(args.cells).read_text(encoding="utf-8")) if args.cells else None
     variants = {"features": list(range(len(FEATURES))), "features+metadata": list(range(len(FEATURES) + 2))}
     report["baseline_foreign"] = {
         "recall": rate(sum(t for t, r in zip(target, rows) if not r["vietnam"]), sum(target)),
-        "clean_dropped": rate(sum(not t and not r["vietnam"] for t, r in zip(target, rows)), target.count(False))}
+        "clean_dropped": rate(sum(not t and not r["vietnam"] for t, r in zip(target, rows)), target.count(False)),
+    }
     if cells:
         report["baseline_foreign"]["population"] = weighted_rates(rows, [not r["vietnam"] for r in rows], cells)
     report["models"] = {}
@@ -287,28 +343,48 @@ def run_evaluate(args):
             for recall in args.recall:
                 cut = recall_threshold(train_scores, [target[j] for j in train], recall)
                 flags[recall][i] = held_out[i] >= cut
-        entry = {"loo_auc": round(auc([s for s, t in zip(held_out, target) if t],
-                                      [s for s, t in zip(held_out, target) if not t]), 4), "operating": {}}
+        entry = {
+            "loo_auc": round(
+                auc([s for s, t in zip(held_out, target) if t], [s for s, t in zip(held_out, target) if not t]), 4
+            ),
+            "operating": {},
+        }
         for recall in args.recall:
             f = flags[recall]
             tp = sum(a and t for a, t in zip(f, target))
             fp = sum(a and not t for a, t in zip(f, target))
             entry["operating"][str(recall)] = {
-                "recall": rate(tp, sum(target)), "precision": rate(tp, tp + fp),
-                "clean_dropped": rate(fp, target.count(False))}
+                "recall": rate(tp, sum(target)),
+                "precision": rate(tp, tp + fp),
+                "clean_dropped": rate(fp, target.count(False)),
+            }
             if cells:
                 entry["operating"][str(recall)]["population"] = weighted_rates(rows, f, cells)
         full = fit_logistic(select(matrix), target, l2=args.l2)
         full_scores = predict(full, select(matrix))
-        entry["model"] = {**full, "columns": [(FEATURES + METADATA)[c] for c in columns],
-                          "thresholds": {str(r): recall_threshold(full_scores, target, r) for r in args.recall}}
+        entry["model"] = {
+            **full,
+            "columns": [(FEATURES + METADATA)[c] for c in columns],
+            "thresholds": {str(r): recall_threshold(full_scores, target, r) for r in args.recall},
+        }
         report["models"][variant] = entry
     with open(args.out, "x", encoding="utf-8", newline="\n") as stream:
         json.dump(report, stream, indent=1)
-    summary = {v: {"loo_auc": e["loo_auc"], **{r: e["operating"][r] for r in e["operating"]}}
-               for v, e in report["models"].items()}
-    print(json.dumps({"feature_auc": report["feature_auc"], "feature_auc_foreign": report["feature_auc_foreign"],
-                      "baseline_foreign": report["baseline_foreign"], "models": summary}, indent=1))
+    summary = {
+        v: {"loo_auc": e["loo_auc"], **{r: e["operating"][r] for r in e["operating"]}}
+        for v, e in report["models"].items()
+    }
+    print(
+        json.dumps(
+            {
+                "feature_auc": report["feature_auc"],
+                "feature_auc_foreign": report["feature_auc_foreign"],
+                "baseline_foreign": report["baseline_foreign"],
+                "models": summary,
+            },
+            indent=1,
+        )
+    )
 
 
 def main():

@@ -12,11 +12,13 @@ SPECIAL_TOKENS = ("<bos>", "<eos>", "<pad>")
 
 def train_tokenizer(texts):
     tokenizer = Tokenizer(models.BPE())
-    tokenizer.normalizer = normalizers.Sequence([
-        normalizers.Replace("\r\n", "\n"),
-        normalizers.Replace("\r", "\n"),
-        normalizers.NFC(),
-    ])
+    tokenizer.normalizer = normalizers.Sequence(
+        [
+            normalizers.Replace("\r\n", "\n"),
+            normalizers.Replace("\r", "\n"),
+            normalizers.NFC(),
+        ]
+    )
     tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tokenizer.decoder = decoders.ByteLevel()
     trainer = trainers.BpeTrainer(

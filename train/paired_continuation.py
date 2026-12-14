@@ -1,4 +1,5 @@
 """Locked paired continuation runs with explicit source dose and observed accounting."""
+
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
@@ -15,7 +16,15 @@ from data.vi_tokenizer import load_text_tokenizer
 from evaluate.generation import GenerationConfig, generate
 from evaluate.metrics import evaluate
 from train.checkpoint import load_checkpoint
-from train.common import create_model, data_provenance, file_hash, read_json, seed_everything, source_provenance, write_json
+from train.common import (
+    create_model,
+    data_provenance,
+    file_hash,
+    read_json,
+    seed_everything,
+    source_provenance,
+    write_json,
+)
 from train.runtime import prepare_cuda_environment
 from train.trainer import TrainConfig, train_model
 
@@ -51,7 +60,9 @@ def validate_contract(contract):
         raise ValueError('Invalid data selection seed')
     if contract['model']['context_length'] != 256:
         raise ValueError('Locked context is 256')
-    if contract['train'].get('loss_reduction', 'token_mean') != 'token_mean' or contract['train'].get('unlikelihood_weight', 0):
+    if contract['train'].get('loss_reduction', 'token_mean') != 'token_mean' or contract['train'].get(
+        'unlikelihood_weight', 0
+    ):
         raise ValueError('Do not change the training objective in this data comparison')
     return settings
 
@@ -60,8 +71,13 @@ def load_contract(root, path):
     root = Path(root)
     contract = read_json(path)
     settings = validate_contract(contract)
-    for record in [contract['parent'], contract['replay_manifest'], contract['design'],
-                   *contract['source_manifests'].values(), *contract['evaluation'].values()]:
+    for record in [
+        contract['parent'],
+        contract['replay_manifest'],
+        contract['design'],
+        *contract['source_manifests'].values(),
+        *contract['evaluation'].values(),
+    ]:
         checked_file(root, record)
     design = read_json(checked_file(root, contract['design']))
     validate_design(contract, settings, design)
@@ -74,12 +90,15 @@ def load_contract(root, path):
     if contract['mode'] == 'quality_run':
         admission = read_json(checked_file(root, contract['admission']))
         expected = {arm: record['sha256'] for arm, record in contract['source_manifests'].items()}
-        if (admission.get('schema') != 'matched-source-admission-v1'
-                or admission.get('source_manifest_sha256') != expected
-                or admission.get('replay_manifest_sha256') != contract['replay_manifest']['sha256']
-                or admission.get('design_sha256') != contract['design']['sha256']
-                or admission.get('status') != 'reviewed_for_quality_comparison'
-                or not admission.get('reviewer') or not admission.get('evidence')):
+        if (
+            admission.get('schema') != 'matched-source-admission-v1'
+            or admission.get('source_manifest_sha256') != expected
+            or admission.get('replay_manifest_sha256') != contract['replay_manifest']['sha256']
+            or admission.get('design_sha256') != contract['design']['sha256']
+            or admission.get('status') != 'reviewed_for_quality_comparison'
+            or not admission.get('reviewer')
+            or not admission.get('evidence')
+        ):
             raise ValueError('Admission does not bind this data pair and design')
         for record in admission['evidence']:
             checked_file(root, record)
@@ -94,8 +113,17 @@ def validate_design(contract, settings, design):
         if actual != expected or (isinstance(actual, bool) != isinstance(expected, bool)):
             raise ValueError('Run differs from locked design: ' + name)
 
-    for name in ('learning_rate', 'warmup_steps', 'min_lr_ratio', 'weight_decay',
-                 'clip_norm', 'batch_size', 'grad_accumulation', 'epochs', 'deterministic'):
+    for name in (
+        'learning_rate',
+        'warmup_steps',
+        'min_lr_ratio',
+        'weight_decay',
+        'clip_norm',
+        'batch_size',
+        'grad_accumulation',
+        'epochs',
+        'deterministic',
+    ):
         require(name, getattr(settings, name), common.get(name))
     require('betas', [settings.adam_beta1, settings.adam_beta2], common.get('betas'))
     require('tf32', settings.allow_tf32, common.get('tf32'))
@@ -138,12 +166,16 @@ def checked_manifests(root, contract):
                 raise ValueError(f'{name} tokenizer differs from replay: {key}')
         checked_file(root, {'path': tokenizer['file'], 'sha256': tokenizer['sha256']})
         batch = manifest['batch_contract']
-        if (batch['context_length'] != contract['model']['context_length']
-                or batch['target_ignore_index'] != -100
-                or batch.get('padding_side', 'right') != 'right'):
+        if (
+            batch['context_length'] != contract['model']['context_length']
+            or batch['target_ignore_index'] != -100
+            or batch.get('padding_side', 'right') != 'right'
+        ):
             raise ValueError(f'{name} batch contract differs from model')
-        if (tokenizer['vocab_size'] != contract['model']['vocab_size']
-                or tokenizer['special_token_ids'].get('<pad>') != contract['model']['pad_token_id']):
+        if (
+            tokenizer['vocab_size'] != contract['model']['vocab_size']
+            or tokenizer['special_token_ids'].get('<pad>') != contract['model']['pad_token_id']
+        ):
             raise ValueError(f'{name} tokenizer dimensions differ from model')
     return manifests
 
@@ -151,24 +183,41 @@ def checked_manifests(root, contract):
 def paired_data(root, contract, cache=None):
     settings = validate_contract(contract)
     checked_manifests(root, contract)
-    replay = PackedContinuationDataset(project_root=root, manifest_path=contract['replay_manifest']['path'],
-                                       full_batch_size=1, token_cache_directory=cache)
+    replay = PackedContinuationDataset(
+        project_root=root,
+        manifest_path=contract['replay_manifest']['path'],
+        full_batch_size=1,
+        token_cache_directory=cache,
+    )
     arms = {}
     for arm, record in contract['source_manifests'].items():
-        source = PackedContinuationDataset(project_root=root, manifest_path=record['path'],
-                                           full_batch_size=1, token_cache_directory=cache)
-        arms[arm] = MatchedReplayDataset(replay, source,
+        source = PackedContinuationDataset(
+            project_root=root, manifest_path=record['path'], full_batch_size=1, token_cache_directory=cache
+        )
+        arms[arm] = MatchedReplayDataset(
+            replay,
+            source,
             total_blocks=settings.max_steps * settings.batch_size,
-            seed=contract['data_selection_seed'], source_every=contract['source_every'])
+            seed=contract['data_selection_seed'],
+            source_every=contract['source_every'],
+        )
         # Inspect every packed source block, including those not visited in a small pilot.
         for i in range(len(source)):
             row = source[i]
-            if (row['targets'].numel() != 256 or (row['targets'] == source.ignore_index).any()
-                    or not torch.equal(row['input_ids'][1:], row['targets'][:-1])
-                    or row['input_ids'].min() < 0 or row['targets'].min() < 0
-                    or row['input_ids'].max() >= source.vocab_size or row['targets'].max() >= source.vocab_size):
+            if (
+                row['targets'].numel() != 256
+                or (row['targets'] == source.ignore_index).any()
+                or not torch.equal(row['input_ids'][1:], row['targets'][:-1])
+                or row['input_ids'].min() < 0
+                or row['targets'].min() < 0
+                or row['input_ids'].max() >= source.vocab_size
+                or row['targets'].max() >= source.vocab_size
+            ):
                 raise ValueError('Source packing contract failed')
-        if contract['mode'] == 'quality_run' and arms[arm].exposure_summary()['source']['max_presentations_per_pool_block'] > 2:
+        if (
+            contract['mode'] == 'quality_run'
+            and arms[arm].exposure_summary()['source']['max_presentations_per_pool_block'] > 2
+        ):
             raise ValueError('Source exposure exceeds the reviewed two-visit constraint')
     left, right = arms['control'], arms['candidate']
     if left.replay_plan_sha256 != right.replay_plan_sha256:
@@ -184,6 +233,7 @@ def paired_data(root, contract, cache=None):
 
 class ObservedMixture(Dataset):
     """Count only blocks actually requested by the trainer, after preflight."""
+
     def __init__(self, mixture):
         self.mixture = mixture
         for key in ('context_length', 'ignore_index', 'special_token_ids', 'vocab_size', 'target_count', 'split'):
@@ -200,17 +250,23 @@ class ObservedMixture(Dataset):
 
     def receipt(self, settings, start_step, end_step):
         order = torch.randperm(len(self), generator=torch.Generator().manual_seed(settings.seed)).tolist()
-        expected = order[start_step * settings.batch_size:end_step * settings.batch_size]
+        expected = order[start_step * settings.batch_size : end_step * settings.batch_size]
         if self.observed_indices != expected:
             raise ValueError('Observed training order differs from locked epoch plan')
         counts = Counter(self.mixture.plan[i][0] for i in self.observed_indices)
-        visits = {kind: Counter(self.mixture.plan[i][1] for i in self.observed_indices
-                               if self.mixture.plan[i][0] == kind) for kind in ('source', 'replay')}
-        return dict(start_step=start_step, end_step=end_step, indices=self.observed_indices,
-                    source_targets=counts['source'] * self.context_length,
-                    replay_targets=counts['replay'] * self.context_length,
-                    total_targets=len(self.observed_indices) * self.context_length,
-                    visited_blocks={kind: dict(sorted(c.items())) for kind, c in visits.items()})
+        visits = {
+            kind: Counter(self.mixture.plan[i][1] for i in self.observed_indices if self.mixture.plan[i][0] == kind)
+            for kind in ('source', 'replay')
+        }
+        return dict(
+            start_step=start_step,
+            end_step=end_step,
+            indices=self.observed_indices,
+            source_targets=counts['source'] * self.context_length,
+            replay_targets=counts['replay'] * self.context_length,
+            total_targets=len(self.observed_indices) * self.context_length,
+            visited_blocks={kind: dict(sorted(c.items())) for kind, c in visits.items()},
+        )
 
 
 def run_arm(root, contract_path, arm, run_dir, *, cache=None, resume=None, stop_after_steps=None):
@@ -238,20 +294,36 @@ def run_arm(root, contract_path, arm, run_dir, *, cache=None, resume=None, stop_
     model.load_state_dict(parent['model'], strict=True)
     del parent
     seed_everything(settings.seed + 1)
-    provenance = {**data_provenance(root, contract['replay_manifest']['path']), **source_identity,
-        'purpose': contract['mode'], 'arm': arm, 'contract_sha256': file_hash(contract_path),
+    provenance = {
+        **data_provenance(root, contract['replay_manifest']['path']),
+        **source_identity,
+        'purpose': contract['mode'],
+        'arm': arm,
+        'contract_sha256': file_hash(contract_path),
         'parent_checkpoint_sha256': contract['parent']['sha256'],
         'design_sha256': contract['design']['sha256'],
         'source_manifest_sha256': contract['source_manifests'][arm]['sha256'],
-        'source_every': contract['source_every'], 'data_selection_seed': contract['data_selection_seed'],
+        'source_every': contract['source_every'],
+        'data_selection_seed': contract['data_selection_seed'],
         'same_post_initialization_rng_seed': settings.seed + 1,
-        'mixture_plan_sha256': mixture.plan_sha256, 'replay_plan_sha256': mixture.replay_plan_sha256,
-        'planned_exposure': mixture.exposure_summary()}
+        'mixture_plan_sha256': mixture.plan_sha256,
+        'replay_plan_sha256': mixture.replay_plan_sha256,
+        'planned_exposure': mixture.exposure_summary(),
+    }
     start_step = load_checkpoint(resume)['state']['step'] if resume else 0
     observed = ObservedMixture(mixture)
     val = NextTokenDataset('val', root, manifest_path=contract['replay_manifest']['path'], token_cache_directory=cache)
-    result = train_model(model, observed, build_dataloader(val, batch_size=32), settings, run_dir,
-                         provenance, contract['model'], resume=resume, stop_after_steps=stop_after_steps)
+    result = train_model(
+        model,
+        observed,
+        build_dataloader(val, batch_size=32),
+        settings,
+        run_dir,
+        provenance,
+        contract['model'],
+        resume=resume,
+        stop_after_steps=stop_after_steps,
+    )
     end_step = result['state']['step']
     accounting = observed.receipt(settings, start_step, end_step)
     if result['state']['tokens_seen'] != end_step * settings.batch_size * mixture.context_length:
@@ -260,10 +332,18 @@ def run_arm(root, contract_path, arm, run_dir, *, cache=None, resume=None, stop_
     if receipt_path.exists():
         raise ValueError('Do not overwrite consumption evidence')
     write_json(receipt_path, accounting)
-    write_json(run_dir / 'pair-plan.json', {
-        'source_every': contract['source_every'], 'replay_plan_sha256': mixture.replay_plan_sha256,
-        'arms': {name: {'plan_sha256': data.plan_sha256, 'exposure': data.exposure_summary()}
-                 for name, data in pools.items()}, 'quality_claim_allowed': contract['mode'] == 'quality_run'})
+    write_json(
+        run_dir / 'pair-plan.json',
+        {
+            'source_every': contract['source_every'],
+            'replay_plan_sha256': mixture.replay_plan_sha256,
+            'arms': {
+                name: {'plan_sha256': data.plan_sha256, 'exposure': data.exposure_summary()}
+                for name, data in pools.items()
+            },
+            'quality_claim_allowed': contract['mode'] == 'quality_run',
+        },
+    )
     return result
 
 
@@ -279,19 +359,27 @@ def same_state(a, b):
 
 def verify_resume(full_dir, resumed_dir):
     full_dir, resumed_dir = Path(full_dir), Path(resumed_dir)
-    a, b = load_checkpoint(full_dir/'last.pt'), load_checkpoint(resumed_dir/'last.pt')
+    a, b = load_checkpoint(full_dir / 'last.pt'), load_checkpoint(resumed_dir / 'last.pt')
     checks = {k: same_state(a[k], b[k]) for k in ('model', 'optimizer', 'schedule', 'rng', 'provenance', 'runtime')}
     checks['state'] = {k: v for k, v in a['state'].items() if k != 'elapsed_seconds'} == {
-        k: v for k, v in b['state'].items() if k != 'elapsed_seconds'}
+        k: v for k, v in b['state'].items() if k != 'elapsed_seconds'
+    }
+
     def logs(path):
-        return [json.loads(line) for line in (path/'metrics.jsonl').read_text().splitlines()]
+        return [json.loads(line) for line in (path / 'metrics.jsonl').read_text().splitlines()]
+
     left, right = logs(full_dir), logs(resumed_dir)
     checks['all_update_metrics'] = [
+        {k: row[k] for k in ('step', 'epoch', 'tokens_seen', 'learning_rate', 'gradient_norm', 'train')} for row in left
+    ] == [
         {k: row[k] for k in ('step', 'epoch', 'tokens_seen', 'learning_rate', 'gradient_norm', 'train')}
-        for row in left] == [{k: row[k] for k in ('step', 'epoch', 'tokens_seen', 'learning_rate', 'gradient_norm', 'train')} for row in right]
+        for row in right
+    ]
+
     def consumed(path):
         rows = [read_json(p) for p in sorted(path.glob('consumed-*.json'))]
         return rows, [i for row in rows for i in row['indices']]
+
     full_rows, full_order = consumed(full_dir)
     resumed_rows, resumed_order = consumed(resumed_dir)
     checks['observed_order'] = full_order == resumed_order and bool(full_order)
@@ -299,9 +387,14 @@ def verify_resume(full_dir, resumed_dir):
         checks[key] = sum(r[key] for r in full_rows) == sum(r[key] for r in resumed_rows)
     if not all(checks.values()):
         raise ValueError('Resume verification failed: ' + json.dumps(checks))
-    return {'checks': checks, 'steps': a['state']['step'], 'targets': a['state']['tokens_seen'],
-            'source_targets': sum(r['source_targets'] for r in full_rows),
-            'replay_targets': sum(r['replay_targets'] for r in full_rows), 'quality_improvement_claim': False}
+    return {
+        'checks': checks,
+        'steps': a['state']['step'],
+        'targets': a['state']['tokens_seen'],
+        'source_targets': sum(r['source_targets'] for r in full_rows),
+        'replay_targets': sum(r['replay_targets'] for r in full_rows),
+        'quality_improvement_claim': False,
+    }
 
 
 def collect_results(root, contract_path, checkpoint, output, *, cache=None):
@@ -314,7 +407,10 @@ def collect_results(root, contract_path, checkpoint, output, *, cache=None):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32 = False
     saved = load_checkpoint(checkpoint)
-    if saved['provenance']['contract_sha256'] != file_hash(contract_path) or saved['state']['step'] != settings.max_steps:
+    if (
+        saved['provenance']['contract_sha256'] != file_hash(contract_path)
+        or saved['state']['step'] != settings.max_steps
+    ):
         raise ValueError('Only the locked final checkpoint can be collected')
     manifest = read_json(root / contract['replay_manifest']['path'])
     spec = read_json(checked_file(root, contract['evaluation']['development']))
@@ -326,22 +422,52 @@ def collect_results(root, contract_path, checkpoint, output, *, cache=None):
     model = create_model({**saved['model_config'], 'attention_backend': 'manual'}).to(settings.device)
     model.load_state_dict(saved['model'], strict=True)
     model.eval()
-    tokenizer = load_text_tokenizer(root/manifest['tokenizer']['file'], expected_sha256=manifest['tokenizer']['sha256'])
+    tokenizer = load_text_tokenizer(
+        root / manifest['tokenizer']['file'], expected_sha256=manifest['tokenizer']['sha256']
+    )
     generation = GenerationConfig(**spec['generation'])
-    rows = [{**generate(model, tokenizer, p['prompt'], generation,
-                       special_ids=manifest['tokenizer']['special_token_ids'], device=settings.device), **p}
-            for p in prompts]
+    rows = [
+        {
+            **generate(
+                model,
+                tokenizer,
+                p['prompt'],
+                generation,
+                special_ids=manifest['tokenizer']['special_token_ids'],
+                device=settings.device,
+            ),
+            **p,
+        }
+        for p in prompts
+    ]
     metrics = {}
     for split in ('val', 'news_val', 'wiki_val', 'fairy_val'):
-        data = NextTokenDataset(split, root, manifest_path=contract['replay_manifest']['path'], token_cache_directory=cache)
-        metrics[split] = evaluate(model, build_dataloader(data, batch_size=32),
-                                  device=settings.device, expected_targets=data.target_count)
+        data = NextTokenDataset(
+            split, root, manifest_path=contract['replay_manifest']['path'], token_cache_directory=cache
+        )
+        metrics[split] = evaluate(
+            model, build_dataloader(data, batch_size=32), device=settings.device, expected_targets=data.target_count
+        )
     output.mkdir(parents=True)
-    write_json(output/'samples.json', rows)
-    write_json(output/'metrics.json', dict(metrics=metrics, samples=56, acceptance=False,
-        generation=asdict(generation), checkpoint_sha256=file_hash(checkpoint),
-        contract_sha256=file_hash(contract_path), provenance=saved['provenance'],
-        parent_targets=163840000, additional_targets=saved['state']['tokens_seen'],
-        device=settings.device, attention_backend='manual', precision='fp32', tf32=False,
-        historical_comparison_allowed=contract['mode'] == 'quality_run', human_review_received=False))
+    write_json(output / 'samples.json', rows)
+    write_json(
+        output / 'metrics.json',
+        dict(
+            metrics=metrics,
+            samples=56,
+            acceptance=False,
+            generation=asdict(generation),
+            checkpoint_sha256=file_hash(checkpoint),
+            contract_sha256=file_hash(contract_path),
+            provenance=saved['provenance'],
+            parent_targets=163840000,
+            additional_targets=saved['state']['tokens_seen'],
+            device=settings.device,
+            attention_backend='manual',
+            precision='fp32',
+            tf32=False,
+            historical_comparison_allowed=contract['mode'] == 'quality_run',
+            human_review_received=False,
+        ),
+    )
     return {'samples': 56, 'splits': list(metrics), 'human_review_received': False}

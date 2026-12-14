@@ -51,6 +51,7 @@ def audit_split(path, metadata, tokenizer, reserved):
 
 def build_report(result):
     columns = ("articles", "text_bytes_utf8", "content_tokens", "expected_targets_with_eos")
+
     def format_count(value):
         return f"{value:,}".replace(",", ".")
 
@@ -64,31 +65,33 @@ def build_report(result):
     ]
     for name, stats in (*result["splits"].items(), ("**Tổng**", result["total"])):
         lines.append(f"| {name} | " + " | ".join(format_count(stats[key]) for key in columns) + " |")
-    lines.extend([
-        "",
-        "Byte chỉ tính trường `text`. Token nội dung được đếm trước khi chèn token đặc biệt. Mỗi bài thêm một EOS làm target. BOS cung cấp ngữ cảnh đầu bài. Số target trên dùng để đối chiếu DataLoader ngày 3.",
-        "",
-        "Đã thử thêm câu tiếng Việt có tên riêng và dấu câu, dấu Unicode dạng tách rời, xuống dòng CRLF và văn bản chứa các chuỗi `<bos>`, `<eos>`, `<pad>`. Mọi trường hợp đều giải mã khớp văn bản sau chuẩn hóa.",
-        "",
-        "## Nạp tokenizer để mã hóa văn bản và prompt",
-        "",
-        "Dùng `load_text_tokenizer` để xử lý các chuỗi như `<pad>` trong văn bản dưới dạng ký tự thông thường. Hàm đặt `encode_special_tokens=True` sau khi nạp vì cờ này thuộc cấu hình lúc chạy. Pipeline chủ động chèn ID BOS, EOS và PAD theo hợp đồng batch. [API Hugging Face Tokenizers](https://github.com/huggingface/tokenizers/blob/main/bindings/python/src/tokenizer.rs).",
-        "",
-        "```python",
-        "from data.vi_tokenizer import load_text_tokenizer",
-        'tokenizer = load_text_tokenizer("outputs/ngay-2/tokenizer-v1/tokenizer.json")',
-        'ids = tokenizer.encode("Đà Nẵng có nắng.", add_special_tokens=False).ids',
-        "```",
-        "",
-        f"SHA-256 tokenizer `{result['tokenizer_sha256']}`. [Thống kê dạng JSON và ID của các ví dụ](thong-ke-corpus-v1.json).",
-        "",
-        "Chạy lại từ thư mục dự án.",
-        "",
-        "```powershell",
-        ".\\.venv\\Scripts\\python.exe -B .\\data\\audit_vi_tokenizer.py",
-        "```",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "Byte chỉ tính trường `text`. Token nội dung được đếm trước khi chèn token đặc biệt. Mỗi bài thêm một EOS làm target. BOS cung cấp ngữ cảnh đầu bài. Số target trên dùng để đối chiếu DataLoader ngày 3.",
+            "",
+            "Đã thử thêm câu tiếng Việt có tên riêng và dấu câu, dấu Unicode dạng tách rời, xuống dòng CRLF và văn bản chứa các chuỗi `<bos>`, `<eos>`, `<pad>`. Mọi trường hợp đều giải mã khớp văn bản sau chuẩn hóa.",
+            "",
+            "## Nạp tokenizer để mã hóa văn bản và prompt",
+            "",
+            "Dùng `load_text_tokenizer` để xử lý các chuỗi như `<pad>` trong văn bản dưới dạng ký tự thông thường. Hàm đặt `encode_special_tokens=True` sau khi nạp vì cờ này thuộc cấu hình lúc chạy. Pipeline chủ động chèn ID BOS, EOS và PAD theo hợp đồng batch. [API Hugging Face Tokenizers](https://github.com/huggingface/tokenizers/blob/main/bindings/python/src/tokenizer.rs).",
+            "",
+            "```python",
+            "from data.vi_tokenizer import load_text_tokenizer",
+            'tokenizer = load_text_tokenizer("outputs/ngay-2/tokenizer-v1/tokenizer.json")',
+            'ids = tokenizer.encode("Đà Nẵng có nắng.", add_special_tokens=False).ids',
+            "```",
+            "",
+            f"SHA-256 tokenizer `{result['tokenizer_sha256']}`. [Thống kê dạng JSON và ID của các ví dụ](thong-ke-corpus-v1.json).",
+            "",
+            "Chạy lại từ thư mục dự án.",
+            "",
+            "```powershell",
+            ".\\.venv\\Scripts\\python.exe -B .\\data\\audit_vi_tokenizer.py",
+            "```",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -129,11 +132,21 @@ def main():
     stats = {}
     for name, record in manifest["splits"].items():
         stats[name] = audit_split(args.splits_dir / record["file"], record, tokenizer, reserved)
-        print(f"{name}: {stats[name]['articles']:,} articles, {stats[name]['content_tokens']:,} content tokens", flush=True)
-    total = {key: sum(split[key] for split in stats.values()) for key in (
-        "articles", "text_bytes_utf8", "content_tokens", "expected_targets_with_eos", "round_trip_passed",
-        "articles_with_reserved_ids_in_text",
-    )}
+        print(
+            f"{name}: {stats[name]['articles']:,} articles, {stats[name]['content_tokens']:,} content tokens",
+            flush=True,
+        )
+    total = {
+        key: sum(split[key] for split in stats.values())
+        for key in (
+            "articles",
+            "text_bytes_utf8",
+            "content_tokens",
+            "expected_targets_with_eos",
+            "round_trip_passed",
+            "articles_with_reserved_ids_in_text",
+        )
+    }
     result = {
         "version": "v1",
         "tokenizer_sha256": tokenizer_sha256,

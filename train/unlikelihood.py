@@ -4,6 +4,7 @@ Inspired by Welleck et al., https://arxiv.org/abs/1908.04319.
 This implementation uses non-overlapping repeated token n-grams in generated
 continuations only. It does not penalize repeated words in reference prose.
 """
+
 import torch
 
 
@@ -14,9 +15,9 @@ def repeated_ngram_mask(tokens, ngram_size):
     mask = [False] * len(tokens)
     first = {}
     for start in range(len(tokens) - ngram_size + 1):
-        gram = tuple(tokens[start:start + ngram_size])
+        gram = tuple(tokens[start : start + ngram_size])
         if gram in first and first[gram] + ngram_size <= start:
-            mask[start:start + ngram_size] = [True] * ngram_size
+            mask[start : start + ngram_size] = [True] * ngram_size
         first.setdefault(gram, start)
     return mask
 
@@ -44,8 +45,7 @@ def unlikelihood_loss(logits, targets, mask):
 
 
 @torch.no_grad()
-def greedy_training_continuations(model, input_ids, *, prefix_length,
-                                  continuation_length, batch_size, special_ids):
+def greedy_training_continuations(model, input_ids, *, prefix_length, continuation_length, batch_size, special_ids):
     """Decode train prefixes, excluding padded or EOS-crossing prefixes.
 
     Caller controls autocast. Greedy generation is detached; gradients are later
@@ -89,19 +89,26 @@ def greedy_training_continuations(model, input_ids, *, prefix_length,
     return sequence, lengths.cpu().tolist()
 
 
-def sequence_penalty(model, input_ids, *, prefix_length, continuation_length,
-                     batch_size, ngram_size, special_ids):
+def sequence_penalty(model, input_ids, *, prefix_length, continuation_length, batch_size, ngram_size, special_ids):
     """Generate negatives and return their differentiable loss plus accounting."""
     # A no-grad forward must not populate the surrounding autocast weight cache:
     # PyTorch 2.10 can then reuse detached casts in the gradient-bearing forward.
     # Preserve the caller's precision, but keep generated negatives out of that cache.
     device_type = input_ids.device.type
-    with torch.autocast(device_type=device_type,
-                        enabled=torch.is_autocast_enabled(device_type),
-                        dtype=torch.get_autocast_dtype(device_type), cache_enabled=False):
-        sequence, lengths = greedy_training_continuations(model, input_ids,
-            prefix_length=prefix_length, continuation_length=continuation_length,
-            batch_size=batch_size, special_ids=special_ids)
+    with torch.autocast(
+        device_type=device_type,
+        enabled=torch.is_autocast_enabled(device_type),
+        dtype=torch.get_autocast_dtype(device_type),
+        cache_enabled=False,
+    ):
+        sequence, lengths = greedy_training_continuations(
+            model,
+            input_ids,
+            prefix_length=prefix_length,
+            continuation_length=continuation_length,
+            batch_size=batch_size,
+            special_ids=special_ids,
+        )
     if sequence is None:
         return None, dict(prefixes=0, generated_tokens=0, negative_tokens=0)
     mask = torch.zeros_like(sequence, dtype=torch.bool)
@@ -112,7 +119,7 @@ def sequence_penalty(model, input_ids, *, prefix_length, continuation_length,
             tokens = tokens[:-1]
         generated += len(tokens)
         marks = repeated_ngram_mask(tokens, ngram_size)
-        mask[row, prefix_length:prefix_length + len(marks)] = torch.tensor(marks, device=mask.device)
+        mask[row, prefix_length : prefix_length + len(marks)] = torch.tensor(marks, device=mask.device)
     negative = int(mask.sum())
     counts = dict(prefixes=len(lengths), generated_tokens=generated, negative_tokens=negative)
     if not negative:

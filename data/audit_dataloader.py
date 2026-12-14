@@ -27,7 +27,7 @@ def audit_split(name, root, split, tokenizer, batch_size, manifest_path="outputs
         tokens = [bos, *tokenizer.encode(article["text"], add_special_tokens=False).ids, eos]
         for start in range(0, len(tokens) - 1, context):
             end = min(start + context, len(tokens) - 1)
-            expected.append(window_key(tokens[start:end], tokens[start + 1:end + 1]))
+            expected.append(window_key(tokens[start:end], tokens[start + 1 : end + 1]))
     outstanding = Counter(expected)
     rows = scored = eos_count = padding = 0
     for batch in build_dataloader(dataset, batch_size=batch_size, seed=42):
@@ -74,8 +74,13 @@ def main():
         results[name] = audit_split(name, root, split, tokenizer, batch_size, args.manifest)
         print(name, results[name], flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"data_version": manifest["version"], "batch_size": batch_size,
-                                      "seed": 42, "splits": results}, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(
+            {"data_version": manifest["version"], "batch_size": batch_size, "seed": 42, "splits": results}, indent=2
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

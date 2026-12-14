@@ -52,8 +52,9 @@ class CausalSelfAttention(nn.Module):
         self.resid_dropout = nn.Dropout(config.dropout)
         self.register_buffer(
             "causal_mask",
-            torch.tril(torch.ones(config.context_length, config.context_length, dtype=torch.bool))
-            .view(1, 1, config.context_length, config.context_length),
+            torch.tril(torch.ones(config.context_length, config.context_length, dtype=torch.bool)).view(
+                1, 1, config.context_length, config.context_length
+            ),
             persistent=False,
         )
 
@@ -67,11 +68,15 @@ class CausalSelfAttention(nn.Module):
         if self.attention_backend == 'sdpa':
             # Fixed policy: fused CUDA half precision for training, math for CPU/FP32.
             # Dropout must be explicitly zero in eval; SDPA does not infer module mode.
-            backend = (SDPBackend.FLASH_ATTENTION if q.is_cuda and q.dtype in (torch.float16, torch.bfloat16)
-                       else SDPBackend.MATH)
+            backend = (
+                SDPBackend.FLASH_ATTENTION
+                if q.is_cuda and q.dtype in (torch.float16, torch.bfloat16)
+                else SDPBackend.MATH
+            )
             with sdpa_kernel(backend):
-                attended = F.scaled_dot_product_attention(q, k, v, is_causal=True,
-                    dropout_p=self.attn_dropout.p if self.training else 0.0)
+                attended = F.scaled_dot_product_attention(
+                    q, k, v, is_causal=True, dropout_p=self.attn_dropout.p if self.training else 0.0
+                )
         else:
             scores = q @ k.transpose(-2, -1) / math.sqrt(self.head_dim)
             scores = scores.masked_fill(~self.causal_mask[:, :, :steps, :steps], torch.finfo(scores.dtype).min)

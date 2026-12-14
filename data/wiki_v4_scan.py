@@ -106,9 +106,16 @@ def protection(paths):
 def describe(row, used, protected_ids, protected_keys):
     """Inventory entry of one raw article and its cleaned text when it is a candidate."""
     article_id, title, raw = str(row["id"]), row["title"], row["text"]
-    entry = {"id": article_id, "title": title, "raw_chars": len(raw), "chars": None,
-             "stub": stub_type(raw), "vietnam": vietnam_related(raw),
-             "used": sorted(name for name, ids in used.items() if article_id in ids), "status": None}
+    entry = {
+        "id": article_id,
+        "title": title,
+        "raw_chars": len(raw),
+        "chars": None,
+        "stub": stub_type(raw),
+        "vietnam": vietnam_related(raw),
+        "used": sorted(name for name, ids in used.items() if article_id in ids),
+        "status": None,
+    }
     if article_id in protected_ids:
         entry["status"] = "held_out"
         return entry, None
@@ -129,13 +136,14 @@ def describe(row, used, protected_ids, protected_keys):
 
 def shard_tasks(shards, limit=None):
     import pyarrow.parquet as pq
-    tasks = [(str(path), group) for path in shards
-             for group in range(pq.ParquetFile(path).num_row_groups)]
+
+    tasks = [(str(path), group) for path in shards for group in range(pq.ParquetFile(path).num_row_groups)]
     return tasks[:limit] if limit else tasks
 
 
 def read_group(task):
     import pyarrow.parquet as pq
+
     path, group = task
     for row in pq.ParquetFile(path).read_row_group(group, columns=list(FIELDS)).to_pylist():
         if all(isinstance(row.get(k), str) and row[k] for k in FIELDS):
@@ -150,8 +158,9 @@ def _init(state):
 
 
 def _scan_group(task):
-    return [describe(row, _STATE["used"], _STATE["protected_ids"], _STATE["protected_keys"])
-            for row in read_group(task)]
+    return [
+        describe(row, _STATE["used"], _STATE["protected_ids"], _STATE["protected_keys"]) for row in read_group(task)
+    ]
 
 
 def is_run_name(name):
@@ -236,9 +245,11 @@ def run_scan(args):
     args.out.mkdir(parents=True)
     counts, seen, seen_text = Counter(), set(), set()
     state = {"used": used, "protected_ids": protected_ids, "protected_keys": protected_keys}
-    with (open(args.out / "inventory.jsonl", "x", encoding="utf-8", newline="\n") as inventory,
-          open(args.out / "candidates.jsonl", "x", encoding="utf-8", newline="\n") as candidates,
-          get_context("fork").Pool(args.workers, _init, (state,)) as pool):
+    with (
+        open(args.out / "inventory.jsonl", "x", encoding="utf-8", newline="\n") as inventory,
+        open(args.out / "candidates.jsonl", "x", encoding="utf-8", newline="\n") as candidates,
+        get_context("fork").Pool(args.workers, _init, (state,)) as pool,
+    ):
         for results in pool.imap(_scan_group, shard_tasks(shards, args.groups)):
             for entry, candidate in results:
                 if entry["id"] in seen:
@@ -254,13 +265,16 @@ def run_scan(args):
                 inventory.write(json.dumps(entry, ensure_ascii=False) + "\n")
                 if candidate is not None:
                     candidates.write(json.dumps(candidate, ensure_ascii=False) + "\n")
-    summary = {"shards": {p.name: file_hash(p) for p in shards},
-               "used": {e.partition("=")[0]: file_hash(e.partition("=")[2]) for e in args.used},
-               "held_out": {str(p): file_hash(p) for p in held_out},
-               "held_out_ids": {str(p): file_hash(p) for p in args.held_out_ids},
-               "protected_ids": len(protected_ids), "protected_keys": len(protected_keys),
-               "status": dict(counts),
-               "outputs": {name: file_hash(args.out / name) for name in ("inventory.jsonl", "candidates.jsonl")}}
+    summary = {
+        "shards": {p.name: file_hash(p) for p in shards},
+        "used": {e.partition("=")[0]: file_hash(e.partition("=")[2]) for e in args.used},
+        "held_out": {str(p): file_hash(p) for p in held_out},
+        "held_out_ids": {str(p): file_hash(p) for p in args.held_out_ids},
+        "protected_ids": len(protected_ids),
+        "protected_keys": len(protected_keys),
+        "status": dict(counts),
+        "outputs": {name: file_hash(args.out / name) for name in ("inventory.jsonl", "candidates.jsonl")},
+    }
     with open(args.out / "summary.json", "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -298,12 +312,32 @@ def run_popularity(args):
             counts.update(partial)
     with open(args.out, "x", encoding="utf-8", newline="\n") as stream:
         for article_id, title in candidates:
-            stream.write(json.dumps({"id": article_id, "title": title, "popularity": counts[article_id],
-                                     "ambiguous": article_id in ambiguous}, ensure_ascii=False) + "\n")
-    print(json.dumps({"candidates": len(candidates), "run_names": len(runs), "phrases": len(phrases),
-                      "ambiguous": len(ambiguous), "mentioned": sum(1 for c in counts.values() if c),
-                      "ids": None if args.ids is None else file_hash(args.ids),
-                      "sha256": file_hash(args.out)}, indent=1))
+            stream.write(
+                json.dumps(
+                    {
+                        "id": article_id,
+                        "title": title,
+                        "popularity": counts[article_id],
+                        "ambiguous": article_id in ambiguous,
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    print(
+        json.dumps(
+            {
+                "candidates": len(candidates),
+                "run_names": len(runs),
+                "phrases": len(phrases),
+                "ambiguous": len(ambiguous),
+                "mentioned": sum(1 for c in counts.values() if c),
+                "ids": None if args.ids is None else file_hash(args.ids),
+                "sha256": file_hash(args.out),
+            },
+            indent=1,
+        )
+    )
 
 
 def main():
@@ -315,8 +349,9 @@ def main():
     scan.add_argument("--shards", type=Path, required=True)
     scan.add_argument("--used", action="append", default=[], metavar="NAME=PATH")
     scan.add_argument("--held-out", action="append", default=[], help="Held-out split file (JSONL with text)")
-    scan.add_argument("--held-out-ids", action="append", default=[], type=Path,
-                      help="JSONL whose rows' ids are held out (no text)")
+    scan.add_argument(
+        "--held-out-ids", action="append", default=[], type=Path, help="JSONL whose rows' ids are held out (no text)"
+    )
     scan.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     scan.add_argument("--groups", type=int, help="Read only the first N row groups (a smoke run)")
     scan.add_argument("--out", type=Path, required=True)
@@ -325,8 +360,7 @@ def main():
     popularity.add_argument("--scan", type=Path, required=True)
     popularity.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     popularity.add_argument("--groups", type=int, help="Read only the first N row groups (a smoke run)")
-    popularity.add_argument("--ids", type=Path,
-                            help="JSONL whose rows' ids are counted instead of the scan candidates")
+    popularity.add_argument("--ids", type=Path, help="JSONL whose rows' ids are counted instead of the scan candidates")
     popularity.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     {"scan": run_scan, "popularity": run_popularity}[args.command](args)

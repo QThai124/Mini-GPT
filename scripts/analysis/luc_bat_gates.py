@@ -1,6 +1,6 @@
 """Gates G1 and G2 of the lục bát experiment from saved generation results.
 
-Inputs are outputs of ``scripts.luc_bat_generate`` with the sampling profile:
+Inputs are outputs of ``scripts.analysis.luc_bat_generate`` with the sampling profile:
 one file for GPT-L without fine-tuning, and one file per training seed for the
 fine-tuned GPT-L and LSTM, in the same seed order.
 
@@ -19,11 +19,12 @@ splits need ``--reference`` and are marked as reference only.
 ``flagged_test_stanzas`` holds one). Those prompts are dropped before every
 mean, interval and per-seed difference, for a secondary analysis on a subset.
 """
+
 import argparse
 import json
 from pathlib import Path
 
-from scripts.luc_bat_generate import paired_bootstrap
+from scripts.analysis.luc_bat_generate import paired_bootstrap
 from train.common import file_hash
 
 RESAMPLES = 10000
@@ -36,9 +37,15 @@ def load(path):
         raise ValueError(f'{path}: gates use the sampling profile, found {data["profile"]}')
     if data.get('limit') is not None:
         raise ValueError(f'{path}: scored on a subset ({data["limit"]} stanzas)')
-    return {'path': Path(path).as_posix(), 'sha256': file_hash(path), 'split': data['split'],
-            'split_sha256': data['split_sha256'], 'checkpoint_sha256': data['checkpoint_sha256'],
-            'primary': data['summary']['primary'], 'per_prompt': data['summary']['per_prompt']}
+    return {
+        'path': Path(path).as_posix(),
+        'sha256': file_hash(path),
+        'split': data['split'],
+        'split_sha256': data['split_sha256'],
+        'checkpoint_sha256': data['checkpoint_sha256'],
+        'primary': data['summary']['primary'],
+        'per_prompt': data['summary']['per_prompt'],
+    }
 
 
 def drop(run, excluded):
@@ -83,20 +90,32 @@ def gates(base, gpt, lstm=(), excluded=()):
     if lstm and len(gpt) != len(lstm):
         raise ValueError('GPT and LSTM need the same number of training seeds')
     g1 = compare(gpt, [base])
-    return {'split': base['split'], 'prompts': len(base['per_prompt']), 'excluded': sorted(excluded),
-            'primary': {'gpt_base': base['primary'], 'gpt_finetuned': [r['primary'] for r in gpt],
-                        'lstm_finetuned': [r['primary'] for r in lstm]},
-            'G1': {**g1, 'passed': g1['verdict'] == 'better'},
-            'G2': compare(gpt, lstm) if lstm else None,
-            'sources': [{key: run[key] for key in ('path', 'sha256', 'checkpoint_sha256')} for run in runs]}
+    return {
+        'split': base['split'],
+        'prompts': len(base['per_prompt']),
+        'excluded': sorted(excluded),
+        'primary': {
+            'gpt_base': base['primary'],
+            'gpt_finetuned': [r['primary'] for r in gpt],
+            'lstm_finetuned': [r['primary'] for r in lstm],
+        },
+        'G1': {**g1, 'passed': g1['verdict'] == 'better'},
+        'G2': compare(gpt, lstm) if lstm else None,
+        'sources': [{key: run[key] for key in ('path', 'sha256', 'checkpoint_sha256')} for run in runs],
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--base', type=Path, required=True, help='GPT-L without fine-tuning')
     parser.add_argument('--gpt', type=Path, nargs='+', required=True, help='Fine-tuned GPT-L, one file per seed')
-    parser.add_argument('--lstm', type=Path, nargs='+', default=[],
-                        help='Fine-tuned LSTM, same seed order; without it only G1 is computed')
+    parser.add_argument(
+        '--lstm',
+        type=Path,
+        nargs='+',
+        default=[],
+        help='Fine-tuned LSTM, same seed order; without it only G1 is computed',
+    )
     parser.add_argument('--reference', action='store_true', help='Allow a split other than test')
     parser.add_argument('--exclude', type=Path, help='JSON list of stanza ids to leave out (secondary analysis)')
     parser.add_argument('--output', type=Path, required=True)

@@ -12,6 +12,7 @@ is kept when
 Writes DIR/articles.jsonl (id, title, url, text = the opening) in the order of the shards and DIR/source.json
 with the counts. Needs pyarrow.
 """
+
 import argparse
 import hashlib
 import json
@@ -29,8 +30,18 @@ from data.prepare_expanded_dataset import END_SECTIONS, normalized, paragraphs
 SENTENCE = re.compile(r"(?<=[.!?…])\s+")
 WHOLE = re.compile(r"[.!?…][\"'”’»)\]]*$")
 COPULA = re.compile(r"(?<!\w)là(?!\w)")
-LISTS = ("có thể là", "có thể chỉ", "có thể đề cập", "có thể muốn nói", "có thể có nghĩa", "có thể nói đến",
-         "có thể dùng để chỉ", "định hướng", "có thể hiểu là", "có thể được hiểu")
+LISTS = (
+    "có thể là",
+    "có thể chỉ",
+    "có thể đề cập",
+    "có thể muốn nói",
+    "có thể có nghĩa",
+    "có thể nói đến",
+    "có thể dùng để chỉ",
+    "định hướng",
+    "có thể hiểu là",
+    "có thể được hiểu",
+)
 
 
 def lead(raw):
@@ -77,6 +88,7 @@ def judge(row):
 
 def main():
     import pyarrow.parquet as pq
+
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--shards", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True, help="reference index whose articles are left out")
@@ -102,12 +114,17 @@ def main():
             print(shard.name, scanned, dict(counts), flush=True)
     with filename.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    meta = {"purpose": "reference_retrieval_only_not_model_training_or_evaluation",
-            "source": json.loads((args.shards / "source.json").read_text(encoding="utf-8")),
-            "index_sha256": json.loads((args.index / "index.json").read_text(encoding="utf-8"))["database_sha256"],
-            "scanned": scanned, "in_index": len(held), "outside_index": sum(counts.values()),
-            "counts": dict(sorted(counts.items())),
-            "kept": sum(v for k, v in counts.items() if k.startswith("kept")), "sha256": digest}
+    meta = {
+        "purpose": "reference_retrieval_only_not_model_training_or_evaluation",
+        "source": json.loads((args.shards / "source.json").read_text(encoding="utf-8")),
+        "index_sha256": json.loads((args.index / "index.json").read_text(encoding="utf-8"))["database_sha256"],
+        "scanned": scanned,
+        "in_index": len(held),
+        "outside_index": sum(counts.values()),
+        "counts": dict(sorted(counts.items())),
+        "kept": sum(v for k, v in counts.items() if k.startswith("kept")),
+        "sha256": digest,
+    }
     (args.output / "source.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(meta, ensure_ascii=False, indent=2))
 

@@ -65,11 +65,37 @@ _COPULA_FOLDED = re.compile(r" la(?!\w)")
 # Subjects that are not names: pronouns, kinship words and everyday phrases ("Anh là người tốt" is not about
 # England), and two-word subjects ending in a pronoun or demonstrative ("Mẹ tôi", "Cô ấy"). Longer ones may be
 # titles ("Làng Vũ Đại ngày ấy").
-_PRONOUNS = set("tôi tao tớ mình ta anh em chị ông bà cô chú bác cậu dì thím mợ cháu con nó họ hắn bạn mày "
-                "ai đây đó đấy kia này".split()) | {
-    "chúng tôi", "chúng ta", "chúng mình", "chúng em", "chúng nó", "các bạn", "các anh", "các chị", "các em",
-    "các ông", "các bà", "mọi người", "người ta", "cái này", "cái đó", "việc này", "việc đó", "điều này",
-    "điều đó", "điều quan trọng", "vấn đề", "hôm nay", "hôm qua", "ngày mai", "bây giờ", "lúc này"}
+_PRONOUNS = set(
+    "tôi tao tớ mình ta anh em chị ông bà cô chú bác cậu dì thím mợ cháu con nó họ hắn bạn mày "
+    "ai đây đó đấy kia này".split()
+) | {
+    "chúng tôi",
+    "chúng ta",
+    "chúng mình",
+    "chúng em",
+    "chúng nó",
+    "các bạn",
+    "các anh",
+    "các chị",
+    "các em",
+    "các ông",
+    "các bà",
+    "mọi người",
+    "người ta",
+    "cái này",
+    "cái đó",
+    "việc này",
+    "việc đó",
+    "điều này",
+    "điều đó",
+    "điều quan trọng",
+    "vấn đề",
+    "hôm nay",
+    "hôm qua",
+    "ngày mai",
+    "bây giờ",
+    "lúc này",
+}
 _PRONOUN_ENDS = {"tôi", "tao", "tớ", "mình", "ta", "em", "ấy", "này", "kia", "đó", "đấy", "nọ"}
 _PRONOUNS_FOLDED = {normalize(p) for p in _PRONOUNS}
 _EDGE = ".,;:!?\"'“”‘’()[]…"
@@ -99,7 +125,7 @@ def subject_candidates(prompt):
     text = " ".join(prompt.split())
     match = _COPULA.search(text) or (None if has_accents(text) else _COPULA_FOLDED.search(text))
     if match:
-        subject = text[:match.start()].strip(" ,;:")
+        subject = text[: match.start()].strip(" ,;:")
         return [subject] if subject and not is_pronoun(subject) else []
     run = []
     for word in text.split()[:8]:
@@ -114,18 +140,38 @@ def subject_candidates(prompt):
 # prompt: adverbs of time, aspect and addition and two hedges, as whole units. Left out on purpose: negation
 # ("không phải là"), doubt ("có lẽ là", "được cho là"), the past ("từng là", "vốn là"), other names ("còn được
 # gọi là") and "chính", which after a common noun means "main" ("Nguyên nhân chính là").
-WORDS_BEFORE_COPULA = ("hiện nay", "hiện tại", "ngày nay", "được coi như", "được xem như", "được coi", "được xem",
-                       "hiện", "cũng", "còn", "vẫn", "luôn", "đang")
+WORDS_BEFORE_COPULA = (
+    "hiện nay",
+    "hiện tại",
+    "ngày nay",
+    "được coi như",
+    "được xem như",
+    "được coi",
+    "được xem",
+    "hiện",
+    "cũng",
+    "còn",
+    "vẫn",
+    "luôn",
+    "đang",
+)
 _BEFORE_COPULA = sorted((tuple(unit.split()) for unit in WORDS_BEFORE_COPULA), key=len, reverse=True)
 # Typed small, none of these ends a name ("Nước Anh" does): a pronoun or demonstrative after other words ("Hiện
 # ông đang là", "Thành phố này hiện là"), a negation or another adverb ("Việt Nam không được coi là").
-_NOT_A_NAME_END = set("tôi tao tớ mình ta anh em chị ông bà cô chú bác cậu nó họ hắn bạn chúng ấy này kia đó đấy nọ "
-                      "đây ai gì đâu nào vậy trên ra không chưa chẳng chả chỉ từng đã sẽ vốn thường lại mới thì mà "
-                      "rồi nay nên có".split())
+_NOT_A_NAME_END = set(
+    "tôi tao tớ mình ta anh em chị ông bà cô chú bác cậu nó họ hắn bạn chúng ấy này kia đó đấy nọ "
+    "đây ai gì đâu nào vậy trên ra không chưa chẳng chả chỉ từng đã sẽ vốn thường lại mới thì mà "
+    "rồi nay nên có".split()
+)
 # Alone before the words, none of these is a subject ("Nếu được coi là"), whatever article bears it as a title.
-_NOT_A_LONE_SUBJECT = set("nếu khi và nhưng hay hoặc tuy dù vì do bởi với từ tại trong ngoài dưới sau trước giữa theo "
-                          "về cho của bằng qua ở đến tới như để rất hãy đừng mọi mỗi các những một nhiều ít tất "
-                          "cả".split()) | _NOT_A_NAME_END
+_NOT_A_LONE_SUBJECT = (
+    set(
+        "nếu khi và nhưng hay hoặc tuy dù vì do bởi với từ tại trong ngoài dưới sau trước giữa theo "
+        "về cho của bằng qua ở đến tới như để rất hãy đừng mọi mỗi các những một nhiều ít tất "
+        "cả".split()
+    )
+    | _NOT_A_NAME_END
+)
 # The article is taken when its title is written as the subject is typed, the first letter aside ("Bóng đá",
 # "Pháp"; not «Lý Do», a person, for "Lý do"). Another article (reached by a short name, another name, a
 # redirect, or a title in other capitals) is taken only for a subject typed as a name: its last word starts
@@ -142,7 +188,7 @@ def _without_words(words, *, as_typed):
     kept, taken = list(words), 0
     while kept:
         tail = kept if as_typed else [word.lower() for word in kept]
-        size = next((len(unit) for unit in _BEFORE_COPULA if tuple(tail[-len(unit):]) == unit), 0)
+        size = next((len(unit) for unit in _BEFORE_COPULA if tuple(tail[-len(unit) :]) == unit), 0)
         if not size:
             break
         del kept[-size:]
@@ -160,14 +206,19 @@ def worded_subject(prompt):
     match = _COPULA.search(text) if has_accents(text) else None
     if not match:
         return None
-    kept, taken = _without_words(text[:match.start()].strip(" ,;:").split(), as_typed=True)
+    kept, taken = _without_words(text[: match.start()].strip(" ,;:").split(), as_typed=True)
     if not taken or not kept or not _without_words(kept, as_typed=False)[0]:
         return None
     subject = " ".join(kept).strip(" ,;:")
-    if not subject or is_pronoun(subject) or "," in subject or subject.split()[-1] in _NOT_A_NAME_END \
-            or (len(kept) == 1 and subject.lower() in _NOT_A_LONE_SUBJECT):
+    if (
+        not subject
+        or is_pronoun(subject)
+        or "," in subject
+        or subject.split()[-1] in _NOT_A_NAME_END
+        or (len(kept) == 1 and subject.lower() in _NOT_A_LONE_SUBJECT)
+    ):
         return None
-    return subject, subject + text[match.start():]
+    return subject, subject + text[match.start() :]
 
 
 def written_as_name(search, word):
@@ -182,7 +233,7 @@ def written_as_name(search, word):
         for match in pattern.finditer(body):
             if match.group() != word:
                 small += 1
-            elif _INSIDE_SENTENCE.search(body[:match.start()].rstrip()):
+            elif _INSIDE_SENTENCE.search(body[: match.start()].rstrip()):
                 capital += 1
     return capital >= NAME_LEAST and small <= NAME_SMALL * (capital + small)
 
@@ -192,14 +243,35 @@ TITLE_WORDS = 6
 # A prompt with one of these words or phrases, typed small, tells of the writer's own day and people, not of the
 # subject of an article ("Cà phê sáng nay hơi", "Bạn thân của tôi vừa", "Mùa xuân năm ấy").
 _OWN_WORDS = set("tôi tao tớ mình em ta bạn mày anh chị mẹ bố ấy".split())
-_OWN_PHRASES = ("hôm nay", "sáng nay", "trưa nay", "chiều nay", "tối nay", "đêm nay", "hôm qua", "đêm qua",
-                "tối qua", "sáng mai", "ngày mai", "vừa rồi", "lúc nãy", "bây giờ", "dạo này", "năm nay",
-                "năm ngoái", "tuần trước", "tuần này", "hôm ấy", "hôm đó")
+_OWN_PHRASES = (
+    "hôm nay",
+    "sáng nay",
+    "trưa nay",
+    "chiều nay",
+    "tối nay",
+    "đêm nay",
+    "hôm qua",
+    "đêm qua",
+    "tối qua",
+    "sáng mai",
+    "ngày mai",
+    "vừa rồi",
+    "lúc nãy",
+    "bây giờ",
+    "dạo này",
+    "năm nay",
+    "năm ngoái",
+    "tuần trước",
+    "tuần này",
+    "hôm ấy",
+    "hôm đó",
+)
 # After a title none of these opens what is said of the subject: a pronoun or demonstrative ("Chữ viết này"), or
 # a word that goes on with the name of something else ("Dạ dày của …", "Cuộc sống ở …"). "cho" opens it only as
 # the first word of a verb (_VERBS_WITH_CHO).
-_NOT_AFTER_TITLE = _PRONOUN_ENDS | set("của ở trong tại trên dưới với và hay hoặc nhà cùng về cho từ đến tới như thì "
-                                       "mà nào gì ơi à nhỉ nhé".split())
+_NOT_AFTER_TITLE = _PRONOUN_ENDS | set(
+    "của ở trong tại trên dưới với và hay hoặc nhà cùng về cho từ đến tới như thì " "mà nào gì ơi à nhỉ nhé".split()
+)
 _VERBS_WITH_CHO = {"phép", "thấy", "rằng", "biết", "ra"}
 # A leading run of words is read as the subject only when Wikipedia's own names lead to the article: its title
 # or a redirect, not a short name, another name of an opening sentence or a guess at its kind.
@@ -241,8 +313,13 @@ def leading_titles(prompt):
     (the text before it is the subject), without accents, or of the writer's own day (``own_day``)."""
     text = " ".join(prompt.split())
     words = text.split()
-    if len(words) < 3 or not has_accents(text) or _COPULA.search(text) or own_day(text) \
-            or not (words[0][:1].isupper() or words[0][:1].isdigit()):
+    if (
+        len(words) < 3
+        or not has_accents(text)
+        or _COPULA.search(text)
+        or own_day(text)
+        or not (words[0][:1].isupper() or words[0][:1].isdigit())
+    ):
         return []
     runs = []
     for size in range(min(TITLE_WORDS, len(words) - 1), 1, -1):
@@ -291,7 +368,7 @@ def kept_copy(text, passage, words):
     if not copied_whole(text, passage) or text.lstrip().lower().startswith(("là ", "là,")):
         return False
     joint, old = _plain_words(words) + _plain_words(text)[:JOIN_WORDS], _plain_words(passage)
-    return any(old[place:place + len(joint)] == joint for place in range(len(old) - len(joint) + 1))
+    return any(old[place : place + len(joint)] == joint for place in range(len(old) - len(joint) + 1))
 
 
 def strip_parentheses(text):
@@ -315,17 +392,20 @@ def accented_prompt(search, prompt, source):
     article (its stored paragraphs, then its body) that opens with the name and goes on with the same letters
     gives the spelling ("Hà Nội nằm")."""
     from inference.passage_choice import LATER_PASSAGES, base_name, definition_rest, sentences
+
     text = " ".join(prompt.split())
     subject = source["subject"]
     if has_accents(text) or not text.startswith(subject):
         return None
     folded, base = normalize(subject), base_name(source["title"])
-    name = next((name for name, _ in article_names(source["title"], source["excerpt"])[0]
-                 if normalize(name) == folded), subject if source.get("match") == "short name" else base)
-    rest = text[len(subject):]
+    name = next(
+        (name for name, _ in article_names(source["title"], source["excerpt"])[0] if normalize(name) == folded),
+        subject if source.get("match") == "short name" else base,
+    )
+    rest = text[len(subject) :]
     match = _COPULA_FOLDED.match(rest)
     if match:
-        after = normalize(rest[match.end():])
+        after = normalize(rest[match.end() :])
         if not after:
             return name + " là", name
         first = sentences(source["excerpt"])[:1]
@@ -333,8 +413,8 @@ def accented_prompt(search, prompt, source):
         if defined is None:
             return None
         for found in re.finditer(r"\w+", defined):
-            if normalize(defined[:found.end()]) == after:
-                return name + " là" + defined[:found.end()], name
+            if normalize(defined[: found.end()]) == after:
+                return name + " là" + defined[: found.end()], name
         return None
     after = normalize(rest)
     if not after:
@@ -375,13 +455,13 @@ def fit_passage(text, tokenizer, budget):
 
 def generation_budget(tokenizer, prompt, config):
     """Tokens left for the passage and separator when ``prompt`` and every new token fit the context."""
-    return config.context_length - 1 - len(tokenizer.encode(prompt, add_special_tokens=False).ids) \
-        - config.max_new_tokens
+    return (
+        config.context_length - 1 - len(tokenizer.encode(prompt, add_special_tokens=False).ids) - config.max_new_tokens
+    )
 
 
 class Grounding:
-    def __init__(self, index=DEFAULT_INDEX, *, clean=False, search=None, sentences=True, words=False,
-                 titles=False):
+    def __init__(self, index=DEFAULT_INDEX, *, clean=False, search=None, sentences=True, words=False, titles=False):
         self.search = search if search is not None else ReferenceSearch(index)
         self.clean = clean
         # One sentence as the passage when it opens with the prompt's own words (inference.passage_choice);
@@ -394,11 +474,16 @@ class Grounding:
         # (``titled``); what is written with its article is kept only as a copy of the article (``complete``).
         self.titles = titles and hasattr(self.search, "passages_with")
         self._worded = (None, None)
-        self.info = {"index_sha256": self.search.meta["database_sha256"],
-                     "corpus_date": self.search.meta.get("corpus_date"), "separator": SEPARATOR,
-                     "strip_parentheses": clean, "sentence_passage": self.sentences,
-                     "words_before_copula": self.words, "leading_titles": self.titles,
-                     "body_sentences": getattr(self.search, "deep", None) is not None}
+        self.info = {
+            "index_sha256": self.search.meta["database_sha256"],
+            "corpus_date": self.search.meta.get("corpus_date"),
+            "separator": SEPARATOR,
+            "strip_parentheses": clean,
+            "sentence_passage": self.sentences,
+            "words_before_copula": self.words,
+            "leading_titles": self.titles,
+            "body_sentences": getattr(self.search, "deep", None) is not None,
+        }
 
     def prepare(self):
         """Build the search's name table now (about 7 seconds), so that the first short name, other name or
@@ -435,8 +520,9 @@ class Grounding:
         subject, title = parsed[0], found["title"]
         if found.get("match") != "title" or (title[:1].lower(), title[1:]) != (subject[:1].lower(), subject[1:]):
             words = subject.split()
-            if not (words[-1][:1].isupper() or words[-1][:1].isdigit()) \
-                    or (len(words) == 1 and not written_as_name(self.search, subject)):
+            if not (words[-1][:1].isupper() or words[-1][:1].isdigit()) or (
+                len(words) == 1 and not written_as_name(self.search, subject)
+            ):
                 return None
         return {**found, "subject": subject, "read_as": parsed[1]}
 
@@ -459,9 +545,15 @@ class Grounding:
         if len(words) < 2 or subject_candidates(prompt) or not has_accents(prompt) or own_day(prompt):
             return None
         word = words[0]
-        if not word[:1].isupper() or word.strip(_EDGE) != word or is_pronoun(word) \
-                or word.lower() in _NOT_A_LONE_SUBJECT or not opens_a_statement(words[1:]) \
-                or _COPULA.search(" ".join(words)) or not written_as_name(self.search, word):
+        if (
+            not word[:1].isupper()
+            or word.strip(_EDGE) != word
+            or is_pronoun(word)
+            or word.lower() in _NOT_A_LONE_SUBJECT
+            or not opens_a_statement(words[1:])
+            or _COPULA.search(" ".join(words))
+            or not written_as_name(self.search, word)
+        ):
             return None
         article = self.search.article(word, accented=True)
         if article is None:
@@ -498,20 +590,23 @@ class Grounding:
         asked = spelled if spelled is not None else prompt
         if self.sentences:
             from inference.passage_choice import article_sentence, own_sentence
+
             found = None
             if "read_as" in source:  # words before "là": a sentence of the article that opens as the prompt does
                 found = own_sentence(self.search, source, asked, tokenizer, room)
             if found is None:
                 # After words before "là" ("Bóng đá cũng là") a sentence from the body mostly adds to what came
                 # before it; the stored paragraphs and the opening stay the only sources.
-                found = article_sentence(self.search, source, asked, passage, tokenizer, room,
-                                         beyond="read_as" not in source)
+                found = article_sentence(
+                    self.search, source, asked, passage, tokenizer, room, beyond="read_as" not in source
+                )
             if found is not None:
                 if spelled is not None:
                     record["read_as"] = spelled
                 return self._sentence(record, found)
         if "read_as" in source:
             from inference.passage_choice import opening_answers
+
             if not opening_answers(source, prompt, passage):
                 record["read_as"] = source["read_as"]
         elif spelled is not None:
@@ -537,18 +632,28 @@ class Grounding:
         if not (self.sentences and self.words) or len(words) < 2 or subject_candidates(prompt):
             return None
         word = words[0].strip(_EDGE)
-        if not word[:1].isupper() or word != words[0] or is_pronoun(word) or word.lower() in _NOT_A_LONE_SUBJECT \
-                or _COPULA.search(" ".join(words)) or not written_as_name(self.search, word):
+        if (
+            not word[:1].isupper()
+            or word != words[0]
+            or is_pronoun(word)
+            or word.lower() in _NOT_A_LONE_SUBJECT
+            or _COPULA.search(" ".join(words))
+            or not written_as_name(self.search, word)
+        ):
             return None
         found = self.search.article(word, accented=has_accents(prompt))
         if found is None:
             return None
         from inference.passage_choice import lone_sentence
+
         got = lone_sentence(self.search, found, prompt, tokenizer, room)
         if got is None:
             return None
-        record = {"subject": word, **{key: found[key] for key in ("article_id", "title", "url")},
-                  "match": found.get("match")}
+        record = {
+            "subject": word,
+            **{key: found[key] for key in ("article_id", "title", "url")},
+            "match": found.get("match"),
+        }
         return self._sentence(record, got)
 
     def stored(self, prompt, tokenizer, room):
@@ -557,14 +662,18 @@ class Grounding:
         if not self.sentences:
             return None, None
         from inference.passage_choice import declined, stored_sentence
+
         if declined(self.search, subject_candidates(prompt), has_accents(prompt)):
             return None, None
         found = stored_sentence(self.search, prompt, tokenizer, room)
         if found is None:
             return None, None
         sentence, record = found
-        return sentence + SEPARATOR, {**record, "passage": sentence,
-                                      "sentence": {"place": record.pop("place"), "sentence": record.pop("sentence")}}
+        return sentence + SEPARATOR, {
+            **record,
+            "passage": sentence,
+            "sentence": {"place": record.pop("place"), "sentence": record.pop("sentence")},
+        }
 
     def shared_name(self, subjects):
         """{"name", "titles"} for the first of ``subjects`` that two or more articles are titled with
@@ -592,7 +701,7 @@ class Grounding:
             settings = sentence_settings(config) if source is not None and "sentence" in source else config
             asked = prompt
             if source is not None and "read_as" in source:
-                asked = source["read_as"] + prompt[len(prompt.rstrip()):]
+                asked = source["read_as"] + prompt[len(prompt.rstrip()) :]
             if context is None:
                 settings = free_settings(config)
             result = engine.complete(asked, settings, cancel_event=cancel_event, context=context)
@@ -606,7 +715,7 @@ class Grounding:
         result = write(context, source)
         declined = None
         if source is not None and source.get("match") in LEADING_MATCHES and result.get("stop") != "cancelled":
-            after = " ".join(prompt.split()[len(source["subject"].split()):])
+            after = " ".join(prompt.split()[len(source["subject"].split()) :])
             if not kept_copy(result["continuation"], source["passage"], after):
                 declined = {key: source.get(key) for key in ("subject", "article_id", "title", "match", "found_by")}
                 source = None

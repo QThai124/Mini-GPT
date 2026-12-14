@@ -58,11 +58,16 @@ def review_repeated_templates(splits):
     shared = [group for group in groups.values() if len({item["split"] for item in group}) > 1]
     examples = []
     for group in sorted(shared, key=len, reverse=True)[:3]:
-        examples.append({
-            "articles_with_same_template": len(group),
-            "examples": [next(item for item in group if item["split"] == name) for name in splits
-                         if any(item["split"] == name for item in group)],
-        })
+        examples.append(
+            {
+                "articles_with_same_template": len(group),
+                "examples": [
+                    next(item for item in group if item["split"] == name)
+                    for name in splits
+                    if any(item["split"] == name for item in group)
+                ],
+            }
+        )
     return {
         "method": "So khung bài dưới 250 ký tự sau khi thay tiêu đề trong text bằng một ký hiệu chung.",
         "templates_present_across_splits": len(shared),
@@ -90,7 +95,10 @@ def main():
     ids = {name: {row["id"] for row in rows} for name, rows in splits.items()}
     hashes = {name: {text_hash(row["text"]) for row in rows} for name, rows in splits.items()}
     overlap = {
-        f"{left}/{right}": {"shared_ids": len(ids[left] & ids[right]), "shared_text_hashes": len(hashes[left] & hashes[right])}
+        f"{left}/{right}": {
+            "shared_ids": len(ids[left] & ids[right]),
+            "shared_text_hashes": len(hashes[left] & hashes[right]),
+        }
         for left, right in combinations(splits, 2)
     }
     if any(any(pair.values()) for pair in overlap.values()):

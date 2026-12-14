@@ -2,7 +2,7 @@ THƯỚC ĐO LỤC BÁT — KẾT QUẢ TRÊN VALIDATION TRUYỆN KIỀU (03/12/
 
 Giải nén vào gốc repo Mini-GPT, giữ nguyên cấu trúc thư mục.
 evaluate/luc_bat.py và tests/test_luc_bat.py thuộc commit 5b55295, nhánh
-truong/train-experiments. scripts/luc_bat_prose_floor.py chưa commit.
+truong/train-experiments. Mức sàn văn xuôi tính bằng scripts/analysis/luc_bat_prose_floor.py.
 
 LUẬT
 - Độ dài: câu 6 có 6 tiếng, câu 8 có 8 tiếng. Tiếng là chuỗi chữ/số liền
@@ -55,7 +55,7 @@ Chi tiết: outputs/luc-bat-metric-20261202/news-floor.json
 LỆNH (chạy từ gốc repo, PYTHONPATH trỏ vào gốc repo)
 python -X utf8 -m unittest tests.test_luc_bat -v
 python -X utf8 -m evaluate.luc_bat datasets/luc-bat-20261202/prepared/val.jsonl --output <tệp mới>.json
-python -X utf8 -m scripts.luc_bat_prose_floor outputs/continuation-news-v4b/splits/val.jsonl --output <tệp mới>.json
+python -X utf8 -m scripts.analysis.luc_bat_prose_floor outputs/continuation-news-v4b/splits/val.jsonl --output <tệp mới>.json
 Với kết quả sinh (JSON list có prompt và continuation), câu 8 là dòng không
 rỗng đầu tiên của continuation:
 python -X utf8 -m evaluate.luc_bat <kết quả sinh>.json --training-lines <dòng train>.txt --output <tệp mới>.json
