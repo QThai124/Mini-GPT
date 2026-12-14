@@ -32,13 +32,13 @@ Chỉ dùng lệnh resume khi đã xác nhận không có trainer đang ghi vào
 
 ## Instruction tuning
 
-`scripts.train_instruction` khởi tạo từ trọng số GPT của dự án, tính loss trên token đáp án và EOS, mask phần câu hỏi. `scripts.run_quality_v5` chạy pilot liên tục so với dừng/resume, rồi các pha đã khóa và đánh giá validation. Kiểm các tùy chọn bằng `python -m scripts.run_quality_v5 --help` trước khi thiết lập run mới.
+`scripts.train_instruction` khởi tạo từ trọng số GPT của dự án, tính loss trên token đáp án và EOS, mask phần câu hỏi.
 
 Warmstart dùng optimizer, RNG và lịch learning rate mới; không gọi đó là exact resume. Chuyển tokenizer hoặc tăng context chỉ được thực hiện bằng đường khởi tạo có kiểm tra tương ứng. Mọi đổi nguồn/config sau khi khóa run cần một thí nghiệm riêng; snapshot của lượt trước được giữ nguyên.
 
 ## Đánh giá
 
-Tổng NLL và tổng số target hợp lệ phải được cộng trên toàn tập rồi mới tính perplexity. Không so trực tiếp perplexity giữa tokenizer/corpus khác nhau. Chọn checkpoint bằng validation; chỉ mở test sau khi khóa lựa chọn. `scripts.evaluate_quality_v5` yêu cầu selection lock khi chấm test.
+Tổng NLL và tổng số target hợp lệ phải được cộng trên toàn tập rồi mới tính perplexity. Không so trực tiếp perplexity giữa tokenizer/corpus khác nhau. Chọn checkpoint bằng validation; chỉ mở test sau khi khóa lựa chọn.
 
 Điểm trùng từ không thay thế kiểm tra tính đúng của đáp án. Giữ cả đầu ra lỗi, kiểm câu hỏi đảo vai trò, thiếu thông tin và dữ liệu ngoài phạm vi. Báo riêng số bước, token, thời gian, nguồn và giới hạn của từng phép đo.
 

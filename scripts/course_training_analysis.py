@@ -55,7 +55,7 @@ def build(root,output,tensorboard=False,log_snapshot_dir=None):
             receipt=audit_metrics(rows,summary,val)
             receipt.update(run=run,source=str((folder/'metrics.jsonl').relative_to(root)).replace('\\','/'),sha256=hashlib.sha256(raw).hexdigest())
             collected.append((run,raw,rows,receipt))
-    verification=reproduce(root,output)
+    reproduce(root,output)
     aggregate=json.loads((output/'aggregate.json').read_text())
     import matplotlib
     matplotlib.use('Agg')

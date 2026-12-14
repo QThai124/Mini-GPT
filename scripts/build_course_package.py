@@ -32,8 +32,7 @@ def collect_files():
                                       'outputs/v3-expanded/splits/val.jsonl'))
     selected.update(Path(p) for p in ('outputs/ngay-2/manifest-v1.json',
                                       'outputs/ngay-2/tokenizer-v1/tokenizer.json',
-                                      'outputs/v3-expanded/tokenizer/tokenizer.json',
-                                      'outputs/quality-v5b1/tokenizer.json'))
+                                      'outputs/v3-expanded/tokenizer/tokenizer.json'))
     for folder in ('outputs/multiseed-5090', 'outputs/member-c-5090', 'outputs/sampling-study',
                    'outputs/ngram-v2-grouped', 'outputs/v2-grouped'):
         selected.update(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix in ('.json', '.jsonl', '.csv', '.md', '.png', '.gz'))

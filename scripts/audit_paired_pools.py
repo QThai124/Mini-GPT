@@ -8,7 +8,7 @@ independent token recount of the packed stream. Reads data only and writes one
 JSON report; it never edits pools, manifests or evaluation files.
 """
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import hashlib
 import json
 import multiprocessing as mp

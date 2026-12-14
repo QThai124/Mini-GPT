@@ -1,7 +1,6 @@
 """Fine-tune this project's own GPT weights, using answer-only causal loss."""
 import argparse
 from pathlib import Path
-import json
 import torch
 
 from data.instruction_dataset import InstructionDataset

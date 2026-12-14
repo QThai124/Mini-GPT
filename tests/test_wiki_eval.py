@@ -92,7 +92,6 @@ class ClozeTests(unittest.TestCase):
 
     def test_a_subject_blind_scorer_is_right_once_per_block(self):
         # The block design: every item of a block offers the same answers, each the gold answer once.
-        golds = [" Pháp", " Đức", " Ý", " Nga", " Anh"]
         prior = [{"logprob": -float(i), "tokens": 1} for i in range(5)]  # always prefers " Pháp"
         results = [score_item({"id": str(k), "relation": "capital", "answer_index": k}, prior) for k in range(5)]
         self.assertEqual(sum(r["correct"] for r in results), 1)

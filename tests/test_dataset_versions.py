@@ -1,6 +1,5 @@
 """Ensure a new split gets its own tokenizer, manifest and loader provenance."""
 
-import copy
 import json
 import tempfile
 import unittest

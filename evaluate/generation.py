@@ -139,11 +139,6 @@ _NUMBER_TAIL = re.compile(r"\d+(?:[.,]\d+)*[.,]?$")
 _DIGITS = "0123456789"
 
 
-def number_digits(text):
-    """The digits of each number in ``text``: "1.000" and "1000" are both "1000"."""
-    return [re.sub(r"\D", "", match) for match in _NUMBER.findall(text)]
-
-
 _WORD_BEFORE = re.compile(r"([^\W\d_]+)\W{0,3}$")
 
 

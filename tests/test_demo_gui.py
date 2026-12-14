@@ -3,7 +3,6 @@
 from dataclasses import asdict
 from pathlib import Path
 import tempfile
-import threading
 import unittest
 
 try:
