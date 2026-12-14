@@ -2,11 +2,52 @@
 
 ## Mục đích
 
-Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến trúc và hoàn thành văn bản tiếng Việt. `gpt-wiki-v4`, v3 và v2 là model viết tiếp; ứng dụng chỉ có chế độ viết tiếp. Các mô hình hỏi đáp v4 và v5 có instruction tuning từ câu định nghĩa Wikipedia và bài đọc theo khuôn; chúng là thí nghiệm riêng, chỉ chạy qua CLI `scripts.answer`. Không có RLHF hoặc bộ kiểm chứng sự thật. Khi có kho tra cứu, ứng dụng cho mô hình đọc đoạn đầu bài Wikipedia của chủ thể trước đoạn mở đầu. Đoạn đó có nguồn, còn văn bản sinh từ mô hình vẫn cần kiểm chứng; chưa đủ bằng chứng để triển khai như trợ lý trả lời khách hàng.
+Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến trúc và hoàn thành văn bản tiếng Việt. `gpt-wiki-v5`, `gpt-wiki-v4`, v3 và v2 là model viết tiếp; ứng dụng chỉ có chế độ viết tiếp và chỉ dùng một mô hình, `gpt-wiki-v5`. Các mô hình hỏi đáp v4 và v5 có instruction tuning từ câu định nghĩa Wikipedia và bài đọc theo khuôn; chúng là thí nghiệm riêng, chỉ chạy qua CLI `scripts.answer`. Không có RLHF hoặc bộ kiểm chứng sự thật. Khi có kho tra cứu, ứng dụng cho mô hình đọc đoạn đầu bài Wikipedia của chủ thể, hoặc một câu của bài, trước đoạn mở đầu. Đoạn đó có nguồn, còn văn bản sinh từ mô hình vẫn cần kiểm chứng; chưa đủ bằng chứng để triển khai như trợ lý trả lời khách hàng.
 
-## gpt-wiki-v4 — mô hình viết tiếp mặc định
+## gpt-wiki-v5 — mô hình viết tiếp của ứng dụng
 
-`gpt-wiki-v4`: GPT 12 lớp, 6 head, d_model 384, context 256, 27.684.096 tham số. Kiến trúc và tokenizer BPE 8.192 token giống v3. Khác v3, mô hình học từ khởi tạo ngẫu nhiên (normal, độ lệch chuẩn 0,02, phép chiếu phần dư thu nhỏ theo số lớp), không tiếp tục từ weights cũ và không dùng weights pretrained bên ngoài. Ứng dụng và CLI `scripts.demo` dùng mô hình này, sinh greedy có phạt lặp 1,15 và cấm lặp 3-gram; lý do chọn cách sinh ở [RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#cách-sinh-của-ứng-dụng).
+`gpt-wiki-v5`: GPT 12 lớp, 6 head, d_model 384, context 256, 27.684.096 tham số, tokenizer BPE 8.192 token; kiến trúc giống `gpt-wiki-v4`. Mô hình học từ khởi tạo ngẫu nhiên, không dùng weights pretrained bên ngoài, qua hai bước: train lại trên dữ liệu `v4-wiki-r3`, rồi tinh chỉnh để viết tiếp theo một đoạn văn đặt trước đoạn mở đầu. SHA-256 của `model.pt` bắt đầu bằng `843cc77c`.
+
+**Bước 1 — train lại.**
+- Dữ liệu: 87.018 bài train của `v4-wiki-r3` (mục dưới), bỏ thêm 310 đoạn chứa câu nguồn của mọi bộ đo; 147,62 triệu target.
+- Batch 128 cửa sổ, LR 2e-3, dropout 0,1, 24 epoch, 116.112 bước, seed 3101.
+- NLL val 2,733 (phần val của v3) và 2,795 (phần val mới), so với 2,842 và 2,910 của `gpt-wiki-v4`.
+- Luật test khóa trước, đo một lần: khi không có đoạn văn, tỷ lệ lạc khuôn 17,4% so với 22,7% của `gpt-wiki-v4` (−5,3 điểm [−9,1; −1,5]; seed thứ hai −4,4 [−8,0; −0,9]); câu điền bốn lựa chọn 48,5% so với 47,0%, không khác; khi có đoạn văn, đọc che nhãn 30 cặp câu không phân biệt được hai mô hình (9 hơn, 7 kém, 14 ngang).
+
+**Bước 2 — tinh chỉnh bám đoạn văn.** 4.000 bước, batch 128, LR 2e-4 (warmup 200 bước, cosine xuống 2e-5), bf16. Mỗi batch trộn ba loại mục theo tỷ lệ 50/10/40:
+- đoạn văn, dòng trống, phần đầu một câu và phần còn lại của câu đó; loss chỉ tính trên phần còn lại. 91.170 ví dụ dựng tự động từ 40.462 bài train, năm kiểu câu; ở 88% ví dụ, câu đích nằm nguyên văn trong đoạn;
+- đoạn mở đầu "<tên> là" không kèm đoạn văn, với đích là phân phối của chính mô hình trước tinh chỉnh;
+- cửa sổ văn bản thường.
+
+Ở loại thứ nhất và thứ ba, loss có thêm cross-entropy với phân phối của mô hình trước tinh chỉnh, trọng số 0,1, để giữ khả năng viết văn bản thường.
+
+**Ba bộ test kín.** Mỗi bộ dựng từ bài chưa dùng; luật và ngưỡng được niêm trước khi rút bài; mỗi bộ mở một lần.
+- Bộ thứ nhất, cho bản tinh chỉnh chưa có loại mục thứ hai: không qua, seed xác nhận trượt một điều kiện.
+- Bộ thứ hai, cho mô hình này: qua đủ 17 điều kiện ở cả hai seed. Bộ này chỉ gồm đoạn văn mở bằng câu định nghĩa.
+- Bộ thứ ba so cả tổ hợp của ứng dụng (mô hình này, bản kho có đoạn đầu ngắn, luật giải mã mới) với bản ứng dụng trước (`gpt-wiki-v4`, kho cũ, giải mã cũ), trên 600 đoạn mở đầu "<tên bài> là" của bài rút không xét dạng đoạn đầu: qua đủ 30 điều kiện.
+
+| Số đếm trên bộ thứ ba | Bản trước | Hiện hành, seed 3101 | Seed 3102 |
+|---|---:|---:|---:|
+| Chép đúng câu định nghĩa, trên 339 đoạn mở đầu có câu chuẩn | 7 | 328 (96,8%) | 324 (95,6%) |
+| Câu hỏng, trên 600 | 335 | 11 | 18 |
+| Có chi tiết ngoài đoạn văn, trên 600 | 385 | 11 | 9 |
+| Chủ thể hay được nhắc, chép đúng, trên 89 | 0 | 83 | 86 |
+| Được đọc là đúng, hai lượt đọc, trên 120 | 12 và 7 | 112 và 112 | |
+| Chủ thể hay được nhắc, được đọc là đúng, trên 60 | 5 | 56 | |
+
+Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm độc lập. Tách từng thay đổi trên 339 đoạn mở đầu có câu chuẩn, số câu chép đúng là: chỉ đổi kho 10, chỉ đổi giải mã 76, kho và giải mã nhưng giữ `gpt-wiki-v4` 99, chỉ đổi mô hình 231, cả ba 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.
+
+**Giới hạn.**
+- Không có đoạn văn thì không cải thiện: trong 60 câu được đọc, mô hình này và `gpt-wiki-v4` đều không viết đúng câu nào.
+- Phần đúng là câu chép từ Wikipedia, không phải kiến thức trong trọng số. Khi đoạn mở đầu rời nội dung đoạn văn, mô hình vẫn nghiêng về nhắc lại đoạn văn: 97/328 đoạn mở đầu thử, so với 6 ở bản trước.
+- Khi không có đoạn văn, mô hình lệch về khuôn địa danh hành chính nhiều hơn mức đặt trước: +0,64 và +0,73 nat ở hai seed trên 240 prompt dev, ngưỡng +0,25. Điều kiện này chưa đạt.
+- Đoạn văn không có câu định nghĩa, hoặc không có câu mở giống đoạn mở đầu, vẫn cho câu sai: "Lý Thái Tổ dời đô từ kinh đô Thăng Long đến thành phố Đà Nẵng ngày nay."
+- Ba bộ test chỉ dùng đoạn mở đầu "<tên bài> là" với tên không ngoặc, tối đa sáu từ. Bộ thứ ba đo tổ hợp trước khi kho có thêm 941 bài, các bảng tên và kho câu thân bài. Các luật tra bài và chọn câu thêm sau đó ([DEMO](DEMO.md)) chỉ được kiểm trên đoạn mở đầu dev chưa dùng; bản hiện hành chưa được đo lại trên test kín.
+- Một công thức train duy nhất với hai seed; chưa tách được phần đóng góp của batch, LR và số epoch ở bước 1.
+
+## gpt-wiki-v4 — mô hình viết tiếp trước đó
+
+`gpt-wiki-v4`: GPT 12 lớp, 6 head, d_model 384, context 256, 27.684.096 tham số. Kiến trúc và tokenizer BPE 8.192 token giống v3. Khác v3, mô hình học từ khởi tạo ngẫu nhiên (normal, độ lệch chuẩn 0,02, phép chiếu phần dư thu nhỏ theo số lớp), không tiếp tục từ weights cũ và không dùng weights pretrained bên ngoài. Đây là mô hình của bản ứng dụng trước; bản hiện hành chỉ mở nó khi gói thiếu `gpt-wiki-v5`. Bản trước sinh greedy có phạt lặp 1,15 và cấm lặp 3-gram; lý do chọn cách sinh ở [RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#cách-sinh-của-ứng-dụng).
 
 **Dữ liệu `v4-wiki-r3`.**
 - 87.018 bài Wikipedia tiếng Việt, 147,66 triệu target có EOS, lấy từ cùng các shard `20231101.vi` của v3.
@@ -43,7 +84,7 @@ Chưa có chấm mù, nên kết luận chỉ dựa trên chỉ số tự độn
 - Câu điền năm sinh kém v3: 24% so với 28%, trên 50 câu.
 - Mức tăng trên test chỉ bằng khoảng một nửa mức tăng trên dev.
 - Câu sinh vẫn sai đơn vị hành chính, quốc gia và năm tháng, ví dụ "El Salvador là một thành phố ở miền nam Chile", và đôi khi lặp vòng.
-- Mô hình nhớ ít về từng người hay địa danh cụ thể. Ứng dụng bù bằng cách đặt đoạn đầu bài Wikipedia trước đoạn mở đầu: trên dev, câu điền đúng tăng từ 68,3% lên 98,3%; trên bộ test thứ ba, từ 49,0% lên 100%. Đáp án thường đã nằm trong đoạn đó. Mô hình chưa được train để dùng đoạn văn đặt trước, nên vẫn viết ngược đoạn nguồn hoặc bịa số, năm ở khoảng một nửa số câu sinh ([RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#đọc-đoạn-mở-đầu-bài-wikipedia-trước-prompt)).
+- Mô hình nhớ ít về từng người hay địa danh cụ thể. Bản ứng dụng trước bù bằng cách đặt đoạn đầu bài Wikipedia trước đoạn mở đầu: trên dev, câu điền đúng tăng từ 68,3% lên 98,3%; trên bộ test thứ ba, từ 49,0% lên 100%. Đáp án thường đã nằm trong đoạn đó. Mô hình này chưa được train để dùng đoạn văn đặt trước, nên vẫn viết ngược đoạn nguồn hoặc bịa số, năm ở khoảng một nửa số câu sinh ([RESULTS_WIKI_EVAL](RESULTS_WIKI_EVAL.md#đọc-đoạn-mở-đầu-bài-wikipedia-trước-prompt)).
 - Train từ đầu dùng số bước gấp đôi và LR gấp bốn so với train tiếp từ v3, nên chưa tách được phần cải thiện do khởi tạo, do LR hay do số bước.
 - Mô hình hỏi đáp `gpt-instruction-v4` tiếp tục từ v3; `gpt-instruction-v5` tiếp tục từ `gpt-wiki-v4` (mục dưới).
 
@@ -84,7 +125,7 @@ Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test
 
 V3 dùng 22.043/458/489 bài train/val/test, tương ứng 34.640.415/644.994/749.144 target có EOS. Quét bốn shard, lọc prose và loại ID v2/đoạn dài chung với v2. Nhóm đoạn trùng và khuôn mở đầu trước chia; chưa loại được mọi trùng lặp ngữ nghĩa. Chỉ một nhánh tiếp tục huấn luyện v3, chưa có độ dao động nhiều seed cho toàn bộ quy trình.
 
-Kho `wiki-reference-v3-alias` có 226.145 bài/596.919 đoạn mở đầu. Loại tất cả947 ID val/test v3. Trong thí nghiệm v3, kho không được đưa vào training hoặc phép chấm mô hình. V4 tạo bộ định nghĩa được lọc riêng từ corpus này và ghi provenance mới; không dùng chỉ mục tra cứu trong inference. Kết quả tra cứu là đoạn nguyên văn và URL, không phải câu trả lời do model tổng hợp. Tài liệu chốt năm 2023; bộ lọc thời sự theo từ/năm chưa nhận diện được mọi cách hỏi. Xem [REFERENCE_SEARCH](REFERENCE_SEARCH.md).
+Kho của ứng dụng hiện hành, `wiki-reference-v8`, có 227.086 bài/599.707 đoạn, kèm bảng 318.902 tên đổi hướng, tên của 934.061 bài ngắn và một kho câu thân bài; nó giữ cả các đoạn đầu ngắn hơn 120 ký tự mà kho trước bỏ, và có 941 bài val/test v3 mà kho trước loại ra. Kho trước, `wiki-reference-v3-alias`, có 226.145 bài/596.919 đoạn mở đầu. Loại tất cả947 ID val/test v3. Trong thí nghiệm v3, kho không được đưa vào training hoặc phép chấm mô hình. V4 tạo bộ định nghĩa được lọc riêng từ corpus này và ghi provenance mới; không dùng chỉ mục tra cứu trong inference. Kết quả tra cứu là đoạn nguyên văn và URL, không phải câu trả lời do model tổng hợp. Tài liệu chốt năm 2023; bộ lọc thời sự theo từ/năm chưa nhận diện được mọi cách hỏi. Xem [REFERENCE_SEARCH](REFERENCE_SEARCH.md).
 
 ## Bốn gói suy luận v2 được giữ để đối chiếu
 
@@ -105,7 +146,7 @@ Wikipedia tiếng Việt, cấu hình `20231101.vi`, revision `859a94672c6c0a0cf
 
 ## Giới hạn quan sát được
 
-Đã đọc đủ 72 mẫu cố định của v2/v3. V3 vẫn viết sai về Hà Nội, trí tuệ nhân tạo và Mặt Trời. Tỷ lệ lặp trigram trung bình ở chế độ greedy tăng từ 35,22% lên 44,89%; PPL tốt hơn không đồng nghĩa câu trả lời đúng hơn. Chế độ demo có 0% lặp trigram do ràng buộc giải mã. Đây là kiểm tra mẫu, chưa phải đánh giá mù bởi người. Trong bản 1.1.0, vì các lỗi này giao diện mở mặc định tab **Tra cứu có nguồn**. Bản 1.2.0 có tab **Thử mô hình tự huấn luyện** cho v4 với giới hạn được nêu riêng. Bản hiện tại chỉ còn chức năng viết tiếp bằng `gpt-wiki-v4`; khi có kho tra cứu, mô hình đọc đoạn đầu bài Wikipedia của chủ thể trước đoạn mở đầu. Tra cứu nguyên văn chạy bằng CLI `scripts.ask`. Toàn bộ mẫu và nhận xét ở `outputs/quality-v3/samples`.
+Đã đọc đủ 72 mẫu cố định của v2/v3. V3 vẫn viết sai về Hà Nội, trí tuệ nhân tạo và Mặt Trời. Tỷ lệ lặp trigram trung bình ở chế độ greedy tăng từ 35,22% lên 44,89%; PPL tốt hơn không đồng nghĩa câu trả lời đúng hơn. Chế độ demo có 0% lặp trigram do ràng buộc giải mã. Đây là kiểm tra mẫu, chưa phải đánh giá mù bởi người. Trong bản 1.1.0, vì các lỗi này giao diện mở mặc định tab **Tra cứu có nguồn**. Bản 1.2.0 có tab **Thử mô hình tự huấn luyện** cho v4 với giới hạn được nêu riêng. Bản hiện tại chỉ còn chức năng viết tiếp bằng `gpt-wiki-v5`; khi có kho tra cứu, mô hình đọc đoạn đầu bài Wikipedia của chủ thể, hoặc một câu của bài, trước đoạn mở đầu. Tra cứu nguyên văn chạy bằng CLI `scripts.ask`. Toàn bộ mẫu và nhận xét ở `outputs/quality-v3/samples`.
 
 Các mẫu sinh còn lặp, chuyển chủ đề và tạo thông tin sai. Corpus nhỏ, thiên lệch nội dung, ngữ cảnh ngắn; không đánh giá hội thoại, kiến thức thực tế, an toàn, thiên lệch xã hội hoặc nội dung ngoài miền. Nhóm khuôn câu không loại được mọi near-duplicate/ngữ nghĩa. Không dùng đầu ra làm nguồn sự thật.
 

@@ -14,7 +14,7 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from inference.defaults import MODEL_DIR, app_grounding, app_settings, default_continuation_bundle
+from inference.defaults import MODEL_DIR, app_grounding, app_settings, default_continuation_bundle, free_settings
 from inference.engine import InferenceEngine
 from inference.grounding import DEFAULT_INDEX, installed_reference
 from inference.prompt_check import warning_text
@@ -67,7 +67,7 @@ class DemoApp:
         controls = ttk.Frame(body)
         controls.pack(fill="x", pady=14)
         ttk.Label(controls, text="Độ dài tối đa (token)").pack(side="left", padx=(0, 8))
-        self.tokens = tk.StringVar(value="48")
+        self.tokens = tk.StringVar(value="64")
         self.tokens_entry = ttk.Entry(controls, textvariable=self.tokens, width=6)
         self.tokens_entry.pack(side="left", padx=(0, 20))
         self.sentence_stop = tk.BooleanVar(value=True)
@@ -153,7 +153,7 @@ class DemoApp:
                 config = replace(settings, use_kv_cache=engine.use_kv_cache)
                 grounding = self.grounding()
                 result = (grounding.complete(engine, prompt, config, cancel_event=self.cancel) if grounding
-                          else engine.complete(prompt, config, cancel_event=self.cancel))
+                          else engine.complete(prompt, free_settings(config), cancel_event=self.cancel))
                 if check is not None:
                     result["prompt_check"] = check
                 self.events.put(("result", result, time.perf_counter() - begin))
@@ -192,7 +192,13 @@ class DemoApp:
             return ""
         grounding = value["grounding"]
         if grounding["source"] is not None:
-            return f" · dựa trên đoạn đầu bài Wikipedia «{grounding['source']['title']}»"
+            part = "một câu của" if "sentence" in grounding["source"] else "đoạn đầu"
+            return f" · dựa trên {part} bài Wikipedia «{grounding['source']['title']}»"
+        shared = grounding.get("shared_name")
+        if shared:
+            titles = ", ".join(f"«{title}»" for title in shared["titles"])
+            return (f" · «{shared['name']}» là tên của nhiều bài Wikipedia (như {titles}); gõ đủ tên bài để tra, "
+                    "mô hình tự viết")
         if not grounding.get("subjects"):
             return " · không nhận ra chủ thể để tra Wikipedia, mô hình tự viết"
         return f" · không có bài Wikipedia «{grounding['subjects'][0]}», mô hình tự viết"

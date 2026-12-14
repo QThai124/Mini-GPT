@@ -111,6 +111,11 @@ class DemoGuiTests(unittest.TestCase):
         self.assertIn('không có bài Wikipedia «Ông Ba»',
                       self.app.source_note({'grounding': {'subjects': ['Ông Ba'], 'source': None}}))
         self.assertIn('không nhận ra chủ thể', self.app.source_note({'grounding': {'subjects': [], 'source': None}}))
+        shared = {'name': 'Sao Thử', 'titles': ['Sao Thử (phim)', 'Sao Thử (xã)']}
+        self.assertEqual(self.app.source_note({'grounding': {'subjects': ['Sao Thử'], 'source': None,
+                                                             'shared_name': shared}}),
+                         ' · «Sao Thử» là tên của nhiều bài Wikipedia (như «Sao Thử (phim)», «Sao Thử (xã)»); '
+                         'gõ đủ tên bài để tra, mô hình tự viết')
         self.app.grounding_error = 'checksum'
         self.assertIn('không mở được kho Wikipedia', self.app.source_note({}))
 

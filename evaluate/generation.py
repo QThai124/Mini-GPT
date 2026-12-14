@@ -1,5 +1,6 @@
 """Single-prompt sampling with an independent generator and explicit filters."""
 
+from collections import Counter
 from dataclasses import asdict, dataclass
 import math
 import re
@@ -55,11 +56,38 @@ class GenerationConfig:
     # not "thế kỷ 1756"). passage_claims: no superlative ("lớn nhất"), "đầu tiên",
     # "một trong" (one of) or "một trong những" / "một trong các" that the passage
     # does not have.
+    # Three rules for a model that copies from the passage:
+    # passage_ngrams: the n-gram ban lets a token through while the new tokens
+    # hold that n-gram fewer times than the passage does, so a name or phrase
+    # that the prompt already used can be written the way the passage writes
+    # it, once; every other repeat stays banned.
+    # passage_number_context k: after k tokens that stand in the passage before
+    # a token with a digit, a token with a digit must be one that follows those
+    # k tokens there ("khoảng 200-250 loài", not "khoảng 300-250 loài"). 0 turns
+    # it off.
+    # passage_follow b: when the last three tokens stand together in the passage,
+    # b is added to the score of the tokens that follow them there, so a word,
+    # name or number of the sentence being copied is not swapped for a likelier
+    # one. Not at a step where the model's own choice ends the sentence: how
+    # much to copy stays the model's call. 0 turns it off.
+    # passage_follow_place: when those three tokens stand at several places of
+    # the passage ("từ Đại học" twice in one sentence), only the place counts
+    # where the text matches the passage over the longest stretch, read
+    # backwards from the last token: the place the text is copying from. Without
+    # it a copy may jump between two places and join two halves of a sentence.
     passage_contrast: float = 0.0
     passage_contrast_floor: float = 0.1
     passage_numbers: bool = False
     passage_number_words: bool = False
     passage_claims: bool = False
+    passage_ngrams: bool = False
+    passage_number_context: int = 0
+    passage_follow: float = 0.0
+    passage_follow_place: bool = False
+    # beam_width k > 1: ``generate_beam`` keeps the k best texts at every step instead of the one best token.
+    # Used only without a context passage, with greedy decoding and stop_at_sentence_end (see
+    # inference.engine.InferenceEngine.complete); ``generate`` itself ignores it.
+    beam_width: int = 0
 
     def __post_init__(self):
         if not isinstance(self.max_new_tokens, int) or self.max_new_tokens < 1:
@@ -104,6 +132,17 @@ class GenerationConfig:
             raise ValueError("passage_number_words must be boolean")
         if type(self.passage_claims) is not bool:
             raise ValueError("passage_claims must be boolean")
+        if type(self.passage_ngrams) is not bool:
+            raise ValueError("passage_ngrams must be boolean")
+        if type(self.passage_number_context) is not int or self.passage_number_context < 0:
+            raise ValueError("passage_number_context must be an integer >= 0")
+        if (isinstance(self.passage_follow, bool) or not isinstance(self.passage_follow, (int, float))
+                or not math.isfinite(self.passage_follow) or self.passage_follow < 0):
+            raise ValueError("passage_follow must be a finite number >= 0")
+        if type(self.passage_follow_place) is not bool:
+            raise ValueError("passage_follow_place must be boolean")
+        if type(self.beam_width) is not int or self.beam_width < 0:
+            raise ValueError("beam_width must be an integer >= 0")
 
 
 NULL_SUBJECT = "Nó"
@@ -291,9 +330,81 @@ def contrast_ids(tokenizer, model_prompt, config, control_ids):
     return ids
 
 
-def repetition_logits(logits, sequence, config, penalized=None):
+# Tokens before the next one that say the text is copying the passage (passage_follow).
+FOLLOW_CONTEXT = 3
+_SENTENCE_END = (".", "!", "?", "…")
+
+
+class PassageCopy:
+    """The rules of ``GenerationConfig`` for copying from one context passage:
+    ``passage_ngrams``, ``passage_number_context``, ``passage_follow`` and ``passage_follow_place``."""
+
+    def __init__(self, context_ids, config, raw_tokens, eos):
+        size = config.no_repeat_ngram_size
+        self.grams = None
+        if config.passage_ngrams and size:
+            self.grams = Counter(tuple(context_ids[i:i + size]) for i in range(len(context_ids) - size + 1))
+        self.run, self.numbers = config.passage_number_context, {}
+        if self.run:
+            self.digit = torch.tensor([any(48 <= byte <= 57 for byte in raw) for raw in raw_tokens])
+            self.numbers = {run: [token for token in tokens if self.digit[token]]
+                            for run, tokens in self.following(context_ids, self.run).items()
+                            if any(self.digit[token] for token in tokens)}
+        self.follow, self.next, self.places = config.passage_follow, {}, None
+        if self.follow:
+            self.next = self.following(context_ids, FOLLOW_CONTEXT)
+            if config.passage_follow_place:
+                self.ids, self.places = list(context_ids), {}
+                for position in range(FOLLOW_CONTEXT, len(self.ids)):
+                    self.places.setdefault(tuple(self.ids[position - FOLLOW_CONTEXT:position]), []).append(position)
+            self.ends = [raw.decode("utf-8", "ignore").rstrip("\"')”’ \n").endswith(_SENTENCE_END)
+                         or raw.startswith(b"\n") for raw in raw_tokens]
+            self.ends[eos] = True
+
+    @staticmethod
+    def following(ids, length):
+        """The tokens that come after each run of ``length`` tokens."""
+        after = {}
+        for i in range(len(ids) - length):
+            after.setdefault(tuple(ids[i:i + length]), set()).add(ids[i + length])
+        return {run: sorted(tokens) for run, tokens in after.items()}
+
+    def scores(self, logits, sequence, started):
+        """``logits`` after the penalty and the ban. ``sequence`` is the prompt
+        and the new tokens; ``started`` says whether there is a new token yet."""
+        if self.run and len(sequence) >= self.run:
+            allowed = self.numbers.get(tuple(sequence[-self.run:]))
+            if allowed:
+                other = self.digit.clone().to(logits.device)
+                other[allowed] = False
+                logits[other] = -torch.inf
+        if self.follow and len(sequence) >= FOLLOW_CONTEXT:
+            tokens = self.next.get(tuple(sequence[-FOLLOW_CONTEXT:]))
+            if tokens and not (started and self.ends[int(logits.argmax())]):
+                logits[self.copied(sequence) if self.places is not None else tokens] += self.follow
+        return logits
+
+    def copied(self, sequence):
+        """The tokens that follow the place the text is copying from: of the places where the passage holds
+        the last FOLLOW_CONTEXT tokens, those where it matches ``sequence`` backwards over the longest stretch."""
+        best, tokens = 0, set()
+        for position in self.places[tuple(sequence[-FOLLOW_CONTEXT:])]:
+            length = FOLLOW_CONTEXT
+            while (length < len(sequence) and position - length - 1 >= 0
+                   and self.ids[position - length - 1] == sequence[-length - 1]):
+                length += 1
+            if length > best:
+                best, tokens = length, {self.ids[position]}
+            elif length == best:
+                tokens.add(self.ids[position])
+        return sorted(tokens)
+
+
+def repetition_logits(logits, sequence, config, penalized=None, allowed=None, start=0):
     """Apply the repetition penalty to ``penalized`` (default: ``sequence``)
-    and the no-repeat n-gram ban to ``sequence``."""
+    and the no-repeat n-gram ban to ``sequence``. ``allowed`` maps n-grams
+    (tuples of token ids) to how often the ban lets each one end at position
+    ``start`` of ``sequence`` or later; what stands before does not count."""
     values = logits.clone()
     penalized = sequence if penalized is None else penalized
     if config.repetition_penalty != 1.0 and penalized:
@@ -306,6 +417,10 @@ def repetition_logits(logits, sequence, config, penalized=None):
         prefix = tuple(sequence[-(size - 1):]) if size > 1 else ()
         banned = {sequence[i + size - 1] for i in range(len(sequence) - size + 1)
                   if tuple(sequence[i:i + size - 1]) == prefix}
+        if allowed:
+            first = max(0, start - size + 1)
+            written = Counter(tuple(sequence[i:i + size]) for i in range(first, len(sequence) - size + 1))
+            banned = {token for token in banned if written[(*prefix, token)] >= allowed.get((*prefix, token), 0)}
         if banned:
             values[list(banned)] = -torch.inf
     return values
@@ -343,9 +458,18 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
     source passage ending in a paragraph break. It is not part of the returned
     text, and the repetition penalty and n-gram ban see only the prompt and
     the new tokens, so the continuation may repeat words of the context.
+    With ``config.passage_ngrams`` the ban lets the new tokens write an n-gram
+    as often as the context has it, whatever the prompt holds;
+    ``config.passage_number_context`` and ``config.passage_follow`` keep a copy
+    of the context to its numbers and words (see ``PassageCopy``).
     ``config.passage_contrast`` and ``config.passage_numbers`` apply only with
     a context; the comparison run for the contrast reads the prompt and the new
     tokens without it.
+
+    With ``config.stop_at_sentence_end`` the new text does not end before it
+    holds a letter or a digit: until then the end token, a token that opens
+    with a line break and a token of sentence-end marks alone are not allowed,
+    so the prompt does not come back with nothing or a lone full stop after it.
     """
     device = torch.device(device)
     bos, eos, pad = (special_ids[key] for key in ("<bos>", "<eos>", "<pad>"))
@@ -388,8 +512,19 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
     written = "".join(numbers.texts[t] for t in prompt_ids) if numbers is not None else ""
     claims = ClaimConstraint(tokenizer, context) if context_ids and config.passage_claims else None
     number_bans = claim_bans = 0
+    copy = None
+    if context_ids and (config.passage_ngrams or config.passage_number_context or config.passage_follow):
+        copy = PassageCopy(context_ids, config,
+                           raw_tokens if raw_tokens is not None else byte_level_tokens(tokenizer), eos)
     sequence, generated, stop = [bos, *context_ids, *prompt_ids], [], "max_new_tokens"
     filtered_from = 1 + len(context_ids)  # repetition filters skip <bos> and the context
+    no_end, worded = None, False
+    if raw_tokens is not None:
+        texts = [raw.decode("utf-8", "ignore") for raw in raw_tokens]
+        no_end = torch.tensor([text.startswith("\n") or (not any(char.isalnum() for char in text)
+                                                         and any(char in ".!?…" for char in text))
+                               for text in texts], dtype=torch.bool, device=device)
+        no_end[eos] = True
     was_training = model.training
     model.eval()
     try:
@@ -447,8 +582,13 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                     logits = logits.clone()
                     logits[torch.tensor(sorted(banned), dtype=torch.long, device=device)] -= 1e5
             logits = repetition_logits(logits, sequence[filtered_from:], config,
-                                       generated if config.repetition_scope == "generated" else None)
+                                       generated if config.repetition_scope == "generated" else None,
+                                       copy.grams if copy else None, len(prompt_ids))
+            if copy:
+                logits = copy.scores(logits, sequence[filtered_from:], bool(generated))
             logits[bos] = logits[pad] = -torch.inf
+            if no_end is not None and not worded:
+                logits = logits.masked_fill(no_end, -torch.inf)
             if position == 0 and space_tokens is not None:
                 # Byte BPE normally merges a separator with the following
                 # word. Condition the first new token on that separator,
@@ -466,7 +606,7 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
             if token == eos:
                 stop = "eos"
                 break
-            if raw_tokens is not None and generated and (utf8 is None or utf8.complete):
+            if raw_tokens is not None and generated and worded and (utf8 is None or utf8.complete):
                 head = raw_tokens[token]
                 # Closing quotes and brackets may be separate tokens after "!".
                 last = b"".join(raw_tokens[t] for t in generated[-4:]).decode("utf-8", "ignore").rstrip("\"')”’")
@@ -475,6 +615,9 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                     break
             generated.append(token)
             sequence.append(token)
+            if no_end is not None and not worded:
+                worded = any(char.isalnum() for char in
+                             b"".join(raw_tokens[t] for t in generated).decode("utf-8", "ignore"))
             if numbers is not None:
                 written += numbers.texts[token]
             if utf8 is not None:
@@ -506,5 +649,140 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
         return {"prompt": prompt, "normalized_prompt": normalized_prompt, "config": asdict(config),
                 "new_token_ids": generated, "stop": stop,
                 "continuation": continuation, "text": full_text, **boundary}
+    finally:
+        model.train(was_training)
+
+
+# A finished text of n new tokens is ranked by its log-probability over ((BEAM_LENGTH + n + 1) / (BEAM_LENGTH + 1))
+# ** BEAM_POWER, so that a longer sentence is not passed over only for being longer.
+BEAM_LENGTH, BEAM_POWER = 5, 0.7
+_CLOSERS = "\"')”’"
+
+
+def generate_beam(model, tokenizer, prompt, config, *, special_ids, device="cpu", cancel_event=None):
+    """Continue ``prompt`` by beam search of width ``config.beam_width``, without a context passage.
+
+    Every step scores the next token of each kept text as greedy decoding does (repetition penalty and n-gram
+    ban on the prompt and the new tokens, whole UTF-8 characters, a first token that starts with a space after
+    a prompt ending in one) and keeps the ``beam_width`` best texts by summed log-probability. A text may end
+    only after a sentence end, where ``generate`` stops with ``stop_at_sentence_end``: its score then takes the
+    probability of all tokens that stop there together (the end token, a line break, a new word). The best
+    finished text by length-normalized score is returned with stop "sentence_end"; a finished text without
+    a letter or digit (a lone full stop) is passed over when another finished text has one. Without a
+    finished text after ``max_new_tokens`` the best open text is returned, with stop "max_new_tokens".
+    """
+    if config.beam_width < 2:
+        raise ValueError("generate_beam needs beam_width >= 2")
+    device = torch.device(device)
+    bos, eos, pad = (special_ids[key] for key in ("<bos>", "<eos>", "<pad>"))
+    original_ids = tokenizer.encode(prompt, add_special_tokens=False).ids
+    prompt_ids, model_prompt, healed_spaces = original_ids, prompt, 0
+    raw_tokens = byte_level_tokens(tokenizer)
+    space = torch.tensor([raw.startswith(b" ") for raw in raw_tokens], dtype=torch.bool, device=device)
+    line = torch.tensor([raw.startswith(b"\n") for raw in raw_tokens], dtype=torch.bool, device=device)
+    end = torch.zeros(len(raw_tokens), dtype=torch.bool, device=device)
+    end[eos] = True
+    if config.heal_trailing_space and prompt.endswith(" "):
+        core = prompt.rstrip(" ")
+        if core and not core[-1].isspace():
+            healed_spaces, model_prompt = len(prompt) - len(core), core
+            prompt_ids = tokenizer.encode(core, add_special_tokens=False).ids
+    if not set(original_ids + prompt_ids).isdisjoint((bos, eos, pad)):
+        raise ValueError("Prompt must encode control-token spellings as ordinary text")
+    model_context = getattr(getattr(model, "config", None), "context_length", config.context_length)
+    if config.context_length > model_context:
+        raise ValueError("Generation context exceeds model context")
+    utf8 = UTF8Constraint(tokenizer) if config.valid_utf8 else None
+
+    def sentence_ended(generated):
+        last = b"".join(raw_tokens[t] for t in generated[-4:]).decode("utf-8", "ignore").rstrip(_CLOSERS)
+        return bool(generated) and last.endswith((".", "!", "?", "…"))
+
+    def rank(item):
+        return item[0] / ((BEAM_LENGTH + len(item[1]) + 1) / (BEAM_LENGTH + 1)) ** BEAM_POWER
+
+    def has_word(item):
+        return any(char.isalnum() for char in b"".join(raw_tokens[t] for t in item[1]).decode("utf-8", "ignore"))
+
+    beams, finished, stop = [(0.0, [], b"")], [], "max_new_tokens"  # (score, new tokens, bytes of an open character)
+    whole_characters = None  # the UTF-8 mask between characters, the same at every step with tokens to spare
+    was_training = model.training
+    model.eval()
+    try:
+        for position in range(config.max_new_tokens):
+            if cancel_event is not None and cancel_event.is_set():
+                stop = "cancelled"
+                break
+            rows = torch.tensor([[bos, *prompt_ids, *generated][-config.context_length:] for _, generated, _ in beams],
+                                dtype=torch.long, device=device)
+            with torch.no_grad():
+                logits = model(rows)[:, -1].float()
+            if not torch.isfinite(logits).all():
+                raise ValueError("Non-finite generation logits")
+            grown = []
+            for (score, generated, pending), row in zip(beams, logits):
+                row = repetition_logits(row, prompt_ids + generated, config,
+                                        generated if config.repetition_scope == "generated" else None)
+                row[bos] = row[pad] = -torch.inf
+                if position == 0 and healed_spaces:
+                    row.masked_fill_(~(space | end), -torch.inf)
+                if utf8 is not None:
+                    left = config.max_new_tokens - position
+                    if pending or left < 5 or whole_characters is None:
+                        utf8.decoder.setstate((pending, 0))
+                        allowed = torch.tensor(utf8.allowed(remaining_tokens=left), dtype=torch.bool, device=device)
+                        if not pending and left >= 5:
+                            whole_characters = allowed
+                    else:
+                        allowed = whole_characters
+                    row.masked_fill_(~allowed, -torch.inf)
+                logp = torch.log_softmax(row, dim=-1)
+                stopping = end.clone()
+                if generated:
+                    stopping |= line
+                closed = not pending and sentence_ended(generated)
+                if closed:
+                    stopping |= space
+                    ending = torch.logsumexp(logp[stopping], dim=0).item()
+                    if ending > -1e9:
+                        finished.append((score + ending, generated))
+                logp = logp.masked_fill(stopping, -torch.inf)
+                best = torch.topk(logp, config.beam_width)
+                for value, token in zip(best.values, best.indices):
+                    if not torch.isfinite(value):
+                        continue
+                    token = int(token)
+                    after = b""
+                    if utf8 is not None:
+                        utf8.decoder.setstate((pending, 0))
+                        utf8.decoder.decode(raw_tokens[token], final=False)
+                        after = utf8.decoder.getstate()[0]
+                    grown.append((score + value.item(), [*generated, token], after))
+            beams = sorted(grown, key=lambda item: -item[0])[:config.beam_width]
+            if not beams:
+                break
+        if finished and stop != "cancelled":
+            generated, stop = max([item for item in finished if has_word(item)] or finished, key=rank)[1], "sentence_end"
+        else:
+            whole = [beam for beam in beams if not beam[2]] or beams
+            generated = max(whole, key=rank)[1] if whole else (max(finished, key=rank)[1] if finished else [])
+        normalized_model_prompt = tokenizer.decode(prompt_ids)
+        model_text = tokenizer.decode(prompt_ids + generated)
+        if not model_text.startswith(normalized_model_prompt):
+            raise ValueError("Decoded output did not preserve the normalized prompt")
+        continuation = model_text[len(normalized_model_prompt):]
+        normalized_prompt = tokenizer.decode(original_ids)
+        boundary = {}
+        if healed_spaces:
+            if continuation:
+                if not continuation.startswith(" "):
+                    raise ValueError("Healed generation did not preserve the required word separator")
+                continuation = continuation[1:]
+            boundary = {"prompt_boundary": {"healed_ascii_spaces": healed_spaces,
+                         "model_prompt": model_prompt, "normalized_model_prompt": normalized_model_prompt,
+                         "decoded_model_text": model_text}}
+        return {"prompt": prompt, "normalized_prompt": normalized_prompt, "config": asdict(config),
+                "new_token_ids": generated, "stop": stop,
+                "continuation": continuation, "text": normalized_prompt + continuation, **boundary}
     finally:
         model.train(was_training)

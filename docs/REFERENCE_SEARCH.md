@@ -6,9 +6,9 @@ Công cụ dòng lệnh `scripts.ask` trả đoạn nguyên văn cùng tên bài
 
 ## Kho tài liệu
 
-Kho gồm phần giới thiệu của 226.145 bài, 596.919 đoạn. Nguồn là đủ bốn shard `wikimedia/wikipedia`, cấu hình `20231101.vi`, revision `859a94672c6c0a0cfd1c19c5506d02e0e4604cda`. Mỗi shard đã kiểm hash theo metadata nguồn. URL, attribution và license tags CC BY-SA 3.0/GFDL được giữ lại. Thông tin chốt năm 2023; câu hỏi có dấu hiệu cần thời điểm hiện tại được báo thiếu nguồn cập nhật.
+Kho của gói hiện hành, `wiki-reference-v8`, gồm phần giới thiệu của 227.086 bài, 599.707 đoạn. Nó kèm bảng tên `names.sqlite` (318.902 tên đổi hướng của Wikipedia, tên của 934.061 bài ngắn) và kho câu thân bài `deep.sqlite`, hai thứ ứng dụng viết tiếp dùng để nhận chủ thể và chọn câu. Kho trước, `wiki-reference-v3-alias`, có 226.145 bài, 596.919 đoạn. Nguồn là đủ bốn shard `wikimedia/wikipedia`, cấu hình `20231101.vi`, revision `859a94672c6c0a0cfd1c19c5506d02e0e4604cda`. Mỗi shard đã kiểm hash theo metadata nguồn. URL, attribution và license tags CC BY-SA 3.0/GFDL được giữ lại. Thông tin chốt năm 2023; câu hỏi có dấu hiệu cần thời điểm hiện tại được báo thiếu nguồn cập nhật.
 
-`scripts.prepare_reference_corpus` trích tối đa ba đoạn văn xuôi đầu, bỏ phần tham khảo và các dòng quá ngắn/thiếu chữ. Kho tham khảo loại 947 ID validation/test v3. Kho này không dùng để huấn luyện mô hình. Bài có thể không nằm trong kho nếu ngắn, bị lọc hoặc nằm trong holdout v3. Đoạn dẫn không bao phủ toàn bộ bài.
+`scripts.prepare_reference_corpus` trích tối đa ba đoạn văn xuôi đầu, bỏ phần tham khảo và các dòng quá ngắn/thiếu chữ. Kho trước loại 947 ID validation/test v3 và bỏ đoạn đầu ngắn hơn 120 ký tự; kho hiện hành giữ các đoạn đầu ngắn và có 941 trong 947 bài đó. Kho không dùng để huấn luyện mô hình. Bài có thể không nằm trong kho nếu ngắn hoặc bị lọc. Đoạn dẫn không bao phủ toàn bộ bài.
 
 Kho sử dụng SQLite FTS5, ưu tiên tên bài chính xác, sau đó tên đồng nghĩa ghi rõ ở đầu bài và đoạn có từ khóa liền nhau. Truy vấn không dấu có thể khớp nhiều tên khác nhau; kết quả ghi tên có dấu để người dùng phân biệt. Kho mở chỉ đọc sau khi kiểm SHA-256. Không có truy vấn mạng tự động.
 
@@ -36,4 +36,4 @@ Sau sửa alias, chạy lại cùng bộ câu để kiểm hồi quy (`acceptanc
 .\.venv\Scripts\python.exe -m scripts.doctor --require-models --require-knowledge
 ```
 
-Gói đầy đủ chứa `artifacts/knowledge/wiki-reference-v3-alias`, nguồn trích dẫn nén và metadata. Dùng `scripts.build_reference_index` dựng lại vào thư mục mới, không ghi đè kho hiện có. Tìm kiếm theo từ không thay thế kiểm chứng độc lập nội dung Wikipedia và không bảo đảm tài liệu còn đúng ở hiện tại.
+Gói đầy đủ chứa `artifacts/knowledge/wiki-reference-v8`, nguồn trích dẫn nén và metadata. Dùng `scripts.build_reference_index` dựng lại vào thư mục mới, không ghi đè kho hiện có. Tìm kiếm theo từ không thay thế kiểm chứng độc lập nội dung Wikipedia và không bảo đảm tài liệu còn đúng ở hiện tại.
