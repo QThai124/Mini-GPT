@@ -1,6 +1,6 @@
 """Sparse unigram and interpolated bigram over v1 next-token pairs."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass
 import gzip
 import json

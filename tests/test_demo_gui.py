@@ -4,7 +4,6 @@ from dataclasses import asdict
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
 
 try:
     import tkinter as tk

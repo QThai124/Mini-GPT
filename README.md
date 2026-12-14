@@ -27,7 +27,7 @@ Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu trên Wikipedia 
 | `experiments/` | Mã dựng `gpt-wiki-v5` và kho `wiki-reference-v8` | [README](experiments/README.md) |
 | `configs/` | Cấu hình mô hình và run; các bộ đánh giá đã khóa hash | |
 | `outputs/` | Manifest, tokenizer và kết quả đo đã lưu (không có trọng số) | [Danh mục kết quả](outputs/README.md) |
-| `datasets/` | Lô dữ liệu nhỏ đã đọc tay | |
+| `datasets/` | Truyện Kiều cho thí nghiệm lục bát và hồ sơ hai pool tin tức | |
 | `docs/` | Tài liệu kỹ thuật và kết quả | [Bản đồ mã nguồn](docs/CODE_STRUCTURE.md) |
 | `report/`, `slides/` | Nguồn LaTeX của báo cáo và slide Beamer | [Cách dựng báo cáo](report/README.md) |
 | `tests/` | Kiểm thử mô hình, dữ liệu, checkpoint và giao diện | [GPT](tests/test_gpt.py), [huấn luyện](tests/test_training.py), [suy luận](tests/test_inference.py) |
@@ -61,7 +61,7 @@ Dữ liệu train đầy đủ không phân phối kèm repo. Lệnh sau tải b
 .\.venv\Scripts\python.exe -m scripts.fetch_expanded_wiki
 ```
 
-Từ các shard này, các module trong `data/` dựng lại tập train, val và test; manifest ghi hash từng phần ([TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)). [Gói corpus gần 100 triệu token](https://github.com/QThai124/Mini-GPT/releases/download/data-manhnguyen-20261202/mini-gpt-manhnguyen-data-100m.zip) là dữ liệu của thí nghiệm v2 ([DIVERSE_VI_100M.md](docs/data/DIVERSE_VI_100M.md), [pipeline dữ liệu và bigram](docs/DATA_PIPELINE.md)).
+Từ các shard này, các module trong `data/` dựng lại tập train, val và test; manifest ghi hash từng phần ([TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)).
 
 ## Chạy demo
 
@@ -89,7 +89,7 @@ Hai lệnh sau tính lại bảng từ kết quả đã lưu, không huấn luy�
 - [Bộ đo viết tiếp bách khoa](docs/RESULTS_WIKI_EVAL.md): câu điền sự thật, prompt mở đầu bài Wikipedia, kết quả dev và các bộ test.
 - [Benchmark v2 ba seed](docs/RESULTS_MULTISEED.md), [kết quả seed 42](docs/RESULTS_5090.md), [thử nghiệm dữ liệu mở rộng](docs/RESULTS_V3.md), [khảo sát sampling](docs/SAMPLING_STUDY.md).
 - Thí nghiệm hỏi đáp bằng instruction tuning (`gpt-instruction-v4`, `gpt-instruction-v5`), không có trong ứng dụng: [kết quả v5](docs/RESULTS_INSTRUCTION_V5.md), [kết quả v4](docs/RESULTS_INSTRUCTION_V4.md).
-- Dữ liệu: [chia tập theo nhóm](docs/GROUPED_SPLIT.md), [pipeline dữ liệu và bigram](docs/DATA_PIPELINE.md), [dữ liệu gần 100 triệu token](docs/data/DIVERSE_VI_100M.md), [lô văn kể đã đọc](datasets/reviewed-narrative-20261202/README.md).
+- Dữ liệu: [chia tập theo nhóm](docs/GROUPED_SPLIT.md), [pipeline dữ liệu và bigram](docs/DATA_PIPELINE.md).
 - [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md), [môi trường](docs/ENVIRONMENT.md), [kiểm chứng và tái tạo kết quả](docs/COURSE_TECHNICAL.md).
 - [Hồ sơ triển khai mô hình và kiểm tra tích hợp](docs/MODEL_IMPLEMENTATION.md).
 - [Nguồn báo cáo và cách dựng](report/README.md).

@@ -27,7 +27,7 @@ không chạy được. Môi trường CPU/demo và cấu hình GPT gốc vẫn 
 Khi chạy test CUDA, đặt
 `CUBLAS_WORKSPACE_CONFIG=:4096:8` trước lúc khởi tạo CUDA.
 
-Sau khi kích hoạt môi trường CUDA, chạy lệnh sau với thư mục kết quả mới:
+Script sweep của lượt W2 này, `scripts/training/luc_bat_lstm_sweep.py`, nằm trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6). Từ checkout đó, sau khi kích hoạt môi trường CUDA, chạy lệnh sau với thư mục kết quả mới:
 
 ```powershell
 python -B -m scripts.training.luc_bat_lstm_sweep --run-root runs/w2/formal --output outputs/w2-validation-new/lstm-selection.json

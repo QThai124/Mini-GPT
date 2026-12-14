@@ -58,7 +58,7 @@ Hai ca trên chỉ dùng fixture, không chạy optimizer hoặc nạp checkpoin
 - Packing với `full_batch_size=1` cho 23 block, 5.888 target, bỏ 183 target cuối; với `full_batch_size=32` không có batch đầy đủ. Đây là kiểm cách nạp, chưa phải train hoặc đánh giá chất lượng.
 - Chạy các module `test_manifest_loader`, `test_narrative_handoff`, `test_reviewed_batch`, `test_diverse_restore`, `test_diverse_vi`: 11 test đạt; hai module `test_reviewed_batch` và `test_diverse_vi` chưa nạp được do môi trường thiếu `pyahocorasick` và `mwparserfromhell`.
 
-Corpus gần 100 triệu token được phân phối riêng. Phép kiểm chưa bao gồm toàn bộ corpus và các tệp val/test mà manifest tham chiếu. Lô 12 truyện chưa có xác nhận đối chiếu tham chiếu riêng và nhận dữ liệu cuối của nhóm; chưa thay thế hai pool đối chứng trong thiết kế của C.
+Corpus gần 100 triệu token được phân phối riêng. Phép kiểm chưa bao gồm toàn bộ corpus và các tệp val/test mà manifest tham chiếu. Lô 12 truyện chưa có xác nhận đối chiếu tham chiếu riêng và nhận dữ liệu cuối của nhóm; chưa thay thế hai pool đối chứng trong thiết kế của C. Lô 12 truyện, mã dựng và các module kiểm thử nêu trong mục này nằm trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6).
 
 ## Bản sửa và bàn giao kiểm tích hợp
 
@@ -86,4 +86,4 @@ Kết luận phía B: chưa phát hiện lỗi triển khai forward, attention h
 
 Hồ sơ A ghi 32 bài văn kể, 28 bài control, mỗi pool 128 block/32.768 target. Đã kiểm khớp 5 hash cho mỗi manifest: tokenizer, selection, sources, review và reference audit. Phép đếm target và forward trên hai pool chưa được thực hiện do thiếu ZIP nguồn và hai tệp `train.jsonl`. Hai manifest vẫn chưa cho phép chạy thí nghiệm.
 
-Kiểm các module `test_paired_news`, `test_reviewed_batch`, `test_diverse_vi`: 12 test đạt; 2 test dò cụm từ và 1 module trích nguồn được bỏ qua do thiếu phụ thuộc dữ liệu.
+Kiểm các module `test_paired_news`, `test_reviewed_batch`, `test_diverse_vi`: 12 test đạt; 2 test dò cụm từ và 1 module trích nguồn được bỏ qua do thiếu phụ thuộc dữ liệu. Các module kiểm thử này nằm trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6).
