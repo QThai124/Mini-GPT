@@ -8,6 +8,7 @@ scripts/prepare_short_articles.py keeps (id, title, url, text). The store also c
 index's titles written like proper names that open with it (``title_openers``), so it belongs to this index
 alone. index.json then names the store, its checksum and its sources.
 """
+
 import argparse
 from contextlib import closing
 import json
@@ -51,15 +52,22 @@ def build(index, redirects, short):
         raise ValueError("The index already has a name store")
     uri = "file:" + quote((index / "knowledge.sqlite").resolve().as_posix(), safe="/:") + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as connection:
-        held = dict(connection.execute("SELECT a.article_id,p.title FROM articles a JOIN passages p "
-                                       "ON p.rowid=a.first_passage"))
+        held = dict(
+            connection.execute(
+                "SELECT a.article_id,p.title FROM articles a JOIN passages p " "ON p.rowid=a.first_passage"
+            )
+        )
     openers = title_openers(title for title in held.values() if not title.endswith(DISAMBIGUATION))
     try:
         with closing(sqlite3.connect(database)) as connection:
-            connection.execute("CREATE TABLE redirects (source TEXT PRIMARY KEY, written TEXT, folded TEXT, "
-                               "capitals INTEGER, target TEXT, section INTEGER) WITHOUT ROWID")
-            connection.execute("CREATE TABLE short (article_id TEXT PRIMARY KEY, title TEXT, url TEXT, body TEXT, "
-                               "written TEXT, capitals INTEGER)")
+            connection.execute(
+                "CREATE TABLE redirects (source TEXT PRIMARY KEY, written TEXT, folded TEXT, "
+                "capitals INTEGER, target TEXT, section INTEGER) WITHOUT ROWID"
+            )
+            connection.execute(
+                "CREATE TABLE short (article_id TEXT PRIMARY KEY, title TEXT, url TEXT, body TEXT, "
+                "written TEXT, capitals INTEGER)"
+            )
             connection.execute("CREATE TABLE openers (written TEXT PRIMARY KEY, titles INTEGER) WITHOUT ROWID")
             connection.executemany("INSERT INTO redirects VALUES(?,?,?,?,?,?)", redirect_rows(redirects))
             connection.executemany("INSERT INTO short VALUES(?,?,?,?,?,?)", short_rows(short, held))
@@ -67,15 +75,22 @@ def build(index, redirects, short):
             connection.execute("CREATE INDEX redirect_written ON redirects(written, capitals)")
             connection.execute("CREATE INDEX redirect_folded ON redirects(folded, capitals)")
             connection.execute("CREATE INDEX short_written ON short(written, capitals)")
-            counts = {table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
-                      for table in ("redirects", "short", "openers")}
+            counts = {
+                table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+                for table in ("redirects", "short", "openers")
+            }
             connection.commit()
     except BaseException:
         database.unlink(missing_ok=True)
         raise
-    meta["names"] = {"file": STORE, "sha256": file_hash(database), "redirects": counts["redirects"],
-                     "short_articles": counts["short"], "title_openers": counts["openers"],
-                     "sources": [{"file": Path(path).name, "sha256": file_hash(path)} for path in (redirects, short)]}
+    meta["names"] = {
+        "file": STORE,
+        "sha256": file_hash(database),
+        "redirects": counts["redirects"],
+        "short_articles": counts["short"],
+        "title_openers": counts["openers"],
+        "sources": [{"file": Path(path).name, "sha256": file_hash(path)} for path in (redirects, short)],
+    }
     write_json(index / "index.json", meta)
     return meta["names"]
 

@@ -30,13 +30,22 @@ class ExperimentSourcesTest(unittest.TestCase):
         folders = [PASSAGE / "tools", PASSAGE / "round3" / "tools", PASSAGE / "round4" / "tools", REFERENCE]
         sys.path[:0] = [str(folder) for folder in folders]
         try:
-            for module in ("passage_data", "build_passage_v2", "build_offprobe", "build_elsewhere",
-                           "prompt_only_data", "base_sentences", "soft_prompt_loss", "train_soft_prompt",
-                           "prepare_reference_corpus_lead", "build_deep"):
+            for module in (
+                "passage_data",
+                "build_passage_v2",
+                "build_offprobe",
+                "build_elsewhere",
+                "prompt_only_data",
+                "base_sentences",
+                "soft_prompt_loss",
+                "train_soft_prompt",
+                "prepare_reference_corpus_lead",
+                "build_deep",
+            ):
                 with self.subTest(module=module):
                     importlib.import_module(module)
         finally:
-            del sys.path[:len(folders)]
+            del sys.path[: len(folders)]
 
     def test_prompt_only_positions_take_the_teacher_alone(self):
         sys.path.insert(0, str(PASSAGE / "round4" / "tools"))

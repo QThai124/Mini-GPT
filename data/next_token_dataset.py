@@ -13,8 +13,9 @@ from .vi_tokenizer import SPECIAL_TOKENS, encode_document, load_text_tokenizer
 class NextTokenDataset(Dataset):
     """Load one manifest-selected split and return unpadded next-token pairs."""
 
-    def __init__(self, split, project_root=".", *, manifest_path="outputs/ngay-2/manifest-v1.json",
-                 token_cache_directory=None):
+    def __init__(
+        self, split, project_root=".", *, manifest_path="outputs/ngay-2/manifest-v1.json", token_cache_directory=None
+    ):
         root = Path(project_root)
         manifest_path = root / manifest_path
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -43,6 +44,7 @@ class NextTokenDataset(Dataset):
         identity = None
         if token_cache_directory is not None:
             from .token_cache import cache_identity, read_cache
+
             identity = cache_identity(split, record, config)
             cached = read_cache(token_cache_directory, identity)
             if cached is not None:
@@ -79,12 +81,16 @@ class NextTokenDataset(Dataset):
         self.article_lengths = lengths
         self.article_count = len(documents)
         self.target_count = offset - self.article_count
-        if (not documents or self.article_count != record["articles"]
-                or self.target_count != record["expected_targets_with_eos"]):
+        if (
+            not documents
+            or self.article_count != record["articles"]
+            or self.target_count != record["expected_targets_with_eos"]
+        ):
             raise ValueError(f"Article or target count differs from the selected manifest for {split}")
         self._token_ids = torch.cat(documents)
         if identity is not None:
             from .token_cache import write_cache
+
             write_cache(token_cache_directory, identity, self._token_ids, lengths)
 
     def __len__(self):

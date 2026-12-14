@@ -8,8 +8,16 @@ import unittest
 import torch
 
 from inference.engine import InferenceEngine
-from inference.prompt_check import (BUCKETS, THRESHOLDS, bucket_index, judge, lacks_vietnamese_letters,
-                                    load_thresholds, prompt_nll, warning_text)
+from inference.prompt_check import (
+    BUCKETS,
+    THRESHOLDS,
+    bucket_index,
+    judge,
+    lacks_vietnamese_letters,
+    load_thresholds,
+    prompt_nll,
+    warning_text,
+)
 from scripts.analysis.calibrate_prompt_check import article_prompts, upper_quantile
 from scripts.export_model import export_model
 from train.checkpoint import save_checkpoint
@@ -26,10 +34,25 @@ class PromptNllTests(unittest.TestCase):
         torch.manual_seed(5)
         cls.temporary = tempfile.TemporaryDirectory()
         root = Path(cls.temporary.name)
-        config = {"model_type": "gpt", "vocab_size": 8192, "context_length": 128,
-                  "n_layer": 1, "n_head": 2, "n_embd": 16, "dropout": 0., "pad_token_id": 2}
-        save_checkpoint(root / "model.pt", {"model": create_model(config).state_dict(), "model_config": config,
-                        "provenance": data_provenance(ROOT, MANIFEST), "state": {"step": 1}})
+        config = {
+            "model_type": "gpt",
+            "vocab_size": 8192,
+            "context_length": 128,
+            "n_layer": 1,
+            "n_head": 2,
+            "n_embd": 16,
+            "dropout": 0.0,
+            "pad_token_id": 2,
+        }
+        save_checkpoint(
+            root / "model.pt",
+            {
+                "model": create_model(config).state_dict(),
+                "model_config": config,
+                "provenance": data_provenance(ROOT, MANIFEST),
+                "state": {"step": 1},
+            },
+        )
         export_model(root / "model.pt", MANIFEST, root / "bundle", root=ROOT)
         cls.engine = InferenceEngine(root / "bundle", use_kv_cache=False)
         cls.special = cls.engine.manifest["tokenizer"]["special_token_ids"]
@@ -39,8 +62,9 @@ class PromptNllTests(unittest.TestCase):
         cls.temporary.cleanup()
 
     def score(self, prompt, context_length=128):
-        return prompt_nll(self.engine.model, self.engine.tokenizer, prompt, special_ids=self.special,
-                          context_length=context_length)
+        return prompt_nll(
+            self.engine.model, self.engine.tokenizer, prompt, special_ids=self.special, context_length=context_length
+        )
 
     def test_mean_nll_of_prompt_tokens_after_bos(self):
         ids = self.engine.tokenizer.encode("Hà Nội là thủ đô", add_special_tokens=False).ids
@@ -74,8 +98,9 @@ class PromptNllTests(unittest.TestCase):
 
 class JudgeTests(unittest.TestCase):
     def test_buckets_cover_every_length(self):
-        self.assertEqual([bucket_index(n) for n in (1, 3, 4, 6, 7, 12, 13, 24, 25, 500)],
-                         [0, 0, 1, 1, 2, 2, 3, 3, 4, 4])
+        self.assertEqual(
+            [bucket_index(n) for n in (1, 3, 4, 6, 7, 12, 13, 24, 25, 500)], [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
+        )
         with self.assertRaises(ValueError):
             bucket_index(0)
 
@@ -96,8 +121,16 @@ class JudgeTests(unittest.TestCase):
     def test_vietnamese_letters(self):
         for prompt in ("The weather today is nice", "hom nay troi dep", "def tinh_tong(a, b): return a"):
             self.assertTrue(lacks_vietnamese_letters(prompt), prompt)
-        for prompt in ("Hà Nội là", "Google LLC", "AI là gì", "Năm 1945", "Python 3 và", "Gaius Julius Caesar",
-                       "Kristen Stewart (sinh", "John Cenatiempo trong vai"):
+        for prompt in (
+            "Hà Nội là",
+            "Google LLC",
+            "AI là gì",
+            "Năm 1945",
+            "Python 3 và",
+            "Gaius Julius Caesar",
+            "Kristen Stewart (sinh",
+            "John Cenatiempo trong vai",
+        ):
             self.assertFalse(lacks_vietnamese_letters(prompt), prompt)
 
 

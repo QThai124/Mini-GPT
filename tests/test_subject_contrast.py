@@ -28,7 +28,7 @@ class ScriptedModel(torch.nn.Module):
         self.null_calls = 0
 
     def forward(self, x):
-        is_null = x[0, 1:1 + len(self.null_ids)].tolist() == self.null_ids
+        is_null = x[0, 1 : 1 + len(self.null_ids)].tolist() == self.null_ids
         self.null_calls += is_null
         logits = torch.full((*x.shape, self.size), -100.0)
         logits[..., self.generic] = 5.0
@@ -62,9 +62,15 @@ class ScoreTests(unittest.TestCase):
 
     def test_config_validation(self):
         GenerationConfig(subject_contrast=1, subject_contrast_tokens=1, subject_contrast_floor=1.0)
-        for fields in ({"subject_contrast": -0.1}, {"subject_contrast": math.nan}, {"subject_contrast": True},
-                       {"subject_contrast_tokens": 0}, {"subject_contrast_tokens": 1.5},
-                       {"subject_contrast_floor": 0.0}, {"subject_contrast_floor": 1.5}):
+        for fields in (
+            {"subject_contrast": -0.1},
+            {"subject_contrast": math.nan},
+            {"subject_contrast": True},
+            {"subject_contrast_tokens": 0},
+            {"subject_contrast_tokens": 1.5},
+            {"subject_contrast_floor": 0.0},
+            {"subject_contrast_floor": 1.5},
+        ):
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 GenerationConfig(**fields)
 

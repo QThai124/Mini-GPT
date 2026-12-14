@@ -8,13 +8,14 @@ runs with different training seeds; the row shows their mean. ``--rule``
 inserts a horizontal rule. Only the ``tabular`` is written; the caption stays
 in the report source.
 """
+
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
 COLUMNS = ('length_ok', 'tones_ok', 'rhyme_strict', 'rhyme_lenient', 'copied', 'primary')
-HEADER = (r'Nhánh & Giải mã & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới & Chép & \textbf{Chính}\\')
+HEADER = r'Nhánh & Giải mã & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới & Chép & \textbf{Chính}\\'
 
 
 def rates(path):
@@ -67,10 +68,12 @@ def table(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--row', dest='rows', nargs='+', action='append', metavar='ITEM',
-                        help='LABEL DECODING FILE [FILE ...]')
-    parser.add_argument('--rule', dest='rows', action='append_const', const=['---'],
-                        help='Horizontal rule at this position')
+    parser.add_argument(
+        '--row', dest='rows', nargs='+', action='append', metavar='ITEM', help='LABEL DECODING FILE [FILE ...]'
+    )
+    parser.add_argument(
+        '--rule', dest='rows', action='append_const', const=['---'], help='Horizontal rule at this position'
+    )
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if not args.rows:

@@ -34,7 +34,7 @@ def choice_logprobs(model, tokenizer, prompt, candidates, *, special_ids, device
             if not candidate.startswith(" ") or candidate != candidate.rstrip():
                 raise ValueError(f"Candidate must start with one space and not end with one: {candidate!r}")
             full = tokenizer.encode(prompt + candidate, add_special_tokens=False).ids
-            if full[:len(prompt_ids)] != prompt_ids or len(full) == len(prompt_ids):
+            if full[: len(prompt_ids)] != prompt_ids or len(full) == len(prompt_ids):
                 raise ValueError(f"Prompt and candidate do not split at a token boundary: {candidate!r}")
             ids = [bos, *full]
             if limit is not None and len(ids) > limit:
@@ -55,8 +55,14 @@ def score_item(item, scores):
     rank = 1 + sum(value >= values[gold] for i, value in enumerate(values) if i != gold)
     per_token = [s["logprob"] / s["tokens"] for s in scores]
     rank_per_token = 1 + sum(value >= per_token[gold] for i, value in enumerate(per_token) if i != gold)
-    return {"id": item["id"], "relation": item["relation"], "rank": rank, "correct": rank == 1,
-            "correct_per_token": rank_per_token == 1, "scores": scores}
+    return {
+        "id": item["id"],
+        "relation": item["relation"],
+        "rank": rank,
+        "correct": rank == 1,
+        "correct_per_token": rank_per_token == 1,
+        "scores": scores,
+    }
 
 
 def calibrated_scores(scores, prior_scores):
@@ -75,36 +81,46 @@ def starts_with_answer(continuation, answer):
     """True when the text begins with the whole answer, not a longer word ("Ba Lan" vs "Ba Lanh")."""
     if not continuation.startswith(answer):
         return False
-    rest = continuation[len(answer):]
+    rest = continuation[len(answer) :]
     return not rest or not rest[0].isalnum()
 
 
 def greedy_answer(model, tokenizer, prompt, answer, *, special_ids, device="cpu", context_length):
     """Open-vocabulary check: does plain greedy decoding write the gold answer first?"""
     from evaluate.generation import GenerationConfig, generate
-    answer_tokens = len(tokenizer.encode(prompt + answer, add_special_tokens=False).ids) - \
-        len(tokenizer.encode(prompt, add_special_tokens=False).ids)
-    config = GenerationConfig(max_new_tokens=answer_tokens + 2, greedy=True, context_length=context_length,
-                              heal_trailing_space=True)
+
+    answer_tokens = len(tokenizer.encode(prompt + answer, add_special_tokens=False).ids) - len(
+        tokenizer.encode(prompt, add_special_tokens=False).ids
+    )
+    config = GenerationConfig(
+        max_new_tokens=answer_tokens + 2, greedy=True, context_length=context_length, heal_trailing_space=True
+    )
     continuation = generate(model, tokenizer, prompt, config, special_ids=special_ids, device=device)["continuation"]
     return {"greedy_continuation": continuation, "greedy_correct": starts_with_answer(continuation, answer)}
 
 
 def summarize_cloze(results):
     """Accuracy, MRR and chance (mean of 1 / number of candidates) overall and per relation."""
+
     def block(rows):
         n = len(rows)
-        summary = {"items": n, "accuracy": sum(r["correct"] for r in rows) / n,
-                   "accuracy_per_token": sum(r["correct_per_token"] for r in rows) / n,
-                   "mean_reciprocal_rank": sum(1 / r["rank"] for r in rows) / n,
-                   "chance": sum(1 / len(r["scores"]) for r in rows) / n}
+        summary = {
+            "items": n,
+            "accuracy": sum(r["correct"] for r in rows) / n,
+            "accuracy_per_token": sum(r["correct_per_token"] for r in rows) / n,
+            "mean_reciprocal_rank": sum(1 / r["rank"] for r in rows) / n,
+            "chance": sum(1 / len(r["scores"]) for r in rows) / n,
+        }
         if all("greedy_correct" in r for r in rows):
             summary["greedy_top1"] = sum(r["greedy_correct"] for r in rows) / n
         return summary
+
     relations = sorted({r["relation"] for r in results})
-    return {"all": block(results),
-            "by_relation": {name: block([r for r in results if r["relation"] == name]) for name in relations},
-            "per_item": {r["id"]: float(r["correct"]) for r in results}}
+    return {
+        "all": block(results),
+        "by_relation": {name: block([r for r in results if r["relation"] == name]) for name in relations},
+        "per_item": {r["id"]: float(r["correct"]) for r in results},
+    }
 
 
 # Stub-article openings that the training text over-represents. A continuation
@@ -112,8 +128,10 @@ def summarize_cloze(results):
 # that type, is "off-template".
 STUB_TYPES = {
     # "bộ" is a taxonomic order only before a group of living things: not "bộ phim", "bộ luật".
-    "species": re.compile(r"\blà (?:một |1 )?(?:loài|chi|họ|phân họ|giống|bộ (?:cá|côn trùng|thú|chim|bò sát|"
-                          r"lưỡng cư|nhện|giáp xác|động vật|thực vật|nấm|tảo|rêu))\b"),
+    "species": re.compile(
+        r"\blà (?:một |1 )?(?:loài|chi|họ|phân họ|giống|bộ (?:cá|côn trùng|thú|chim|bò sát|"
+        r"lưỡng cư|nhện|giáp xác|động vật|thực vật|nấm|tảo|rêu))\b"
+    ),
     "commune": re.compile(r"\blà (?:một |1 )?(?:xã|phường|thị trấn|huyện|làng|thôn|ấp)\b"),
     "region": re.compile(r"\blà (?:một |1 )?(?:tỉnh(?! lỵ)|quận|thị xã|tiểu bang|khu vực hành chính)\b"),
     "city": re.compile(r"\blà (?:một |1 )?thành phố\b"),
@@ -129,7 +147,7 @@ ALLOWED_TYPES = {"city": {"city", "comune"}}
 def first_sentence(text):
     text = text.strip()
     match = re.search(r"(?<=[.!?…])\s|\n", text)
-    return text[:match.start()] if match else text
+    return text[: match.start()] if match else text
 
 
 def off_template(continuation, group, kind=None):
@@ -144,7 +162,7 @@ def off_template(continuation, group, kind=None):
 def repeated_ngram_ratio(text, n=4):
     """Share of word n-grams that already occurred earlier in the same text."""
     words = text.split()
-    grams = [tuple(words[i:i + n]) for i in range(len(words) - n + 1)]
+    grams = [tuple(words[i : i + n]) for i in range(len(words) - n + 1)]
     if not grams:
         return 0.0
     seen, repeated = set(), 0
@@ -171,11 +189,13 @@ def kind_hit(continuation, kind):
 
 def continuation_checks(prompt, continuation, group, kind=None):
     # Prompts end in "là", so the stub pattern spans prompt and continuation.
-    return {"off_template": off_template(prompt + continuation, group, kind),
-            "repeated_4gram_ratio": repeated_ngram_ratio(prompt + continuation),
-            "replacement_characters": continuation.count("�"),
-            "kind_hit": kind_hit(continuation, kind),
-            "junk_symbols": len(JUNK_SYMBOLS.findall(continuation))}
+    return {
+        "off_template": off_template(prompt + continuation, group, kind),
+        "repeated_4gram_ratio": repeated_ngram_ratio(prompt + continuation),
+        "replacement_characters": continuation.count("�"),
+        "kind_hit": kind_hit(continuation, kind),
+        "junk_symbols": len(JUNK_SYMBOLS.findall(continuation)),
+    }
 
 
 # Details a reader can check against the passage. "<word> nhất" is a superlative ("lớn nhất", "nổi tiếng nhất"),
@@ -216,45 +236,53 @@ def passage_details(continuation, passage, prompt=""):
     placed = [(word, re.sub(r"\D", "", number)) for word, number in number_words(text)]
     superlatives = [f"{m.group(1)} nhất" for m in _SUPERLATIVE.finditer(text) if m.group(1) not in NOT_SUPERLATIVE]
     superlatives += ["đầu tiên"] * len(_FIRST.findall(text))
-    details = {"numbers": numbers, "unsupported_numbers": [n for n in numbers if n not in known],
-               "superlatives": superlatives,
-               "unsupported_superlatives": [w for w in superlatives if not _contains(source, w)],
-               "one_of": ONE_OF in text,
-               "unsupported_one_of": ONE_OF in text and ONE_OF not in source and "một trong các" not in source,
-               "misplaced_numbers": [n for word, n in placed
-                                     if n in {m for _, m in pairs} and (word, n) not in pairs],
-               "number_gaps": len(_NUMBER_GAP.findall(continuation))}
-    unsupported = bool(details["unsupported_numbers"] or details["unsupported_superlatives"]
-                       or details["unsupported_one_of"])
+    details = {
+        "numbers": numbers,
+        "unsupported_numbers": [n for n in numbers if n not in known],
+        "superlatives": superlatives,
+        "unsupported_superlatives": [w for w in superlatives if not _contains(source, w)],
+        "one_of": ONE_OF in text,
+        "unsupported_one_of": ONE_OF in text and ONE_OF not in source and "một trong các" not in source,
+        "misplaced_numbers": [n for word, n in placed if n in {m for _, m in pairs} and (word, n) not in pairs],
+        "number_gaps": len(_NUMBER_GAP.findall(continuation)),
+    }
+    unsupported = bool(
+        details["unsupported_numbers"] or details["unsupported_superlatives"] or details["unsupported_one_of"]
+    )
     return {"details": details, "unsupported_detail": unsupported}
 
 
 def summarize_continuations(rows):
     n = len(rows)
     hits = [r["kind_hit"] for r in rows if r.get("kind_hit") is not None]
-    return {"outputs": n,
-            "off_template_rate": sum(bool(r["off_template"]) for r in rows) / n,
-            "mean_repeated_4gram_ratio": sum(r["repeated_4gram_ratio"] for r in rows) / n,
-            "outputs_with_replacement_characters": sum(r["replacement_characters"] > 0 for r in rows),
-            "outputs_with_kind": len(hits), "kind_hit_rate": sum(hits) / len(hits) if hits else None,
-            "outputs_with_junk_symbols": sum(r.get("junk_symbols", 0) > 0 for r in rows),
-            **(detail_summary(rows) if all("unsupported_detail" in r for r in rows) else {})}
+    return {
+        "outputs": n,
+        "off_template_rate": sum(bool(r["off_template"]) for r in rows) / n,
+        "mean_repeated_4gram_ratio": sum(r["repeated_4gram_ratio"] for r in rows) / n,
+        "outputs_with_replacement_characters": sum(r["replacement_characters"] > 0 for r in rows),
+        "outputs_with_kind": len(hits),
+        "kind_hit_rate": sum(hits) / len(hits) if hits else None,
+        "outputs_with_junk_symbols": sum(r.get("junk_symbols", 0) > 0 for r in rows),
+        **(detail_summary(rows) if all("unsupported_detail" in r for r in rows) else {}),
+    }
 
 
 def detail_summary(rows):
     """Counts of ``passage_details`` over outputs that had a passage."""
     checked = [r["details"] for r in rows if r["details"] is not None]
-    return {"outputs_with_passage": len(checked),
-            "outputs_with_unsupported_detail": sum(r["unsupported_detail"] for r in rows),
-            "outputs_with_unsupported_number": sum(bool(d["unsupported_numbers"]) for d in checked),
-            "outputs_with_unsupported_superlative": sum(bool(d["unsupported_superlatives"]) for d in checked),
-            "outputs_with_unsupported_one_of": sum(d["unsupported_one_of"] for d in checked),
-            "outputs_with_misplaced_number": sum(bool(d.get("misplaced_numbers")) for d in checked),
-            "outputs_with_number_gap": sum(d.get("number_gaps", 0) > 0 for d in checked),
-            "numbers": sum(len(d["numbers"]) for d in checked),
-            "unsupported_numbers": sum(len(d["unsupported_numbers"]) for d in checked),
-            "superlatives": sum(len(d["superlatives"]) for d in checked),
-            "unsupported_superlatives": sum(len(d["unsupported_superlatives"]) for d in checked)}
+    return {
+        "outputs_with_passage": len(checked),
+        "outputs_with_unsupported_detail": sum(r["unsupported_detail"] for r in rows),
+        "outputs_with_unsupported_number": sum(bool(d["unsupported_numbers"]) for d in checked),
+        "outputs_with_unsupported_superlative": sum(bool(d["unsupported_superlatives"]) for d in checked),
+        "outputs_with_unsupported_one_of": sum(d["unsupported_one_of"] for d in checked),
+        "outputs_with_misplaced_number": sum(bool(d.get("misplaced_numbers")) for d in checked),
+        "outputs_with_number_gap": sum(d.get("number_gaps", 0) > 0 for d in checked),
+        "numbers": sum(len(d["numbers"]) for d in checked),
+        "unsupported_numbers": sum(len(d["unsupported_numbers"]) for d in checked),
+        "superlatives": sum(len(d["superlatives"]) for d in checked),
+        "unsupported_superlatives": sum(len(d["unsupported_superlatives"]) for d in checked),
+    }
 
 
 def mean_by(values, groups):
@@ -329,13 +357,15 @@ def compare_reports(first, second, *, scoring="raw", resamples=10000, seed=0):
 
         if all("repeated_4gram_ratio" in o for o in rows):
             repeated = lambda o: o["repeated_4gram_ratio"]
-            out["repeated_4gram_by_prompt"] = paired_bootstrap(means(first, repeated), means(second, repeated),
-                                                               resamples, seed)
+            out["repeated_4gram_by_prompt"] = paired_bootstrap(
+                means(first, repeated), means(second, repeated), resamples, seed
+            )
             out["repeated_4gram_verdict"] = verdict([out["repeated_4gram_by_prompt"]])
         if all("kind_hit" in o for o in rows) and any(o["kind_hit"] is not None for o in rows):
             known, hit = (lambda o: o["kind_hit"] is not None), (lambda o: float(o["kind_hit"]))
-            out["kind_hit_by_prompt"] = paired_bootstrap(means(first, hit, known), means(second, hit, known),
-                                                         resamples, seed)
+            out["kind_hit_by_prompt"] = paired_bootstrap(
+                means(first, hit, known), means(second, hit, known), resamples, seed
+            )
             out["kind_hit_verdict"] = verdict([out["kind_hit_by_prompt"]])
     return out
 
@@ -373,9 +403,16 @@ def compare_profiles(report, first, second, *, resamples=10000, seed=0):
         return paired_bootstrap(by_prompt(first, value, keep), by_prompt(second, value, keep), resamples, seed)
 
     off = lambda o: float(bool(o["off_template"]))
-    out = {"bundle": report["bundle"], "split": report["split"], "data_sha256": report["data_sha256"],
-           "subset": report.get("subset"), "first": first, "second": second,
-           "off_template_rate_by_profile": by_profile(off), "off_template_by_prompt": contrast(off)}
+    out = {
+        "bundle": report["bundle"],
+        "split": report["split"],
+        "data_sha256": report["data_sha256"],
+        "subset": report.get("subset"),
+        "first": first,
+        "second": second,
+        "off_template_rate_by_profile": by_profile(off),
+        "off_template_by_prompt": contrast(off),
+    }
     out["verdict"] = verdict([out["off_template_by_prompt"]])
     rows = [o for o in report["outputs"] if o["profile"] in first + second]
     if all("repeated_4gram_ratio" in o for o in rows):
@@ -392,10 +429,12 @@ def compare_profiles(report, first, second, *, resamples=10000, seed=0):
             out["kind_hit_verdict"] = verdict([out["kind_hit_by_prompt"]])
     if all("junk_symbols" in o for o in rows):
         out["outputs_with_junk_symbols_by_profile"] = {
-            name: sum(o["junk_symbols"] > 0 for o in rows if o["profile"] == name) for name in first + second}
+            name: sum(o["junk_symbols"] > 0 for o in rows if o["profile"] == name) for name in first + second
+        }
     if all("replacement_characters" in o for o in rows):
         out["outputs_with_replacement_characters_by_profile"] = {
-            name: sum(o["replacement_characters"] > 0 for o in rows if o["profile"] == name) for name in first + second}
+            name: sum(o["replacement_characters"] > 0 for o in rows if o["profile"] == name) for name in first + second
+        }
     if all("unsupported_detail" in o for o in rows):
         detail = lambda o: float(o["unsupported_detail"])
         out["unsupported_detail_rate_by_profile"] = by_profile(detail)

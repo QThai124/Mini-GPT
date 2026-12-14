@@ -7,7 +7,9 @@ import unittest
 
 try:
     import tkinter as tk
-    _root = tk.Tk(); _root.destroy()
+
+    _root = tk.Tk()
+    _root.destroy()
     HAS_DISPLAY = True
 except Exception:  # no Tk or no display
     HAS_DISPLAY = False
@@ -27,9 +29,13 @@ class FakeEngine:
 
     def complete(self, prompt, config, *, cancel_event=None):
         self.calls.append((prompt, config))
-        return {'text': prompt + ' thủ đô.', 'config': asdict(config), 'context_truncated': False,
-                'stop': 'sentence_end', 'new_token_ids': [5, 6]}
-
+        return {
+            'text': prompt + ' thủ đô.',
+            'config': asdict(config),
+            'context_truncated': False,
+            'stop': 'sentence_end',
+            'new_token_ids': [5, 6],
+        }
 
 
 class FakeGrounding:
@@ -42,15 +48,18 @@ class FakeGrounding:
         result["grounding"] = {"subjects": ["Hà Nội"], "source": self.source}
         return result
 
+
 @unittest.skipUnless(HAS_DISPLAY, 'Tk display required')
 class DemoGuiTests(unittest.TestCase):
     def setUp(self):
         from scripts.demo_gui import DemoApp
+
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.bundle = Path(temporary.name) / 'gpt-wiki-v4'
         write_json(self.bundle / 'bundle.json', {'task': 'next_token', 'model_config': {'context_length': 256}})
-        self.root = tk.Tk(); self.root.withdraw()
+        self.root = tk.Tk()
+        self.root.withdraw()
         self.addCleanup(self.root.destroy)
         self.app = DemoApp(self.root, self.bundle)
 
@@ -65,7 +74,8 @@ class DemoGuiTests(unittest.TestCase):
         prompt, settings = self.app.read_request()
         self.assertEqual(prompt, 'Hà Nội là')
         self.assertEqual(settings, app_settings(256))
-        self.app.tokens.set('20'); self.app.sentence_stop.set(False)
+        self.app.tokens.set('20')
+        self.app.sentence_stop.set(False)
         _, settings = self.app.read_request()
         self.assertEqual(settings, app_settings(256, max_new_tokens=20, stop_at_sentence_end=False))
 
@@ -80,7 +90,7 @@ class DemoGuiTests(unittest.TestCase):
         self.app.generate()
         kind, result, _ = self.app.events.get(timeout=10)
         self.assertEqual(kind, 'result')
-        (prompt, config), = engine.calls
+        ((prompt, config),) = engine.calls
         self.assertEqual(prompt, 'Hà Nội là')
         self.assertTrue(config.greedy and config.use_kv_cache and config.stop_at_sentence_end)
         self.assertEqual(str(self.app.start.cget('state')), 'disabled')
@@ -108,33 +118,49 @@ class DemoGuiTests(unittest.TestCase):
 
     def test_source_note(self):
         self.assertEqual(self.app.source_note({}), '')
-        self.assertIn('không có bài Wikipedia «Ông Ba»',
-                      self.app.source_note({'grounding': {'subjects': ['Ông Ba'], 'source': None}}))
+        self.assertIn(
+            'không có bài Wikipedia «Ông Ba»',
+            self.app.source_note({'grounding': {'subjects': ['Ông Ba'], 'source': None}}),
+        )
         self.assertIn('không nhận ra chủ thể', self.app.source_note({'grounding': {'subjects': [], 'source': None}}))
         shared = {'name': 'Sao Thử', 'titles': ['Sao Thử (phim)', 'Sao Thử (xã)']}
-        self.assertEqual(self.app.source_note({'grounding': {'subjects': ['Sao Thử'], 'source': None,
-                                                             'shared_name': shared}}),
-                         ' · «Sao Thử» là tên của nhiều bài Wikipedia (như «Sao Thử (phim)», «Sao Thử (xã)»); '
-                         'gõ đủ tên bài để tra, mô hình tự viết')
+        self.assertEqual(
+            self.app.source_note({'grounding': {'subjects': ['Sao Thử'], 'source': None, 'shared_name': shared}}),
+            ' · «Sao Thử» là tên của nhiều bài Wikipedia (như «Sao Thử (phim)», «Sao Thử (xã)»); '
+            'gõ đủ tên bài để tra, mô hình tự viết',
+        )
         self.app.grounding_error = 'checksum'
         self.assertIn('không mở được kho Wikipedia', self.app.source_note({}))
 
     def test_out_of_domain_warning_leads_the_status_line(self):
-        check = {'tokens': 8, 'mean_nll': 6.5, 'threshold': 6.0, 'quantile': 0.95,
-                 'reasons': ['surprising'], 'out_of_domain': True}
-        result = {'text': 'hom nay', 'config': {'context_length': 256}, 'context_truncated': False,
-                  'stop': 'eos', 'new_token_ids': [5]}
+        check = {
+            'tokens': 8,
+            'mean_nll': 6.5,
+            'threshold': 6.0,
+            'quantile': 0.95,
+            'reasons': ['surprising'],
+            'out_of_domain': True,
+        }
+        result = {
+            'text': 'hom nay',
+            'config': {'context_length': 256},
+            'context_truncated': False,
+            'stop': 'eos',
+            'new_token_ids': [5],
+        }
         self.app.events.put(('result', {**result, 'prompt_check': check}, 0.1))
         self.app.poll()
         self.assertTrue(self.app.status.get().startswith('⚠ Đoạn mở đầu khác kiểu văn bản'))
         self.assertIn('1 token mới', self.app.status.get())
-        self.app.events.put(('result', {**result, 'prompt_check': {**check, 'reasons': [], 'out_of_domain': False}},
-                             0.1))
+        self.app.events.put(
+            ('result', {**result, 'prompt_check': {**check, 'reasons': [], 'out_of_domain': False}}, 0.1)
+        )
         self.app.poll()
         self.assertTrue(self.app.status.get().startswith('1 token mới'))
 
     def test_missing_bundle_is_reported(self):
         from scripts.demo_gui import DemoApp
+
         with self.assertRaises(FileNotFoundError):
             DemoApp(self.root, self.bundle.parent / 'absent')
 
@@ -155,16 +181,27 @@ class DemoGuiTests(unittest.TestCase):
 
     def test_explicit_bundle_accepts_parent(self):
         from scripts.demo_gui import DemoApp
+
         models = self.bundle.parent
-        write_json(models / 'gpt-continuation-6x512' / 'bundle.json',
-                   {'task': 'next_token', 'model_config': {'context_length': 256}})
-        root = tk.Tk(); root.withdraw(); self.addCleanup(root.destroy)
+        write_json(
+            models / 'gpt-continuation-6x512' / 'bundle.json',
+            {'task': 'next_token', 'model_config': {'context_length': 256}},
+        )
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
         app = DemoApp(root, models / 'gpt-continuation-6x512', parent=root)
         self.assertEqual(app.model_name, 'gpt-continuation-6x512')
 
     def test_output_label_preserves_result_origin(self):
-        result = {'bundle': 'LSTM-v2', 'text': 'Văn bản từ LSTM', 'new_token_ids': [3],
-                  'context_truncated': False, 'stop': 'eos', 'config': {'seed': 42}}
+        result = {
+            'bundle': 'LSTM-v2',
+            'text': 'Văn bản từ LSTM',
+            'new_token_ids': [3],
+            'context_truncated': False,
+            'stop': 'eos',
+            'config': {'seed': 42},
+        }
         self.app.request_control_states = []
         self.app.events.put(('result', result, 0.2))
         self.app.poll()

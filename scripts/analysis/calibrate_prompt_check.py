@@ -79,8 +79,9 @@ def rate(rows):
 
 def calibrate(engine, val_rows, *, quantile, special, context):
     def score(prompt):
-        return prompt_nll(engine.model, engine.tokenizer, prompt, special_ids=special, device=engine.device,
-                          context_length=context)
+        return prompt_nll(
+            engine.model, engine.tokenizer, prompt, special_ids=special, device=engine.device, context_length=context
+        )
 
     scored = []
     for article in val_rows:
@@ -129,18 +130,22 @@ def main():
         if any(json.loads(line)["id"] in trained for line in read_lines(ROOT / val["file"])):
             raise SystemExit("--val holds articles from the model's training split")
     rows = [json.loads(line) for line in read_lines(ROOT / val["file"])]
-    rows = sorted(rows, key=lambda r: digest(r["id"], "order"))[:args.articles]
+    rows = sorted(rows, key=lambda r: digest(r["id"], "order"))[: args.articles]
     special = engine.manifest["tokenizer"]["special_token_ids"]
     context = engine.manifest["batch_contract"]["context_length"]
     entry, judged, score = calibrate(engine, rows, quantile=args.quantile, special=special, context=context)
 
     check = json.loads((ROOT / "configs/prompt_check_prompts.json").read_text(encoding="utf-8"))
     everyday_config = json.loads((ROOT / "configs/continuation_eval.json").read_text(encoding="utf-8"))
-    sets = {"out_of_domain": [dict(p) for p in check["out_of_domain"]],
-            "typed_in_domain": [dict(p) for p in check["in_domain"]],
-            "everyday_development": [{"id": p["id"], "prompt": p["prompt"]}
-                                     for p in everyday_config["development"] + everyday_config["regression"]],
-            "presets": [{"id": name, "prompt": prompt} for name, prompt in PROMPT_PRESETS.items()]}
+    sets = {
+        "out_of_domain": [dict(p) for p in check["out_of_domain"]],
+        "typed_in_domain": [dict(p) for p in check["in_domain"]],
+        "everyday_development": [
+            {"id": p["id"], "prompt": p["prompt"]}
+            for p in everyday_config["development"] + everyday_config["regression"]
+        ],
+        "presets": [{"id": name, "prompt": prompt} for name, prompt in PROMPT_PRESETS.items()],
+    }
     for rows_ in sets.values():
         for row in rows_:
             row.update(judge(score(row["prompt"]), entry, row["prompt"]))
@@ -148,37 +153,65 @@ def main():
     holdout = [r for r in judged if r["half"] == "holdout"]
     summary = {
         "holdout_false_positive_rate": rate(holdout),
-        "holdout_by_bucket": {f"{low}-{high or ''}": rate([r for r in holdout if r["bucket"] == [low, high]])
-                              for low, high in BUCKETS},
+        "holdout_by_bucket": {
+            f"{low}-{high or ''}": rate([r for r in holdout if r["bucket"] == [low, high]]) for low, high in BUCKETS
+        },
         "holdout_by_kind": {kind: rate([r for r in holdout if r["kind"] == kind]) for kind in ("opening", "later")},
-        "holdout_by_reason": {reason: sum(reason in r["reasons"] for r in holdout) / len(holdout)
-                              for reason in ("surprising", "no_vietnamese_letters")},
+        "holdout_by_reason": {
+            reason: sum(reason in r["reasons"] for r in holdout) / len(holdout)
+            for reason in ("surprising", "no_vietnamese_letters")
+        },
         **{f"{name}_flag_rate": rate(rows_) for name, rows_ in sets.items()},
-        "out_of_domain_by_group": {group: f"{sum(r['out_of_domain'] for r in sets['out_of_domain'] if r['group'] == group)}/"
-                                          f"{sum(r['group'] == group for r in sets['out_of_domain'])}"
-                                   for group in sorted({r["group"] for r in sets["out_of_domain"]})},
-        "flagged_in_domain_or_presets": [r["prompt"] for r in sets["typed_in_domain"] + sets["presets"]
-                                         if r["out_of_domain"]],
+        "out_of_domain_by_group": {
+            group: f"{sum(r['out_of_domain'] for r in sets['out_of_domain'] if r['group'] == group)}/"
+            f"{sum(r['group'] == group for r in sets['out_of_domain'])}"
+            for group in sorted({r["group"] for r in sets["out_of_domain"]})
+        },
+        "flagged_in_domain_or_presets": [
+            r["prompt"] for r in sets["typed_in_domain"] + sets["presets"] if r["out_of_domain"]
+        ],
     }
     weights = engine.info["files"]["model.pt"]
-    stored = {"bundle": engine.info["name"], "val_file": val["file"], "val_sha256": val["sha256"],
-              "own_val_split": args.val is None,
-              "articles": len(rows), "calibration_prompts": sum(r["half"] == "calibration" for r in judged),
-              **entry, "holdout_false_positive_rate": round(summary["holdout_false_positive_rate"], 4),
-              "out_of_domain_flag_rate": round(summary["out_of_domain_flag_rate"], 4),
-              "typed_in_domain_flag_rate": round(summary["typed_in_domain_flag_rate"], 4)}
-    data = (json.loads(args.thresholds.read_text(encoding="utf-8")) if args.thresholds.is_file()
-            else {"statistic": STATISTIC, "buckets": [list(b) for b in BUCKETS], "models": {}})
+    stored = {
+        "bundle": engine.info["name"],
+        "val_file": val["file"],
+        "val_sha256": val["sha256"],
+        "own_val_split": args.val is None,
+        "articles": len(rows),
+        "calibration_prompts": sum(r["half"] == "calibration" for r in judged),
+        **entry,
+        "holdout_false_positive_rate": round(summary["holdout_false_positive_rate"], 4),
+        "out_of_domain_flag_rate": round(summary["out_of_domain_flag_rate"], 4),
+        "typed_in_domain_flag_rate": round(summary["typed_in_domain_flag_rate"], 4),
+    }
+    data = (
+        json.loads(args.thresholds.read_text(encoding="utf-8"))
+        if args.thresholds.is_file()
+        else {"statistic": STATISTIC, "buckets": [list(b) for b in BUCKETS], "models": {}}
+    )
     data["models"][weights] = stored
     data["models"] = dict(sorted(data["models"].items(), key=lambda item: item[1]["bundle"]))
     args.thresholds.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    write_json(args.report, {"bundle": engine.info["name"], "weights_sha256": weights, "entry": stored,
-                             "summary": summary, "sets": sets,
-                             "evaluator_sha256": {p: file_hash(ROOT / p) for p in
-                                                  ("inference/prompt_check.py", "scripts/analysis/calibrate_prompt_check.py")},
-                             "prompts": judged})
-    print(json.dumps({"bundle": engine.info["name"], "thresholds": entry["thresholds"], **summary},
-                     ensure_ascii=False, indent=1))
+    write_json(
+        args.report,
+        {
+            "bundle": engine.info["name"],
+            "weights_sha256": weights,
+            "entry": stored,
+            "summary": summary,
+            "sets": sets,
+            "evaluator_sha256": {
+                p: file_hash(ROOT / p)
+                for p in ("inference/prompt_check.py", "scripts/analysis/calibrate_prompt_check.py")
+            },
+            "prompts": judged,
+        },
+    )
+    print(
+        json.dumps(
+            {"bundle": engine.info["name"], "thresholds": entry["thresholds"], **summary}, ensure_ascii=False, indent=1
+        )
+    )
 
 
 if __name__ == "__main__":

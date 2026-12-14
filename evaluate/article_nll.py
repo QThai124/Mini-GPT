@@ -6,6 +6,7 @@ therefore equal those of ``scripts.analysis.heldout_nll`` for the same manifest 
 checkpoint. Comparing two models is meaningful only when both read the same
 split files with the same tokenizer, so every article has the same targets.
 """
+
 import math
 import random
 
@@ -31,8 +32,9 @@ def article_sums(model, dataloader, owner, article_count, *, device="cpu", ignor
     model.eval()
     for batch in dataloader:
         x, y = (batch[key].to(device) for key in ("input_ids", "targets"))
-        losses = F.cross_entropy(model(x).float().flatten(0, 1), y.flatten(), ignore_index=ignore_index,
-                                 reduction="none").view_as(y)
+        losses = F.cross_entropy(
+            model(x).float().flatten(0, 1), y.flatten(), ignore_index=ignore_index, reduction="none"
+        ).view_as(y)
         if not torch.isfinite(losses).all():
             raise ValueError("Non-finite token loss")
         for row_loss, row_count in zip(losses.sum(dim=1).tolist(), (y != ignore_index).sum(dim=1).tolist()):
@@ -45,8 +47,10 @@ def article_sums(model, dataloader, owner, article_count, *, device="cpu", ignor
 
 
 def split_record(ids, sums, counts):
-    return {**metrics_from_totals(math.fsum(sums), sum(counts)),
-            "articles": [{"id": i, "targets": c, "sum_nll": s} for i, s, c in zip(ids, sums, counts)]}
+    return {
+        **metrics_from_totals(math.fsum(sums), sum(counts)),
+        "articles": [{"id": i, "targets": c, "sum_nll": s} for i, s, c in zip(ids, sums, counts)],
+    }
 
 
 def _paired(first, second, split):
@@ -85,9 +89,19 @@ def compare(first, second, *, resamples=10000, seed=0):
         values = sorted(values)
         low, high = values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]
         verdict = "first lower" if high < 0 else "second lower" if low > 0 else "not clear"
-        return {"difference": point, "ci95": [low, high], "ppl_ratio": math.exp(point),
-                "ppl_ratio_ci95": [math.exp(low), math.exp(high)], "verdict": verdict}
+        return {
+            "difference": point,
+            "ci95": [low, high],
+            "ppl_ratio": math.exp(point),
+            "ppl_ratio_ci95": [math.exp(low), math.exp(high)],
+            "verdict": verdict,
+        }
 
-    return {"first": first["model"], "second": second["model"], "resamples": resamples, "seed": seed,
-            "by_split": {split: summary(_difference(paired[split]), draws[split]) for split in splits},
-            "pooled": summary(_difference([row for rows in paired.values() for row in rows]), pooled)}
+    return {
+        "first": first["model"],
+        "second": second["model"],
+        "resamples": resamples,
+        "seed": seed,
+        "by_split": {split: summary(_difference(paired[split]), draws[split]) for split in splits},
+        "pooled": summary(_difference([row for rows in paired.values() for row in rows]), pooled),
+    }

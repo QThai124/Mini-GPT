@@ -45,7 +45,7 @@ def prompt_nll(model, tokenizer, prompt, *, special_ids, device="cpu", context_l
         return None
     if not set(ids).isdisjoint(special_ids.values()):
         raise ValueError("Prompt must encode control-token spellings as ordinary text")
-    scored = ids[:context_length - 1]
+    scored = ids[: context_length - 1]
     x = torch.tensor([[special_ids["<bos>"], *scored]], dtype=torch.long, device=torch.device(device))
     was_training = model.training
     model.eval()
@@ -86,8 +86,10 @@ def warning_text(check):
         return ""
     details = []
     if "surprising" in check["reasons"]:
-        details.append(f"khó đoán hơn {check['quantile']:.0%} đoạn mở đầu trong tập val của mô hình: "
-                       f"{check['mean_nll']:.2f} > {check['threshold']:.2f} nat/token")
+        details.append(
+            f"khó đoán hơn {check['quantile']:.0%} đoạn mở đầu trong tập val của mô hình: "
+            f"{check['mean_nll']:.2f} > {check['threshold']:.2f} nat/token"
+        )
     if "no_vietnamese_letters" in check["reasons"]:
         details.append("không có chữ tiếng Việt có dấu")
     return f"Đoạn mở đầu khác kiểu văn bản mô hình đã học ({'; '.join(details)}); văn bản sinh có thể kém."
@@ -104,5 +106,11 @@ def judge(score, entry, prompt):
         reasons.append("surprising")
     if lacks_vietnamese_letters(prompt):
         reasons.append("no_vietnamese_letters")
-    return {**score, "bucket": list(BUCKETS[index]), "threshold": threshold, "quantile": entry["quantile"],
-            "reasons": reasons, "out_of_domain": bool(reasons)}
+    return {
+        **score,
+        "bucket": list(BUCKETS[index]),
+        "threshold": threshold,
+        "quantile": entry["quantile"],
+        "reasons": reasons,
+        "out_of_domain": bool(reasons),
+    }

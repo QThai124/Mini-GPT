@@ -43,6 +43,8 @@ Cấu hình benchmark v4 của báo cáo (LSTM, GPT-S/M/L, mỗi mạng ba seed)
 
 Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduce_course_tables --output results/tables-new`. Các lệnh demo, train và evaluate chính vẫn nằm trực tiếp trong `scripts/`.
 
+Mã Python được định dạng bằng black 25.11.0 theo cấu hình trong `pyproject.toml`; chạy `python -m black .` từ gốc dự án. Thư mục `experiments/` được giữ nguyên vì bundle của ứng dụng ghi hash từng tệp mã trong đó; `outputs/` và `datasets/` chứa hồ sơ đã lưu nên cũng không được định dạng lại.
+
 | Nhóm | Module tiêu biểu | Tài liệu |
 |---|---|---|
 | Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |

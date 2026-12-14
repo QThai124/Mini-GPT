@@ -8,15 +8,23 @@ import unicodedata
 from pathlib import Path
 
 from data.split_grouped_vi_wikipedia import (
-    audit_splits, create_splits, group_key, grouped_split, read_source,
+    audit_splits,
+    create_splits,
+    group_key,
+    grouped_split,
+    read_source,
 )
 from data.split_vi_wikipedia import digest, review_repeated_templates
 
 
 def article(index, text=None, title=None):
     title = title or f"Species {index}"
-    return {"id": str(index), "title": title, "url": f"https://example.org/{index}",
-            "text": text or f"{title} là một loài thuộc họ động vật X."}
+    return {
+        "id": str(index),
+        "title": title,
+        "url": f"https://example.org/{index}",
+        "text": text or f"{title} là một loài thuộc họ động vật X.",
+    }
 
 
 def corpus():
@@ -44,8 +52,7 @@ class GroupedSplitTests(unittest.TestCase):
         flattened = [row["id"] for split in splits.values() for row in split]
         self.assertCountEqual(flattened, [row["id"] for row in rows])
         self.assertEqual(len(flattened), len(set(flattened)))
-        destinations = {name for name, split in splits.items()
-                        if any(int(row["id"]) < 20 for row in split)}
+        destinations = {name for name, split in splits.items() if any(int(row["id"]) < 20 for row in split)}
         self.assertEqual(len(destinations), 1)
         self.assertEqual(max(group["article_count"] for group in groups), 20)
         self.assertEqual(legacy["templates_present_across_splits"], 0)
@@ -59,8 +66,7 @@ class GroupedSplitTests(unittest.TestCase):
         self.assertNotEqual(grouped_split(rows, 42), grouped_split(rows, 43))
 
     def test_holdouts_receive_text_not_only_short_stubs(self):
-        rows = [article(i, f"Nội dung riêng {i}. " + "x" * (5000 if i < 30 else 100))
-                for i in range(500)]
+        rows = [article(i, f"Nội dung riêng {i}. " + "x" * (5000 if i < 30 else 100)) for i in range(500)]
         splits, _ = grouped_split(rows)
         total_bytes = sum(len(row["text"].encode("utf-8")) for row in rows)
         for name in ("val", "test"):
@@ -140,7 +146,9 @@ class GroupedSplitTests(unittest.TestCase):
             reference = root / "reference.json"
             reference.write_text(json.dumps({"input_sha256": digest(raw), "splits": records}), encoding="utf-8")
             source = root / "source.json"
-            source.write_text(json.dumps({"output": {"article_ids_in_file_order": [r["id"] for r in rows]}}), encoding="utf-8")
+            source.write_text(
+                json.dumps({"output": {"article_ids_in_file_order": [r["id"] for r in rows]}}), encoding="utf-8"
+            )
             self.assertEqual(read_source(None, root, reference, source), raw)
             cleaned = root / "cleaned.jsonl"
             cleaned.write_bytes(raw)

@@ -27,32 +27,58 @@ def export_model(checkpoint, manifest_path, output, *, root=Path("."), name=None
     with tempfile.TemporaryDirectory(prefix="export-", dir=output.parent) as folder:
         staging = Path(folder) / "bundle"
         staging.mkdir()
-        torch.save({"format": "mini-gpt-weights-v1", "model": model.state_dict(),
-                    "model_config": saved["model_config"], "provenance": saved["provenance"],
-                    "training_step": saved["state"]["step"]}, staging / "model.pt")
+        torch.save(
+            {
+                "format": "mini-gpt-weights-v1",
+                "model": model.state_dict(),
+                "model_config": saved["model_config"],
+                "provenance": saved["provenance"],
+                "training_step": saved["state"]["step"],
+            },
+            staging / "model.pt",
+        )
         shutil.copyfile(root / manifest["tokenizer"]["file"], staging / "tokenizer.json")
         shutil.copyfile(root / manifest_path, staging / "manifest.json")
-        descriptor = {"format": "mini-gpt-inference-v1", "name": name or output.name,
-            "model_config": saved["model_config"], "parameters": sum(p.numel() for p in model.parameters()),
-            "checkpoint_sha256": file_hash(checkpoint), "source": saved["provenance"],
-            "files": {filename: file_hash(staging / filename) for filename in ("model.pt", "tokenizer.json", "manifest.json")},
+        descriptor = {
+            "format": "mini-gpt-inference-v1",
+            "name": name or output.name,
+            "model_config": saved["model_config"],
+            "parameters": sum(p.numel() for p in model.parameters()),
+            "checkpoint_sha256": file_hash(checkpoint),
+            "source": saved["provenance"],
+            "files": {
+                filename: file_hash(staging / filename) for filename in ("model.pt", "tokenizer.json", "manifest.json")
+            },
             "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
-            "limitations": ["Limited to the training sources recorded in the manifest; may not generalize", "May repeat or invent facts",
-                            f"Context limited to {actual['context_length']} tokens"]}
+            "limitations": [
+                "Limited to the training sources recorded in the manifest; may not generalize",
+                "May repeat or invent facts",
+                f"Context limited to {actual['context_length']} tokens",
+            ],
+        }
         if manifest.get('task') == 'answer_only_instruction':
             descriptor['task'] = manifest.get('inference_task', 'definition_instruction')
             if descriptor['task'] not in ('definition_instruction', 'multitask_instruction'):
                 raise ValueError('Unsupported instruction task in manifest')
             descriptor['prompt_format'] = 'Câu hỏi: {question}\nTrả lời:'
-            descriptor['intended_use'] = 'Experimental Vietnamese definitions and supplied-passage reading from project-trained weights.'
-            descriptor['limitations'] = ['Mechanically derived Wikipedia definition instructions, not general assistant training',
-                'May invent facts; no external retrieval or factual verification', 'Knowledge source dates to 2023',
-                f"Context limited to {actual['context_length']} tokens"]
+            descriptor['intended_use'] = (
+                'Experimental Vietnamese definitions and supplied-passage reading from project-trained weights.'
+            )
+            descriptor['limitations'] = [
+                'Mechanically derived Wikipedia definition instructions, not general assistant training',
+                'May invent facts; no external retrieval or factual verification',
+                'Knowledge source dates to 2023',
+                f"Context limited to {actual['context_length']} tokens",
+            ]
             if descriptor['task'] == 'multitask_instruction':
-                descriptor['intended_use'] = 'Experimental short Vietnamese instructions and supplied-passage reading from project-trained weights.'
-                descriptor['limitations'] = [*manifest.get('design', {}).get('limitations', []),
+                descriptor['intended_use'] = (
+                    'Experimental short Vietnamese instructions and supplied-passage reading from project-trained weights.'
+                )
+                descriptor['limitations'] = [
+                    *manifest.get('design', {}).get('limitations', []),
                     'May invent facts; no external retrieval, calculator or factual verification',
-                    f"Prompt and answer share a {actual['context_length']}-token context; generation stops before dropping the prompt"]
+                    f"Prompt and answer share a {actual['context_length']}-token context; generation stops before dropping the prompt",
+                ]
         write_json(staging / "bundle.json", descriptor)
         staging.rename(output)
     return descriptor

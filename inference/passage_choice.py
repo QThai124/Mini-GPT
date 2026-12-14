@@ -42,8 +42,8 @@ from inference.retrieval import normalize, written
 MIN_WORDS = 3
 MIN_REST = 3
 MAX_SENTENCE_WORDS = 45
-HITS = 3000             # stored paragraphs read for one prompt
-LATER_PASSAGES = 8      # stored paragraphs of the article read after its first
+HITS = 3000  # stored paragraphs read for one prompt
+LATER_PASSAGES = 8  # stored paragraphs of the article read after its first
 _WORD = re.compile(r"\w+")
 _PART = re.compile(r"\w+|[,;:]")
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
@@ -51,8 +51,10 @@ _COPULA = re.compile(r" là(?!\w)")
 _PARENTHESIS_END = re.compile(r"\s*\([^()]*\)$")
 _BRACKET = re.compile(r"[()\[\]{}]")  # left by nested or unbalanced parentheses
 _CUT = re.compile(r"(?:[A-ZĐ]\.)+|(?:Jr|Sr|St|Dr|Mr|Mrs|Ms|TP|Tp|TS|ThS|GS|PGS)\.")
-_FOREIGN = re.compile(r"(?<!\w)(?:the|of|and|is|are|was|were|which|with|from|having|been|through|most|their|this|"
-                      r"that|for|its|has|have)(?!\w)")
+_FOREIGN = re.compile(
+    r"(?<!\w)(?:the|of|and|is|are|was|were|which|with|from|having|been|through|most|their|this|"
+    r"that|for|its|has|have)(?!\w)"
+)
 BEFORE_SUBJECT = (",", ";", ":")
 # "Họ" is left out: it stands for several people ("Họ gặp nhau năm 1892" is not about the one subject).
 PRONOUNS = ("Ông", "Bà", "Cô", "Anh", "Nó", "Chúng")
@@ -65,29 +67,194 @@ LEANING_PHRASES = ("vì thế", "vì vậy", "do vậy", "như vậy", "như th�
 # Phrases of time with one of those words that point to nothing said before.
 NOT_LEANING = ("gần đây", "trước đây", "sau này", "trước kia", "xưa kia")
 # The word before "là" in naming phrases ("còn được gọi là", "chính thức là", "tức là", "gọi tắt là").
-NAMING_WORDS = {"gọi", "thức", "tức", "tắt", "gọn", "khác", "đủ", "nghĩa", "danh", "đọc", "âm", "hiệu", "biến",
-                "tên", "anh", "việt", "pháp", "latinh", "hán", "sinh"}
+NAMING_WORDS = {
+    "gọi",
+    "thức",
+    "tức",
+    "tắt",
+    "gọn",
+    "khác",
+    "đủ",
+    "nghĩa",
+    "danh",
+    "đọc",
+    "âm",
+    "hiệu",
+    "biến",
+    "tên",
+    "anh",
+    "việt",
+    "pháp",
+    "latinh",
+    "hán",
+    "sinh",
+}
 # Words before "là" that qualify it: "từng là", "vốn là", "được coi là", "có thể là", "không phải là".
-QUALIFIERS = {"từng", "vốn", "nguyên", "hiện", "sẽ", "không", "chưa", "đã", "cũng", "vẫn", "còn", "coi", "xem",
-              "cho", "thể", "phải", "đều", "chỉ", "như", "vừa", "sắp", "đang", "mới"}
+QUALIFIERS = {
+    "từng",
+    "vốn",
+    "nguyên",
+    "hiện",
+    "sẽ",
+    "không",
+    "chưa",
+    "đã",
+    "cũng",
+    "vẫn",
+    "còn",
+    "coi",
+    "xem",
+    "cho",
+    "thể",
+    "phải",
+    "đều",
+    "chỉ",
+    "như",
+    "vừa",
+    "sắp",
+    "đang",
+    "mới",
+}
 # How a clause that states something about the sentence's subject may begin.
-CLAUSE_VERBS = {"là", "được", "có", "thuộc", "nằm", "từng", "đã", "cách", "do", "gồm", "thường", "hiện", "giáp",
-                "chuyên", "giữ", "đạt", "giành", "đoạt", "chảy", "chiếm"}
-CLAUSE_PHRASES = {"bao gồm", "tọa lạc", "toạ lạc", "nổi tiếng", "trực thuộc", "hoạt động", "ra mắt", "ra đời",
-                  "trở thành", "sử dụng", "phát hành", "diễn ra", "bắt đầu", "bắt nguồn", "kết thúc", "phân bố",
-                  "kéo dài", "xảy ra", "tồn tại", "phục vụ", "thành lập", "dẫn đến", "tham gia", "giành được",
-                  "đạt được", "thi đấu", "làm việc", "sinh sống", "mang tên", "lấy tên", "đóng vai"}
+CLAUSE_VERBS = {
+    "là",
+    "được",
+    "có",
+    "thuộc",
+    "nằm",
+    "từng",
+    "đã",
+    "cách",
+    "do",
+    "gồm",
+    "thường",
+    "hiện",
+    "giáp",
+    "chuyên",
+    "giữ",
+    "đạt",
+    "giành",
+    "đoạt",
+    "chảy",
+    "chiếm",
+}
+CLAUSE_PHRASES = {
+    "bao gồm",
+    "tọa lạc",
+    "toạ lạc",
+    "nổi tiếng",
+    "trực thuộc",
+    "hoạt động",
+    "ra mắt",
+    "ra đời",
+    "trở thành",
+    "sử dụng",
+    "phát hành",
+    "diễn ra",
+    "bắt đầu",
+    "bắt nguồn",
+    "kết thúc",
+    "phân bố",
+    "kéo dài",
+    "xảy ra",
+    "tồn tại",
+    "phục vụ",
+    "thành lập",
+    "dẫn đến",
+    "tham gia",
+    "giành được",
+    "đạt được",
+    "thi đấu",
+    "làm việc",
+    "sinh sống",
+    "mang tên",
+    "lấy tên",
+    "đóng vai",
+}
 CLAUSE_LINKS = ("và ", "đồng thời ", "cũng ")
 # Words after "Ông", "Cô", "Anh", "Họ" … that continue a noun phrase instead of opening a predicate
 # ("Anh giáo", "Cô gái", "Ông nội", "Họ này", "Chúng tôi").
-PRONOUN_STOP = {"giáo", "em", "hùng", "gái", "bé", "con", "chủ", "nội", "ngoại", "hàng", "này", "đó", "kia", "ta",
-                "tôi", "quốc", "ngữ", "văn", "lão", "cụ", "trai", "chị", "ấy", "mình", "nó", "và", "hay", "hoặc"}
+PRONOUN_STOP = {
+    "giáo",
+    "em",
+    "hùng",
+    "gái",
+    "bé",
+    "con",
+    "chủ",
+    "nội",
+    "ngoại",
+    "hàng",
+    "này",
+    "đó",
+    "kia",
+    "ta",
+    "tôi",
+    "quốc",
+    "ngữ",
+    "văn",
+    "lão",
+    "cụ",
+    "trai",
+    "chị",
+    "ấy",
+    "mình",
+    "nó",
+    "và",
+    "hay",
+    "hoặc",
+}
 # Head nouns of a definition that a later sentence may use as its subject ("Thành phố có …", "Loài này …").
-HEAD_NOUNS = ("thành phố", "thị trấn", "thị xã", "tỉnh", "huyện", "quận", "xã", "làng", "bang", "vùng", "quốc gia",
-              "hòn đảo", "đảo", "con sông", "sông", "dãy núi", "núi", "hồ", "bộ phim", "phim", "album", "bài hát",
-              "ca khúc", "cuốn sách", "tiểu thuyết", "tác phẩm", "trò chơi", "công ty", "tập đoàn", "trường",
-              "đội", "câu lạc bộ", "loài", "chi", "giải đấu", "trận đánh", "chiến dịch", "tổ chức", "sân bay",
-              "nhà ga", "con tàu", "ngôi chùa", "chùa", "đền", "nhà thờ", "cây cầu", "khu bảo tồn", "vườn quốc gia")
+HEAD_NOUNS = (
+    "thành phố",
+    "thị trấn",
+    "thị xã",
+    "tỉnh",
+    "huyện",
+    "quận",
+    "xã",
+    "làng",
+    "bang",
+    "vùng",
+    "quốc gia",
+    "hòn đảo",
+    "đảo",
+    "con sông",
+    "sông",
+    "dãy núi",
+    "núi",
+    "hồ",
+    "bộ phim",
+    "phim",
+    "album",
+    "bài hát",
+    "ca khúc",
+    "cuốn sách",
+    "tiểu thuyết",
+    "tác phẩm",
+    "trò chơi",
+    "công ty",
+    "tập đoàn",
+    "trường",
+    "đội",
+    "câu lạc bộ",
+    "loài",
+    "chi",
+    "giải đấu",
+    "trận đánh",
+    "chiến dịch",
+    "tổ chức",
+    "sân bay",
+    "nhà ga",
+    "con tàu",
+    "ngôi chùa",
+    "chùa",
+    "đền",
+    "nhà thờ",
+    "cây cầu",
+    "khu bảo tồn",
+    "vườn quốc gia",
+)
 
 
 def sentences(text):
@@ -133,7 +300,7 @@ def clause_start(text):
     """``text`` without a leading link word if it begins like a clause about the subject, else None."""
     for link in CLAUSE_LINKS:
         if text.startswith(link):
-            text = text[len(link):]
+            text = text[len(link) :]
             break
     words = text.split()
     if not words:
@@ -154,9 +321,9 @@ def definition_rest(name, first):
     clean = strip_parentheses(first)
     if not written(clean).startswith(written(name)):
         return None, None
-    apposition = clean[len(name):].lstrip().startswith(",")
+    apposition = clean[len(name) :].lstrip().startswith(",")
     for match in _COPULA.finditer(clean, len(name)):
-        before = clean[:match.start()]
+        before = clean[: match.start()]
         words = before.split()
         last = written(words[-1].strip(",;:")) if words else ""
         if apposition:
@@ -166,7 +333,7 @@ def definition_rest(name, first):
             continue
         elif last in QUALIFIERS:
             return clean, None
-        return clean, clean[match.end():]
+        return clean, clean[match.end() :]
     return clean, None
 
 
@@ -191,18 +358,18 @@ def referring_subject(sentence, noun):
     phố có …", not "Thành phố lớn nhất …"); else None."""
     for pronoun in PRONOUNS:
         if sentence.startswith(pronoun + " "):
-            rest = sentence[len(pronoun) + 1:]
+            rest = sentence[len(pronoun) + 1 :]
             for extra in ("ấy ", "ta "):
                 if rest.startswith(extra):
-                    rest = rest[len(extra):]
+                    rest = rest[len(extra) :]
             return rest if _predicate(rest) else None
     if noun is not None:
         head = noun[0].upper() + noun[1:]
         if sentence.startswith(head + " "):
-            rest = sentence[len(head) + 1:]
+            rest = sentence[len(head) + 1 :]
             for extra in ("này ", "đó "):
                 if rest.startswith(extra):
-                    rest = rest[len(extra):]
+                    rest = rest[len(extra) :]
                     return rest if _predicate(rest) else None
             return clause_start(rest)
     return None
@@ -211,9 +378,9 @@ def referring_subject(sentence, noun):
 def tail_of(prompt, subject):
     """The prompt's words after the subject, lower case; None when the prompt does not start with the subject."""
     words, name = lowered(prompt), lowered(subject)
-    if not name or words[:len(name)] != name:
+    if not name or words[: len(name)] != name:
         return None
-    return words[len(name):]
+    return words[len(name) :]
 
 
 def subject_places(sentence, names, noun):
@@ -225,9 +392,9 @@ def subject_places(sentence, names, noun):
     for name in names:
         size = len(name)
         for at in range(len(words) - size + 1):
-            if words[at:at + size] != name:
+            if words[at : at + size] != name:
                 continue
-            before = sentence[:tokens[at][1]].rstrip()
+            before = sentence[: tokens[at][1]].rstrip()
             if not before:
                 found.append((at + size, None, "start"))
             elif before.endswith(BEFORE_SUBJECT):
@@ -257,7 +424,7 @@ def continuation(sentence, places, tail):
     """(characters to replace or None,) for the first place followed by ``tail`` and at least one more word."""
     words = lowered(sentence)
     for index, cut, _ in places:
-        if words[index:index + len(tail)] == tail and len(words) > index + len(tail):
+        if words[index : index + len(tail)] == tail and len(words) > index + len(tail):
             return (cut,)
     return None
 
@@ -274,7 +441,7 @@ def stands_alone(sentence, start):
 def _defined(first, name, tail):
     """Whether the opening's defining sentence continues a tail that starts with the copula."""
     _, rest = definition_rest(name, first)
-    return rest is not None and lowered(rest)[:len(tail) - 1] == tail[1:]
+    return rest is not None and lowered(rest)[: len(tail) - 1] == tail[1:]
 
 
 def article_sentence(search, source, prompt, opening, tokenizer, room, *, beyond=True):
@@ -297,8 +464,9 @@ def article_sentence(search, source, prompt, opening, tokenizer, room, *, beyond
     fits = lambda text: len(tokenizer.encode(text, add_special_tokens=False).ids) <= room
     if tail[0] == "là":
         # The opening shown, or its defining sentence, goes on with the prompt's words: it stays as it is.
-        if any(continuation(sentence, places, tail) for _, sentence, places in read(shown, names, noun)) or \
-                (whole and (_defined(whole[0], title, tail) or _defined(whole[0], subject, tail))):
+        if any(continuation(sentence, places, tail) for _, sentence, places in read(shown, names, noun)) or (
+            whole and (_defined(whole[0], title, tail) or _defined(whole[0], subject, tail))
+        ):
             return None
     else:
         # A sentence of the opening shown goes on with the prompt's words: that sentence alone, so that the
@@ -327,8 +495,9 @@ def article_sentence(search, source, prompt, opening, tokenizer, room, *, beyond
             return added, {"paragraph": paragraph, "sentence": index, "rewritten": cut is not None}
     if not beyond:
         return None
-    return body_sentence(search, source, subject, title, names, tail, fits) \
-        or related_sentence(search, source, prompt, subject, tail, fits)
+    return body_sentence(search, source, subject, title, names, tail, fits) or related_sentence(
+        search, source, prompt, subject, tail, fits
+    )
 
 
 def body_sentence(search, source, subject, title, names, tail, fits):
@@ -343,12 +512,16 @@ def body_sentence(search, source, subject, title, names, tail, fits):
         words = [span[0] for span in spans]
         for name in ([*names, last] if kind == "short" and last not in names else names):
             size = len(name)
-            if not size or words[:size] != name or words[size:size + len(tail)] != tail \
-                    or len(words) <= size + len(tail):
+            if (
+                not size
+                or words[:size] != name
+                or words[size : size + len(tail)] != tail
+                or len(words) <= size + len(tail)
+            ):
                 continue
             if not stands_alone(sentence, size + len(tail)):
                 break
-            added = sentence if name == names[0] else subject + sentence[spans[size - 1][2]:]
+            added = sentence if name == names[0] else subject + sentence[spans[size - 1][2] :]
             if fits(added):
                 return added, {"body": place, "rewritten": added != sentence}
             break
@@ -363,16 +536,20 @@ def related_sentence(search, source, prompt, subject, tail, fits):
     if tail[0] == "là":
         return None
     name, size = lowered(subject), len(lowered(prompt))
-    for rank, _, article_id, title, url, index, sentence in stored_sentences(search, prompt,
-                                                                             leave_out=source["article_id"]):
+    for rank, _, article_id, title, url, index, sentence in stored_sentences(
+        search, prompt, leave_out=source["article_id"]
+    ):
         if rank[0] > 1:
             break
         words = lowered(base_name(title))
-        if not any(words[at:at + len(name)] == name for at in range(len(words) - len(name) + 1)):
+        if not any(words[at : at + len(name)] == name for at in range(len(words) - len(name) + 1)):
             continue
         if stands_alone(sentence, size) and fits(sentence):
-            return sentence, {"other": {"article_id": article_id, "title": title, "url": url},
-                              "place": rank[0], "sentence": index}
+            return sentence, {
+                "other": {"article_id": article_id, "title": title, "url": url},
+                "place": rank[0],
+                "sentence": index,
+            }
     return None
 
 
@@ -424,7 +601,7 @@ def stored_sentences(search, prompt, *, leave_out=None):
         if article_id == leave_out:
             continue
         name = lowered(_PARENTHESIS_END.sub("", title))
-        if len(name) > len(words) and name[:len(words)] == words:
+        if len(name) > len(words) and name[: len(words)] == words:
             continue  # the prompt stops inside this article's title: the sentence is about a thing so named
         for index, raw in enumerate(sentences(body)):
             sentence = _opening_as(raw, words, asked)
@@ -432,7 +609,7 @@ def stored_sentences(search, prompt, *, leave_out=None):
                 continue
             got = lowered(sentence)
             place = 0 if index == 0 and row == first else 1 if index == 0 else 2
-            refers = any(word in REFERRING for word in got[len(words):len(words) + 2])
+            refers = any(word in REFERRING for word in got[len(words) : len(words) + 2])
             found.append(((place, refers, row, index), row, article_id, title, url, index, sentence))
     return sorted(found)
 
@@ -443,9 +620,9 @@ def _opening_as(raw, words, asked):
     passage; else None."""
     sentence = strip_parentheses(raw)
     got = lowered(sentence)
-    if got[:len(words)] != words or not len(words) + MIN_REST <= len(got) <= MAX_SENTENCE_WORDS:
+    if got[: len(words)] != words or not len(words) + MIN_REST <= len(got) <= MAX_SENTENCE_WORDS:
         return None
-    if _parts(sentence)[:len(asked)] != asked:
+    if _parts(sentence)[: len(asked)] != asked:
         return None
     if not is_closed(sentence) or _BRACKET.search(sentence) or cut_short(sentence):
         return None
@@ -480,13 +657,26 @@ def stored_sentence(search, prompt, tokenizer, room, *, leave_out=None):
         # An opening phrase of two words ("Năm 1945,") opens hundreds of sentences: only the opening sentence of
         # an article or of a paragraph, written with a capital letter or a digit first (a paragraph that starts
         # small is a piece of something else), standing alone, and the one from the longest article first.
-        rows = [row for row in rows if row[0][0] <= 1 and not row[0][1] and stands_alone(row[6], size)
-                and (row[6][:1].isupper() or row[6][:1].isdigit())]
+        rows = [
+            row
+            for row in rows
+            if row[0][0] <= 1
+            and not row[0][1]
+            and stands_alone(row[6], size)
+            and (row[6][:1].isupper() or row[6][:1].isdigit())
+        ]
         rows.sort(key=lambda row: (-(length(row[2]) or 0), row[1], row[5]))
     for rank, _, article_id, title, url, index, sentence in rows:
         if len(tokenizer.encode(sentence, add_special_tokens=False).ids) <= room:
-            return sentence, {"subject": None, "article_id": article_id, "title": title, "url": url,
-                              "match": "sentence opening", "place": rank[0], "sentence": index}
+            return sentence, {
+                "subject": None,
+                "article_id": article_id,
+                "title": title,
+                "url": url,
+                "match": "sentence opening",
+                "place": rank[0],
+                "sentence": index,
+            }
     return None
 
 

@@ -15,11 +15,27 @@ PROFILES = {"greedy": {"greedy": True}, "seed42": {"seed": 42}}
 
 
 def report(bundle, weights, prompts_sha, texts):
-    outputs = [{"id": pid, "group": "person", "profile": profile, "prompt": f"{pid} là",
-                "continuation": texts.format(pid=pid, profile=profile)}
-               for pid in ("p1", "p2", "p3") for profile in PROFILES]
-    return {"task": "generate", "limit": None, "bundle": bundle, "weights_sha256": weights,
-            "data_sha256": prompts_sha, "split": "dev", "profiles": PROFILES, "outputs": outputs}
+    outputs = [
+        {
+            "id": pid,
+            "group": "person",
+            "profile": profile,
+            "prompt": f"{pid} là",
+            "continuation": texts.format(pid=pid, profile=profile),
+        }
+        for pid in ("p1", "p2", "p3")
+        for profile in PROFILES
+    ]
+    return {
+        "task": "generate",
+        "limit": None,
+        "bundle": bundle,
+        "weights_sha256": weights,
+        "data_sha256": prompts_sha,
+        "split": "dev",
+        "profiles": PROFILES,
+        "outputs": outputs,
+    }
 
 
 class WikiReviewTests(unittest.TestCase):
@@ -28,8 +44,10 @@ class WikiReviewTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.prompts = self.root / "prompts.jsonl"
-        rows = [{"id": pid, "prompt": f"{pid} là", "source": {"sentence": f"{pid} là một người.", "url": "u"}}
-                for pid in ("p1", "p2", "p3")]
+        rows = [
+            {"id": pid, "prompt": f"{pid} là", "source": {"sentence": f"{pid} là một người.", "url": "u"}}
+            for pid in ("p1", "p2", "p3")
+        ]
         self.prompts.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
         sha = hashlib.sha256(self.prompts.read_bytes()).hexdigest()
         self.control = report("model-old", "a" * 64, sha, " văn bản cũ {pid} {profile}")
@@ -99,8 +117,9 @@ class WikiReviewTests(unittest.TestCase):
         pooled = result["candidate_minus_control_mean_over_graders"]
         self.assertEqual((pooled["difference"], pooled["low"], pooled["high"], pooled["keys"]), (0.0, 0.0, 0.0, 3))
         single = compare_labels(out / "packet.json", mapping, [a])
-        self.assertEqual(single["candidate_minus_control_mean_over_graders"],
-                         single["graders"]["Người 1"]["candidate_minus_control"])
+        self.assertEqual(
+            single["candidate_minus_control_mean_over_graders"], single["graders"]["Người 1"]["candidate_minus_control"]
+        )
 
     def test_form_keeps_progress_and_warns_before_saving_without_reasons(self):
         page = (self.export() / "form-A.html").read_text(encoding="utf-8")

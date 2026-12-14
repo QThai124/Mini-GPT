@@ -74,17 +74,22 @@ def prepare_dataset(project_root=Path("."), dataset_dir=Path("outputs/v2-grouped
         if byte_count != record["text_bytes"]:
             raise ValueError(f"Wrong text byte count: {name}")
         statistics[name] = {
-            "articles": len(rows), "text_bytes_utf8": byte_count,
-            "content_tokens": targets - len(rows), "expected_targets_with_eos": targets,
-            "round_trip_passed": len(rows), "articles_with_reserved_ids_in_text": 0,
+            "articles": len(rows),
+            "text_bytes_utf8": byte_count,
+            "content_tokens": targets - len(rows),
+            "expected_targets_with_eos": targets,
+            "round_trip_passed": len(rows),
+            "articles_with_reserved_ids_in_text": 0,
             "sha256": record["sha256"],
         }
         records[name] = {
             "file": (relative / "splits" / record["file"]).as_posix(),
             "sha256": record["sha256"],
             "ordered_article_ids_sha256": record["ordered_article_ids_sha256"],
-            "articles": len(rows), "text_bytes_utf8": byte_count,
-            "content_tokens": targets - len(rows), "expected_targets_with_eos": targets,
+            "articles": len(rows),
+            "text_bytes_utf8": byte_count,
+            "content_tokens": targets - len(rows),
+            "expected_targets_with_eos": targets,
         }
         print(f"{name}: {len(rows)} articles, {targets} targets; round-trip pass", flush=True)
 
@@ -95,37 +100,62 @@ def prepare_dataset(project_root=Path("."), dataset_dir=Path("outputs/v2-grouped
     }.items():
         ids = encode_document(reloaded, text, special_ids)[1:-1]
         probes[name] = {"text": text, "ids": ids, "decoded": reloaded.decode(ids)}
-    audit = {"version": "v2-grouped", "tokenizer_sha256": digest(tokenizer_bytes),
-             "split_manifest_sha256": digest(split_bytes), "splits": statistics,
-             "probes": probes, "exact_overlap_checks": overlaps,
-             "repeated_template_review": template_review}
-    tokenizer_config = {
-        "version": "v2-grouped", "algorithm": "byte-level BPE", "vocab_size": VOCAB_SIZE,
-        "tokenizers_version": tokenizers.__version__, "special_token_ids": special_ids,
+    audit = {
+        "version": "v2-grouped",
         "tokenizer_sha256": digest(tokenizer_bytes),
-        "training_input": {"split": "train", "sha256": records["train"]["sha256"],
-                           "articles": records["train"]["articles"],
-                           "split_manifest_sha256": digest(split_bytes)},
+        "split_manifest_sha256": digest(split_bytes),
+        "splits": statistics,
+        "probes": probes,
+        "exact_overlap_checks": overlaps,
+        "repeated_template_review": template_review,
+    }
+    tokenizer_config = {
+        "version": "v2-grouped",
+        "algorithm": "byte-level BPE",
+        "vocab_size": VOCAB_SIZE,
+        "tokenizers_version": tokenizers.__version__,
+        "special_token_ids": special_ids,
+        "tokenizer_sha256": digest(tokenizer_bytes),
+        "training_input": {
+            "split": "train",
+            "sha256": records["train"]["sha256"],
+            "articles": records["train"]["articles"],
+            "split_manifest_sha256": digest(split_bytes),
+        },
     }
     audit_bytes = json_bytes(audit)
     manifest = {
-        "version": "v2-grouped", "source": reference["source"],
-        "selection": reference["selection"], "cleaning": reference["cleaning"],
-        "split": {"seed": metadata["seed"], "rule": metadata["split_rule"],
-                  "manifest": (relative / "splits/manifest-chia-tap.json").as_posix(),
-                  "manifest_sha256": digest(split_bytes), "files": records,
-                  "exact_overlap_checks": overlaps},
-        "tokenizer": {"file": (relative / "tokenizer/tokenizer.json").as_posix(),
-                      "config": (relative / "tokenizer/config.json").as_posix(),
-                      "sha256": digest(tokenizer_bytes), "algorithm": "byte-level BPE",
-                      "vocab_size": VOCAB_SIZE, "special_token_ids": special_ids,
-                      "training_split": "train", "training_file_sha256": records["train"]["sha256"],
-                      "tokenizers_version": tokenizers.__version__, "encode_special_tokens": True},
+        "version": "v2-grouped",
+        "source": reference["source"],
+        "selection": reference["selection"],
+        "cleaning": reference["cleaning"],
+        "split": {
+            "seed": metadata["seed"],
+            "rule": metadata["split_rule"],
+            "manifest": (relative / "splits/manifest-chia-tap.json").as_posix(),
+            "manifest_sha256": digest(split_bytes),
+            "files": records,
+            "exact_overlap_checks": overlaps,
+        },
+        "tokenizer": {
+            "file": (relative / "tokenizer/tokenizer.json").as_posix(),
+            "config": (relative / "tokenizer/config.json").as_posix(),
+            "sha256": digest(tokenizer_bytes),
+            "algorithm": "byte-level BPE",
+            "vocab_size": VOCAB_SIZE,
+            "special_token_ids": special_ids,
+            "training_split": "train",
+            "training_file_sha256": records["train"]["sha256"],
+            "tokenizers_version": tokenizers.__version__,
+            "encode_special_tokens": True,
+        },
         "batch_contract": {"context_length": 128, "target_ignore_index": -100, "padding_side": "right"},
-        "audit": {"statistics": (relative / "tokenizer/audit.json").as_posix(),
-                  "statistics_sha256": digest(audit_bytes),
-                  "round_trip_passed": sum(len(rows) for rows in splits.values()),
-                  "templates_present_across_splits": 0},
+        "audit": {
+            "statistics": (relative / "tokenizer/audit.json").as_posix(),
+            "statistics_sha256": digest(audit_bytes),
+            "round_trip_passed": sum(len(rows) for rows in splits.values()),
+            "templates_present_across_splits": 0,
+        },
     }
     with TemporaryDirectory(prefix="prepare-", dir=folder) as temporary:
         stage = Path(temporary)

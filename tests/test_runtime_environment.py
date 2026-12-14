@@ -1,4 +1,5 @@
 """Prevent a late workspace change after inference has initialized CUDA."""
+
 import os
 import unittest
 from unittest.mock import patch
@@ -35,11 +36,14 @@ class WorkspaceEnvironmentTests(unittest.TestCase):
 
     def test_trainer_prepares_before_capability_query(self):
         events = []
+
         def prepare():
             events.append('prepare')
+
         def capability():
             self.assertEqual(events, ['prepare'])
             return False
+
         with patch('train.trainer.resolve_device', return_value=torch.device('cuda')):
             with patch('train.trainer.prepare_cuda_environment', side_effect=prepare):
                 with patch('torch.cuda.is_bf16_supported', side_effect=capability):

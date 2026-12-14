@@ -99,6 +99,7 @@ def mapped(function, items, workers, state):
 
 # --- Restating one lead -------------------------------------------------------------------------
 
+
 def sentences(paragraph):
     """Sentences of a paragraph; no break after an initial ("J.") or a dotted abbreviation ("D.O.A.")."""
     out = []
@@ -152,7 +153,7 @@ def without_brackets(text):
 
 
 def definition(name, first):
-    """"<name> là <predicate>." from the first sentence, or None without a short subject before "là"."""
+    """ "<name> là <predicate>." from the first sentence, or None without a short subject before "là"."""
     plain = without_brackets(first)
     head, sep, predicate = plain.partition(" là ")
     if not sep or len(head.split()) > 12:
@@ -162,8 +163,8 @@ def definition(name, first):
         return None
     predicate = predicate.strip().rstrip(".!?… ")
     for cut in re.finditer(r"[,;]\s| – ", predicate):
-        if len(predicate[:cut.start()].split()) >= DEFINITION_MIN_WORDS:
-            predicate = predicate[:cut.start()]
+        if len(predicate[: cut.start()].split()) >= DEFINITION_MIN_WORDS:
+            predicate = predicate[: cut.start()]
             break
     if not 2 <= len(predicate.split()) <= DEFINITION_MAX_WORDS:
         return None
@@ -182,7 +183,7 @@ def _date(text):
 def bracket_sentences(name, first):
     """Dates and other-language names of the first bracket before "là", as sentences of their own."""
     match = re.search(r"\(([^()]*)\)", first)
-    if not match or " là " not in first[match.end():]:
+    if not match or " là " not in first[match.end() :]:
         return []
     out = []
     for part in (p.strip() for p in match.group(1).split(";")):
@@ -242,6 +243,7 @@ def permuted(title, lead, rng):
 
 # --- Corpus passes --------------------------------------------------------------------------------
 
+
 def _clean(line):
     article = json.loads(line)
     cleaned, record = clean_article(article, _STATE["matcher"], {}, False)
@@ -273,9 +275,16 @@ def choose_core(rows, popularity, count):
     missing = [r["id"] for r in rows if r["id"] not in popularity]
     if missing:
         raise ValueError(f"{len(missing)} train articles have no popularity score")
-    ranked = sorted((r for r in rows if not popularity[r["id"]]["ambiguous"] and popularity[r["id"]]["popularity"] > 0
-                     and lead_sentences(r["text"])),
-                    key=lambda r: (-popularity[r["id"]]["popularity"], digest(r["id"])))
+    ranked = sorted(
+        (
+            r
+            for r in rows
+            if not popularity[r["id"]]["ambiguous"]
+            and popularity[r["id"]]["popularity"] > 0
+            and lead_sentences(r["text"])
+        ),
+        key=lambda r: (-popularity[r["id"]]["popularity"], digest(r["id"])),
+    )
     return [r["id"] for r in ranked[:count]]
 
 
@@ -320,14 +329,15 @@ def core_documents(arm, subjects, seed, budget, workers, state):
         groups = pack([t for _, _, t in tagged])
         owners, cursor = [], 0
         for group in groups:
-            owners.append(tagged[cursor:cursor + len(group)])
+            owners.append(tagged[cursor : cursor + len(group)])
             cursor += len(group)
         texts = ["\n".join(group) for group in groups]
         for text, owned, count in zip(texts, owners, list(mapped(_count, texts, workers, state))):
             if targets >= budget:
                 break
-            documents.append({"id": f"core-{arm}-{round_number}-{len(documents)}", "url": "", "title": "",
-                              "text": text})
+            documents.append(
+                {"id": f"core-{arm}-{round_number}-{len(documents)}", "url": "", "title": "", "text": text}
+            )
             targets += count
             exposures.update((subject, kind) for subject, kind, _ in owned)
         round_number += 1
@@ -335,6 +345,7 @@ def core_documents(arm, subjects, seed, budget, workers, state):
 
 
 # --- Build ----------------------------------------------------------------------------------------
+
 
 def kind_counts(exposures):
     out = Counter()
@@ -359,8 +370,19 @@ def write_jsonl(path, rows):
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core_count=30000, mention_count=4,
-          share=0.5, seed=35, workers=1):
+def build(
+    base_path,
+    output,
+    *,
+    eval_dirs,
+    popularity_path,
+    root=Path("."),
+    core_count=30000,
+    mention_count=4,
+    share=0.5,
+    seed=35,
+    workers=1,
+):
     root, output = Path(root), Path(output)
     if (root / output).exists():
         raise FileExistsError(f"Refusing to overwrite {root / output}")
@@ -412,10 +434,18 @@ def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core
     for rank, article_id in enumerate(core_ids, 1):
         row = by_id[article_id]
         chosen = sorted(heaps.get(article_id, []), reverse=True)
-        subjects.append({"rank": rank, "id": article_id, "title": row["title"],
-                         "popularity": popularity[article_id]["popularity"], "lead": lead_sentences(row["text"]),
-                         "variants": variants(row["title"], row["text"]),
-                         "mentions": [sentence for _, sentence in chosen], "named": article_id in named})
+        subjects.append(
+            {
+                "rank": rank,
+                "id": article_id,
+                "title": row["title"],
+                "popularity": popularity[article_id]["popularity"],
+                "lead": lead_sentences(row["text"]),
+                "variants": variants(row["title"], row["text"]),
+                "mentions": [sentence for _, sentence in chosen],
+                "named": article_id in named,
+            }
+        )
 
     (root / output).mkdir(parents=True)
     tokenizer_path = output / "tokenizer" / Path(token_config["file"]).name
@@ -423,8 +453,11 @@ def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core
     shutil.copyfile(root / token_config["file"], root / tokenizer_path)
     if file_hash(root / tokenizer_path) != token_config["sha256"]:
         raise ValueError("Tokenizer copy differs from the base manifest")
-    count_state = {"tokenizer_path": str(root / tokenizer_path), "tokenizer_sha256": token_config["sha256"],
-                   "special": token_config["special_token_ids"]}
+    count_state = {
+        "tokenizer_path": str(root / tokenizer_path),
+        "tokenizer_sha256": token_config["sha256"],
+        "special": token_config["special_token_ids"],
+    }
     general_targets = sum(mapped(_count, (r["text"] for r in rows), workers, count_state))
     budget = round(general_targets * share / (1 - share))
     core_a, targets_a, exposures_a, rounds_a = core_documents("A", subjects, seed, budget, workers, count_state)
@@ -440,16 +473,32 @@ def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core
         if file_hash(root / target) != record["sha256"]:
             raise ValueError(f"Copy of {name} differs from the base manifest")
         shared[name] = {**record, "file": target.as_posix(), "origin": record["file"]}
-    write_jsonl(root / output / "core.jsonl", (
-        {k: s[k] for k in ("rank", "id", "title", "popularity", "named")} |
-        {"kinds": sorted(s["variants"]) + (["permuted"] if len(s["lead"]) >= 3 else []),
-         "mentions": len(s["mentions"]),
-         "paragraphs_A": sum(v for (i, _), v in exposures_a.items() if i == s["id"]),
-         "paragraphs_R": exposures_r[(s["id"], "original")]} for s in subjects))
-    write_jsonl(root / output / "samples.jsonl", (
-        {"rank": s["rank"], "title": s["title"], "variants": s["variants"], "mentions": s["mentions"],
-         "permuted": permuted(s["title"], s["lead"], random.Random(digest(seed, "sample", s["id"])))}
-        for s in subjects[:300]))
+    write_jsonl(
+        root / output / "core.jsonl",
+        (
+            {k: s[k] for k in ("rank", "id", "title", "popularity", "named")}
+            | {
+                "kinds": sorted(s["variants"]) + (["permuted"] if len(s["lead"]) >= 3 else []),
+                "mentions": len(s["mentions"]),
+                "paragraphs_A": sum(v for (i, _), v in exposures_a.items() if i == s["id"]),
+                "paragraphs_R": exposures_r[(s["id"], "original")],
+            }
+            for s in subjects
+        ),
+    )
+    write_jsonl(
+        root / output / "samples.jsonl",
+        (
+            {
+                "rank": s["rank"],
+                "title": s["title"],
+                "variants": s["variants"],
+                "mentions": s["mentions"],
+                "permuted": permuted(s["title"], s["lead"], random.Random(digest(seed, "sample", s["id"]))),
+            }
+            for s in subjects[:300]
+        ),
+    )
 
     rounds = {"A": rounds_a, "R": rounds_r}
     arms = {"G": [], "R": core_r, "A": core_a}
@@ -460,40 +509,69 @@ def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core
         (root / directory / "splits").mkdir(parents=True)
         train_path = directory / "splits" / "train.jsonl"
         write_jsonl(root / train_path, rows + documents)
-        train = {"file": train_path.as_posix(), "sha256": file_hash(root / train_path),
-                 "articles": len(rows) + len(documents), "general_articles": len(rows),
-                 "core_documents": len(documents),
-                 "text_bytes_utf8": sum(len(r["text"].encode("utf-8")) for r in rows + documents),
-                 "expected_targets_with_eos": general_targets + core_targets[arm],
-                 "general_targets": general_targets, "core_targets": core_targets[arm],
-                 "origin": files["train"]["file"]}
+        train = {
+            "file": train_path.as_posix(),
+            "sha256": file_hash(root / train_path),
+            "articles": len(rows) + len(documents),
+            "general_articles": len(rows),
+            "core_documents": len(documents),
+            "text_bytes_utf8": sum(len(r["text"].encode("utf-8")) for r in rows + documents),
+            "expected_targets_with_eos": general_targets + core_targets[arm],
+            "general_targets": general_targets,
+            "core_targets": core_targets[arm],
+            "origin": files["train"]["file"],
+        }
         changes = {
             "eval_decontamination": {
-                "eval": eval_hashes, "rule": "paragraphs holding a source sentence of any listed evaluation set "
-                                             "removed (data.eval_decontam); the rest of the article kept"},
-            "core": None if arm == "G" else {
-                "arm": arm, "tag": TAG, "subjects": len(subjects), "rounds_started": rounds[arm],
-                "popularity": str(popularity_path), "popularity_sha256": file_hash(popularity_path),
-                "lowest_popularity": subjects[-1]["popularity"] if subjects else None,
-                "mentions_per_subject": mention_count, "share_target": share, "seed": seed,
-                "kinds": kind_counts(exposures_a if arm == "A" else exposures_r),
-                "rule": "data.core_knowledge: top subjects by popularity, leads restated by rule (A) or "
-                        "verbatim (R), tagged, shuffled per round, packed"}}
+                "eval": eval_hashes,
+                "rule": "paragraphs holding a source sentence of any listed evaluation set "
+                "removed (data.eval_decontam); the rest of the article kept",
+            },
+            "core": (
+                None
+                if arm == "G"
+                else {
+                    "arm": arm,
+                    "tag": TAG,
+                    "subjects": len(subjects),
+                    "rounds_started": rounds[arm],
+                    "popularity": str(popularity_path),
+                    "popularity_sha256": file_hash(popularity_path),
+                    "lowest_popularity": subjects[-1]["popularity"] if subjects else None,
+                    "mentions_per_subject": mention_count,
+                    "share_target": share,
+                    "seed": seed,
+                    "kinds": kind_counts(exposures_a if arm == "A" else exposures_r),
+                    "rule": "data.core_knowledge: top subjects by popularity, leads restated by rule (A) or "
+                    "verbatim (R), tagged, shuffled per round, packed",
+                }
+            ),
+        }
         manifest = {
-            "version": f"{output.name}-{arm}-c{base['batch_contract']['context_length']}", "source": base["source"],
-            "selection": {"derived_from": {"manifest": str(base_path), "sha256": file_hash(root / base_path)},
-                          "changes": changes, "base_selection": base["selection"]},
-            "split": {**base["split"], "files": {"train": train, **shared}, "audit": "../build.json",
-                      "selection": "../core.jsonl"},
+            "version": f"{output.name}-{arm}-c{base['batch_contract']['context_length']}",
+            "source": base["source"],
+            "selection": {
+                "derived_from": {"manifest": str(base_path), "sha256": file_hash(root / base_path)},
+                "changes": changes,
+                "base_selection": base["selection"],
+            },
+            "split": {
+                **base["split"],
+                "files": {"train": train, **shared},
+                "audit": "../build.json",
+                "selection": "../core.jsonl",
+            },
             "tokenizer": {**token_config, "file": tokenizer_path.as_posix()},
             "batch_contract": base["batch_contract"],
         }
         manifest_path = root / directory / f"manifest-{base['batch_contract']['context_length']}.json"
         with open(manifest_path, "x", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-        summary["arms"][arm] = {"manifest": (directory / manifest_path.name).as_posix(),
-                                "manifest_sha256": file_hash(manifest_path),
-                                "train": {k: v for k, v in train.items() if k != "file"}}
+        summary["arms"][arm] = {
+            "manifest": (directory / manifest_path.name).as_posix(),
+            "manifest_sha256": file_hash(manifest_path),
+            "train": {k: v for k, v in train.items() if k != "file"},
+        }
 
     per_subject_a = Counter()
     for (subject, _), value in exposures_a.items():
@@ -502,21 +580,28 @@ def build(base_path, output, *, eval_dirs, popularity_path, root=Path("."), core
     summary |= {
         "base": {"manifest": str(base_path), "sha256": file_hash(root / base_path)},
         "decontamination": {
-            "eval": eval_hashes, "sentences": len(sentences_by_text),
+            "eval": eval_hashes,
+            "sentences": len(sentences_by_text),
             "articles_changed": sum(r["reason"] == "eval_sentence" for r in records),
             "articles_removed": sum(r["reason"] == "eval_sentence_only" for r in records),
             "paragraphs_removed": sum(len(r.get("paragraphs", [])) for r in records),
-            "eval_items_matched": len({i for r in records for p in r.get("paragraphs", []) for i in p["items"]})},
-        "core": {"subjects": len(subjects), "ambiguous_names": len(ambiguous),
-                 "named_for_mentions": sum(s["named"] for s in subjects),
-                 "with_definition": sum("definition" in s["variants"] for s in subjects),
-                 "with_brackets": sum("brackets" in s["variants"] for s in subjects),
-                 "with_full_name": sum("full_name" in s["variants"] for s in subjects),
-                 "with_permuted": sum(len(s["lead"]) >= 3 for s in subjects),
-                 "mentions": Counter(len(s["mentions"]) for s in subjects),
-                 "paragraphs_A_per_subject": {"min": spread[0], "median": spread[len(spread) // 2],
-                                              "max": spread[-1]} if spread else None,
-                 "rounds": rounds, "budget_targets": budget},
+            "eval_items_matched": len({i for r in records for p in r.get("paragraphs", []) for i in p["items"]}),
+        },
+        "core": {
+            "subjects": len(subjects),
+            "ambiguous_names": len(ambiguous),
+            "named_for_mentions": sum(s["named"] for s in subjects),
+            "with_definition": sum("definition" in s["variants"] for s in subjects),
+            "with_brackets": sum("brackets" in s["variants"] for s in subjects),
+            "with_full_name": sum("full_name" in s["variants"] for s in subjects),
+            "with_permuted": sum(len(s["lead"]) >= 3 for s in subjects),
+            "mentions": Counter(len(s["mentions"]) for s in subjects),
+            "paragraphs_A_per_subject": (
+                {"min": spread[0], "median": spread[len(spread) // 2], "max": spread[-1]} if spread else None
+            ),
+            "rounds": rounds,
+            "budget_targets": budget,
+        },
     }
     with open(root / output / "build.json", "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps({**summary, "decontamination_records": records}, ensure_ascii=False, indent=1) + "\n")
@@ -538,9 +623,18 @@ def main():
     parser.add_argument("--seed", type=int, default=35)
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    summary = build(args.base, args.output, eval_dirs=args.eval, popularity_path=args.popularity, root=args.root,
-                    core_count=args.core, mention_count=args.mentions, share=args.share, seed=args.seed,
-                    workers=args.workers)
+    summary = build(
+        args.base,
+        args.output,
+        eval_dirs=args.eval,
+        popularity_path=args.popularity,
+        root=args.root,
+        core_count=args.core,
+        mention_count=args.mentions,
+        share=args.share,
+        seed=args.seed,
+        workers=args.workers,
+    )
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

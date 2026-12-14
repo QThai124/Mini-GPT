@@ -21,8 +21,9 @@ def _collate_windows(samples, *, context_length, pad_id, ignore_index, dynamic_p
     return {"input_ids": inputs, "targets": targets}
 
 
-def build_dataloader(dataset: NextTokenDataset, batch_size: int, *, seed: int = 42, num_workers: int = 0,
-                     dynamic_padding: bool = False):
+def build_dataloader(
+    dataset: NextTokenDataset, batch_size: int, *, seed: int = 42, num_workers: int = 0, dynamic_padding: bool = False
+):
     """Create a train or evaluation loader without re-encoding the dataset."""
     if batch_size is None:
         raise ValueError("The v1 DataLoader requires a positive batch size")

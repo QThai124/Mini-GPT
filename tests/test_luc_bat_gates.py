@@ -12,8 +12,15 @@ PROMPTS = [f'k{i}' for i in range(12)]
 
 def run(scores, split='test'):
     per_prompt = dict(zip(PROMPTS, scores))
-    return {'path': 'x', 'sha256': 'x', 'checkpoint_sha256': 'x', 'split': split, 'split_sha256': split,
-            'primary': sum(scores) / len(scores), 'per_prompt': per_prompt}
+    return {
+        'path': 'x',
+        'sha256': 'x',
+        'checkpoint_sha256': 'x',
+        'split': split,
+        'split_sha256': split,
+        'primary': sum(scores) / len(scores),
+        'per_prompt': per_prompt,
+    }
 
 
 class LucBatGateTests(unittest.TestCase):
@@ -58,13 +65,21 @@ class LucBatGateTests(unittest.TestCase):
 
     def test_load_rejects_greedy_and_subsets(self):
         with tempfile.TemporaryDirectory() as folder:
+
             def write(name, **fields):
-                data = {'profile': 'sampling', 'limit': None, 'split': 'test', 'split_sha256': 's',
-                        'checkpoint_sha256': 'c', 'summary': {'primary': 0.5, 'per_prompt': {'a': 0.5}}}
+                data = {
+                    'profile': 'sampling',
+                    'limit': None,
+                    'split': 'test',
+                    'split_sha256': 's',
+                    'checkpoint_sha256': 'c',
+                    'summary': {'primary': 0.5, 'per_prompt': {'a': 0.5}},
+                }
                 data.update(fields)
                 path = Path(folder) / name
                 path.write_text(json.dumps(data), encoding='utf-8')
                 return path
+
             self.assertEqual(load(write('ok.json'))['per_prompt'], {'a': 0.5})
             with self.assertRaises(ValueError):
                 load(write('greedy.json', profile='greedy'))

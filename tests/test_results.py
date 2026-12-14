@@ -21,4 +21,5 @@ class ResultTests(unittest.TestCase):
             suggested_result_path(kind='other')
 
 
-if __name__=='__main__':unittest.main()
+if __name__ == '__main__':
+    unittest.main()

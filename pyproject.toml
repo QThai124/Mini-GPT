@@ -20,3 +20,10 @@ mini-gpt-answer = "scripts.answer:main"
 [tool.setuptools.packages.find]
 include = ["data*", "models*", "train*", "evaluate*", "inference*", "scripts*"]
 
+# Code style, applied with black 25.11.0. experiments/ is left as is because the app bundle records the hashes
+# of its files; outputs/ and datasets/ hold saved records.
+[tool.black]
+line-length = 120
+skip-string-normalization = true
+extend-exclude = "^/(experiments|outputs|datasets)/"
+

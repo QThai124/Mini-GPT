@@ -19,14 +19,20 @@ from pathlib import Path
 import random
 
 CRITERIA = ("subject", "entity_type", "consistent", "fluent")
-LABELS = {"subject": "Đúng chủ thể", "entity_type": "Đúng loại thực thể",
-          "consistent": "Không mâu thuẫn prompt hay câu nguồn", "fluent": "Trôi chảy, đọc được"}
-GUIDE = {"subject": "Đoạn viết nói về đúng chủ thể của prompt, không chuyển sang chủ thể khác.",
-         "entity_type": "Chủ thể được mô tả đúng loại (người, thành phố, quốc gia, triều đại...), không thành "
-                        "xã, loài hay một loại khác.",
-         "consistent": "Không có chi tiết trái với prompt hoặc câu nguồn Wikipedia. Chi tiết không có trong câu "
-                       "nguồn nhưng không mâu thuẫn thì không tính là sai.",
-         "fluent": "Câu đúng ngữ pháp tiếng Việt, đọc hiểu được. Bị cắt ở giới hạn độ dài thì không tính là sai."}
+LABELS = {
+    "subject": "Đúng chủ thể",
+    "entity_type": "Đúng loại thực thể",
+    "consistent": "Không mâu thuẫn prompt hay câu nguồn",
+    "fluent": "Trôi chảy, đọc được",
+}
+GUIDE = {
+    "subject": "Đoạn viết nói về đúng chủ thể của prompt, không chuyển sang chủ thể khác.",
+    "entity_type": "Chủ thể được mô tả đúng loại (người, thành phố, quốc gia, triều đại...), không thành "
+    "xã, loài hay một loại khác.",
+    "consistent": "Không có chi tiết trái với prompt hoặc câu nguồn Wikipedia. Chi tiết không có trong câu "
+    "nguồn nhưng không mâu thuẫn thì không tính là sai.",
+    "fluent": "Câu đúng ngữ pháp tiếng Việt, đọc hiểu được. Bị cắt ở giới hạn độ dài thì không tính là sai.",
+}
 SCHEMA, LABEL_SCHEMA = "wiki-continuation-review-v1", "wiki-continuation-labels-v1"
 
 
@@ -44,8 +50,10 @@ def decoding_profiles(report):
     from evaluate.generation import GenerationConfig
 
     defaults = {field.name: field.default for field in config_fields(GenerationConfig)}
-    return {name: {k: v for k, v in {**defaults, **fields}.items() if k != "context_length"}
-            for name, fields in report["profiles"].items()}
+    return {
+        name: {k: v for k, v in {**defaults, **fields}.items() if k != "context_length"}
+        for name, fields in report["profiles"].items()
+    }
 
 
 def export_packet(control, candidate, prompts_path, output, *, seed=20261204):
@@ -82,35 +90,54 @@ def export_packet(control, candidate, prompts_path, output, *, seed=20261204):
         if left["prompt"] != right["prompt"] or key[0] not in sources:
             raise ValueError(f"Prompt mismatch for {key}")
         source = sources[key[0]]["source"]
-        pair = {"pair_id": f"P{number:03d}", "prompt": left["prompt"], "source_sentence": source["sentence"],
-                "source_url": source["url"]}
+        pair = {
+            "pair_id": f"P{number:03d}",
+            "prompt": left["prompt"],
+            "source_sentence": source["sentence"],
+            "source_url": source["url"],
+        }
         sides = [("control", left), ("candidate", right)]
         if int(digest("side", seed, *key), 16) % 2:
             sides.reverse()
         for side, (arm, row) in zip(("X", "Y"), sides):
             pair[side] = row["continuation"]
-            private.append({"sample_id": f"{pair['pair_id']}-{side}", "prompt_id": key[0], "profile": key[1],
-                            "arm": arm})
+            private.append(
+                {"sample_id": f"{pair['pair_id']}-{side}", "prompt_id": key[0], "profile": key[1], "arm": arm}
+            )
         pairs.append(pair)
-    packet = {"schema": SCHEMA, "split": control["split"], "pairs": pairs, "criteria": list(CRITERIA),
-              "rule": "An output passes when all four criteria pass."}
+    packet = {
+        "schema": SCHEMA,
+        "split": control["split"],
+        "pairs": pairs,
+        "criteria": list(CRITERIA),
+        "rule": "An output passes when all four criteria pass.",
+    }
     output.mkdir(parents=True)
 
     def write(name, obj):
-        (output / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8",
-                                   newline="\n")
+        (output / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     write("packet.json", packet)
     packet_sha = hashlib.sha256((output / "packet.json").read_bytes()).hexdigest()
-    write("mapping-private.json", {"packet_sha256": packet_sha, "seed": seed,
-                                   "control": {k: control[k] for k in ("bundle", "weights_sha256")},
-                                   "candidate": {k: candidate[k] for k in ("bundle", "weights_sha256")},
-                                   "samples": private})
+    write(
+        "mapping-private.json",
+        {
+            "packet_sha256": packet_sha,
+            "seed": seed,
+            "control": {k: control[k] for k in ("bundle", "weights_sha256")},
+            "candidate": {k: candidate[k] for k in ("bundle", "weights_sha256")},
+            "samples": private,
+        },
+    )
     for slot in ("A", "B"):
-        blank = {"schema": LABEL_SCHEMA, "grader_slot": slot, "grader": None, "packet_sha256": packet_sha,
-                 "status": "unfilled",
-                 "rows": [{"sample_id": p["sample_id"], "marks": dict.fromkeys(CRITERIA), "note": ""}
-                          for p in private]}
+        blank = {
+            "schema": LABEL_SCHEMA,
+            "grader_slot": slot,
+            "grader": None,
+            "packet_sha256": packet_sha,
+            "status": "unfilled",
+            "rows": [{"sample_id": p["sample_id"], "marks": dict.fromkeys(CRITERIA), "note": ""} for p in private],
+        }
         write(f"labels-{slot}-blank.json", blank)
         (output / f"form-{slot}.html").write_text(form_html(pairs, blank), encoding="utf-8", newline="\n")
     return {"pairs": len(pairs), "outputs": len(private), "packet_sha256": packet_sha}
@@ -150,20 +177,29 @@ document.getElementById('save').onclick=()=>{
 
 
 def form_html(pairs, blank):
-    select = "".join(f'<label title="{html.escape(GUIDE[key])}">{LABELS[key]}<select data-key="{key}">'
-                     '<option value="">Chưa chấm</option><option value="1">Đạt</option>'
-                     '<option value="0">Không đạt</option></select></label>' for key in CRITERIA)
+    select = "".join(
+        f'<label title="{html.escape(GUIDE[key])}">{LABELS[key]}<select data-key="{key}">'
+        '<option value="">Chưa chấm</option><option value="1">Đạt</option>'
+        '<option value="0">Không đạt</option></select></label>'
+        for key in CRITERIA
+    )
     sections = []
     for pair in pairs:
-        sides = "".join(f'<section data-id="{pair["pair_id"]}-{side}"><h3>Đoạn {side}</h3>'
-                        f'<div class="text"><span class="lead">{html.escape(pair["prompt"])}</span>'
-                        f'{html.escape(pair[side])}</div><div class="marks">{select}</div>'
-                        f'<textarea placeholder="Lý do nếu có tiêu chí không đạt"></textarea></section>'
-                        for side in ("X", "Y"))
-        sections.append(f'<article><h2>{pair["pair_id"]}</h2><div class="source">Câu nguồn Wikipedia: '
-                        f'{html.escape(pair["source_sentence"])}</div><div class="columns">{sides}</div></article>')
+        sides = "".join(
+            f'<section data-id="{pair["pair_id"]}-{side}"><h3>Đoạn {side}</h3>'
+            f'<div class="text"><span class="lead">{html.escape(pair["prompt"])}</span>'
+            f'{html.escape(pair[side])}</div><div class="marks">{select}</div>'
+            f'<textarea placeholder="Lý do nếu có tiêu chí không đạt"></textarea></section>'
+            for side in ("X", "Y")
+        )
+        sections.append(
+            f'<article><h2>{pair["pair_id"]}</h2><div class="source">Câu nguồn Wikipedia: '
+            f'{html.escape(pair["source_sentence"])}</div><div class="columns">{sides}</div></article>'
+        )
     guide = "".join(f"<li><b>{LABELS[k]}</b>: {html.escape(GUIDE[k])}</li>" for k in CRITERIA)
-    template = json.dumps(blank, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    template = (
+        json.dumps(blank, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    )
     return f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phiếu chấm viết tiếp bách khoa</title><style>body{{font:16px/1.6 'Segoe UI',sans-serif;max-width:1100px;margin:24px auto;padding:0 18px;color:#172333}}article{{border-top:1px solid #bbc5cf;padding:18px 0}}.columns{{display:grid;grid-template-columns:1fr 1fr;gap:28px}}.text,.source{{white-space:pre-wrap;overflow-wrap:anywhere}}.source{{background:#eef2f5;padding:10px;font-size:14px}}.lead{{color:#5a6773}}.marks{{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}}label{{display:block}}select{{display:block;font:inherit}}textarea{{box-sizing:border-box;width:100%;min-height:55px;margin-top:10px;font:inherit}}button,input{{font:inherit}}button{{margin:12px;padding:7px 15px}}@media(max-width:700px){{.columns{{grid-template-columns:1fr}}}}</style>
 <h1>Phiếu chấm viết tiếp bách khoa · người chấm {blank['grader_slot']}</h1>
@@ -195,10 +231,15 @@ def paired_bootstrap(first, second, resamples=10000, seed=0):
         raise ValueError("Both sides must cover the same keys")
     differences = [first[k] - second[k] for k in keys]
     generator = random.Random(seed)
-    means = sorted(sum(generator.choice(differences) for _ in differences) / len(differences)
-                   for _ in range(resamples))
-    return {"difference": sum(differences) / len(differences), "low": means[int(0.025 * resamples)],
-            "high": means[int(0.975 * resamples) - 1], "keys": len(keys), "resamples": resamples, "seed": seed}
+    means = sorted(sum(generator.choice(differences) for _ in differences) / len(differences) for _ in range(resamples))
+    return {
+        "difference": sum(differences) / len(differences),
+        "low": means[int(0.025 * resamples)],
+        "high": means[int(0.975 * resamples) - 1],
+        "keys": len(keys),
+        "resamples": resamples,
+        "seed": seed,
+    }
 
 
 def compare_labels(packet_path, mapping, labels):
@@ -212,8 +253,12 @@ def compare_labels(packet_path, mapping, labels):
         raise ValueError("One or two graders")
     graded = []
     for label in labels:
-        if (label.get("schema") != LABEL_SCHEMA or label.get("packet_sha256") != packet_sha
-                or not isinstance(label.get("grader"), str) or not label["grader"].strip()):
+        if (
+            label.get("schema") != LABEL_SCHEMA
+            or label.get("packet_sha256") != packet_sha
+            or not isinstance(label.get("grader"), str)
+            or not label["grader"].strip()
+        ):
             raise ValueError("Grader identity or packet does not match")
         rows = {r["sample_id"]: r for r in label["rows"]}
         if len(rows) != len(label["rows"]) or rows.keys() != samples.keys():
@@ -226,35 +271,50 @@ def compare_labels(packet_path, mapping, labels):
         graded.append((label["grader"].strip(), rows))
     if len(graded) == 2 and graded[0][0].casefold() == graded[1][0].casefold():
         raise ValueError("Two independent graders are required")
-    report = {"packet_sha256": packet_sha, "control": mapping["control"], "candidate": mapping["candidate"],
-              "graders": {}}
+    report = {
+        "packet_sha256": packet_sha,
+        "control": mapping["control"],
+        "candidate": mapping["candidate"],
+        "graders": {},
+    }
     per_grader = []
     for name, rows in graded:
         by_prompt = {arm: defaultdict(list) for arm in ("control", "candidate")}
         rates = {}
         for arm in ("control", "candidate"):
             ids = [i for i, s in samples.items() if s["arm"] == arm]
-            rates[arm] = {"pass": sum(passed(rows[i]["marks"]) for i in ids) / len(ids),
-                          **{key: sum(rows[i]["marks"][key] for i in ids) / len(ids) for key in CRITERIA}}
+            rates[arm] = {
+                "pass": sum(passed(rows[i]["marks"]) for i in ids) / len(ids),
+                **{key: sum(rows[i]["marks"][key] for i in ids) / len(ids) for key in CRITERIA},
+            }
             for i in ids:
                 by_prompt[arm][samples[i]["prompt_id"]].append(passed(rows[i]["marks"]))
         means = {arm: {p: sum(v) / len(v) for p, v in prompts.items()} for arm, prompts in by_prompt.items()}
         per_grader.append(means)
-        report["graders"][name] = {"rates": rates,
-                                   "candidate_minus_control": paired_bootstrap(means["candidate"], means["control"])}
+        report["graders"][name] = {
+            "rates": rates,
+            "candidate_minus_control": paired_bootstrap(means["candidate"], means["control"]),
+        }
     # The primary measure: each prompt's pass rate averaged over the graders before resampling prompts.
-    pooled = {arm: {p: sum(g[arm][p] for g in per_grader) / len(per_grader) for p in per_grader[0][arm]}
-              for arm in ("control", "candidate")}
+    pooled = {
+        arm: {p: sum(g[arm][p] for g in per_grader) / len(per_grader) for p in per_grader[0][arm]}
+        for arm in ("control", "candidate")
+    }
     report["candidate_minus_control_mean_over_graders"] = paired_bootstrap(pooled["candidate"], pooled["control"])
     if len(graded) == 2:
         (_, a), (_, b) = graded
         ids = sorted(samples)
-        report["kappa"] = {key: cohen_kappa([a[i]["marks"][key] for i in ids], [b[i]["marks"][key] for i in ids])
-                           for key in CRITERIA}
-        report["kappa"]["pass"] = cohen_kappa([int(passed(a[i]["marks"])) for i in ids],
-                                              [int(passed(b[i]["marks"])) for i in ids])
-        report["disagreements"] = [{"sample_id": i, **samples[i], "A": a[i], "B": b[i]}
-                                   for i in ids if a[i]["marks"] != b[i]["marks"]]
-        report["mean_pass_rate"] = {arm: sum(g["rates"][arm]["pass"] for g in report["graders"].values()) / 2
-                                    for arm in ("control", "candidate")}
+        report["kappa"] = {
+            key: cohen_kappa([a[i]["marks"][key] for i in ids], [b[i]["marks"][key] for i in ids]) for key in CRITERIA
+        }
+        report["kappa"]["pass"] = cohen_kappa(
+            [int(passed(a[i]["marks"])) for i in ids], [int(passed(b[i]["marks"])) for i in ids]
+        )
+        report["disagreements"] = [
+            {"sample_id": i, **samples[i], "A": a[i], "B": b[i]} for i in ids if a[i]["marks"] != b[i]["marks"]
+        ]
+        report["mean_pass_rate"] = {
+            arm: sum(g["rates"][arm]["pass"] for g in report["graders"].values()) / 2
+            for arm in ("control", "candidate")
+        }
     return report

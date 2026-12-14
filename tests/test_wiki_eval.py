@@ -8,9 +8,18 @@ import unittest
 
 import torch
 
-from evaluate.wiki_eval import (calibrated_scores, choice_logprobs, continuation_checks, greedy_answer,
-                                off_template, repeated_ngram_ratio, score_item, starts_with_answer,
-                                summarize_cloze, summarize_continuations)
+from evaluate.wiki_eval import (
+    calibrated_scores,
+    choice_logprobs,
+    continuation_checks,
+    greedy_answer,
+    off_template,
+    repeated_ngram_ratio,
+    score_item,
+    starts_with_answer,
+    summarize_cloze,
+    summarize_continuations,
+)
 from inference.engine import InferenceEngine
 from scripts.export_model import export_model
 from train.checkpoint import save_checkpoint
@@ -26,10 +35,25 @@ class ClozeTests(unittest.TestCase):
         torch.manual_seed(3)
         cls.temporary = tempfile.TemporaryDirectory()
         root = Path(cls.temporary.name)
-        config = {"model_type": "gpt", "vocab_size": 8192, "context_length": 128,
-                  "n_layer": 1, "n_head": 2, "n_embd": 16, "dropout": 0., "pad_token_id": 2}
-        save_checkpoint(root / "model.pt", {"model": create_model(config).state_dict(), "model_config": config,
-                        "provenance": data_provenance(ROOT, MANIFEST), "state": {"step": 1}})
+        config = {
+            "model_type": "gpt",
+            "vocab_size": 8192,
+            "context_length": 128,
+            "n_layer": 1,
+            "n_head": 2,
+            "n_embd": 16,
+            "dropout": 0.0,
+            "pad_token_id": 2,
+        }
+        save_checkpoint(
+            root / "model.pt",
+            {
+                "model": create_model(config).state_dict(),
+                "model_config": config,
+                "provenance": data_provenance(ROOT, MANIFEST),
+                "state": {"step": 1},
+            },
+        )
         export_model(root / "model.pt", MANIFEST, root / "bundle", root=ROOT)
         engine = InferenceEngine(root / "bundle", use_kv_cache=False)
         cls.model, cls.tokenizer = engine.model, engine.tokenizer
@@ -54,15 +78,20 @@ class ClozeTests(unittest.TestCase):
     def test_scripted_model_picks_its_continuation(self):
         target = self.tokenizer.encode(" Pháp", add_special_tokens=False).ids
         model = self.model
+
         class Scripted(torch.nn.Module):
             config = model.config
+
             def forward(self, x):
                 logits = torch.zeros(*x.shape, 8192)
                 logits[..., target[0]] = 20
                 return logits
+
         item = {"id": "c1", "relation": "capital", "answer_index": 2}
         candidates = [" Đức", " Ý", " Pháp", " Anh", " Nga"]
-        scores = choice_logprobs(Scripted(), self.tokenizer, "Paris là thủ đô của", candidates, special_ids=self.special)
+        scores = choice_logprobs(
+            Scripted(), self.tokenizer, "Paris là thủ đô của", candidates, special_ids=self.special
+        )
         result = score_item(item, scores)
         self.assertTrue(result["correct"])
         self.assertEqual(result["rank"], 1)
@@ -76,8 +105,10 @@ class ClozeTests(unittest.TestCase):
         scores = [{"logprob": -1.0, "tokens": 1}, {"logprob": -1.0, "tokens": 2}, {"logprob": -3.0, "tokens": 1}]
         tied = score_item({"id": "a", "relation": "r", "answer_index": 0}, scores)
         self.assertEqual((tied["rank"], tied["correct"], tied["correct_per_token"]), (2, False, False))
-        best = score_item({"id": "b", "relation": "r", "answer_index": 1},
-                          [{"logprob": -2.0, "tokens": 1}, {"logprob": -1.5, "tokens": 3}, {"logprob": -9, "tokens": 1}])
+        best = score_item(
+            {"id": "b", "relation": "r", "answer_index": 1},
+            [{"logprob": -2.0, "tokens": 1}, {"logprob": -1.5, "tokens": 3}, {"logprob": -9, "tokens": 1}],
+        )
         self.assertTrue(best["correct"])
         summary = summarize_cloze([tied, best])
         self.assertEqual(summary["all"]["accuracy"], 0.5)
@@ -111,21 +142,33 @@ class ClozeTests(unittest.TestCase):
 
     def test_run_cloze_reports_three_scorings(self):
         from scripts.analysis.wiki_eval import run_cloze
-        engine = SimpleNamespace(model=self.model, tokenizer=self.tokenizer, device="cpu",
-                                 manifest={"tokenizer": {"special_token_ids": self.special},
-                                           "batch_contract": {"context_length": 128}},
-                                 info={"name": "tiny", "files": {"model.pt": "w", "tokenizer.json": "t"}})
-        row = {"id": "c1", "relation": "capital", "split": "dev", "prompt": "Paris là thủ đô của",
-               "prior_prompt": "Thành phố này là thủ đô của", "candidates": [" Đức", " Pháp", " Ý"],
-               "answer_index": 1, "answer": " Pháp"}
+
+        engine = SimpleNamespace(
+            model=self.model,
+            tokenizer=self.tokenizer,
+            device="cpu",
+            manifest={"tokenizer": {"special_token_ids": self.special}, "batch_contract": {"context_length": 128}},
+            info={"name": "tiny", "files": {"model.pt": "w", "tokenizer.json": "t"}},
+        )
+        row = {
+            "id": "c1",
+            "relation": "capital",
+            "split": "dev",
+            "prompt": "Paris là thủ đô của",
+            "prior_prompt": "Thành phố này là thủ đô của",
+            "candidates": [" Đức", " Pháp", " Ý"],
+            "answer_index": 1,
+            "answer": " Pháp",
+        }
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "items.jsonl"
             path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
             args = SimpleNamespace(items=path, split="dev", open_test=False, limit=None)
             report = run_cloze(args, engine)
         raw = choice_logprobs(self.model, self.tokenizer, row["prompt"], row["candidates"], special_ids=self.special)
-        prior = choice_logprobs(self.model, self.tokenizer, row["prior_prompt"], row["candidates"],
-                                special_ids=self.special)
+        prior = choice_logprobs(
+            self.model, self.tokenizer, row["prior_prompt"], row["candidates"], special_ids=self.special
+        )
         self.assertEqual(set(report["summary"]), {"raw", "prior_only", "calibrated"})
         for name, expected in (("raw", raw), ("prior_only", prior), ("calibrated", calibrated_scores(raw, prior))):
             [result] = report["results"][name]
@@ -141,17 +184,22 @@ class ClozeTests(unittest.TestCase):
         self.assertFalse(starts_with_answer(" Đức", " Ba Lan"))
         target = self.tokenizer.encode(" Pháp", add_special_tokens=False).ids
         model = self.model
+
         class Scripted(torch.nn.Module):
             config = model.config
+
             def forward(self, x):
                 logits = torch.zeros(*x.shape, 8192)
                 logits[..., target[0]] = 20
                 return logits
-        found = greedy_answer(Scripted(), self.tokenizer, "Paris là thủ đô của", " Pháp",
-                              special_ids=self.special, context_length=128)
+
+        found = greedy_answer(
+            Scripted(), self.tokenizer, "Paris là thủ đô của", " Pháp", special_ids=self.special, context_length=128
+        )
         self.assertTrue(found["greedy_correct"], found)
-        missed = greedy_answer(Scripted(), self.tokenizer, "Paris là thủ đô của", " Đức",
-                               special_ids=self.special, context_length=128)
+        missed = greedy_answer(
+            Scripted(), self.tokenizer, "Paris là thủ đô của", " Đức", special_ids=self.special, context_length=128
+        )
         self.assertFalse(missed["greedy_correct"])
 
 
@@ -183,14 +231,17 @@ class ContinuationCheckTests(unittest.TestCase):
         # A type that is the subject's own kind is not off-template, for that subject only.
         self.assertEqual(off_template("Trở về Trái Đất là một bộ phim Mỹ.", "culture", "bộ phim"), [])
         self.assertEqual(off_template("Đạo Cao Đài là một bộ phim Hàn Quốc.", "culture", "tôn giáo"), ["film"])
-        self.assertEqual(continuation_checks("Ceres là", " một tiểu hành tinh.", "science", "tiểu hành tinh")
-                         ["off_template"], [])
+        self.assertEqual(
+            continuation_checks("Ceres là", " một tiểu hành tinh.", "science", "tiểu hành tinh")["off_template"], []
+        )
 
     def test_repetition_and_summary(self):
         self.assertEqual(repeated_ngram_ratio("a b c d a b c d"), 1 / 5)
         self.assertEqual(repeated_ngram_ratio("một hai ba"), 0.0)
-        rows = [continuation_checks("Hà Nội là", " một xã thuộc huyện.", "city"),
-                continuation_checks("Hà Nội là", " thủ đô của Việt Nam�.", "city")]
+        rows = [
+            continuation_checks("Hà Nội là", " một xã thuộc huyện.", "city"),
+            continuation_checks("Hà Nội là", " thủ đô của Việt Nam�.", "city"),
+        ]
         summary = summarize_continuations(rows)
         self.assertEqual(summary["off_template_rate"], 0.5)
         self.assertEqual(summary["outputs_with_replacement_characters"], 1)
@@ -202,8 +253,11 @@ class ContinuationCheckTests(unittest.TestCase):
         self.assertFalse(check(" một ca sĩ. Bà cũng là vận động viên.", "vận động viên")["kind_hit"])
         self.assertIsNone(check(" một ca sĩ.", "khác")["kind_hit"])
         self.assertIsNone(check(" một ca sĩ.", None)["kind_hit"])
-        rows = [check(" một vận động viên.", "vận động viên"), check(" một ca sĩ.", "vận động viên"),
-                check(" một ca sĩ <ref>.", "khác")]
+        rows = [
+            check(" một vận động viên.", "vận động viên"),
+            check(" một ca sĩ.", "vận động viên"),
+            check(" một ca sĩ <ref>.", "khác"),
+        ]
         summary = summarize_continuations(rows)
         self.assertEqual((summary["outputs_with_kind"], summary["kind_hit_rate"]), (2, 0.5))
         self.assertEqual(rows[2]["junk_symbols"], 2)
@@ -213,6 +267,7 @@ class ContinuationCheckTests(unittest.TestCase):
 class ScriptTests(unittest.TestCase):
     def test_test_split_needs_open_test(self):
         from scripts.analysis.wiki_eval import load_rows
+
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "rows.jsonl"
             path.write_text('{"split": "dev", "id": "a"}\n{"split": "test", "id": "b"}\n', encoding="utf-8")
@@ -223,21 +278,44 @@ class ScriptTests(unittest.TestCase):
 
     def test_profiles_are_the_demo_settings(self):
         from scripts.analysis.wiki_eval import profiles
+
         p = profiles(256)
         greedy = p["greedy"]
-        self.assertEqual((greedy.greedy, greedy.top_k, greedy.top_p, greedy.repetition_penalty,
-                          greedy.no_repeat_ngram_size, greedy.valid_utf8), (True, 0, 1.0, 1.0, 0, False))
+        self.assertEqual(
+            (
+                greedy.greedy,
+                greedy.top_k,
+                greedy.top_p,
+                greedy.repetition_penalty,
+                greedy.no_repeat_ngram_size,
+                greedy.valid_utf8,
+            ),
+            (True, 0, 1.0, 1.0, 0, False),
+        )
         for name, seed in (("seed42", 42), ("seed43", 43)):
             c = p[name]
-            self.assertEqual((c.greedy, c.temperature, c.top_k, c.top_p, c.repetition_penalty,
-                              c.no_repeat_ngram_size, c.valid_utf8, c.seed), (False, 0.8, 40, 0.9, 1.15, 3, True, seed))
+            self.assertEqual(
+                (
+                    c.greedy,
+                    c.temperature,
+                    c.top_k,
+                    c.top_p,
+                    c.repetition_penalty,
+                    c.no_repeat_ngram_size,
+                    c.valid_utf8,
+                    c.seed,
+                ),
+                (False, 0.8, 40, 0.9, 1.15, 3, True, seed),
+            )
         for c in p.values():
-            self.assertEqual((c.max_new_tokens, c.context_length, c.heal_trailing_space, c.stop_at_sentence_end),
-                             (48, 256, True, True))
-
+            self.assertEqual(
+                (c.max_new_tokens, c.context_length, c.heal_trailing_space, c.stop_at_sentence_end),
+                (48, 256, True, True),
+            )
 
     def test_subset_keeps_listed_ids_in_file_order(self):
         from scripts.analysis.wiki_eval import select_subset
+
         rows = [{"id": name} for name in "abcd"]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "halves.json"
@@ -251,12 +329,15 @@ class ScriptTests(unittest.TestCase):
 
     def test_custom_profiles_keep_the_fixed_settings(self):
         from scripts.analysis.wiki_eval import custom_profiles
+
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "grid.json"
             path.write_text('{"cool": {"temperature": 0.3, "top_k": 10, "seed": 7}}', encoding="utf-8")
             cool = custom_profiles(path, 256)["cool"]
-            self.assertEqual((cool.temperature, cool.top_k, cool.seed, cool.max_new_tokens, cool.stop_at_sentence_end),
-                             (0.3, 10, 7, 48, True))
+            self.assertEqual(
+                (cool.temperature, cool.top_k, cool.seed, cool.max_new_tokens, cool.stop_at_sentence_end),
+                (0.3, 10, 7, 48, True),
+            )
             path.write_text('{"long": {"max_new_tokens": 200}}', encoding="utf-8")
             with self.assertRaises(SystemExit):
                 custom_profiles(path, 256)
@@ -267,11 +348,19 @@ class CompareTests(unittest.TestCase):
     def cloze(bundle, correct):
         items = [{"id": f"i{n}", "block": f"b{n // 2}"} for n in range(len(correct))]
         results = [{"id": f"i{n}", "correct": c, "greedy_correct": False} for n, c in enumerate(correct)]
-        return {"task": "cloze", "bundle": bundle, "data_sha256": "d", "split": "dev", "limit": None,
-                "items": items, "results": {"raw": results, "prior_only": results, "calibrated": results}}
+        return {
+            "task": "cloze",
+            "bundle": bundle,
+            "data_sha256": "d",
+            "split": "dev",
+            "limit": None,
+            "items": items,
+            "results": {"raw": results, "prior_only": results, "calibrated": results},
+        }
 
     def test_cloze_difference_by_item_and_block(self):
         from evaluate.wiki_eval import compare_reports
+
         better = self.cloze("new", [True] * 8)
         worse = self.cloze("old", [False] * 8)
         result = compare_reports(better, worse)
@@ -289,10 +378,19 @@ class CompareTests(unittest.TestCase):
         from evaluate.wiki_eval import compare_reports
 
         def report(flags):
-            outputs = [{"id": f"p{n // 2}", "profile": ("greedy", "seed42")[n % 2], "off_template": ["commune"] if f else []}
-                       for n, f in enumerate(flags)]
-            return {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "dev", "limit": None,
-                    "profiles": {"greedy": {}, "seed42": {}}, "outputs": outputs}
+            outputs = [
+                {"id": f"p{n // 2}", "profile": ("greedy", "seed42")[n % 2], "off_template": ["commune"] if f else []}
+                for n, f in enumerate(flags)
+            ]
+            return {
+                "task": "generate",
+                "bundle": "m",
+                "data_sha256": "d",
+                "split": "dev",
+                "limit": None,
+                "profiles": {"greedy": {}, "seed42": {}},
+                "outputs": outputs,
+            }
 
         result = compare_reports(report([1, 0, 1, 0]), report([0, 0, 0, 0]))
         self.assertEqual(result["off_template_by_prompt"]["difference"], 0.5)
@@ -314,18 +412,31 @@ class CompareTests(unittest.TestCase):
         half = {"file": "h.json", "sha256": "s", "key": "A", "rows": 2}
         with self.assertRaises(ValueError):
             compare_reports({**report([0, 0, 0, 0]), "subset": half}, report([0, 0, 0, 0]))
-        self.assertEqual(compare_reports({**report([0, 0, 0, 0]), "subset": half},
-                                         {**report([0, 0, 0, 0]), "subset": {**half, "file": "./h.json"}})["verdict"],
-                         "no clear difference")
+        self.assertEqual(
+            compare_reports(
+                {**report([0, 0, 0, 0]), "subset": half},
+                {**report([0, 0, 0, 0]), "subset": {**half, "file": "./h.json"}},
+            )["verdict"],
+            "no clear difference",
+        )
 
     def test_generate_compares_repetition_and_kind_hit_when_recorded(self):
         from evaluate.wiki_eval import compare_reports
 
         def report(hits, ratio):
-            outputs = [{"id": f"p{n}", "profile": "greedy", "off_template": [], "kind_hit": hit,
-                        "repeated_4gram_ratio": ratio} for n, hit in enumerate(hits)]
-            return {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "test", "limit": None,
-                    "profiles": {"greedy": {}}, "outputs": outputs}
+            outputs = [
+                {"id": f"p{n}", "profile": "greedy", "off_template": [], "kind_hit": hit, "repeated_4gram_ratio": ratio}
+                for n, hit in enumerate(hits)
+            ]
+            return {
+                "task": "generate",
+                "bundle": "m",
+                "data_sha256": "d",
+                "split": "test",
+                "limit": None,
+                "profiles": {"greedy": {}},
+                "outputs": outputs,
+            }
 
         result = compare_reports(report([True, True, True, None], 0.0), report([False, False, False, None], 0.2))
         self.assertEqual(result["kind_hit_by_prompt"]["keys"], 3)
@@ -340,11 +451,22 @@ class CompareTests(unittest.TestCase):
 
     def test_profile_groups_of_one_report(self):
         from evaluate.wiki_eval import compare_profiles
+
         flags = {"hot-s1": [1, 1, 0], "hot-s2": [1, 0, 0], "cold-s1": [0, 0, 0], "cold-s2": [0, 0, 0]}
-        outputs = [{"id": f"p{n}", "profile": name, "off_template": ["species"] if flag else []}
-                   for name, values in flags.items() for n, flag in enumerate(values)]
-        report = {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "dev", "limit": None,
-                  "profiles": {name: {} for name in flags}, "outputs": outputs}
+        outputs = [
+            {"id": f"p{n}", "profile": name, "off_template": ["species"] if flag else []}
+            for name, values in flags.items()
+            for n, flag in enumerate(values)
+        ]
+        report = {
+            "task": "generate",
+            "bundle": "m",
+            "data_sha256": "d",
+            "split": "dev",
+            "limit": None,
+            "profiles": {name: {} for name in flags},
+            "outputs": outputs,
+        }
         result = compare_profiles(report, ["hot-s1", "hot-s2"], ["cold-s1", "cold-s2"])
         self.assertAlmostEqual(result["off_template_by_prompt"]["difference"], 0.5)
         self.assertEqual(result["off_template_by_prompt"]["keys"], 3)
@@ -356,14 +478,30 @@ class CompareTests(unittest.TestCase):
 
     def test_profile_groups_compare_kind_hits_repetition_and_junk(self):
         from evaluate.wiki_eval import compare_profiles
+
         # Prompt p2 has no kind; p0 and p1 hit their kind under "new" only.
         outputs = []
         for name, hits in (("new", [True, True, None]), ("old", [False, False, None])):
             for n, hit in enumerate(hits):
-                outputs.append({"id": f"p{n}", "profile": name, "off_template": [], "kind_hit": hit,
-                                "repeated_4gram_ratio": 0.1 * n, "junk_symbols": int(name == "new" and n == 2)})
-        report = {"task": "generate", "bundle": "m", "data_sha256": "d", "split": "test", "limit": None,
-                  "profiles": {"new": {}, "old": {}}, "outputs": outputs}
+                outputs.append(
+                    {
+                        "id": f"p{n}",
+                        "profile": name,
+                        "off_template": [],
+                        "kind_hit": hit,
+                        "repeated_4gram_ratio": 0.1 * n,
+                        "junk_symbols": int(name == "new" and n == 2),
+                    }
+                )
+        report = {
+            "task": "generate",
+            "bundle": "m",
+            "data_sha256": "d",
+            "split": "test",
+            "limit": None,
+            "profiles": {"new": {}, "old": {}},
+            "outputs": outputs,
+        }
         result = compare_profiles(report, ["new"], ["old"])
         self.assertEqual(result["kind_hit_by_prompt"]["keys"], 2)
         self.assertEqual(result["kind_hit_by_prompt"]["difference"], 1.0)

@@ -29,6 +29,7 @@ def words(line):
 
 def extract_lines(raw):
     import mwparserfromhell
+
     pages = json.loads(raw)['query']['pages']
     if len(pages) != 1:
         raise ValueError('Expected one source page')
@@ -45,8 +46,9 @@ def extract_lines(raw):
         if str(template.name).strip().casefold() != 'số':
             raise ValueError('Unexpected template inside poem; review extraction first')
         poem.remove(template)
-    lines = [unicodedata.normalize('NFC', ' '.join(line.split()))
-             for line in poem.strip_code().splitlines() if line.strip()]
+    lines = [
+        unicodedata.normalize('NFC', ' '.join(line.split())) for line in poem.strip_code().splitlines() if line.strip()
+    ]
     if len(lines) != 3254:
         raise ValueError(f'Expected 3254 verse lines, received {len(lines)}')
     return lines
@@ -60,7 +62,7 @@ def partition(lines, *, guard=2):
     splits = {name: [] for name in ('train', 'val', 'test')}
     rejected, seen_pairs, line_splits = [], set(), {}
     for index in range(total):
-        pair = lines[2 * index:2 * index + 2]
+        pair = lines[2 * index : 2 * index + 2]
         start = 2 * index + 1
         split = 'train' if index < boundaries[0] else 'val' if index < boundaries[1] else 'test'
         normalized = [' '.join(words(line)) for line in pair]
@@ -79,10 +81,16 @@ def partition(lines, *, guard=2):
         seen_pairs.add(tuple(normalized))
         for line in normalized:
             line_splits[line] = split
-        splits[split].append({'id': f'kieu-{start:04d}-{start + 1:04d}',
-                              'work': 'Truyện Kiều', 'author': 'Nguyễn Du',
-                              'url': SOURCE_URL, 'source_lines': [start, start + 1],
-                              'text': '\n'.join(pair)})
+        splits[split].append(
+            {
+                'id': f'kieu-{start:04d}-{start + 1:04d}',
+                'work': 'Truyện Kiều',
+                'author': 'Nguyễn Du',
+                'url': SOURCE_URL,
+                'source_lines': [start, start + 1],
+                'text': '\n'.join(pair),
+            }
+        )
     if not all(splits.values()):
         raise ValueError('Each split needs at least one retained couplet')
     return splits, rejected, boundaries
@@ -108,44 +116,76 @@ def prepare(root, source, output):
         path = output / f'{name}.jsonl'
         path.write_text(''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows), encoding='utf-8')
         content_tokens = sum(len(tokenizer.encode(row['text'], add_special_tokens=False).ids) for row in rows)
-        records[name] = {'file': path.relative_to(root).as_posix(), 'sha256': file_hash(path),
-                         'articles': len(rows), 'stanzas': len(rows), 'verse_lines': 2 * len(rows),
-                         'content_tokens': content_tokens, 'expected_targets_with_eos': content_tokens + len(rows)}
+        records[name] = {
+            'file': path.relative_to(root).as_posix(),
+            'sha256': file_hash(path),
+            'articles': len(rows),
+            'stanzas': len(rows),
+            'verse_lines': 2 * len(rows),
+            'content_tokens': content_tokens,
+            'expected_targets_with_eos': content_tokens + len(rows),
+        }
     overlaps = {}
-    line_sets = {name: {' '.join(words(line)) for row in rows for line in row['text'].splitlines()}
-                 for name, rows in splits.items()}
+    line_sets = {
+        name: {' '.join(words(line)) for row in rows for line in row['text'].splitlines()}
+        for name, rows in splits.items()
+    }
     for left, right in (('train', 'val'), ('train', 'test'), ('val', 'test')):
         overlaps[f'{left}/{right}'] = len(line_sets[left] & line_sets[right])
     if any(overlaps.values()):
         raise AssertionError('Cross-split normalized line leakage')
     provenance = {
-        'title': 'Truyện Kiều', 'author': 'Nguyễn Du', 'url': SOURCE_URL,
-        'revision': REVISION, 'retrieved_local_date': '2026-12-02', 'retrieved_timezone': 'Asia/Saigon',
-        'raw_file': source.relative_to(root).as_posix(), 'raw_sha256': SOURCE_SHA256,
+        'title': 'Truyện Kiều',
+        'author': 'Nguyễn Du',
+        'url': SOURCE_URL,
+        'revision': REVISION,
+        'retrieved_local_date': '2026-12-02',
+        'retrieved_timezone': 'Asia/Saigon',
+        'raw_file': source.relative_to(root).as_posix(),
+        'raw_sha256': SOURCE_SHA256,
         'work_status': 'Source page marks the original work PD-old (public domain).',
         'transcription_attribution': 'Nguyễn Du; contributors to Vietnamese Wikisource, revision 206607.',
         'transcription_license': 'CC BY-SA 4.0 as linked in the source page footer',
         'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
         'changes': 'Extract poem only; remove numbering templates; NFC; normalize within-line whitespace; split consecutive couplets; deduplicate and exclude boundary guards.',
     }
-    manifest = {'version': 'luc-bat-kieu-20261202-v1', 'source': provenance, 'tokenizer': config,
-                'batch_contract': {'context_length': 128, 'target_ignore_index': -100, 'padding_side': 'right'},
-                'split': {'rule': 'First 80%, next 10%, final 10% of original consecutive couplets before filtering; no line shuffle',
-                          'boundary_couplet_indices_zero_based': boundaries, 'guard_couplets_per_side': 2,
-                          'files': records, 'normalized_line_overlap': overlaps},
-                'encoding': 'BOS + existing byte-level BPE(text) + EOS per two-line stanza; EOS inserted by NextTokenDataset, not literal text',
-                'experiment_ready': False,
-                'pending': ['C validates and freezes rhyme/tone metrics, decoder, training seeds and equal target budget',
-                            'Receive exact LSTM-v2 and GPT-L-v2 checkpoints',
-                            'Audit possible source overlap in the original v2 pretraining corpus'],
-                'limitations': ['One work only; contiguous split estimates continuation within this work, not generalization to other authors.',
-                                'No rhyme/tone filtering or claim that automatic poetic-form metrics have passed.',
-                                'Test is prepared but not scored or used to select any model.']}
+    manifest = {
+        'version': 'luc-bat-kieu-20261202-v1',
+        'source': provenance,
+        'tokenizer': config,
+        'batch_contract': {'context_length': 128, 'target_ignore_index': -100, 'padding_side': 'right'},
+        'split': {
+            'rule': 'First 80%, next 10%, final 10% of original consecutive couplets before filtering; no line shuffle',
+            'boundary_couplet_indices_zero_based': boundaries,
+            'guard_couplets_per_side': 2,
+            'files': records,
+            'normalized_line_overlap': overlaps,
+        },
+        'encoding': 'BOS + existing byte-level BPE(text) + EOS per two-line stanza; EOS inserted by NextTokenDataset, not literal text',
+        'experiment_ready': False,
+        'pending': [
+            'C validates and freezes rhyme/tone metrics, decoder, training seeds and equal target budget',
+            'Receive exact LSTM-v2 and GPT-L-v2 checkpoints',
+            'Audit possible source overlap in the original v2 pretraining corpus',
+        ],
+        'limitations': [
+            'One work only; contiguous split estimates continuation within this work, not generalization to other authors.',
+            'No rhyme/tone filtering or claim that automatic poetic-form metrics have passed.',
+            'Test is prepared but not scored or used to select any model.',
+        ],
+    }
     write_json(output / 'manifest.json', manifest)
-    write_json(output / 'data-audit.json', {'original_lines': len(lines), 'original_couplets': len(lines) // 2,
-                                         'rejected': rejected, 'retained': {k: len(v) for k, v in splits.items()},
-                                         'normalized_line_overlap': overlaps,
-                                         'builder_sha256': file_hash(Path(__file__))})
+    write_json(
+        output / 'data-audit.json',
+        {
+            'original_lines': len(lines),
+            'original_couplets': len(lines) // 2,
+            'rejected': rejected,
+            'retained': {k: len(v) for k, v in splits.items()},
+            'normalized_line_overlap': overlaps,
+            'builder_sha256': file_hash(Path(__file__)),
+        },
+    )
     return records
 
 

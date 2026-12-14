@@ -7,6 +7,7 @@ val_new) and bigram/ (scripts.training.bigram_v4 fit). The lock lists the sha256
 model and k, the manifest, and the validation score files. Test splits are scored only for the checkpoints
 listed here (docs/TRAINING_GUIDE.md).
 """
+
 import argparse, datetime, hashlib, json
 from pathlib import Path
 
@@ -39,10 +40,13 @@ def main():
             raise SystemExit(f"{name}: validation scored another checkpoint")
         runs[name] = {"last_pt_sha256": checkpoint, "val_file_sha256": sha(W / "eval" / f"{name}-val.json")}
     bigram = json.loads((W / "bigram" / "validation.json").read_text())
-    lock = {"written_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-            "rule": "test and test_new are scored once for exactly these checkpoints and this bigram; nothing is retrained, reselected or changed afterwards",
-            "manifest_sha256": bigram["manifest_sha256"], "runs": runs,
-            "bigram": {"model_sha256": sha(W / "bigram" / "bigram.json.gz"), "k": bigram["k_selected"]}}
+    lock = {
+        "written_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "rule": "test and test_new are scored once for exactly these checkpoints and this bigram; nothing is retrained, reselected or changed afterwards",
+        "manifest_sha256": bigram["manifest_sha256"],
+        "runs": runs,
+        "bigram": {"model_sha256": sha(W / "bigram" / "bigram.json.gz"), "k": bigram["k_selected"]},
+    }
     out.write_text(json.dumps(lock, indent=2) + "\n")
     out.chmod(0o444)
     print(sha(out))

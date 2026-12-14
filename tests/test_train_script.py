@@ -6,15 +6,32 @@ import torch
 
 from scripts.train import build_model, check_contract
 
-CONFIG = {"model_type": "gpt", "vocab_size": 64, "context_length": 16, "n_layer": 2, "n_head": 2,
-          "n_embd": 32, "dropout": 0.1, "pad_token_id": 2}
-LSTM = {"model_type": "lstm", "vocab_size": 64, "embedding_dim": 8, "hidden_size": 8, "num_layers": 1,
-        "dropout": 0.1, "pad_token_id": 2}
+CONFIG = {
+    "model_type": "gpt",
+    "vocab_size": 64,
+    "context_length": 16,
+    "n_layer": 2,
+    "n_head": 2,
+    "n_embd": 32,
+    "dropout": 0.1,
+    "pad_token_id": 2,
+}
+LSTM = {
+    "model_type": "lstm",
+    "vocab_size": 64,
+    "embedding_dim": 8,
+    "hidden_size": 8,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "pad_token_id": 2,
+}
 
 
 def manifest(context):
-    return {"tokenizer": {"vocab_size": 64, "special_token_ids": {"<pad>": 2}},
-            "batch_contract": {"context_length": context}}
+    return {
+        "tokenizer": {"vocab_size": 64, "special_token_ids": {"<pad>": 2}},
+        "batch_contract": {"context_length": context},
+    }
 
 
 class ContractTests(unittest.TestCase):

@@ -3,6 +3,7 @@
 Formal runs require CUDA BF16. --pilot permits a short CPU FP32 mechanism
 check, whose provenance explicitly excludes it from experimental results.
 """
+
 import argparse
 from dataclasses import asdict
 import math
@@ -13,8 +14,15 @@ import torch
 from data.next_token_dataset import NextTokenDataset
 from data.next_token_loader import build_dataloader
 from train.checkpoint import load_checkpoint
-from train.common import (create_model, data_provenance, file_hash, read_json,
-                          seed_everything, source_provenance, write_json)
+from train.common import (
+    create_model,
+    data_provenance,
+    file_hash,
+    read_json,
+    seed_everything,
+    source_provenance,
+    write_json,
+)
 from train.trainer import TrainConfig, train_model
 
 MANIFEST = Path('datasets/luc-bat-20261202/prepared/manifest.json')
@@ -33,13 +41,27 @@ def settings(lr, seed, *, pilot=False, device='cuda'):
         raise ValueError('Use the frozen LSTM LR grid and training seeds')
     if not pilot and device != 'cuda':
         raise ValueError('Formal W2 runs require CUDA BF16; CPU is pilot only')
-    return TrainConfig(epochs=20, batch_size=16, grad_accumulation=1,
-                       learning_rate=lr, warmup_steps=41, min_lr_ratio=0.1,
-                       weight_decay=0.01, clip_norm=1.0, seed=seed, device=device,
-                       precision='fp32' if pilot and device == 'cpu' else 'bf16',
-                       eval_every=41, checkpoint_every=41, max_steps=None,
-                       deterministic=True, allow_tf32=False, cudnn_enabled=False,
-                       dynamic_padding=True, loss_reduction='token_mean')
+    return TrainConfig(
+        epochs=20,
+        batch_size=16,
+        grad_accumulation=1,
+        learning_rate=lr,
+        warmup_steps=41,
+        min_lr_ratio=0.1,
+        weight_decay=0.01,
+        clip_norm=1.0,
+        seed=seed,
+        device=device,
+        precision='fp32' if pilot and device == 'cpu' else 'bf16',
+        eval_every=41,
+        checkpoint_every=41,
+        max_steps=None,
+        deterministic=True,
+        allow_tf32=False,
+        cudnn_enabled=False,
+        dynamic_padding=True,
+        loss_reduction='token_mean',
+    )
 
 
 def initialize(bundle=BUNDLE):
@@ -66,8 +88,7 @@ def choose_lr(candidates):
     if any(not math.isfinite(r['best_val_nll']) for r in candidates):
         raise ValueError('Non-finite validation result')
     best = min(r['best_val_nll'] for r in candidates)
-    return min((r for r in candidates if r['best_val_nll'] - best < 0.001),
-               key=lambda r: r['learning_rate'])
+    return min((r for r in candidates if r['best_val_nll'] - best < 0.001), key=lambda r: r['learning_rate'])
 
 
 def run(run_dir, lr, seed, *, pilot=False, device='cuda', resume=None, stop_after_steps=None):
@@ -87,32 +108,60 @@ def run(run_dir, lr, seed, *, pilot=False, device='cuda', resume=None, stop_afte
         raise ValueError('Expected v2 pretraining provenance')
     train = NextTokenDataset('train', manifest_path=MANIFEST)
     val = NextTokenDataset('val', manifest_path=MANIFEST)
-    if (len(train), train.target_count, len(val), val.target_count, train.context_length) != (1299, 27930, 157, 3300, 128):
+    if (len(train), train.target_count, len(val), val.target_count, train.context_length) != (
+        1299,
+        27930,
+        157,
+        3300,
+        128,
+    ):
         raise ValueError('Dataset does not match the frozen W2 budget')
     provenance.update(source_provenance(Path('.'), schema=2))
-    provenance.update(purpose='w2_pilot_not_experiment' if pilot else 'w2_lstm_finetune',
-                      initialization='Weights only; fresh optimizer/RNG/schedule',
-                      initialization_checkpoint_sha256=descriptor['checkpoint_sha256'],
-                      initialization_weights_sha256=WEIGHTS_SHA256,
-                      w2_design_sha256=file_hash('docs/w2/W2_DESIGN.md'),
-                      w2_metric_sha256=file_hash('evaluate/luc_bat.py'),
-                      target_budget=558600, update_budget=1640, test_opened=False)
-    result = train_model(model, train, build_dataloader(val, batch_size=16), cfg,
-                         run_dir, provenance, model_config, resume=resume,
-                         stop_after_steps=stop_after_steps)
+    provenance.update(
+        purpose='w2_pilot_not_experiment' if pilot else 'w2_lstm_finetune',
+        initialization='Weights only; fresh optimizer/RNG/schedule',
+        initialization_checkpoint_sha256=descriptor['checkpoint_sha256'],
+        initialization_weights_sha256=WEIGHTS_SHA256,
+        w2_design_sha256=file_hash('docs/w2/W2_DESIGN.md'),
+        w2_metric_sha256=file_hash('evaluate/luc_bat.py'),
+        target_budget=558600,
+        update_budget=1640,
+        test_opened=False,
+    )
+    result = train_model(
+        model,
+        train,
+        build_dataloader(val, batch_size=16),
+        cfg,
+        run_dir,
+        provenance,
+        model_config,
+        resume=resume,
+        stop_after_steps=stop_after_steps,
+    )
     if result['status'] in ('completed', 'already_completed'):
         if (result['state']['step'], result['state']['tokens_seen']) != (1640, 558600):
             raise ValueError('Actual training budget differs from locked protocol')
     best_path = Path(run_dir) / 'best.pt'
     if best_path.exists():
         best = load_checkpoint(best_path)
-        write_json(Path(run_dir) / 'selected-checkpoint.json', {
-            'pilot': pilot, 'run_status': result['status'], 'seed': seed,
-            'learning_rate': lr, 'best_val_nll': best['state']['best_val_loss'],
-            'best_step': best['state']['step'], 'best_targets_seen': best['state']['tokens_seen'],
-            'best_at_budget_end': best['state']['step'] == 1640,
-            'checkpoint': best_path.as_posix(), 'checkpoint_sha256': file_hash(best_path),
-            'train_config': asdict(cfg), 'provenance': provenance})
+        write_json(
+            Path(run_dir) / 'selected-checkpoint.json',
+            {
+                'pilot': pilot,
+                'run_status': result['status'],
+                'seed': seed,
+                'learning_rate': lr,
+                'best_val_nll': best['state']['best_val_loss'],
+                'best_step': best['state']['step'],
+                'best_targets_seen': best['state']['tokens_seen'],
+                'best_at_budget_end': best['state']['step'] == 1640,
+                'checkpoint': best_path.as_posix(),
+                'checkpoint_sha256': file_hash(best_path),
+                'train_config': asdict(cfg),
+                'provenance': provenance,
+            },
+        )
     print(result['status'], result['state'], flush=True)
     return result
 
@@ -127,8 +176,7 @@ def main():
     p.add_argument('--resume', type=Path)
     p.add_argument('--stop-after-steps', type=int)
     a = p.parse_args()
-    run(a.run_dir, a.lr, a.seed, pilot=a.pilot, device=a.device,
-        resume=a.resume, stop_after_steps=a.stop_after_steps)
+    run(a.run_dir, a.lr, a.seed, pilot=a.pilot, device=a.device, resume=a.resume, stop_after_steps=a.stop_after_steps)
 
 
 if __name__ == '__main__':

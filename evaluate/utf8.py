@@ -38,7 +38,7 @@ class UTF8Constraint:
             return True
         if slots == 0:
             return False
-        required = (2 if pending[0] < 0xe0 else 3 if pending[0] < 0xf0 else 4) - len(pending)
+        required = (2 if pending[0] < 0xE0 else 3 if pending[0] < 0xF0 else 4) - len(pending)
         if self.full_byte_coverage and slots >= required:
             return True
         key = (pending, slots)
@@ -53,7 +53,7 @@ class UTF8Constraint:
                     possible = True
                 except UnicodeDecodeError as error:
                     if error.reason == 'unexpected end of data' and error.end == len(raw):
-                        possible = self._can_finish(raw[error.start:], slots - 1)
+                        possible = self._can_finish(raw[error.start :], slots - 1)
                 if possible:
                     break
             self._completion_cache[key] = possible
@@ -79,8 +79,10 @@ class UTF8Constraint:
                 allowed.append(True)
             except UnicodeDecodeError as error:
                 valid_prefix = error.reason == "unexpected end of data" and error.end == len(raw)
-                allowed.append(valid_prefix and (remaining_tokens is None or
-                    self._can_finish(raw[error.start:], remaining_tokens - 1)))
+                allowed.append(
+                    valid_prefix
+                    and (remaining_tokens is None or self._can_finish(raw[error.start :], remaining_tokens - 1))
+                )
         return allowed
 
     @property

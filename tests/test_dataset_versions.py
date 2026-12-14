@@ -22,8 +22,15 @@ class DatasetVersionTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.rows = [{"id": str(i), "title": f"Article {i}", "url": f"https://example.org/{i}",
-                      "text": f"Nội dung riêng của bài {i}, chỉ số {i * 11}."} for i in range(70)]
+        self.rows = [
+            {
+                "id": str(i),
+                "title": f"Article {i}",
+                "url": f"https://example.org/{i}",
+                "text": f"Nội dung riêng của bài {i}, chỉ số {i * 11}.",
+            }
+            for i in range(70)
+        ]
         raw = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows).encode("utf-8")
         self.folder = self.root / "outputs/v2-grouped"
         create_splits(raw, self.folder / "splits")
@@ -48,11 +55,15 @@ class DatasetVersionTests(unittest.TestCase):
 
     def test_only_train_reaches_tokenizer_and_loader_uses_selected_manifest(self):
         manifest, seen = self.prepare_fixture()
-        expected_train = [json.loads(line)["text"] for line in
-                          (self.folder / "splits/train.jsonl").read_bytes().splitlines()]
+        expected_train = [
+            json.loads(line)["text"] for line in (self.folder / "splits/train.jsonl").read_bytes().splitlines()
+        ]
         self.assertEqual(seen, expected_train)
-        held_out = {json.loads(line)["text"] for name in ("val", "test")
-                    for line in (self.folder / f"splits/{name}.jsonl").read_bytes().splitlines()}
+        held_out = {
+            json.loads(line)["text"]
+            for name in ("val", "test")
+            for line in (self.folder / f"splits/{name}.jsonl").read_bytes().splitlines()
+        }
         self.assertTrue(set(seen).isdisjoint(held_out))
         self.assertEqual(manifest["version"], "v2-grouped")
         for split in ("train", "val", "test"):

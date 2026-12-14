@@ -9,44 +9,87 @@ import unittest
 from evaluate.generation import GenerationConfig
 from inference.defaults import SENTENCE_FOLLOW, app_settings, free_settings, sentence_settings
 from inference.grounding import SEPARATOR, Grounding
-from inference.passage_choice import (aligned, cut_short, definition_rest, head_noun, referring_subject,
-                                      stored_sentences, tail_of)
+from inference.passage_choice import (
+    aligned,
+    cut_short,
+    definition_rest,
+    head_noun,
+    referring_subject,
+    stored_sentences,
+    tail_of,
+)
 from inference.retrieval import ReferenceSearch
 from scripts.build_reference_index import build
 from tests.test_prompt_boundary import fixture
 
 ARTICLES = [
-    ("1", "Sông Thử", [
-        "Sông Thử là một con sông ở miền Trung, chảy qua ba tỉnh trước khi đổ ra biển ở cửa Đại.",
-        "Sông Thử có chiều dài 205 km và có 14 phụ lưu lớn nhỏ. Sông Thử bắt nguồn từ núi Ngọc ở độ cao 2.000 m. "
-        "Con sông này chảy theo hướng tây bắc sang đông nam qua nhiều thác ghềnh.",
-        "Trên sông có nhiều nhà máy thủy điện. Nó cung cấp nước cho cả một vùng đồng bằng rộng lớn."]),
-    ("2", "Trần Văn Mẫu", [
-        "Trần Văn Mẫu là một nhà giáo người Việt Nam, từng dạy học nhiều năm tại một trường làng ở miền Bắc.",
-        "Ông sinh năm 1901 tại một làng nhỏ ven sông trong một gia đình nhà nho nghèo. Cha của ông là Trần Văn Cả. "
-        "Ông mất năm 1920 khi còn rất trẻ vì một trận dịch lớn.",
-        "Năm 1925, Trần Văn Mẫu mở trường dạy học tại quê nhà cho con em trong làng theo học. Ông dạy cùng với G. "
-        "Văn Thành trong nhiều năm liền tại trường này."]),
-    ("3", "Chim di cư", [
-        "Chim di cư là các loài chim bay theo mùa giữa nơi sinh sản và nơi trú đông qua những quãng đường dài.",
-        "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và nơi trú ẩn ấm áp hơn.",
-        "Có khoảng bốn nghìn loài chim di cư. Vào mùa đông, nhiều loài chim khác ở lại và đổi thức ăn của mình."]),
-    ("4", "Vào mùa đông, nhiều loài hoa vẫn nở", [
-        "Vào mùa đông, nhiều loài hoa vẫn nở là một tập thơ gồm năm mươi bài viết về vùng núi phía bắc trong ba năm.",
-        "Vào mùa đông, nhiều loài hoa trên núi nở sớm hơn thường lệ vì thời tiết ấm lên từng năm một."]),
-    ("5", "Xuân Sơn (xã)", [
-        "Xuân Sơn là một xã miền núi nằm ở phía tây của một huyện, có nhiều đồi chè và rừng trồng lấy gỗ."]),
-    ("6", "Xuân Sơn (phường)", [
-        "Xuân Sơn là một phường nằm ở trung tâm của một thị xã, có chợ lớn và nhiều tuyến phố buôn bán.",
-        "Xuân Sơn là tên gọi của nhiều nơi the name of which is the same and nhiều nơi khác nữa trong vùng."]),
+    (
+        "1",
+        "Sông Thử",
+        [
+            "Sông Thử là một con sông ở miền Trung, chảy qua ba tỉnh trước khi đổ ra biển ở cửa Đại.",
+            "Sông Thử có chiều dài 205 km và có 14 phụ lưu lớn nhỏ. Sông Thử bắt nguồn từ núi Ngọc ở độ cao 2.000 m. "
+            "Con sông này chảy theo hướng tây bắc sang đông nam qua nhiều thác ghềnh.",
+            "Trên sông có nhiều nhà máy thủy điện. Nó cung cấp nước cho cả một vùng đồng bằng rộng lớn.",
+        ],
+    ),
+    (
+        "2",
+        "Trần Văn Mẫu",
+        [
+            "Trần Văn Mẫu là một nhà giáo người Việt Nam, từng dạy học nhiều năm tại một trường làng ở miền Bắc.",
+            "Ông sinh năm 1901 tại một làng nhỏ ven sông trong một gia đình nhà nho nghèo. Cha của ông là Trần Văn Cả. "
+            "Ông mất năm 1920 khi còn rất trẻ vì một trận dịch lớn.",
+            "Năm 1925, Trần Văn Mẫu mở trường dạy học tại quê nhà cho con em trong làng theo học. Ông dạy cùng với G. "
+            "Văn Thành trong nhiều năm liền tại trường này.",
+        ],
+    ),
+    (
+        "3",
+        "Chim di cư",
+        [
+            "Chim di cư là các loài chim bay theo mùa giữa nơi sinh sản và nơi trú đông qua những quãng đường dài.",
+            "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và nơi trú ẩn ấm áp hơn.",
+            "Có khoảng bốn nghìn loài chim di cư. Vào mùa đông, nhiều loài chim khác ở lại và đổi thức ăn của mình.",
+        ],
+    ),
+    (
+        "4",
+        "Vào mùa đông, nhiều loài hoa vẫn nở",
+        [
+            "Vào mùa đông, nhiều loài hoa vẫn nở là một tập thơ gồm năm mươi bài viết về vùng núi phía bắc trong ba năm.",
+            "Vào mùa đông, nhiều loài hoa trên núi nở sớm hơn thường lệ vì thời tiết ấm lên từng năm một.",
+        ],
+    ),
+    (
+        "5",
+        "Xuân Sơn (xã)",
+        ["Xuân Sơn là một xã miền núi nằm ở phía tây của một huyện, có nhiều đồi chè và rừng trồng lấy gỗ."],
+    ),
+    (
+        "6",
+        "Xuân Sơn (phường)",
+        [
+            "Xuân Sơn là một phường nằm ở trung tâm của một thị xã, có chợ lớn và nhiều tuyến phố buôn bán.",
+            "Xuân Sơn là tên gọi của nhiều nơi the name of which is the same and nhiều nơi khác nữa trong vùng.",
+        ],
+    ),
 ]
 
 
 def index(root):
     corpus = root / "data.jsonl"
-    corpus.write_text("".join(json.dumps({"id": i, "title": title, "url": "https://vi.wikipedia.org/wiki/T" + i,
-                                          "text": "\n".join(paragraphs)}, ensure_ascii=False) + "\n"
-                              for i, title, paragraphs in ARTICLES), encoding="utf-8")
+    corpus.write_text(
+        "".join(
+            json.dumps(
+                {"id": i, "title": title, "url": "https://vi.wikipedia.org/wiki/T" + i, "text": "\n".join(paragraphs)},
+                ensure_ascii=False,
+            )
+            + "\n"
+            for i, title, paragraphs in ARTICLES
+        ),
+        encoding="utf-8",
+    )
     build([corpus], root / "index")
     return ReferenceSearch(root / "index")
 
@@ -80,8 +123,10 @@ class HelperTests(unittest.TestCase):
         self.assertIsNone(referring_subject("Con sông lớn nhất vùng là sông Cái.", "con sông"))
 
     def test_a_sentence_written_as_the_prompt_writes_its_opening(self):
-        self.assertEqual(aligned("Vào mùa đông, nhiều loài chim bay đi.", "vào mùa đông,  nhiều loài"),
-                         "vào mùa đông,  nhiều loài chim bay đi.")
+        self.assertEqual(
+            aligned("Vào mùa đông, nhiều loài chim bay đi.", "vào mùa đông,  nhiều loài"),
+            "vào mùa đông,  nhiều loài chim bay đi.",
+        )
 
 
 class SentenceTests(unittest.TestCase):
@@ -104,8 +149,9 @@ class SentenceTests(unittest.TestCase):
     def test_a_sentence_of_the_article_that_goes_on_with_the_prompt(self):
         passage, record = self.passage("Sông Thử có")
         self.assertEqual(passage, "Sông Thử có chiều dài 205 km và có 14 phụ lưu lớn nhỏ.")
-        self.assertEqual((record["title"], record["sentence"]), ("Sông Thử", {"paragraph": 1, "sentence": 0,
-                                                                              "rewritten": False}))
+        self.assertEqual(
+            (record["title"], record["sentence"]), ("Sông Thử", {"paragraph": 1, "sentence": 0, "rewritten": False})
+        )
         passage, record = self.passage("Sông Thử bắt nguồn")
         self.assertEqual(passage, "Sông Thử bắt nguồn từ núi Ngọc ở độ cao 2.000 m.")
 
@@ -122,7 +168,9 @@ class SentenceTests(unittest.TestCase):
         self.assertEqual(passage, "Sông Thử chảy theo hướng tây bắc sang đông nam qua nhiều thác ghềnh.")
         self.assertTrue(record["sentence"]["rewritten"])
         passage, _ = self.passage("Trần Văn Mẫu sinh")
-        self.assertEqual(passage, "Trần Văn Mẫu sinh năm 1901 tại một làng nhỏ ven sông trong một gia đình nhà nho nghèo.")
+        self.assertEqual(
+            passage, "Trần Văn Mẫu sinh năm 1901 tại một làng nhỏ ven sông trong một gia đình nhà nho nghèo."
+        )
 
     def test_a_pronoun_after_a_sentence_about_someone_else_is_not_the_subject(self):
         # "Cha của ông là Trần Văn Cả. Ông mất năm 1920 …": the father, not the subject.
@@ -134,7 +182,9 @@ class SentenceTests(unittest.TestCase):
 
     def test_the_subject_after_a_comma_and_a_sentence_cut_short(self):
         passage, _ = self.passage("Trần Văn Mẫu mở trường")
-        self.assertEqual(passage, "Năm 1925, Trần Văn Mẫu mở trường dạy học tại quê nhà cho con em trong làng theo học.")
+        self.assertEqual(
+            passage, "Năm 1925, Trần Văn Mẫu mở trường dạy học tại quê nhà cho con em trong làng theo học."
+        )
         # "Ông dạy cùng với G." is half a sentence.
         self.assertNotIn("sentence", self.passage("Trần Văn Mẫu dạy")[1])
 
@@ -143,8 +193,12 @@ class SentenceTests(unittest.TestCase):
 
     def test_a_stored_sentence_for_a_prompt_without_an_article(self):
         passage, record = self.passage("Vào mùa đông, nhiều loài chim")
-        self.assertEqual(passage, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và nơi trú ẩn ấm áp hơn.")
-        self.assertEqual((record["title"], record["match"], record["subject"]), ("Chim di cư", "sentence opening", None))
+        self.assertEqual(
+            passage, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và nơi trú ẩn ấm áp hơn."
+        )
+        self.assertEqual(
+            (record["title"], record["match"], record["subject"]), ("Chim di cư", "sentence opening", None)
+        )
         self.assertEqual(record["sentence"], {"place": 1, "sentence": 0})
         # Upper and lower case alike; the comma must stand where the prompt has it.
         self.assertEqual(self.passage("vào mùa đông, nhiều loài chim")[0], passage)
@@ -157,10 +211,20 @@ class SentenceTests(unittest.TestCase):
         self.assertEqual([(title, rank[0]) for rank, _, _, title, *_ in found], [("Chim di cư", 1), ("Chim di cư", 2)])
         self.assertEqual(stored_sentences(self.search, "Vào mùa"), [])  # fewer than three words
         # The sentence must go on for at least three more words.
-        self.assertEqual(len(stored_sentences(self.search, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và "
-                                                           "nơi trú ẩn")), 1)
-        self.assertEqual(stored_sentences(self.search, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và "
-                                                       "nơi trú ẩn ấm"), [])
+        self.assertEqual(
+            len(
+                stored_sentences(
+                    self.search, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và " "nơi trú ẩn"
+                )
+            ),
+            1,
+        )
+        self.assertEqual(
+            stored_sentences(
+                self.search, "Vào mùa đông, nhiều loài chim bay về phương nam để tìm thức ăn và " "nơi trú ẩn ấm"
+            ),
+            [],
+        )
 
     def test_no_stored_sentence_for_a_name_the_index_knows(self):
         # Two articles share the name: the lookup declines it, and no sentence stands in.
@@ -192,19 +256,34 @@ class SentenceTests(unittest.TestCase):
 class WordsBeforeCopulaTests(unittest.TestCase):
     """A subject followed by words before "là": a sentence of the article that has them, else the opening read
     with the prompt without them."""
-    OPENING = ("Thành Thử là một thành phố ở miền Trung, nằm bên bờ sông Thử và có một cảng biển lớn. "
-               "Thành Thử hiện là trung tâm kinh tế của cả vùng đồng bằng ven biển này.")
-    LATER = ("Về lịch sử, Thành Thử cũng là kinh đô cũ của một vương quốc nhỏ tồn tại trong ba thế kỷ liền. "
-             "Nhiều di tích của thời ấy vẫn còn trong khu phố cổ nằm sát bờ sông ở phía đông.")
+
+    OPENING = (
+        "Thành Thử là một thành phố ở miền Trung, nằm bên bờ sông Thử và có một cảng biển lớn. "
+        "Thành Thử hiện là trung tâm kinh tế của cả vùng đồng bằng ven biển này."
+    )
+    LATER = (
+        "Về lịch sử, Thành Thử cũng là kinh đô cũ của một vương quốc nhỏ tồn tại trong ba thế kỷ liền. "
+        "Nhiều di tích của thời ấy vẫn còn trong khu phố cổ nằm sát bờ sông ở phía đông."
+    )
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         corpus = root / "data.jsonl"
-        corpus.write_text(json.dumps({"id": "1", "title": "Thành Thử", "url": "https://vi.wikipedia.org/wiki/T1",
-                                      "text": self.OPENING + "\n" + self.LATER}, ensure_ascii=False) + "\n",
-                          encoding="utf-8")
+        corpus.write_text(
+            json.dumps(
+                {
+                    "id": "1",
+                    "title": "Thành Thử",
+                    "url": "https://vi.wikipedia.org/wiki/T1",
+                    "text": self.OPENING + "\n" + self.LATER,
+                },
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         build([corpus], root / "index")
         self.search = ReferenceSearch(root / "index")
         self.tokenizer = fixture()
@@ -255,7 +334,9 @@ class DecodingTests(unittest.TestCase):
         held = sentence_settings(config)
         self.assertEqual((held.passage_follow, held.passage_follow_place), (SENTENCE_FOLLOW, True))
         self.assertEqual((config.passage_follow, config.passage_follow_place), (2.0, False))
-        self.assertEqual(GenerationConfig(**{**held.__dict__, "passage_follow": 2.0, "passage_follow_place": False}), config)
+        self.assertEqual(
+            GenerationConfig(**{**held.__dict__, "passage_follow": 2.0, "passage_follow_place": False}), config
+        )
 
     def test_a_sentence_passage_is_decoded_with_them(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -264,8 +345,10 @@ class DecodingTests(unittest.TestCase):
             engine = RecordingEngine(fixture())
             config = app_settings(1024, max_new_tokens=8)
             found = grounding.complete(engine, "Sông Thử có", config)
-            self.assertEqual(engine.calls[-1], ("Sông Thử có chiều dài 205 km và có 14 phụ lưu lớn nhỏ." + SEPARATOR,
-                                                sentence_settings(config)))
+            self.assertEqual(
+                engine.calls[-1],
+                ("Sông Thử có chiều dài 205 km và có 14 phụ lưu lớn nhỏ." + SEPARATOR, sentence_settings(config)),
+            )
             self.assertIn("sentence", found["grounding"]["source"])
             grounding.complete(engine, "Vào mùa đông, nhiều loài chim", config)
             self.assertEqual(engine.calls[-1][1], sentence_settings(config))

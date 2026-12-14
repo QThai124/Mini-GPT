@@ -11,6 +11,7 @@ curve from ``metrics.jsonl`` after auditing every update, and adds the held-out
 scores written by ``scripts.analysis.heldout_nll``. ``tables`` rebuilds the report tables and
 figures from those files only; it trains and scores nothing.
 """
+
 import argparse
 import csv
 import hashlib
@@ -49,10 +50,14 @@ def write_json(path, value):
 
 
 def check_metric(metric):
-    require(metric["n_scored_tokens"] > 0 and math.isfinite(metric["mean_nll"]) and metric["mean_nll"] >= 0,
-            "Invalid metric")
-    require(math.isclose(metric["sum_nll"] / metric["n_scored_tokens"], metric["mean_nll"], rel_tol=1e-9),
-            "Weighted NLL differs")
+    require(
+        metric["n_scored_tokens"] > 0 and math.isfinite(metric["mean_nll"]) and metric["mean_nll"] >= 0,
+        "Invalid metric",
+    )
+    require(
+        math.isclose(metric["sum_nll"] / metric["n_scored_tokens"], metric["mean_nll"], rel_tol=1e-9),
+        "Weighted NLL differs",
+    )
 
 
 def curve(metrics_path, summary):
@@ -71,13 +76,22 @@ def curve(metrics_path, summary):
             peak = max(peak, row.get("peak_vram_bytes") or 0)
             if "validation" in row:
                 check_metric(row["validation"])
-                points.append({"step": step, "tokens_seen": tokens, "learning_rate": row["learning_rate"],
-                               "train_nll": row["train"]["mean_nll"], "val_nll": row["validation"]["mean_nll"],
-                               "val_targets": row["validation"]["n_scored_tokens"]})
+                points.append(
+                    {
+                        "step": step,
+                        "tokens_seen": tokens,
+                        "learning_rate": row["learning_rate"],
+                        "train_nll": row["train"]["mean_nll"],
+                        "val_nll": row["validation"]["mean_nll"],
+                        "val_targets": row["validation"]["n_scored_tokens"],
+                    }
+                )
     require(step == summary["state"]["step"] and tokens == summary["state"]["tokens_seen"], "Log and summary differ")
     require(points and points[-1]["step"] == step, "Final update has no validation")
-    require(math.isclose(points[-1]["val_nll"], summary["last_validation"]["mean_nll"], rel_tol=1e-12),
-            "Final validation differs from the summary")
+    require(
+        math.isclose(points[-1]["val_nll"], summary["last_validation"]["mean_nll"], rel_tol=1e-12),
+        "Final validation differs from the summary",
+    )
     return {"updates": step, "targets": tokens, "peak_vram_bytes": peak, "points": points}
 
 
@@ -107,12 +121,17 @@ def collect(runs, evaluations, bigram, output):
 def pooled(metrics, splits):
     total = math.fsum(metrics[split]["sum_nll"] for split in splits)
     targets = sum(metrics[split]["n_scored_tokens"] for split in splits)
-    return {"sum_nll": total, "n_scored_tokens": targets, "mean_nll": total / targets,
-            "perplexity": math.exp(total / targets)}
+    return {
+        "sum_nll": total,
+        "n_scored_tokens": targets,
+        "mean_nll": total / targets,
+        "perplexity": math.exp(total / targets),
+    }
 
 
 def parameters(model_config):
     from train.common import create_model
+
     return sum(p.numel() for p in create_model(model_config).parameters())
 
 
@@ -129,9 +148,16 @@ def load(source):
         for seed in SEEDS:
             name = f"{arch}-s{seed}"
             config, summary = read(f"runs/{name}/config.json"), read(f"runs/{name}/summary.json")
-            history, val, test = read(f"runs/{name}/curve.json"), read(f"runs/{name}/val.json"), read(f"runs/{name}/test.json")
+            history, val, test = (
+                read(f"runs/{name}/curve.json"),
+                read(f"runs/{name}/val.json"),
+                read(f"runs/{name}/test.json"),
+            )
             provenance = summary["provenance"]
-            current = {key: provenance[key] for key in ("manifest_sha256", "tokenizer_sha256", "split_sha256", "context_length")}
+            current = {
+                key: provenance[key]
+                for key in ("manifest_sha256", "tokenizer_sha256", "split_sha256", "context_length")
+            }
             signature = signature or current
             require(current == signature, f"{name}: data provenance differs")
             require(config["train"]["seed"] == seed, f"{name}: wrong seed")
@@ -146,23 +172,38 @@ def load(source):
                     check_metric(scored["metrics"][split])
             require(val["checkpoint_sha256"] == test["checkpoint_sha256"], f"{name}: val and test checkpoints differ")
             best = min(history["points"], key=lambda point: point["val_nll"])
-            rows.append({"model": label, "architecture": arch, "seed": seed, "parameters": parameters(config["model"]),
-                         "checkpoint_sha256": test["checkpoint_sha256"], "test": pooled(test["metrics"], TEST),
-                         "test_splits": {s: test["metrics"][s]["perplexity"] for s in TEST},
-                         "validation": pooled(val["metrics"], VALIDATION),
-                         "best_val_step": best["step"], "best_val_nll": best["val_nll"],
-                         "final_val_nll": history["points"][-1]["val_nll"],
-                         "hours": summary["state"]["elapsed_seconds"] / 3600, "targets": history["targets"],
-                         "peak_vram_gb": history["peak_vram_bytes"] / 2**30})
+            rows.append(
+                {
+                    "model": label,
+                    "architecture": arch,
+                    "seed": seed,
+                    "parameters": parameters(config["model"]),
+                    "checkpoint_sha256": test["checkpoint_sha256"],
+                    "test": pooled(test["metrics"], TEST),
+                    "test_splits": {s: test["metrics"][s]["perplexity"] for s in TEST},
+                    "validation": pooled(val["metrics"], VALIDATION),
+                    "best_val_step": best["step"],
+                    "best_val_nll": best["val_nll"],
+                    "final_val_nll": history["points"][-1]["val_nll"],
+                    "hours": summary["state"]["elapsed_seconds"] / 3600,
+                    "targets": history["targets"],
+                    "peak_vram_gb": history["peak_vram_bytes"] / 2**30,
+                }
+            )
     require(len({row["targets"] for row in rows}) == 1, "Unequal training budgets")
     for key in ("test", "validation"):
         require(len({row[key]["n_scored_tokens"] for row in rows}) == 1, f"Unequal {key} targets")
     bigram_val, bigram_test = read("bigram/validation.json"), read("bigram/test.json")
-    require(bigram_val["manifest_sha256"] == bigram_test["manifest_sha256"] == signature["manifest_sha256"],
-            "Bigram scored on other data")
+    require(
+        bigram_val["manifest_sha256"] == bigram_test["manifest_sha256"] == signature["manifest_sha256"],
+        "Bigram scored on other data",
+    )
     require(bigram_val["model_sha256"] == bigram_test["model_sha256"], "Bigram model differs between val and test")
-    bigram = {"k": bigram_test["k"], "test": bigram_test["metrics"]["pooled"],
-              "test_splits": {s: bigram_test["metrics"][s]["perplexity"] for s in TEST}}
+    bigram = {
+        "k": bigram_test["k"],
+        "test": bigram_test["metrics"]["pooled"],
+        "test_splits": {s: bigram_test["metrics"][s]["perplexity"] for s in TEST},
+    }
     require(bigram["test"]["n_scored_tokens"] == rows[0]["test"]["n_scored_tokens"], "Bigram test targets differ")
     return rows, bigram, sources
 
@@ -173,9 +214,14 @@ def aggregate(rows):
         group = [row for row in rows if row["architecture"] == arch]
         require(len({row["parameters"] for row in group}) == 1, "Architecture changed across seeds")
         item = {"model": label, "parameters": group[0]["parameters"], "runs": len(group)}
-        for key, value in (("test_nll", lambda r: r["test"]["mean_nll"]), ("test_ppl", lambda r: r["test"]["perplexity"]),
-                           ("val_ppl", lambda r: r["validation"]["perplexity"]), ("best_val_nll", lambda r: r["best_val_nll"]),
-                           ("final_val_nll", lambda r: r["final_val_nll"]), ("hours", lambda r: r["hours"])):
+        for key, value in (
+            ("test_nll", lambda r: r["test"]["mean_nll"]),
+            ("test_ppl", lambda r: r["test"]["perplexity"]),
+            ("val_ppl", lambda r: r["validation"]["perplexity"]),
+            ("best_val_nll", lambda r: r["best_val_nll"]),
+            ("final_val_nll", lambda r: r["final_val_nll"]),
+            ("hours", lambda r: r["hours"]),
+        ):
             values = [value(row) for row in group]
             item[key + "_mean"], item[key + "_sd"] = statistics.mean(values), statistics.stdev(values)
         result.append(item)
@@ -187,33 +233,53 @@ def comma(number, digits):
 
 
 def main_table(summary, bigram, targets, test_targets):
-    lines = [r"\begin{table*}[t]", r"\centering", r"\begin{tabular}{lrrrr}", r"\toprule",
-             r"Model & Tham số (triệu) & Test NLL & Test PPL & Thời gian (giờ)\\", r"\midrule"]
+    lines = [
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\begin{tabular}{lrrrr}",
+        r"\toprule",
+        r"Model & Tham số (triệu) & Test NLL & Test PPL & Thời gian (giờ)\\",
+        r"\midrule",
+    ]
     for item in summary:
-        lines.append(f"{item['model']} & {item['parameters'] / 1e6:.2f} & {item['test_nll_mean']:.4f} $\\pm$ "
-                     f"{item['test_nll_sd']:.4f} & {item['test_ppl_mean']:.3f} $\\pm$ {item['test_ppl_sd']:.3f} & "
-                     f"{item['hours_mean']:.2f} $\\pm$ {item['hours_sd']:.2f}\\\\")
-    caption = (f"Mean $\\pm$ SD mẫu trên ba seed, chấm ở checkpoint cuối. Mỗi run học {comma(targets, 0)} target "
-               f"(6 epoch dữ liệu v4); test gộp hai phần test, chấm đủ {comma(test_targets, 0)} target. Bigram có PPL "
-               f"{comma(bigram['test']['perplexity'], 2)}. Các run chạy song song trên một GPU nên thời gian chỉ để tham khảo.")
+        lines.append(
+            f"{item['model']} & {item['parameters'] / 1e6:.2f} & {item['test_nll_mean']:.4f} $\\pm$ "
+            f"{item['test_nll_sd']:.4f} & {item['test_ppl_mean']:.3f} $\\pm$ {item['test_ppl_sd']:.3f} & "
+            f"{item['hours_mean']:.2f} $\\pm$ {item['hours_sd']:.2f}\\\\"
+        )
+    caption = (
+        f"Mean $\\pm$ SD mẫu trên ba seed, chấm ở checkpoint cuối. Mỗi run học {comma(targets, 0)} target "
+        f"(6 epoch dữ liệu v4); test gộp hai phần test, chấm đủ {comma(test_targets, 0)} target. Bigram có PPL "
+        f"{comma(bigram['test']['perplexity'], 2)}. Các run chạy song song trên một GPU nên thời gian chỉ để tham khảo."
+    )
     lines += [r"\bottomrule", r"\end{tabular}", r"\caption{" + caption + "}", r"\label{tab:main}", r"\end{table*}"]
     return "\n".join(lines) + "\n"
 
 
 def seed_table(rows):
-    lines = [r"\begin{table}[h]", r"\centering", r"\begin{tabular}{lrrr}", r"\toprule",
-             r"Model & Seed & Best val step & Test PPL\\", r"\midrule"]
+    lines = [
+        r"\begin{table}[h]",
+        r"\centering",
+        r"\begin{tabular}{lrrr}",
+        r"\toprule",
+        r"Model & Seed & Best val step & Test PPL\\",
+        r"\midrule",
+    ]
     for seed in SEEDS:
         for row in (r for r in rows if r["seed"] == seed):
             lines.append(f"{row['model']} & {seed} & {row['best_val_step']} & {row['test']['perplexity']:.3f}\\\\")
-    lines += [r"\bottomrule", r"\end{tabular}",
-              r"\caption{Toàn bộ 12 run; test chấm ở checkpoint cuối, không chọn seed hay checkpoint theo test.}",
-              r"\end{table}"]
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Toàn bộ 12 run; test chấm ở checkpoint cuối, không chọn seed hay checkpoint theo test.}",
+        r"\end{table}",
+    ]
     return "\n".join(lines) + "\n"
 
 
 def figures(source, rows, summary, output):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -227,8 +293,14 @@ def figures(source, rows, summary, output):
         mean = [statistics.mean(v) for v in values]
         sd = [statistics.stdev(v) for v in values]
         axis.plot(steps, mean, color=colors[label], label=label, linewidth=1.2)
-        axis.fill_between(steps, [m - s for m, s in zip(mean, sd)], [m + s for m, s in zip(mean, sd)],
-                          color=colors[label], alpha=0.25, linewidth=0)
+        axis.fill_between(
+            steps,
+            [m - s for m, s in zip(mean, sd)],
+            [m + s for m, s in zip(mean, sd)],
+            color=colors[label],
+            alpha=0.25,
+            linewidth=0,
+        )
     axis.set_xlabel("Update")
     axis.set_ylabel("Validation NLL (nat/token)")
     axis.set_ylim(top=5.0)
@@ -242,10 +314,19 @@ def figures(source, rows, summary, output):
     gpt = [item for item in summary if item["model"].startswith("GPT")]
     sizes = [item["parameters"] / 1e6 for item in gpt]
     for key, label, marker in (("best_val_nll", "Validation tốt nhất", "o"), ("final_val_nll", "Cuối ngân sách", "s")):
-        axis.errorbar(sizes, [item[key + "_mean"] for item in gpt], yerr=[item[key + "_sd"] for item in gpt],
-                      marker=marker, capsize=3, linewidth=1, label=label)
+        axis.errorbar(
+            sizes,
+            [item[key + "_mean"] for item in gpt],
+            yerr=[item[key + "_sd"] for item in gpt],
+            marker=marker,
+            capsize=3,
+            linewidth=1,
+            label=label,
+        )
     for size, item in zip(sizes, gpt):
-        axis.annotate(item["model"], (size, item["final_val_nll_mean"]), textcoords="offset points", xytext=(4, 6), fontsize=8)
+        axis.annotate(
+            item["model"], (size, item["final_val_nll_mean"]), textcoords="offset points", xytext=(4, 6), fontsize=8
+        )
     axis.set_xlabel("Tham số (triệu)")
     axis.set_ylabel("Validation NLL")
     axis.grid(alpha=0.3)
@@ -265,20 +346,44 @@ def tables(source, output, *, plots=True):
     write_json(output / "runs.json", rows)
     write_json(output / "aggregate.json", {"architectures": summary, "bigram": bigram})
     with (output / "runs.csv").open("w", newline="", encoding="utf-8") as stream:
-        fields = ["model", "seed", "parameters", "test_ppl", "test_nll", "val_ppl", "best_val_step", "best_val_nll",
-                  "final_val_nll", "hours", "peak_vram_gb", "checkpoint_sha256"]
+        fields = [
+            "model",
+            "seed",
+            "parameters",
+            "test_ppl",
+            "test_nll",
+            "val_ppl",
+            "best_val_step",
+            "best_val_nll",
+            "final_val_nll",
+            "hours",
+            "peak_vram_gb",
+            "checkpoint_sha256",
+        ]
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for row in rows:
-            writer.writerow({**{k: row[k] for k in fields if k in row}, "test_ppl": row["test"]["perplexity"],
-                             "test_nll": row["test"]["mean_nll"], "val_ppl": row["validation"]["perplexity"]})
+            writer.writerow(
+                {
+                    **{k: row[k] for k in fields if k in row},
+                    "test_ppl": row["test"]["perplexity"],
+                    "test_nll": row["test"]["mean_nll"],
+                    "val_ppl": row["validation"]["perplexity"],
+                }
+            )
     (output / "results-table.tex").write_text(
-        main_table(summary, bigram, rows[0]["targets"], rows[0]["test"]["n_scored_tokens"]), encoding="utf-8")
+        main_table(summary, bigram, rows[0]["targets"], rows[0]["test"]["n_scored_tokens"]), encoding="utf-8"
+    )
     (output / "per-seed.tex").write_text(seed_table(rows), encoding="utf-8")
     if plots:
         figures(source, rows, summary, output)
-    receipt = {"status": "verified", "runs": len(rows), "bigram_test_ppl": bigram["test"]["perplexity"],
-               "sources": sources, "scope": "Tables rebuilt from saved records; no training or scoring."}
+    receipt = {
+        "status": "verified",
+        "runs": len(rows),
+        "bigram_test_ppl": bigram["test"]["perplexity"],
+        "sources": sources,
+        "scope": "Tables rebuilt from saved records; no training or scoring.",
+    }
     write_json(output / "verification.json", receipt)
     return receipt
 

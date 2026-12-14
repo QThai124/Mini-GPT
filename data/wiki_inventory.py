@@ -55,9 +55,14 @@ def length_bucket(chars):
 
 def describe(article, used):
     text = article["text"]
-    return {"id": str(article["id"]), "title": article.get("title"), "chars": len(text),
-            "stub": stub_type(text), "vietnam": vietnam_related(text),
-            "used": sorted(name for name, ids in used.items() if str(article["id"]) in ids)}
+    return {
+        "id": str(article["id"]),
+        "title": article.get("title"),
+        "chars": len(text),
+        "stub": stub_type(text),
+        "vietnam": vietnam_related(text),
+        "used": sorted(name for name, ids in used.items() if str(article["id"]) in ids),
+    }
 
 
 def read_jsonl(path):
@@ -94,16 +99,26 @@ def summarize(rows):
     total = block(rows)
     unused = [r for r in rows if not r["used"]]
     by_stub = Counter(r["stub"] for r in rows)
-    summary = {"all": total,
-               "stub_types": {str(name): {**block([r for r in rows if r["stub"] == name]),
-                                          "unused": block([r for r in unused if r["stub"] == name])}
-                              for name, _ in by_stub.most_common()},
-               "vietnam_related": {**block([r for r in rows if r["vietnam"]]),
-                                   "unused": block([r for r in unused if r["vietnam"]])},
-               "unused": block(unused),
-               "unused_without_stub": block([r for r in unused if r["stub"] in (None, "city")]),
-               "length_buckets": {name: block([r for r in rows if length_bucket(r["chars"]) == name])
-                                  for name in [f"<{x}" for x in LENGTH_BUCKETS] + [f">={LENGTH_BUCKETS[-1]}"]}}
+    summary = {
+        "all": total,
+        "stub_types": {
+            str(name): {
+                **block([r for r in rows if r["stub"] == name]),
+                "unused": block([r for r in unused if r["stub"] == name]),
+            }
+            for name, _ in by_stub.most_common()
+        },
+        "vietnam_related": {
+            **block([r for r in rows if r["vietnam"]]),
+            "unused": block([r for r in unused if r["vietnam"]]),
+        },
+        "unused": block(unused),
+        "unused_without_stub": block([r for r in unused if r["stub"] in (None, "city")]),
+        "length_buckets": {
+            name: block([r for r in rows if length_bucket(r["chars"]) == name])
+            for name in [f"<{x}" for x in LENGTH_BUCKETS] + [f">={LENGTH_BUCKETS[-1]}"]
+        },
+    }
     used_names = sorted({name for r in rows for name in r["used"]})
     summary["used"] = {name: block([r for r in rows if name in r["used"]]) for name in used_names}
     stub_chars = sum(r["chars"] for r in rows if r["stub"] not in (None, "city"))
@@ -123,8 +138,13 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--jsonl", type=Path, help="Articles with id, title, text")
     source.add_argument("--database", type=Path, help="Reference database for offline search")
-    parser.add_argument("--used", action="append", default=[], metavar="NAME=PATH",
-                        help="A training split (JSONL with id) that already holds articles; repeatable")
+    parser.add_argument(
+        "--used",
+        action="append",
+        default=[],
+        metavar="NAME=PATH",
+        help="A training split (JSONL with id) that already holds articles; repeatable",
+    )
     parser.add_argument("--articles", type=Path, required=True, help="New JSONL, one row per article")
     parser.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
@@ -145,8 +165,13 @@ def main():
             rows.append(row)
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
     input_path = args.jsonl or args.database
-    summary = {"input": input_path.name, "input_sha256": file_hash(input_path), "used_sha256": used_hashes,
-               "articles_sha256": file_hash(args.articles), **summarize(rows)}
+    summary = {
+        "input": input_path.name,
+        "input_sha256": file_hash(input_path),
+        "used_sha256": used_hashes,
+        "articles_sha256": file_hash(args.articles),
+        **summarize(rows),
+    }
     with open(args.summary, "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))

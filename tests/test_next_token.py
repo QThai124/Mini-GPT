@@ -21,8 +21,17 @@ from train.common import create_model, data_provenance
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("outputs/v2-grouped/manifest.json")
 
-GUI = GenerationConfig(max_new_tokens=48, temperature=0.8, top_k=40, top_p=0.9, repetition_penalty=1.15,
-                       no_repeat_ngram_size=3, valid_utf8=True, context_length=32, heal_trailing_space=True)
+GUI = GenerationConfig(
+    max_new_tokens=48,
+    temperature=0.8,
+    top_k=40,
+    top_p=0.9,
+    repetition_penalty=1.15,
+    no_repeat_ngram_size=3,
+    valid_utf8=True,
+    context_length=32,
+    heal_trailing_space=True,
+)
 CONFIGS = {
     "gui": GUI,
     "gui-cache": replace(GUI, use_kv_cache=True),
@@ -34,8 +43,7 @@ CONFIGS = {
     # One processing step each, over the full vocabulary, so every step changes
     # probabilities that are not already zero.
     "penalty-only": GenerationConfig(context_length=32, repetition_penalty=1.3),
-    "penalty-generated-only": GenerationConfig(context_length=32, repetition_penalty=1.3,
-                                               repetition_scope="generated"),
+    "penalty-generated-only": GenerationConfig(context_length=32, repetition_penalty=1.3, repetition_scope="generated"),
     "ngram-only": GenerationConfig(context_length=32, no_repeat_ngram_size=2),
     "utf8-one-token": GenerationConfig(context_length=32, valid_utf8=True, max_new_tokens=1),
     "heal-only": GenerationConfig(context_length=32, heal_trailing_space=True),
@@ -54,13 +62,28 @@ class NextTokenTests(unittest.TestCase):
         torch.manual_seed(7)
         cls.temporary = tempfile.TemporaryDirectory()
         root = Path(cls.temporary.name)
-        config = {"model_type": "gpt", "vocab_size": 8192, "context_length": 128,
-                  "n_layer": 1, "n_head": 2, "n_embd": 16, "dropout": 0., "pad_token_id": 2}
+        config = {
+            "model_type": "gpt",
+            "vocab_size": 8192,
+            "context_length": 128,
+            "n_layer": 1,
+            "n_head": 2,
+            "n_embd": 16,
+            "dropout": 0.0,
+            "pad_token_id": 2,
+        }
         model = create_model(config).eval()
         with torch.no_grad():  # sharper logits than the tiny initial scale, so filters matter
             model.lm_head.weight.mul_(8)
-        save_checkpoint(root / "model.pt", {"model": model.state_dict(), "model_config": config,
-                        "provenance": data_provenance(ROOT, MANIFEST), "state": {"step": 1}})
+        save_checkpoint(
+            root / "model.pt",
+            {
+                "model": model.state_dict(),
+                "model_config": config,
+                "provenance": data_provenance(ROOT, MANIFEST),
+                "state": {"step": 1},
+            },
+        )
         export_model(root / "model.pt", MANIFEST, root / "bundle", root=ROOT)
         cls.engine = InferenceEngine(root / "bundle", use_kv_cache=False)
         cls.model, cls.tokenizer = cls.engine.model, cls.engine.tokenizer
@@ -77,11 +100,19 @@ class NextTokenTests(unittest.TestCase):
         # Keep max_new_tokens (it sets the UTF-8 budget of the first step) but
         # stop once the first token is in; generation only cancels on a whole character.
         calls = []
+
         def is_set():
             calls.append(1)
             return len(calls) > 1
-        result = generate(self.model, self.tokenizer, prompt, config, special_ids=self.special,
-                          cancel_event=SimpleNamespace(is_set=is_set))
+
+        result = generate(
+            self.model,
+            self.tokenizer,
+            prompt,
+            config,
+            special_ids=self.special,
+            cancel_event=SimpleNamespace(is_set=is_set),
+        )
         return result["new_token_ids"][0] if result["new_token_ids"] else self.special["<eos>"]
 
     def test_probabilities_sum_to_one_and_respect_masks(self):
@@ -110,8 +141,9 @@ class NextTokenTests(unittest.TestCase):
                     result = self.probabilities(prompt, greedy)
                     self.assertEqual(result["greedy_token"], self.first_token(prompt, greedy))
                     self.assertEqual(result["greedy_token"], int(result["processed"].argmax()))
-                    summary = next_token_distribution(self.model, self.tokenizer, prompt, greedy,
-                                                      special_ids=self.special, top=5)
+                    summary = next_token_distribution(
+                        self.model, self.tokenizer, prompt, greedy, special_ids=self.special, top=5
+                    )
                     self.assertTrue(summary["tokens"][0]["greedy_choice"])
                     self.assertEqual(summary["tokens"][0]["token_id"], result["greedy_token"])
                     self.assertEqual(summary["tokens"][0]["processed_rank"], 1)
@@ -123,9 +155,11 @@ class NextTokenTests(unittest.TestCase):
             for prompt in PROMPTS:
                 with self.subTest(config=name, prompt=prompt):
                     captured = []
+
                     def recording(probabilities, *args, **kwargs):
                         captured.append(probabilities.detach().clone())
                         return original(probabilities, *args, **kwargs)
+
                     with mock.patch.object(torch, "multinomial", recording):
                         self.first_token(prompt, sampled)
                     expected = self.probabilities(prompt, sampled)["processed"]
@@ -139,10 +173,11 @@ class NextTokenTests(unittest.TestCase):
                 changed = self.probabilities("Sông Hồng là con sông con sông con sông", CONFIGS[name])["processed"]
                 self.assertFalse(torch.equal(raw, changed))
         # Nothing is generated before the first token, so this scope penalises nothing yet.
-        unpenalized = self.probabilities("Sông Hồng là con sông con sông con sông",
-                                         CONFIGS["penalty-generated-only"])["processed"]
+        unpenalized = self.probabilities("Sông Hồng là con sông con sông con sông", CONFIGS["penalty-generated-only"])[
+            "processed"
+        ]
         self.assertTrue(torch.equal(raw, unpenalized))
-        plain =self.probabilities("Hà Nội là ", CONFIGS["raw"])["processed"]
+        plain = self.probabilities("Hà Nội là ", CONFIGS["raw"])["processed"]
         healed = self.probabilities("Hà Nội là ", CONFIGS["heal-only"])["processed"]
         self.assertFalse(torch.equal(plain, healed))
         support = int((self.probabilities("Hà Nội là", GUI)["processed"] > 0).sum())
@@ -178,8 +213,9 @@ class NextTokenTests(unittest.TestCase):
     def test_summary_reports_entropy_ranks_and_removed_mass(self):
         config = CONFIGS["gui"]
         full = self.probabilities("Hà Nội là", config)
-        summary = next_token_distribution(self.model, self.tokenizer, "Hà Nội là", config,
-                                          special_ids=self.special, top=10)
+        summary = next_token_distribution(
+            self.model, self.tokenizer, "Hà Nội là", config, special_ids=self.special, top=10
+        )
         raw = full["raw"].double()
         positive = raw[raw > 0]  # 0·log 0 = 0
         self.assertAlmostEqual(summary["raw_entropy_nats"], float(-(positive * positive.log()).sum()), places=6)

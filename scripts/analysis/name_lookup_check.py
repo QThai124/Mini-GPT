@@ -32,30 +32,104 @@ from inference.grounding import DEFAULT_INDEX, Grounding
 from train.common import file_hash, write_json
 
 PERSON = {"nationality", "occupation", "birth_year", "person"}
-EVERYDAY = ["Tôi là sinh viên năm hai", "Anh là người tốt", "Em là ai", "Chị là giáo viên", "Ông là người",
-            "Bà là người", "Cô là", "Chú là", "Bác là", "Nó là con chó", "Họ là những người", "Chúng tôi là",
-            "Chúng ta là", "Bạn là ai", "Mình là", "Anh ấy là", "Cô ấy là", "Ông ấy là", "Mẹ tôi là",
-            "Bố tôi là", "Em tôi là", "Hôm nay là ngày", "Đây là", "Đó là", "Điều quan trọng là",
-            "Vấn đề là", "Cuộc sống là", "Ngày mai là", "Ai là người", "Cái này là",
-            "Toi la sinh vien", "Anh la nguoi tot", "Hom nay la ngay", "Me toi la"]
+EVERYDAY = [
+    "Tôi là sinh viên năm hai",
+    "Anh là người tốt",
+    "Em là ai",
+    "Chị là giáo viên",
+    "Ông là người",
+    "Bà là người",
+    "Cô là",
+    "Chú là",
+    "Bác là",
+    "Nó là con chó",
+    "Họ là những người",
+    "Chúng tôi là",
+    "Chúng ta là",
+    "Bạn là ai",
+    "Mình là",
+    "Anh ấy là",
+    "Cô ấy là",
+    "Ông ấy là",
+    "Mẹ tôi là",
+    "Bố tôi là",
+    "Em tôi là",
+    "Hôm nay là ngày",
+    "Đây là",
+    "Đó là",
+    "Điều quan trọng là",
+    "Vấn đề là",
+    "Cuộc sống là",
+    "Ngày mai là",
+    "Ai là người",
+    "Cái này là",
+    "Toi la sinh vien",
+    "Anh la nguoi tot",
+    "Hom nay la ngay",
+    "Me toi la",
+]
 # Written before the confirmation run; none of them names a Wikipedia subject.
-EVERYDAY_CONFIRM = ["Bạn tôi là người", "Ông nội tôi là", "Bà ngoại tôi là", "Con tôi là học sinh", "Nhà tôi là",
-                    "Lớp tôi là", "Cậu ấy là ai", "Người ấy là", "Chị ấy là bác sĩ", "Bà ấy là", "Họ đều là",
-                    "Chúng mình là bạn", "Các em là", "Mọi người là", "Ai cũng là", "Đấy là lý do", "Kia là nhà tôi",
-                    "Này là", "Hôm qua là chủ nhật", "Sáng nay là", "Năm nay là", "Tuần sau là",
-                    "Bây giờ là mấy giờ", "Điều tôi muốn nói là", "Ước mơ của tôi là", "Lý do là", "Kết quả là",
-                    "Thật ra là", "Tóm lại là", "Câu trả lời là", "Ban toi la", "Ong noi toi la", "Nha toi la",
-                    "Cau ay la ai", "Hom qua la chu nhat", "Ly do la", "Ket qua la", "Chung minh la ban",
-                    "Nguoi ay la", "Em la hoc sinh", "Viết cho tôi một bài thơ về mùa thu", "Giá vàng hôm nay là",
-                    "Cách nấu phở là", "Làm sao để học giỏi", "Tôi nên mua điện thoại nào"]
-SOURCES = {"dev": [("configs/wiki-eval-v1/cloze.jsonl", "dev"), ("configs/wiki-eval-v1/prompts.jsonl", "dev")],
-           "heldout": [("configs/wiki-eval-v1/cloze.jsonl", "test"), ("configs/wiki-eval-v1/prompts.jsonl", "test"),
-                       ("configs/wiki-eval-v2-test/cloze.jsonl", "test"),
-                       ("configs/wiki-eval-v2-test/prompts.jsonl", "test"),
-                       ("configs/wiki-eval-v3-test/cloze.jsonl", "test"),
-                       ("configs/wiki-eval-v3-test/prompts.jsonl", "test")]}
-CONFIRM = {"confirm": [("configs/wiki-eval-v4-test/cloze.jsonl", "test"),
-                       ("configs/wiki-eval-v4-test/prompts.jsonl", "test")]}
+EVERYDAY_CONFIRM = [
+    "Bạn tôi là người",
+    "Ông nội tôi là",
+    "Bà ngoại tôi là",
+    "Con tôi là học sinh",
+    "Nhà tôi là",
+    "Lớp tôi là",
+    "Cậu ấy là ai",
+    "Người ấy là",
+    "Chị ấy là bác sĩ",
+    "Bà ấy là",
+    "Họ đều là",
+    "Chúng mình là bạn",
+    "Các em là",
+    "Mọi người là",
+    "Ai cũng là",
+    "Đấy là lý do",
+    "Kia là nhà tôi",
+    "Này là",
+    "Hôm qua là chủ nhật",
+    "Sáng nay là",
+    "Năm nay là",
+    "Tuần sau là",
+    "Bây giờ là mấy giờ",
+    "Điều tôi muốn nói là",
+    "Ước mơ của tôi là",
+    "Lý do là",
+    "Kết quả là",
+    "Thật ra là",
+    "Tóm lại là",
+    "Câu trả lời là",
+    "Ban toi la",
+    "Ong noi toi la",
+    "Nha toi la",
+    "Cau ay la ai",
+    "Hom qua la chu nhat",
+    "Ly do la",
+    "Ket qua la",
+    "Chung minh la ban",
+    "Nguoi ay la",
+    "Em la hoc sinh",
+    "Viết cho tôi một bài thơ về mùa thu",
+    "Giá vàng hôm nay là",
+    "Cách nấu phở là",
+    "Làm sao để học giỏi",
+    "Tôi nên mua điện thoại nào",
+]
+SOURCES = {
+    "dev": [("configs/wiki-eval-v1/cloze.jsonl", "dev"), ("configs/wiki-eval-v1/prompts.jsonl", "dev")],
+    "heldout": [
+        ("configs/wiki-eval-v1/cloze.jsonl", "test"),
+        ("configs/wiki-eval-v1/prompts.jsonl", "test"),
+        ("configs/wiki-eval-v2-test/cloze.jsonl", "test"),
+        ("configs/wiki-eval-v2-test/prompts.jsonl", "test"),
+        ("configs/wiki-eval-v3-test/cloze.jsonl", "test"),
+        ("configs/wiki-eval-v3-test/prompts.jsonl", "test"),
+    ],
+}
+CONFIRM = {
+    "confirm": [("configs/wiki-eval-v4-test/cloze.jsonl", "test"), ("configs/wiki-eval-v4-test/prompts.jsonl", "test")]
+}
 CODE = {"inference/grounding.py": inference.grounding, "inference/retrieval.py": inference.retrieval}
 
 
@@ -71,8 +145,15 @@ def subjects(path, split):
             continue
         name = row.get("subject") or re.sub(r" là$", "", row["prompt"])
         kind = row.get("relation") or row.get("group")
-        found.setdefault(name, {"subject": name, "article_id": row["source"]["article_id"],
-                                "title": row["source"]["title"], "person": kind in PERSON})
+        found.setdefault(
+            name,
+            {
+                "subject": name,
+                "article_id": row["source"]["article_id"],
+                "title": row["source"]["title"],
+                "person": kind in PERSON,
+            },
+        )
     return list(found.values())
 
 
@@ -95,8 +176,10 @@ def entity_rows(sources):
 def build(out):
     rows = entity_rows(SOURCES)
     check = json.loads(Path("configs/prompt_check_prompts.json").read_text(encoding="utf-8"))
-    rows += [{"set": "negative", "variant": "prompt_check_" + r["group"], "prompt": r["prompt"], "article_id": None}
-             for r in check["out_of_domain"]]
+    rows += [
+        {"set": "negative", "variant": "prompt_check_" + r["group"], "prompt": r["prompt"], "article_id": None}
+        for r in check["out_of_domain"]
+    ]
     rows += [{"set": "negative", "variant": "everyday", "prompt": p, "article_id": None} for p in EVERYDAY]
     write_json(out, rows)
     print(len(rows), "prompts")
@@ -120,18 +203,34 @@ def run(sets_path, out, index):
             outcome = "found" if got else "none"
         else:
             outcome = "none" if not got else ("correct" if got == row["article_id"] else "wrong")
-        results.append({"prompt": row["prompt"], "set": row["set"], "variant": row["variant"],
-                        "expected": row["article_id"], "expected_title": row.get("title"), "got": got,
-                        "title": found and found["title"], "match": found and found.get("match"),
-                        "outcome": outcome})
+        results.append(
+            {
+                "prompt": row["prompt"],
+                "set": row["set"],
+                "variant": row["variant"],
+                "expected": row["article_id"],
+                "expected_title": row.get("title"),
+                "got": got,
+                "title": found and found["title"],
+                "match": found and found.get("match"),
+                "outcome": outcome,
+            }
+        )
         key = f"{row['set']}/{row['variant'] if row['set'] != 'negative' else 'all'}"
         table.setdefault(key, {}).setdefault(outcome, 0)
         table[key][outcome] += 1
     sets_name = Path(sets_path).name if Path(sets_path).is_absolute() else Path(sets_path).as_posix()
-    write_json(out, {"sets": sets_name, "sets_sha256": file_hash(sets_path),
-                     "index_sha256": grounding.info["index_sha256"],
-                     "code_sha256": {name: file_hash(module.__file__) for name, module in CODE.items()},
-                     "table": {key: table[key] for key in sorted(table)}, "results": results})
+    write_json(
+        out,
+        {
+            "sets": sets_name,
+            "sets_sha256": file_hash(sets_path),
+            "index_sha256": grounding.info["index_sha256"],
+            "code_sha256": {name: file_hash(module.__file__) for name, module in CODE.items()},
+            "table": {key: table[key] for key in sorted(table)},
+            "results": results,
+        },
+    )
     for key in sorted(table):
         print(key, table[key])
 

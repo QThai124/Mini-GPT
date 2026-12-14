@@ -112,19 +112,33 @@ class GenerationConfig:
             raise ValueError("repetition_scope must be 'sequence' or 'generated'")
         if type(self.stop_at_sentence_end) is not bool:
             raise ValueError("stop_at_sentence_end must be boolean")
-        if (isinstance(self.subject_contrast, bool) or not isinstance(self.subject_contrast, (int, float))
-                or not math.isfinite(self.subject_contrast) or self.subject_contrast < 0):
+        if (
+            isinstance(self.subject_contrast, bool)
+            or not isinstance(self.subject_contrast, (int, float))
+            or not math.isfinite(self.subject_contrast)
+            or self.subject_contrast < 0
+        ):
             raise ValueError("subject_contrast must be finite and nonnegative")
         if type(self.subject_contrast_tokens) is not int or self.subject_contrast_tokens < 1:
             raise ValueError("subject_contrast_tokens must be a positive integer")
-        if (isinstance(self.subject_contrast_floor, bool) or not isinstance(self.subject_contrast_floor, (int, float))
-                or not 0 < self.subject_contrast_floor <= 1):
+        if (
+            isinstance(self.subject_contrast_floor, bool)
+            or not isinstance(self.subject_contrast_floor, (int, float))
+            or not 0 < self.subject_contrast_floor <= 1
+        ):
             raise ValueError("subject_contrast_floor must be in (0, 1]")
-        if (isinstance(self.passage_contrast, bool) or not isinstance(self.passage_contrast, (int, float))
-                or not math.isfinite(self.passage_contrast) or self.passage_contrast < 0):
+        if (
+            isinstance(self.passage_contrast, bool)
+            or not isinstance(self.passage_contrast, (int, float))
+            or not math.isfinite(self.passage_contrast)
+            or self.passage_contrast < 0
+        ):
             raise ValueError("passage_contrast must be finite and nonnegative")
-        if (isinstance(self.passage_contrast_floor, bool) or not isinstance(self.passage_contrast_floor, (int, float))
-                or not 0 < self.passage_contrast_floor <= 1):
+        if (
+            isinstance(self.passage_contrast_floor, bool)
+            or not isinstance(self.passage_contrast_floor, (int, float))
+            or not 0 < self.passage_contrast_floor <= 1
+        ):
             raise ValueError("passage_contrast_floor must be in (0, 1]")
         if type(self.passage_numbers) is not bool:
             raise ValueError("passage_numbers must be boolean")
@@ -136,8 +150,12 @@ class GenerationConfig:
             raise ValueError("passage_ngrams must be boolean")
         if type(self.passage_number_context) is not int or self.passage_number_context < 0:
             raise ValueError("passage_number_context must be an integer >= 0")
-        if (isinstance(self.passage_follow, bool) or not isinstance(self.passage_follow, (int, float))
-                or not math.isfinite(self.passage_follow) or self.passage_follow < 0):
+        if (
+            isinstance(self.passage_follow, bool)
+            or not isinstance(self.passage_follow, (int, float))
+            or not math.isfinite(self.passage_follow)
+            or self.passage_follow < 0
+        ):
             raise ValueError("passage_follow must be a finite number >= 0")
         if type(self.passage_follow_place) is not bool:
             raise ValueError("passage_follow_place must be boolean")
@@ -156,9 +174,9 @@ def contrast_prompt(prompt):
     None when the prompt has no such word or nothing but spaces before it.
     """
     match = _COPULA.search(prompt)
-    if match is None or not prompt[:match.start()].strip():
+    if match is None or not prompt[: match.start()].strip():
         return None
-    return NULL_SUBJECT + prompt[match.start():]
+    return NULL_SUBJECT + prompt[match.start() :]
 
 
 def subject_contrast_scores(logits, null_logits, alpha, floor):
@@ -190,7 +208,7 @@ def word_before(text):
 
 def number_words(text):
     """(word before, number as written) for each number in ``text``: ("năm", "1756") in "sinh năm 1756"."""
-    return [(word_before(text[:m.start()]), m.group()) for m in _NUMBER.finditer(text)]
+    return [(word_before(text[: m.start()]), m.group()) for m in _NUMBER.finditer(text)]
 
 
 # "nhất" that ends another word, not a superlative: "thống nhất" (unite), "hợp nhất" (merge).
@@ -222,7 +240,8 @@ class ClaimConstraint:
             return ids[0] if len(ids) == 1 else None
 
         self.nhat, self.tien, self.trong, self.nhung, self.cac = (
-            token(w) for w in ("nhất", "tiên", "trong", "những", "các"))
+            token(w) for w in ("nhất", "tiên", "trong", "những", "các")
+        )
         self.first = _has_phrase(self.passage, "đầu tiên")
         self.frame = _has_phrase(self.passage, "một trong")
         self.one_of = _has_phrase(self.passage, "một trong những") or _has_phrase(self.passage, "một trong các")
@@ -265,8 +284,9 @@ class NumberConstraint:
         self._sets = {}
         self.texts = [raw.decode("latin-1") for raw in byte_level_tokens(tokenizer)]
         # Tokens that can write or continue a number: any digit, or a leading separator.
-        self.numeric = [i for i, text in enumerate(self.texts)
-                        if any(c in _DIGITS for c in text) or text[:1] in (".", ",")]
+        self.numeric = [
+            i for i, text in enumerate(self.texts) if any(c in _DIGITS for c in text) or text[:1] in (".", ",")
+        ]
 
     def sets(self, word):
         """(digits of allowed numbers, starts as written, starts of the digits) for a number after ``word``."""
@@ -274,22 +294,28 @@ class NumberConstraint:
         if key not in self._sets:
             written = self.by_word.get(key, [])
             allowed = {re.sub(r"\D", "", number) for number in written}
-            self._sets[key] = (allowed, {number[:i] for number in written for i in range(1, len(number) + 1)},
-                               {number[:i] for number in allowed for i in range(1, len(number) + 1)})
+            self._sets[key] = (
+                allowed,
+                {number[:i] for number in written for i in range(1, len(number) + 1)},
+                {number[:i] for number in allowed for i in range(1, len(number) + 1)},
+            )
         return self._sets[key]
 
     def open_number(self, number, rest="", word=None):
         """Whether ``number`` followed by ``rest`` ("", "." or ",") at the end of the text is fine so far: it can
         still become an allowed number, or it is one and the separator may end the sentence or the clause."""
         allowed, starts, digit_starts = self.sets(word)
-        return (number + rest in starts or (not rest and number.isdigit() and number in digit_starts)
-                or (rest != "" and re.sub(r"\D", "", number) in allowed))
+        return (
+            number + rest in starts
+            or (not rest and number.isdigit() and number in digit_starts)
+            or (rest != "" and re.sub(r"\D", "", number) in allowed)
+        )
 
     def fits(self, text, before=""):
         """Whether the numbers of ``text``, read after ``before``, are allowed or can still become allowed."""
         for match in _NUMBER.finditer(text):
-            word = word_before(before + text[:match.start()]) if self.same_word else None
-            rest = text[match.end():]
+            word = word_before(before + text[: match.start()]) if self.same_word else None
+            rest = text[match.end() :]
             if rest in ("", ".", ","):
                 if not self.open_number(match.group(), rest, word):
                     return False
@@ -301,10 +327,11 @@ class NumberConstraint:
         """Token ids to avoid after the text ``written``, or None when the constraint cannot apply."""
         found = _NUMBER_TAIL.search(written[-40:])
         tail = found.group() if found else ""
-        before = written[:len(written) - len(tail)]
+        before = written[: len(written) - len(tail)]
         word = word_before(before) if self.same_word else None
-        if tail and not (self.open_number(tail[:-1], tail[-1], word) if tail[-1] in ".,"
-                         else self.open_number(tail, "", word)):
+        if tail and not (
+            self.open_number(tail[:-1], tail[-1], word) if tail[-1] in ".," else self.open_number(tail, "", word)
+        ):
             return None  # the prompt already has a number the passage lacks: nothing to keep consistent with
         ending = tail and re.sub(r"\D", "", tail) not in self.sets(word)[0]
         # Without an allowed number so far, every token that would end it here is out.
@@ -343,22 +370,26 @@ class PassageCopy:
         size = config.no_repeat_ngram_size
         self.grams = None
         if config.passage_ngrams and size:
-            self.grams = Counter(tuple(context_ids[i:i + size]) for i in range(len(context_ids) - size + 1))
+            self.grams = Counter(tuple(context_ids[i : i + size]) for i in range(len(context_ids) - size + 1))
         self.run, self.numbers = config.passage_number_context, {}
         if self.run:
             self.digit = torch.tensor([any(48 <= byte <= 57 for byte in raw) for raw in raw_tokens])
-            self.numbers = {run: [token for token in tokens if self.digit[token]]
-                            for run, tokens in self.following(context_ids, self.run).items()
-                            if any(self.digit[token] for token in tokens)}
+            self.numbers = {
+                run: [token for token in tokens if self.digit[token]]
+                for run, tokens in self.following(context_ids, self.run).items()
+                if any(self.digit[token] for token in tokens)
+            }
         self.follow, self.next, self.places = config.passage_follow, {}, None
         if self.follow:
             self.next = self.following(context_ids, FOLLOW_CONTEXT)
             if config.passage_follow_place:
                 self.ids, self.places = list(context_ids), {}
                 for position in range(FOLLOW_CONTEXT, len(self.ids)):
-                    self.places.setdefault(tuple(self.ids[position - FOLLOW_CONTEXT:position]), []).append(position)
-            self.ends = [raw.decode("utf-8", "ignore").rstrip("\"')”’ \n").endswith(_SENTENCE_END)
-                         or raw.startswith(b"\n") for raw in raw_tokens]
+                    self.places.setdefault(tuple(self.ids[position - FOLLOW_CONTEXT : position]), []).append(position)
+            self.ends = [
+                raw.decode("utf-8", "ignore").rstrip("\"')”’ \n").endswith(_SENTENCE_END) or raw.startswith(b"\n")
+                for raw in raw_tokens
+            ]
             self.ends[eos] = True
 
     @staticmethod
@@ -366,14 +397,14 @@ class PassageCopy:
         """The tokens that come after each run of ``length`` tokens."""
         after = {}
         for i in range(len(ids) - length):
-            after.setdefault(tuple(ids[i:i + length]), set()).add(ids[i + length])
+            after.setdefault(tuple(ids[i : i + length]), set()).add(ids[i + length])
         return {run: sorted(tokens) for run, tokens in after.items()}
 
     def scores(self, logits, sequence, started):
         """``logits`` after the penalty and the ban. ``sequence`` is the prompt
         and the new tokens; ``started`` says whether there is a new token yet."""
         if self.run and len(sequence) >= self.run:
-            allowed = self.numbers.get(tuple(sequence[-self.run:]))
+            allowed = self.numbers.get(tuple(sequence[-self.run :]))
             if allowed:
                 other = self.digit.clone().to(logits.device)
                 other[allowed] = False
@@ -390,8 +421,11 @@ class PassageCopy:
         best, tokens = 0, set()
         for position in self.places[tuple(sequence[-FOLLOW_CONTEXT:])]:
             length = FOLLOW_CONTEXT
-            while (length < len(sequence) and position - length - 1 >= 0
-                   and self.ids[position - length - 1] == sequence[-length - 1]):
+            while (
+                length < len(sequence)
+                and position - length - 1 >= 0
+                and self.ids[position - length - 1] == sequence[-length - 1]
+            ):
                 length += 1
             if length > best:
                 best, tokens = length, {self.ids[position]}
@@ -410,16 +444,20 @@ def repetition_logits(logits, sequence, config, penalized=None, allowed=None, st
     if config.repetition_penalty != 1.0 and penalized:
         indices = torch.tensor(sorted(set(penalized)), device=values.device, dtype=torch.long)
         selected = values[indices]
-        values[indices] = torch.where(selected < 0, selected * config.repetition_penalty,
-                                     selected / config.repetition_penalty)
+        values[indices] = torch.where(
+            selected < 0, selected * config.repetition_penalty, selected / config.repetition_penalty
+        )
     size = config.no_repeat_ngram_size
     if size and len(sequence) >= size - 1:
-        prefix = tuple(sequence[-(size - 1):]) if size > 1 else ()
-        banned = {sequence[i + size - 1] for i in range(len(sequence) - size + 1)
-                  if tuple(sequence[i:i + size - 1]) == prefix}
+        prefix = tuple(sequence[-(size - 1) :]) if size > 1 else ()
+        banned = {
+            sequence[i + size - 1]
+            for i in range(len(sequence) - size + 1)
+            if tuple(sequence[i : i + size - 1]) == prefix
+        }
         if allowed:
             first = max(0, start - size + 1)
-            written = Counter(tuple(sequence[i:i + size]) for i in range(first, len(sequence) - size + 1))
+            written = Counter(tuple(sequence[i : i + size]) for i in range(first, len(sequence) - size + 1))
             banned = {token for token in banned if written[(*prefix, token)] >= allowed.get((*prefix, token), 0)}
         if banned:
             values[list(banned)] = -torch.inf
@@ -493,8 +531,9 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
             healed_spaces = len(prompt) - len(core)
             model_prompt = core
             prompt_ids = tokenizer.encode(core, add_special_tokens=False).ids
-            space_tokens = torch.tensor([raw.startswith(b" ") for raw in byte_level_tokens(tokenizer)],
-                                        dtype=torch.bool, device=device)
+            space_tokens = torch.tensor(
+                [raw.startswith(b" ") for raw in byte_level_tokens(tokenizer)], dtype=torch.bool, device=device
+            )
             space_tokens[eos] = True
     if not set(original_ids + prompt_ids + context_ids).isdisjoint((bos, eos, pad)):
         raise ValueError("Prompt must encode control-token spellings as ordinary text")
@@ -514,16 +553,23 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
     number_bans = claim_bans = 0
     copy = None
     if context_ids and (config.passage_ngrams or config.passage_number_context or config.passage_follow):
-        copy = PassageCopy(context_ids, config,
-                           raw_tokens if raw_tokens is not None else byte_level_tokens(tokenizer), eos)
+        copy = PassageCopy(
+            context_ids, config, raw_tokens if raw_tokens is not None else byte_level_tokens(tokenizer), eos
+        )
     sequence, generated, stop = [bos, *context_ids, *prompt_ids], [], "max_new_tokens"
     filtered_from = 1 + len(context_ids)  # repetition filters skip <bos> and the context
     no_end, worded = None, False
     if raw_tokens is not None:
         texts = [raw.decode("utf-8", "ignore") for raw in raw_tokens]
-        no_end = torch.tensor([text.startswith("\n") or (not any(char.isalnum() for char in text)
-                                                         and any(char in ".!?…" for char in text))
-                               for text in texts], dtype=torch.bool, device=device)
+        no_end = torch.tensor(
+            [
+                text.startswith("\n")
+                or (not any(char.isalnum() for char in text) and any(char in ".!?…" for char in text))
+                for text in texts
+            ],
+            dtype=torch.bool,
+            device=device,
+        )
         no_end[eos] = True
     was_training = model.training
     model.eval()
@@ -531,42 +577,47 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
         cache = None
         if config.use_kv_cache:
             from .gpt_cache import GPTDecodeCache
+
             cache = GPTDecodeCache(model, config.context_length)
         for position in range(config.max_new_tokens):
             if cancel_event is not None and cancel_event.is_set() and (utf8 is None or utf8.complete):
                 stop = "cancelled"
                 break
             if cache is None:
-                x = torch.tensor([sequence[-config.context_length:]], dtype=torch.long, device=device)
+                x = torch.tensor([sequence[-config.context_length :]], dtype=torch.long, device=device)
                 logits = model(x)[0, -1].float()
             else:
                 if cache.length == 0 or len(sequence) > config.context_length:
                     cache.reset()
-                    inputs = sequence[-config.context_length:]
+                    inputs = sequence[-config.context_length :]
                 else:
-                    inputs = sequence[cache.length:]
+                    inputs = sequence[cache.length :]
                 x = torch.tensor([inputs], dtype=torch.long, device=device)
                 logits = cache.forward(x)[0].float()
             if not torch.isfinite(logits).all():
                 raise ValueError("Non-finite generation logits")
             if null_ids is not None and position < config.subject_contrast_tokens:
                 # The null prompt is short and used for a few tokens only, so it needs no cache.
-                null = torch.tensor([[bos, *null_ids, *generated][-config.context_length:]],
-                                    dtype=torch.long, device=device)
+                null = torch.tensor(
+                    [[bos, *null_ids, *generated][-config.context_length :]], dtype=torch.long, device=device
+                )
                 null_logits = model(null)[0, -1].float()
                 if not torch.isfinite(null_logits).all():
                     raise ValueError("Non-finite generation logits")
-                logits = subject_contrast_scores(logits, null_logits, config.subject_contrast,
-                                                 config.subject_contrast_floor)
+                logits = subject_contrast_scores(
+                    logits, null_logits, config.subject_contrast, config.subject_contrast_floor
+                )
             if with_passage:
                 # Without the passage the sequence is short, so this run needs no cache either.
-                plain = torch.tensor([[bos, *prompt_ids, *generated][-config.context_length:]],
-                                     dtype=torch.long, device=device)
+                plain = torch.tensor(
+                    [[bos, *prompt_ids, *generated][-config.context_length :]], dtype=torch.long, device=device
+                )
                 plain_logits = model(plain)[0, -1].float()
                 if not torch.isfinite(plain_logits).all():
                     raise ValueError("Non-finite generation logits")
-                logits = subject_contrast_scores(logits, plain_logits, config.passage_contrast,
-                                                 config.passage_contrast_floor)
+                logits = subject_contrast_scores(
+                    logits, plain_logits, config.passage_contrast, config.passage_contrast_floor
+                )
             if numbers is not None:
                 banned = numbers.banned(written)
                 if banned:
@@ -581,9 +632,14 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                     claim_bans += int(logits.argmax()) in banned
                     logits = logits.clone()
                     logits[torch.tensor(sorted(banned), dtype=torch.long, device=device)] -= 1e5
-            logits = repetition_logits(logits, sequence[filtered_from:], config,
-                                       generated if config.repetition_scope == "generated" else None,
-                                       copy.grams if copy else None, len(prompt_ids))
+            logits = repetition_logits(
+                logits,
+                sequence[filtered_from:],
+                config,
+                generated if config.repetition_scope == "generated" else None,
+                copy.grams if copy else None,
+                len(prompt_ids),
+            )
             if copy:
                 logits = copy.scores(logits, sequence[filtered_from:], bool(generated))
             logits[bos] = logits[pad] = -torch.inf
@@ -595,14 +651,18 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                 # instead of feeding a detached space token to the model.
                 logits.masked_fill_(~space_tokens, -torch.inf)
             if utf8 is not None:
-                allowed = torch.tensor(utf8.allowed(remaining_tokens=config.max_new_tokens - position),
-                                       dtype=torch.bool, device=device)
+                allowed = torch.tensor(
+                    utf8.allowed(remaining_tokens=config.max_new_tokens - position), dtype=torch.bool, device=device
+                )
                 logits.masked_fill_(~allowed, -torch.inf)
                 if not utf8.complete:
                     logits[eos] = -torch.inf
             values = filter_logits(logits, config)
-            token = int(values.argmax()) if config.greedy else int(torch.multinomial(
-                torch.softmax(values, dim=-1), 1, generator=generator))
+            token = (
+                int(values.argmax())
+                if config.greedy
+                else int(torch.multinomial(torch.softmax(values, dim=-1), 1, generator=generator))
+            )
             if token == eos:
                 stop = "eos"
                 break
@@ -616,8 +676,9 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
             generated.append(token)
             sequence.append(token)
             if no_end is not None and not worded:
-                worded = any(char.isalnum() for char in
-                             b"".join(raw_tokens[t] for t in generated).decode("utf-8", "ignore"))
+                worded = any(
+                    char.isalnum() for char in b"".join(raw_tokens[t] for t in generated).decode("utf-8", "ignore")
+                )
             if numbers is not None:
                 written += numbers.texts[token]
             if utf8 is not None:
@@ -626,7 +687,7 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
         model_text = tokenizer.decode(prompt_ids + generated)
         if not model_text.startswith(normalized_model_prompt):
             raise ValueError("Decoded output did not preserve the normalized prompt")
-        continuation = model_text[len(normalized_model_prompt):]
+        continuation = model_text[len(normalized_model_prompt) :]
         normalized_prompt = tokenizer.decode(original_ids)
         boundary = {}
         if healed_spaces:
@@ -634,9 +695,14 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                 if not continuation.startswith(" "):
                     raise ValueError("Healed generation did not preserve the required word separator")
                 continuation = continuation[1:]
-            boundary = {"prompt_boundary": {"healed_ascii_spaces": healed_spaces,
-                         "model_prompt": model_prompt, "normalized_model_prompt": normalized_model_prompt,
-                         "decoded_model_text": model_text}}
+            boundary = {
+                "prompt_boundary": {
+                    "healed_ascii_spaces": healed_spaces,
+                    "model_prompt": model_prompt,
+                    "normalized_model_prompt": normalized_model_prompt,
+                    "decoded_model_text": model_text,
+                }
+            }
         full_text = normalized_prompt + continuation
         if config.subject_contrast:
             boundary["subject_contrast_prompt"] = None if null_ids is None else tokenizer.decode(null_ids)
@@ -646,9 +712,16 @@ def generate(model, tokenizer, prompt, config, *, special_ids, device="cpu", can
                 boundary["number_bans"] = number_bans  # steps where the best token wrote a number not allowed
             if claims is not None:
                 boundary["claim_bans"] = claim_bans  # steps where the best token completed a claim not allowed
-        return {"prompt": prompt, "normalized_prompt": normalized_prompt, "config": asdict(config),
-                "new_token_ids": generated, "stop": stop,
-                "continuation": continuation, "text": full_text, **boundary}
+        return {
+            "prompt": prompt,
+            "normalized_prompt": normalized_prompt,
+            "config": asdict(config),
+            "new_token_ids": generated,
+            "stop": stop,
+            "continuation": continuation,
+            "text": full_text,
+            **boundary,
+        }
     finally:
         model.train(was_training)
 
@@ -713,16 +786,20 @@ def generate_beam(model, tokenizer, prompt, config, *, special_ids, device="cpu"
             if cancel_event is not None and cancel_event.is_set():
                 stop = "cancelled"
                 break
-            rows = torch.tensor([[bos, *prompt_ids, *generated][-config.context_length:] for _, generated, _ in beams],
-                                dtype=torch.long, device=device)
+            rows = torch.tensor(
+                [[bos, *prompt_ids, *generated][-config.context_length :] for _, generated, _ in beams],
+                dtype=torch.long,
+                device=device,
+            )
             with torch.no_grad():
                 logits = model(rows)[:, -1].float()
             if not torch.isfinite(logits).all():
                 raise ValueError("Non-finite generation logits")
             grown = []
             for (score, generated, pending), row in zip(beams, logits):
-                row = repetition_logits(row, prompt_ids + generated, config,
-                                        generated if config.repetition_scope == "generated" else None)
+                row = repetition_logits(
+                    row, prompt_ids + generated, config, generated if config.repetition_scope == "generated" else None
+                )
                 row[bos] = row[pad] = -torch.inf
                 if position == 0 and healed_spaces:
                     row.masked_fill_(~(space | end), -torch.inf)
@@ -758,11 +835,14 @@ def generate_beam(model, tokenizer, prompt, config, *, special_ids, device="cpu"
                         utf8.decoder.decode(raw_tokens[token], final=False)
                         after = utf8.decoder.getstate()[0]
                     grown.append((score + value.item(), [*generated, token], after))
-            beams = sorted(grown, key=lambda item: -item[0])[:config.beam_width]
+            beams = sorted(grown, key=lambda item: -item[0])[: config.beam_width]
             if not beams:
                 break
         if finished and stop != "cancelled":
-            generated, stop = max([item for item in finished if has_word(item)] or finished, key=rank)[1], "sentence_end"
+            generated, stop = (
+                max([item for item in finished if has_word(item)] or finished, key=rank)[1],
+                "sentence_end",
+            )
         else:
             whole = [beam for beam in beams if not beam[2]] or beams
             generated = max(whole, key=rank)[1] if whole else (max(finished, key=rank)[1] if finished else [])
@@ -770,7 +850,7 @@ def generate_beam(model, tokenizer, prompt, config, *, special_ids, device="cpu"
         model_text = tokenizer.decode(prompt_ids + generated)
         if not model_text.startswith(normalized_model_prompt):
             raise ValueError("Decoded output did not preserve the normalized prompt")
-        continuation = model_text[len(normalized_model_prompt):]
+        continuation = model_text[len(normalized_model_prompt) :]
         normalized_prompt = tokenizer.decode(original_ids)
         boundary = {}
         if healed_spaces:
@@ -778,11 +858,23 @@ def generate_beam(model, tokenizer, prompt, config, *, special_ids, device="cpu"
                 if not continuation.startswith(" "):
                     raise ValueError("Healed generation did not preserve the required word separator")
                 continuation = continuation[1:]
-            boundary = {"prompt_boundary": {"healed_ascii_spaces": healed_spaces,
-                         "model_prompt": model_prompt, "normalized_model_prompt": normalized_model_prompt,
-                         "decoded_model_text": model_text}}
-        return {"prompt": prompt, "normalized_prompt": normalized_prompt, "config": asdict(config),
-                "new_token_ids": generated, "stop": stop,
-                "continuation": continuation, "text": normalized_prompt + continuation, **boundary}
+            boundary = {
+                "prompt_boundary": {
+                    "healed_ascii_spaces": healed_spaces,
+                    "model_prompt": model_prompt,
+                    "normalized_model_prompt": normalized_model_prompt,
+                    "decoded_model_text": model_text,
+                }
+            }
+        return {
+            "prompt": prompt,
+            "normalized_prompt": normalized_prompt,
+            "config": asdict(config),
+            "new_token_ids": generated,
+            "stop": stop,
+            "continuation": continuation,
+            "text": normalized_prompt + continuation,
+            **boundary,
+        }
     finally:
         model.train(was_training)

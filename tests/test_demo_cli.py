@@ -12,8 +12,12 @@ from scripts import demo
 class DemoCliTests(unittest.TestCase):
     def run_demo(self, *arguments):
         stderr = io.StringIO()
-        with patch.object(sys, "argv", ["demo", *arguments]), contextlib.redirect_stderr(stderr), \
-                patch.object(demo, "InferenceEngine") as engine, self.assertRaises(SystemExit) as stop:
+        with (
+            patch.object(sys, "argv", ["demo", *arguments]),
+            contextlib.redirect_stderr(stderr),
+            patch.object(demo, "InferenceEngine") as engine,
+            self.assertRaises(SystemExit) as stop,
+        ):
             demo.main()
         return stop.exception.code, stderr.getvalue(), engine
 

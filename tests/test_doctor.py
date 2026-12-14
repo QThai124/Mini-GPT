@@ -1,4 +1,5 @@
 """Headless inference and desktop dependencies are checked separately."""
+
 from contextlib import redirect_stdout
 import importlib
 import io
@@ -16,18 +17,32 @@ class DoctorTests(unittest.TestCase):
         original_import = importlib.import_module
 
         def import_without_tk(name, *args, **kwargs):
-            if name == 'tkinter':raise ModuleNotFoundError("No module named 'tkinter'")
+            if name == 'tkinter':
+                raise ModuleNotFoundError("No module named 'tkinter'")
             return original_import(name, *args, **kwargs)
 
         with tempfile.TemporaryDirectory() as directory:
-            argv = ['doctor', '--models', str(Path(directory) / 'models'), '--knowledge', str(Path(directory) / 'knowledge')]
-            if require_gui:argv.append('--require-gui')
+            argv = [
+                'doctor',
+                '--models',
+                str(Path(directory) / 'models'),
+                '--knowledge',
+                str(Path(directory) / 'knowledge'),
+            ]
+            if require_gui:
+                argv.append('--require-gui')
             output = io.StringIO()
-            with patch('sys.argv', argv), patch('scripts.doctor.importlib.import_module', side_effect=import_without_tk), redirect_stdout(output):
+            with (
+                patch('sys.argv', argv),
+                patch('scripts.doctor.importlib.import_module', side_effect=import_without_tk),
+                redirect_stdout(output),
+            ):
                 if require_gui:
-                    with self.assertRaises(SystemExit) as error:main()
+                    with self.assertRaises(SystemExit) as error:
+                        main()
                     self.assertEqual(error.exception.code, 1)
-                else:main()
+                else:
+                    main()
             return json.loads(output.getvalue())
 
     def test_headless_cli_reports_missing_gui_without_blocking(self):
@@ -43,4 +58,5 @@ class DoctorTests(unittest.TestCase):
         self.assertTrue(any('tkinter' in error for error in result['errors']))
 
 
-if __name__ == '__main__':unittest.main()
+if __name__ == '__main__':
+    unittest.main()

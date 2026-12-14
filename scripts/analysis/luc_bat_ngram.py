@@ -1,4 +1,5 @@
 """Frozen W2 bigram categorical baseline; validation by default, no test tuning."""
+
 import argparse
 from pathlib import Path
 
@@ -17,8 +18,9 @@ def greedy_generate(model, tokenizer, prompt, special_ids):
     previous = prompt_ids[-1] if prompt_ids else bos
     generated, stop = [], 'max_new_tokens'
     for _ in range(MAX_NEW_TOKENS):
-        previous = max((t for t in range(model.vocab_size) if t not in (bos, pad)),
-                       key=lambda t: model.probability(previous, t))
+        previous = max(
+            (t for t in range(model.vocab_size) if t not in (bos, pad)), key=lambda t: model.probability(previous, t)
+        )
         if previous == eos:
             stop = 'eos'
             break
@@ -27,8 +29,13 @@ def greedy_generate(model, tokenizer, prompt, special_ids):
     text = tokenizer.decode(prompt_ids + generated)
     if not text.startswith(prefix):
         raise ValueError('Decoded generation did not preserve prompt')
-    return {'prompt': prompt, 'seed': SAMPLE_SEEDS[0], 'stop': stop,
-            'new_token_ids': generated, 'continuation': text[len(prefix):]}
+    return {
+        'prompt': prompt,
+        'seed': SAMPLE_SEEDS[0],
+        'stop': stop,
+        'new_token_ids': generated,
+        'continuation': text[len(prefix) :],
+    }
 
 
 def main():
@@ -64,25 +71,43 @@ def main():
     for row in stanzas(manifest['split']['files'][a.split]['file']):
         prompt = row['six'] + '\n'
         for seed in SAMPLE_SEEDS if a.profile == 'sampling' else SAMPLE_SEEDS[:1]:
-            generated = (model.generate(tokenizer, prompt, special_ids=info['special_token_ids'],
-                                        seed=seed, max_new_tokens=MAX_NEW_TOKENS)
-                         if a.profile == 'sampling' else
-                         greedy_generate(model, tokenizer, prompt, info['special_token_ids']))
-            rows.append({'id': row['id'], 'six': row['six'], 'real_eight': row['eight'],
-                         'sample_seed': seed, **generated})
+            generated = (
+                model.generate(
+                    tokenizer, prompt, special_ids=info['special_token_ids'], seed=seed, max_new_tokens=MAX_NEW_TOKENS
+                )
+                if a.profile == 'sampling'
+                else greedy_generate(model, tokenizer, prompt, info['special_token_ids'])
+            )
+            rows.append(
+                {'id': row['id'], 'six': row['six'], 'real_eight': row['eight'], 'sample_seed': seed, **generated}
+            )
     summary = score(rows, known)
-    write_json(a.output, {'model': a.model.as_posix(), 'model_sha256': file_hash(a.model),
-                         'manifest_sha256': file_hash(a.manifest), 'split': a.split,
-                         'split_sha256': manifest['split']['files'][a.split]['sha256'],
-                         'profile': a.profile,
-                         'sampling': 'Native NGram.generate categorical; BOS/PAD masked' if a.profile == 'sampling'
-                                     else 'Argmax bigram probabilities; BOS/PAD masked; auxiliary only',
-                         'rng': 'python.random.Random per sample seed',
-                         'valid_utf8': False, 'temperature': 1.0, 'top_k': 0, 'top_p': 1.0,
-                         'max_new_tokens': MAX_NEW_TOKENS,
-                         'sample_seeds': SAMPLE_SEEDS if a.profile == 'sampling' else SAMPLE_SEEDS[:1],
-                         'metric_sha256': file_hash('evaluate/luc_bat.py'),
-                         'summary': summary, 'rows': rows})
+    write_json(
+        a.output,
+        {
+            'model': a.model.as_posix(),
+            'model_sha256': file_hash(a.model),
+            'manifest_sha256': file_hash(a.manifest),
+            'split': a.split,
+            'split_sha256': manifest['split']['files'][a.split]['sha256'],
+            'profile': a.profile,
+            'sampling': (
+                'Native NGram.generate categorical; BOS/PAD masked'
+                if a.profile == 'sampling'
+                else 'Argmax bigram probabilities; BOS/PAD masked; auxiliary only'
+            ),
+            'rng': 'python.random.Random per sample seed',
+            'valid_utf8': False,
+            'temperature': 1.0,
+            'top_k': 0,
+            'top_p': 1.0,
+            'max_new_tokens': MAX_NEW_TOKENS,
+            'sample_seeds': SAMPLE_SEEDS if a.profile == 'sampling' else SAMPLE_SEEDS[:1],
+            'metric_sha256': file_hash('evaluate/luc_bat.py'),
+            'summary': summary,
+            'rows': rows,
+        },
+    )
     print({k: v for k, v in summary.items() if k != 'per_prompt'})
 
 

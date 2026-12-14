@@ -22,8 +22,12 @@ from inference.results import suggested_result_path
 from train.common import read_json, write_json
 
 READY = "Sẵn sàng. Nhập đoạn mở đầu rồi bấm Viết tiếp. Mô hình viết tiếp văn bản, không trả lời câu hỏi như chatbot."
-STOPS = {'max_new_tokens': 'đạt độ dài đã chọn', 'eos': 'kết thúc văn bản', 'cancelled': 'đã dừng',
-         'sentence_end': 'hết câu'}
+STOPS = {
+    'max_new_tokens': 'đạt độ dài đã chọn',
+    'eos': 'kết thúc văn bản',
+    'cancelled': 'đã dừng',
+    'sentence_end': 'hết câu',
+}
 
 
 class DemoApp:
@@ -56,12 +60,19 @@ class DemoApp:
         header = tk.Frame(host, bg="#13283f", padx=28, pady=20)
         header.pack(fill="x")
         tk.Label(header, text="Mini-GPT", font=("Segoe UI", 25, "bold"), fg="white", bg="#13283f").pack(anchor="w")
-        tk.Label(header, text=f"Viết tiếp văn bản tiếng Việt · mô hình {self.model_name} · chạy hoàn toàn trên máy",
-                 font=("Segoe UI", 11), fg="#c6d7ea", bg="#13283f").pack(anchor="w", pady=(4, 0))
+        tk.Label(
+            header,
+            text=f"Viết tiếp văn bản tiếng Việt · mô hình {self.model_name} · chạy hoàn toàn trên máy",
+            font=("Segoe UI", 11),
+            fg="#c6d7ea",
+            bg="#13283f",
+        ).pack(anchor="w", pady=(4, 0))
         body = ttk.Frame(host, padding=24)
         body.pack(fill="both", expand=True)
         ttk.Label(body, text="Đoạn mở đầu", font=("Segoe UI", 12, "bold")).pack(anchor="w", pady=(0, 7))
-        self.prompt = tk.Text(body, height=4, font=("Segoe UI", 12), wrap="word", padx=12, pady=10, relief="solid", bd=1)
+        self.prompt = tk.Text(
+            body, height=4, font=("Segoe UI", 12), wrap="word", padx=12, pady=10, relief="solid", bd=1
+        )
         self.prompt.insert("1.0", "Hà Nội là")
         self.prompt.pack(fill="x")
         controls = ttk.Frame(body)
@@ -79,16 +90,30 @@ class DemoApp:
         self.stop.pack(side="right", padx=10)
         self.output_label = ttk.Label(body, text="Văn bản sinh", font=("Segoe UI", 12, "bold"))
         self.output_label.pack(anchor="w", pady=(3, 7))
-        self.output = tk.Text(body, height=10, font=("Segoe UI", 12), wrap="word", padx=14, pady=12,
-                              relief="solid", bd=1, bg="white", state="disabled")
+        self.output = tk.Text(
+            body,
+            height=10,
+            font=("Segoe UI", 12),
+            wrap="word",
+            padx=14,
+            pady=12,
+            relief="solid",
+            bd=1,
+            bg="white",
+            state="disabled",
+        )
         self.status = tk.StringVar(value=READY)
         status_label = ttk.Label(body, textvariable=self.status, wraplength=940, foreground="#496176")
         footer = ttk.Frame(body)
         footer.pack(side='bottom', fill="x")
         ttk.Button(footer, text="Sao chép", command=self.copy).pack(side="left")
         ttk.Button(footer, text="Lưu kết quả", command=self.save).pack(side="left", padx=10)
-        ttk.Label(footer, text="Văn bản do mô hình sinh · có thể tạo thông tin sai · cần kiểm chứng",
-                  foreground="#677484", font=("Segoe UI", 10)).pack(side="right")
+        ttk.Label(
+            footer,
+            text="Văn bản do mô hình sinh · có thể tạo thông tin sai · cần kiểm chứng",
+            foreground="#677484",
+            font=("Segoe UI", 10),
+        ).pack(side="right")
         status_label.pack(side='bottom', anchor='w', fill='x', pady=(10, 7))
         self.output.pack(fill='both', expand=True)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -97,8 +122,9 @@ class DemoApp:
 
     def read_request(self):
         prompt = self.prompt.get("1.0", "end-1c")
-        settings = app_settings(self.context, max_new_tokens=int(self.tokens.get()),
-                                stop_at_sentence_end=self.sentence_stop.get())
+        settings = app_settings(
+            self.context, max_new_tokens=int(self.tokens.get()), stop_at_sentence_end=self.sentence_stop.get()
+        )
         if settings.max_new_tokens > 256:
             raise ValueError("Chọn tối đa 256 token mới.")
         if len(prompt) > 8000:
@@ -122,6 +148,7 @@ class DemoApp:
 
     def prepare_reference(self):
         """Open the reference index and build its name table in the background, before the first request."""
+
         def worker():
             grounding = self.grounding()
             try:
@@ -129,6 +156,7 @@ class DemoApp:
                     grounding.prepare()
             except Exception:
                 pass  # the request that needs the name table builds it again and reports the error
+
         if self.reference is not None:
             threading.Thread(target=worker, daemon=True).start()
 
@@ -136,14 +164,16 @@ class DemoApp:
         try:
             prompt, settings = self.read_request()
         except (ValueError, TypeError) as error:
-            messagebox.showerror("Kiểm tra thiết lập", str(error)); return
+            messagebox.showerror("Kiểm tra thiết lập", str(error))
+            return
         self.cancel.clear()
         # Keep the visible request identical to the one captured by the worker.
         controls = [self.prompt, self.tokens_entry, self.sentence_toggle]
         self.request_control_states = [(control, str(control.cget('state'))) for control in controls]
         for control in controls:
             control.configure(state='disabled')
-        self.start.configure(state="disabled"); self.stop.configure(state="normal")
+        self.start.configure(state="disabled")
+        self.stop.configure(state="normal")
         self.status.set("Đang nạp mô hình và sinh văn bản… Bạn có thể bấm Dừng.")
 
         def worker():
@@ -153,13 +183,17 @@ class DemoApp:
                 check = engine.check_prompt(prompt)
                 config = replace(settings, use_kv_cache=engine.use_kv_cache)
                 grounding = self.grounding()
-                result = (grounding.complete(engine, prompt, config, cancel_event=self.cancel) if grounding
-                          else engine.complete(prompt, free_settings(config), cancel_event=self.cancel))
+                result = (
+                    grounding.complete(engine, prompt, config, cancel_event=self.cancel)
+                    if grounding
+                    else engine.complete(prompt, free_settings(config), cancel_event=self.cancel)
+                )
                 if check is not None:
                     result["prompt_check"] = check
                 self.events.put(("result", result, time.perf_counter() - begin))
             except Exception as error:
                 self.events.put(("error", str(error), 0))
+
         threading.Thread(target=worker, daemon=True).start()
 
     def poll(self):
@@ -168,20 +202,31 @@ class DemoApp:
             for control, state in self.request_control_states:
                 control.configure(state=state)
             self.request_control_states = []
-            self.start.configure(state="normal"); self.stop.configure(state="disabled")
+            self.start.configure(state="normal")
+            self.stop.configure(state="disabled")
             if kind == "error":
                 self.status.set("Không thể sinh văn bản. Kiểm tra mô hình và thiết lập.")
                 messagebox.showerror("Lỗi", value)
             else:
                 self.result = value
                 self.output_label.configure(text=f"Văn bản sinh · {value.get('bundle', self.model_name)}")
-                self.output.configure(state="normal"); self.output.delete("1.0", "end")
-                self.output.insert("1.0", value["text"]); self.output.configure(state="disabled")
-                note = (f" · dùng {value['config']['context_length']} token cuối của đoạn mở đầu"
-                        if value["context_truncated"] else "")
+                self.output.configure(state="normal")
+                self.output.delete("1.0", "end")
+                self.output.insert("1.0", value["text"])
+                self.output.configure(state="disabled")
+                note = (
+                    f" · dùng {value['config']['context_length']} token cuối của đoạn mở đầu"
+                    if value["context_truncated"]
+                    else ""
+                )
                 stop = STOPS.get(value['stop'], value['stop'])
-                self.status.set(self.with_warning(value, f"{len(value['new_token_ids'])} token mới · "
-                                                         f"{seconds:.1f} giây · {stop}{note}{self.source_note(value)}"))
+                self.status.set(
+                    self.with_warning(
+                        value,
+                        f"{len(value['new_token_ids'])} token mới · "
+                        f"{seconds:.1f} giây · {stop}{note}{self.source_note(value)}",
+                    )
+                )
         except queue.Empty:
             pass
         self.root.after(100, self.poll)
@@ -199,8 +244,10 @@ class DemoApp:
         shared = grounding.get("shared_name")
         if shared:
             titles = ", ".join(f"«{title}»" for title in shared["titles"])
-            return (f" · «{shared['name']}» là tên của nhiều bài Wikipedia (như {titles}); gõ đủ tên bài để tra, "
-                    "mô hình tự viết")
+            return (
+                f" · «{shared['name']}» là tên của nhiều bài Wikipedia (như {titles}); gõ đủ tên bài để tra, "
+                "mô hình tự viết"
+            )
         if not grounding.get("subjects"):
             return " · không nhận ra chủ thể để tra Wikipedia, mô hình tự viết"
         return f" · không có bài Wikipedia «{grounding['subjects'][0]}», mô hình tự viết"
@@ -213,14 +260,19 @@ class DemoApp:
 
     def copy(self):
         if self.result:
-            self.root.clipboard_clear(); self.root.clipboard_append(self.result["text"])
+            self.root.clipboard_clear()
+            self.root.clipboard_append(self.result["text"])
 
     def save(self):
         if self.result:
             try:
                 proposed = suggested_result_path()
-                path = filedialog.asksaveasfilename(initialdir=str(proposed.parent), initialfile=proposed.name,
-                                                    defaultextension=".json", filetypes=[("Kết quả JSON", "*.json")])
+                path = filedialog.asksaveasfilename(
+                    initialdir=str(proposed.parent),
+                    initialfile=proposed.name,
+                    defaultextension=".json",
+                    filetypes=[("Kết quả JSON", "*.json")],
+                )
                 if path:
                     write_json(path, self.result)
                     self.status.set(f'Đã lưu: {path}')
@@ -228,15 +280,19 @@ class DemoApp:
                 messagebox.showerror('Không thể lưu kết quả', str(error))
 
     def close(self):
-        self.cancel.set(); self.root.destroy()
+        self.cancel.set()
+        self.root.destroy()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, default=MODEL_DIR, help="folder of installed model bundles")
     parser.add_argument("--bundle", type=Path, help="open this bundle instead of the default model")
-    parser.add_argument("--reference", type=Path,
-                        help=f"Wikipedia reference index read before the prompt (default {DEFAULT_INDEX}, if installed)")
+    parser.add_argument(
+        "--reference",
+        type=Path,
+        help=f"Wikipedia reference index read before the prompt (default {DEFAULT_INDEX}, if installed)",
+    )
     parser.add_argument("--no-reference", action="store_true", help="continue the prompt alone")
     args = parser.parse_args()
     reference = None if args.no_reference else installed_reference(args.reference)
@@ -248,7 +304,10 @@ def main():
         root.minsize(min(820, width), min(600, height))
         root.geometry(f'{width}x{height}')
     except (OSError, ValueError) as error:
-        root.withdraw(); messagebox.showerror("Mini-GPT", str(error)); root.destroy(); return
+        root.withdraw()
+        messagebox.showerror("Mini-GPT", str(error))
+        root.destroy()
+        return
     root.mainloop()
 
 

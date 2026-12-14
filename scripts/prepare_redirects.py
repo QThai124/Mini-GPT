@@ -13,6 +13,7 @@ the redirect table the rows whose target is in namespace 0 of the same wiki. Wri
   DIR/summary.json    the two files' checksums and the counts of what was read, kept and left out
 The reference index names its articles by the same page ids. Refuses to write into a folder that exists.
 """
+
 import argparse
 import gzip
 import hashlib
@@ -61,8 +62,14 @@ def redirects(page_path, redirect_path):
     counts["redirect_pages_of_namespace_0"] = len(is_redirect)
     by_title = {title: page_id for page_id, title in titles.items() if page_id not in is_redirect}
     redirect_titles = {titles[page_id] for page_id in is_redirect}
-    left = {"source not a page of namespace 0": 0, "target in another namespace": 0, "interwiki target": 0,
-            "target page missing": 0, "target is a redirect": 0, "title with a tab or a line break": 0}
+    left = {
+        "source not a page of namespace 0": 0,
+        "target in another namespace": 0,
+        "interwiki target": 0,
+        "target page missing": 0,
+        "target is a redirect": 0,
+        "title with a tab or a line break": 0,
+    }
     kept = []
     for match in rows(redirect_path, "redirect", REDIRECT):
         counts["redirect_rows"] += 1
@@ -105,10 +112,14 @@ def main():
     with (args.output / "redirects.tsv").open("w", encoding="utf-8", newline="\n") as stream:
         for source, target_id, target, section in kept:
             stream.write(f"{source}\t{target_id}\t{target}\t{section}\n")
-    summary = {"sources": [{"file": path.name, "sha256": checksum(path)} for path in (args.page, args.redirect)],
-               **counts, "sha256": checksum(args.output / "redirects.tsv")}
-    (args.output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n",
-                                              encoding="utf-8")
+    summary = {
+        "sources": [{"file": path.name, "sha256": checksum(path)} for path in (args.page, args.redirect)],
+        **counts,
+        "sha256": checksum(args.output / "redirects.tsv"),
+    }
+    (args.output / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

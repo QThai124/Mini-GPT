@@ -7,14 +7,45 @@ import unittest
 from scripts.analysis import benchmark_v4 as bench
 
 MODELS = {
-    "lstm": {"model_type": "lstm", "vocab_size": 32, "embedding_dim": 4, "hidden_size": 4, "num_layers": 1,
-             "dropout": 0.0, "pad_token_id": 2},
-    "gpt-s": {"model_type": "gpt", "vocab_size": 32, "context_length": 8, "n_layer": 1, "n_head": 1, "n_embd": 4,
-              "dropout": 0.0, "pad_token_id": 2},
-    "gpt-m": {"model_type": "gpt", "vocab_size": 32, "context_length": 8, "n_layer": 2, "n_head": 1, "n_embd": 4,
-              "dropout": 0.0, "pad_token_id": 2},
-    "gpt-l": {"model_type": "gpt", "vocab_size": 32, "context_length": 8, "n_layer": 3, "n_head": 1, "n_embd": 4,
-              "dropout": 0.0, "pad_token_id": 2},
+    "lstm": {
+        "model_type": "lstm",
+        "vocab_size": 32,
+        "embedding_dim": 4,
+        "hidden_size": 4,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "pad_token_id": 2,
+    },
+    "gpt-s": {
+        "model_type": "gpt",
+        "vocab_size": 32,
+        "context_length": 8,
+        "n_layer": 1,
+        "n_head": 1,
+        "n_embd": 4,
+        "dropout": 0.0,
+        "pad_token_id": 2,
+    },
+    "gpt-m": {
+        "model_type": "gpt",
+        "vocab_size": 32,
+        "context_length": 8,
+        "n_layer": 2,
+        "n_head": 1,
+        "n_embd": 4,
+        "dropout": 0.0,
+        "pad_token_id": 2,
+    },
+    "gpt-l": {
+        "model_type": "gpt",
+        "vocab_size": 32,
+        "context_length": 8,
+        "n_layer": 3,
+        "n_head": 1,
+        "n_embd": 4,
+        "dropout": 0.0,
+        "pad_token_id": 2,
+    },
 }
 PROVENANCE = {"manifest_sha256": "m", "tokenizer_sha256": "t", "split_sha256": {"train": "a"}, "context_length": 8}
 
@@ -40,15 +71,27 @@ def make_run(folder, arch, seed, steps, offset):
     folder.mkdir(parents=True)
     (folder / "metrics.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     final = json.loads(lines[-1])["validation"]
-    write(folder / "summary.json", {"status": "completed", "state": {"step": steps, "tokens_seen": tokens,
-                                    "elapsed_seconds": 3600.0}, "last_validation": final, "provenance": PROVENANCE})
+    write(
+        folder / "summary.json",
+        {
+            "status": "completed",
+            "state": {"step": steps, "tokens_seen": tokens, "elapsed_seconds": 3600.0},
+            "last_validation": final,
+            "provenance": PROVENANCE,
+        },
+    )
     write(folder / "config.json", {"train": {"seed": seed}, "model": MODELS[arch]})
     write(folder / "environment.json", {"device": "cuda"})
 
 
 def scored(splits, nll, steps, checkpoint):
-    return {"checkpoint": "runs/x/last.pt", "checkpoint_sha256": checkpoint, "step": steps, "manifest_sha256": "m",
-            "metrics": {split: metric(nll, 100) for split in splits}}
+    return {
+        "checkpoint": "runs/x/last.pt",
+        "checkpoint_sha256": checkpoint,
+        "step": steps,
+        "manifest_sha256": "m",
+        "metrics": {split: metric(nll, 100) for split in splits},
+    }
 
 
 class BenchmarkV4Tests(unittest.TestCase):

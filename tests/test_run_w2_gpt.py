@@ -14,8 +14,9 @@ class RunW2GptTests(unittest.TestCase):
         self.assertEqual(select_rate({3e-5: 1.6, 1e-4: 1.5, 3e-4: 1.4995}), 1e-4)
 
     def test_run_names(self):
-        self.assertEqual([run_name(r, 1201) for r in (3e-5, 1e-4, 3e-4)],
-                         ['lr3e-05-s1201', 'lr0.0001-s1201', 'lr0.0003-s1201'])
+        self.assertEqual(
+            [run_name(r, 1201) for r in (3e-5, 1e-4, 3e-4)], ['lr3e-05-s1201', 'lr0.0001-s1201', 'lr0.0003-s1201']
+        )
 
 
 if __name__ == '__main__':

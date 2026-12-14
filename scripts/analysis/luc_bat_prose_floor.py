@@ -5,6 +5,7 @@ Each record contributes non-overlapping 14-syllable windows; a remainder
 shorter than 14 syllables is dropped. Prose is not written in verse, so the
 pass rate shows how often the rules are met by chance.
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def prose_pairs(texts):
     for text in texts:
         words = syllables(text)
         for start in range(0, len(words) - 13, 14):
-            pairs.append((' '.join(words[start:start + 6]), ' '.join(words[start + 6:start + 14])))
+            pairs.append((' '.join(words[start : start + 6]), ' '.join(words[start + 6 : start + 14])))
     return pairs
 
 

@@ -44,34 +44,62 @@ class DeriveTests(unittest.TestCase):
         write_jsonl(base / "splits/val.jsonl", [article("9", "Huế", ["Huế là một thành phố ở miền Trung."])])
         tokenizer = train_tokenizer([a["text"] for a in self.train])
         (base / "tok/tokenizer.json").write_text(tokenizer.to_str(), encoding="utf-8")
-        files = {name: {"file": f"outputs/base/splits/{name}.jsonl", "sha256": sha(base / f"splits/{name}.jsonl"),
-                        "articles": 4 if name == "train" else 1}
-                 for name in ("train", "val")}
+        files = {
+            name: {
+                "file": f"outputs/base/splits/{name}.jsonl",
+                "sha256": sha(base / f"splits/{name}.jsonl"),
+                "articles": 4 if name == "train" else 1,
+            }
+            for name in ("train", "val")
+        }
         self.manifest = {
-            "version": "base-c256", "source": {"name": "test"}, "selection": {"rule": "test"},
+            "version": "base-c256",
+            "source": {"name": "test"},
+            "selection": {"rule": "test"},
             "split": {"seed": 1, "files": files, "audit": "audit.json", "selection": "selection.jsonl"},
-            "tokenizer": {"file": "outputs/base/tok/tokenizer.json", "sha256": sha(base / "tok/tokenizer.json"),
-                          "vocab_size": tokenizer.get_vocab_size(),
-                          "special_token_ids": {t: tokenizer.token_to_id(t) for t in SPECIAL_TOKENS}},
+            "tokenizer": {
+                "file": "outputs/base/tok/tokenizer.json",
+                "sha256": sha(base / "tok/tokenizer.json"),
+                "vocab_size": tokenizer.get_vocab_size(),
+                "special_token_ids": {t: tokenizer.token_to_id(t) for t in SPECIAL_TOKENS},
+            },
             "batch_contract": {"context_length": 256, "target_ignore_index": -100, "padding_side": "right"},
         }
         (base / "manifest-256.json").write_text(json.dumps(self.manifest, ensure_ascii=False), encoding="utf-8")
         self.eval = self.root / "eval"
         self.eval.mkdir()
-        write_jsonl(self.eval / "cloze.jsonl", [{"id": "nationality-1", "split": "test", "source": {
-            "article_id": "1", "title": "Abraham Lincoln", "url": "u", "sentence": SENTENCE}}])
+        write_jsonl(
+            self.eval / "cloze.jsonl",
+            [
+                {
+                    "id": "nationality-1",
+                    "split": "test",
+                    "source": {"article_id": "1", "title": "Abraham Lincoln", "url": "u", "sentence": SENTENCE},
+                }
+            ],
+        )
         write_jsonl(self.eval / "prompts.jsonl", [])
         self.popularity = self.root / "popularity.jsonl"
-        write_jsonl(self.popularity, [
-            {"id": "1", "title": "Abraham Lincoln", "popularity": 50, "ambiguous": False},
-            {"id": "2", "title": "Hà Nội", "popularity": 10, "ambiguous": False},
-            {"id": "3", "title": "Sông Đà", "popularity": 0, "ambiguous": False},
-            {"id": "4", "title": "Paris (thần thoại)", "popularity": 900, "ambiguous": True},
-        ])
+        write_jsonl(
+            self.popularity,
+            [
+                {"id": "1", "title": "Abraham Lincoln", "popularity": 50, "ambiguous": False},
+                {"id": "2", "title": "Hà Nội", "popularity": 10, "ambiguous": False},
+                {"id": "3", "title": "Sông Đà", "popularity": 0, "ambiguous": False},
+                {"id": "4", "title": "Paris (thần thoại)", "popularity": 900, "ambiguous": True},
+            ],
+        )
 
     def test_decontaminated_and_repeated_version_loads_with_exact_counts(self):
-        summary = derive("outputs/base/manifest-256.json", Path("outputs/derived"), root=self.root,
-                         eval_dir=self.eval, popularity_path=self.popularity, repeat=3, repeat_share=0.3)
+        summary = derive(
+            "outputs/base/manifest-256.json",
+            Path("outputs/derived"),
+            root=self.root,
+            eval_dir=self.eval,
+            popularity_path=self.popularity,
+            repeat=3,
+            repeat_share=0.3,
+        )
         out = self.root / "outputs/derived"
         rows = [json.loads(line) for line in (out / "splits/train.jsonl").read_text(encoding="utf-8").splitlines()]
         self.assertEqual([r["id"] for r in rows], ["1", "1", "1", "2", "3", "4"])
@@ -97,8 +125,9 @@ class DeriveTests(unittest.TestCase):
         self.assertIsNone(summary["changes"]["repeat"])
         self.assertIsNone(summary["changes"]["eval_decontamination"])
         out = self.root / "outputs/plain"
-        self.assertEqual((out / "splits/train.jsonl").read_bytes(),
-                         (self.root / "outputs/base/splits/train.jsonl").read_bytes())
+        self.assertEqual(
+            (out / "splits/train.jsonl").read_bytes(), (self.root / "outputs/base/splits/train.jsonl").read_bytes()
+        )
         self.assertEqual((out / "repeated.jsonl").read_text(encoding="utf-8"), "")
 
     def test_choose_repeated_rules(self):
@@ -118,8 +147,14 @@ class DeriveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             derive("outputs/base/manifest-256.json", Path("outputs/x"), root=self.root, repeat=3)
         with self.assertRaises(ValueError):
-            derive("outputs/base/manifest-256.json", Path("outputs/y"), root=self.root,
-                   popularity_path=self.popularity, repeat=1, repeat_share=0.2)
+            derive(
+                "outputs/base/manifest-256.json",
+                Path("outputs/y"),
+                root=self.root,
+                popularity_path=self.popularity,
+                repeat=1,
+                repeat_share=0.2,
+            )
 
 
 if __name__ == "__main__":

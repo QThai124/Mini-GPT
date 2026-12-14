@@ -30,18 +30,41 @@ def read_jsonl(path):
 
 def targets(cloze, prompts):
     """(section, id, article id, subject, answer or None, source sentence) for every row."""
-    rows = [("cloze", r["id"], str(r["source"]["article_id"]), nfc(r["subject"]), nfc(r["answer"].strip()),
-             nfc(r["source"]["sentence"])) for r in cloze]
-    rows += [("prompts", r["id"], str(r["source"]["article_id"]), nfc(r["source"]["title"]), None,
-              nfc(r["source"]["sentence"])) for r in prompts]
+    rows = [
+        (
+            "cloze",
+            r["id"],
+            str(r["source"]["article_id"]),
+            nfc(r["subject"]),
+            nfc(r["answer"].strip()),
+            nfc(r["source"]["sentence"]),
+        )
+        for r in cloze
+    ]
+    rows += [
+        (
+            "prompts",
+            r["id"],
+            str(r["source"]["article_id"]),
+            nfc(r["source"]["title"]),
+            None,
+            nfc(r["source"]["sentence"]),
+        )
+        for r in prompts
+    ]
     return rows
 
 
 def exposure(rows, train_path):
-    counts = {(section, key): {"article_in_train": False, "subject_articles": 0,
-                               **({"subject_and_answer_articles": 0} if answer is not None else {}),
-                               "source_sentence": 0}
-              for section, key, _, _, answer, _ in rows}
+    counts = {
+        (section, key): {
+            "article_in_train": False,
+            "subject_articles": 0,
+            **({"subject_and_answer_articles": 0} if answer is not None else {}),
+            "source_sentence": 0,
+        }
+        for section, key, _, _, answer, _ in rows
+    }
     by_article = {}
     for section, key, article, *_ in rows:
         by_article.setdefault(article, []).append((section, key))
@@ -85,14 +108,20 @@ def main():
     if len({(section, key) for section, key, *_ in rows}) != len(rows):
         raise SystemExit("Duplicate ids in the evaluation set")
     counts, articles, train_sha = exposure(rows, args.train)
-    report = {"train": {"label": args.label, "sha256": train_sha, "articles": articles},
-              "inputs_sha256": {"cloze.jsonl": sha256(cloze_path), "prompts.jsonl": sha256(prompts_path)}}
+    report = {
+        "train": {"label": args.label, "sha256": train_sha, "articles": articles},
+        "inputs_sha256": {"cloze.jsonl": sha256(cloze_path), "prompts.jsonl": sha256(prompts_path)},
+    }
     for section in ("cloze", "prompts"):
         report[section] = {key: counts[(s, key)] for s, key, *_ in rows if s == section}
     # Rows, not articles: how many items have their source article / sentence in the split.
-    report["rows_exposed"] = {section: {field: sum(bool(v[field]) for v in report[section].values())
-                                        for field in ("article_in_train", "source_sentence")}
-                              for section in ("cloze", "prompts")}
+    report["rows_exposed"] = {
+        section: {
+            field: sum(bool(v[field]) for v in report[section].values())
+            for field in ("article_in_train", "source_sentence")
+        }
+        for section in ("cloze", "prompts")
+    }
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
 

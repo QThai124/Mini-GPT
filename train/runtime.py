@@ -40,9 +40,13 @@ def configure_runtime(config, model, device):
 def runtime_provenance(device, precision):
     cuda = device.type == "cuda"
     return {
-        "schema": 2, "device": str(device), "precision": precision,
-        "python": platform.python_version(), "torch": str(torch.__version__),
-        "numpy": str(np.__version__), "threads": torch.get_num_threads(),
+        "schema": 2,
+        "device": str(device),
+        "precision": precision,
+        "python": platform.python_version(),
+        "torch": str(torch.__version__),
+        "numpy": str(np.__version__),
+        "threads": torch.get_num_threads(),
         "interop_threads": torch.get_num_interop_threads(),
         "deterministic": torch.are_deterministic_algorithms_enabled(),
         "matmul_precision": torch.get_float32_matmul_precision(),

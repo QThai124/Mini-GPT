@@ -1,4 +1,5 @@
 """Run one locked paired pilot arm, collect outputs, or verify exact resume."""
+
 import argparse
 from pathlib import Path
 from train.common import write_json
@@ -27,15 +28,24 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.command == 'train':
-        result = run_arm(args.root, args.contract, args.arm, args.run_dir,
-                         cache=args.cache, resume=args.resume, stop_after_steps=args.stop_after_steps)
+        result = run_arm(
+            args.root,
+            args.contract,
+            args.arm,
+            args.run_dir,
+            cache=args.cache,
+            resume=args.resume,
+            stop_after_steps=args.stop_after_steps,
+        )
     elif args.command == 'collect':
         result = collect_results(args.root, args.contract, args.checkpoint, args.output, cache=args.cache)
     else:
-        if args.output.exists():parser.error('Verification output already exists')
+        if args.output.exists():
+            parser.error('Verification output already exists')
         result = verify_resume(args.full, args.resumed)
         write_json(args.output, result)
     print(result, flush=True)
 
 
-if __name__ == '__main__':main()
+if __name__ == '__main__':
+    main()

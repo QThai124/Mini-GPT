@@ -22,10 +22,11 @@ class InstructionTests(unittest.TestCase):
         prompt = 'Câu hỏi: Nước là gì?\nTrả lời:'
         response = ' Nước là một hợp chất.'
         item = encode_pair(self.tokenizer, prompt, response, 256, self.special)
-        p = self.tokenizer.encode(prompt).ids; a = self.tokenizer.encode(response).ids
+        p = self.tokenizer.encode(prompt).ids
+        a = self.tokenizer.encode(response).ids
         self.assertEqual(item['input_ids'].tolist(), [self.special['<bos>'], *p, *a])
-        self.assertTrue((item['targets'][:len(p)] == -100).all())
-        self.assertEqual(item['targets'][len(p):].tolist(), [*a, self.special['<eos>']])
+        self.assertTrue((item['targets'][: len(p)] == -100).all())
+        self.assertEqual(item['targets'][len(p) :].tolist(), [*a, self.special['<eos>']])
         self.assertEqual(self.tokenizer.decode(a), response)
 
     def test_no_silent_truncation_or_empty_answer(self):
@@ -38,15 +39,31 @@ class InstructionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             row = {'prompt': 'Câu hỏi: Máy tính là gì?\nTrả lời:', 'response': ' Máy tính xử lý thông tin.'}
-            source = folder / 'train.jsonl'; source.write_text(json.dumps(row) + '\n', encoding='utf-8')
+            source = folder / 'train.jsonl'
+            source.write_text(json.dumps(row) + '\n', encoding='utf-8')
             pair = encode_pair(self.tokenizer, row['prompt'], row['response'], 256, self.special)
-            spec = dict(self.spec); spec['file'] = str(Path(spec['file']).resolve())
-            manifest = {'task': 'answer_only_instruction', 'tokenizer': spec, 'batch_contract': {'context_length': 256},
-                'split': {'files': {'train': {'file': str(source), 'sha256': file_hash(source), 'examples': 1,
-                    'expected_targets_with_eos': int((pair['targets'] != -100).sum())}}}}
-            path = folder / 'manifest.json'; path.write_text(json.dumps(manifest), encoding='utf-8')
+            spec = dict(self.spec)
+            spec['file'] = str(Path(spec['file']).resolve())
+            manifest = {
+                'task': 'answer_only_instruction',
+                'tokenizer': spec,
+                'batch_contract': {'context_length': 256},
+                'split': {
+                    'files': {
+                        'train': {
+                            'file': str(source),
+                            'sha256': file_hash(source),
+                            'examples': 1,
+                            'expected_targets_with_eos': int((pair['targets'] != -100).sum()),
+                        }
+                    }
+                },
+            }
+            path = folder / 'manifest.json'
+            path.write_text(json.dumps(manifest), encoding='utf-8')
             dataset = InstructionDataset('train', manifest_path=path)
-            changed = dataset[0]; changed['targets'].fill_(42)
+            changed = dataset[0]
+            changed['targets'].fill_(42)
             self.assertTrue(torch.equal(dataset[0]['targets'], pair['targets']))
             source.write_text('{}\n', encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'checksum'):
@@ -59,4 +76,5 @@ class InstructionTests(unittest.TestCase):
         self.assertEqual(lexical_scores('HÀ NỘI.', 'Hà Nội')['exact_match'], 1)
 
 
-if __name__ == '__main__':unittest.main()
+if __name__ == '__main__':
+    unittest.main()

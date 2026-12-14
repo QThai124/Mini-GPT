@@ -80,21 +80,24 @@ def region_shares(weights, prompt_tokens):
     first = prompt_tokens  # index of the last prompt token
     if not 1 <= prompt_tokens < steps - 1:
         raise ValueError('Need at least one prompt token and one continuation token')
-    rows = weights[:, first:steps - 1, :]
+    rows = weights[:, first : steps - 1, :]
     bos = rows[..., 0]
-    prompt = rows[..., 1:prompt_tokens + 1].sum(-1)
-    continuation = rows[..., prompt_tokens + 1:].sum(-1)
+    prompt = rows[..., 1 : prompt_tokens + 1].sum(-1)
+    continuation = rows[..., prompt_tokens + 1 :].sum(-1)
     entropy = -(rows.clamp_min(1e-12).log() * rows).sum(-1)
     outside_bos = (1 - bos).clamp_min(1e-12)
     # Query i sees i non-<bos> keys. Uniform attention over them would give the
     # prompt a share of prompt_tokens / i; lift > 1 means the prompt gets more.
     visible = torch.arange(first, steps - 1, dtype=weights.dtype)
     lift = (prompt / outside_bos) / (prompt_tokens / visible)
-    return {'bos': bos.mean().item(), 'prompt': prompt.mean().item(),
-            'continuation': continuation.mean().item(),
-            'prompt_excluding_bos': (prompt / outside_bos).mean().item(),
-            'prompt_lift': lift.mean().item(),
-            'entropy': entropy.mean().item()}
+    return {
+        'bos': bos.mean().item(),
+        'prompt': prompt.mean().item(),
+        'continuation': continuation.mean().item(),
+        'prompt_excluding_bos': (prompt / outside_bos).mean().item(),
+        'prompt_lift': lift.mean().item(),
+        'entropy': entropy.mean().item(),
+    }
 
 
 def ranks(values):
@@ -124,8 +127,7 @@ def review_labels(packet, mapping, reviews, arm):
     """Map original sample ids of one arm to the two reviewers' scores."""
     if len(reviews) != 2 or {r.get('reviewer_slot') for r in reviews} != {'A', 'B'}:
         raise ValueError('Exactly two review slots A and B are required')
-    identities = [r.get('reviewer', '').strip().casefold() for r in reviews
-                  if isinstance(r.get('reviewer'), str)]
+    identities = [r.get('reviewer', '').strip().casefold() for r in reviews if isinstance(r.get('reviewer'), str)]
     if len(identities) != 2 or not all(identities) or identities[0] == identities[1]:
         raise ValueError('Two distinct reviewer identities are required; identities do not prove independence')
     arms = {row['sample_id']: (row['original_id'], row['arm']) for row in mapping}
@@ -149,9 +151,11 @@ def review_labels(packet, mapping, reviews, arm):
     result = {}
     for original, slots in labels.items():
         if len(slots) == len(reviews) and all(s['complete'] for s in slots.values()):
-            result[original] = {'score': sum(s['total'] for s in slots.values()),
-                                'passed': any(s['passed'] for s in slots.values()),
-                                'by_reviewer': {k: s['total'] for k, s in sorted(slots.items())}}
+            result[original] = {
+                'score': sum(s['total'] for s in slots.values()),
+                'passed': any(s['passed'] for s in slots.values()),
+                'by_reviewer': {k: s['total'] for k, s in sorted(slots.items())},
+            }
     return result
 
 
@@ -165,8 +169,12 @@ def validate_packet_samples(packet, mapping, samples, arm):
         raise ValueError('Mapping does not cover the packet exactly')
     by_id = {row['id']: row for row in samples}
     selected = [row for row in mapping if row['arm'] == arm]
-    if (not samples or len(by_id) != len(samples) or len(selected) != len(samples)
-            or {r['original_id'] for r in selected} != set(by_id)):
+    if (
+        not samples
+        or len(by_id) != len(samples)
+        or len(selected) != len(samples)
+        or {r['original_id'] for r in selected} != set(by_id)
+    ):
         raise ValueError('Samples must cover the selected arm exactly, without duplicates')
     for row in selected:
         pair_id, side = row['sample_id'].rsplit('-', 1)
@@ -190,31 +198,41 @@ def analyse(engine, samples, labels):
         # healed-prompt generation. Reject those inputs rather than drawing a
         # plausible map of a different sequence.
         core = sample['prompt'].rstrip(' ')
-        healed = (sample.get('config', {}).get('heal_trailing_space') and core
-                  and not core[-1].isspace() and sample['prompt'].endswith(' '))
+        healed = (
+            sample.get('config', {}).get('heal_trailing_space')
+            and core
+            and not core[-1].isspace()
+            and sample['prompt'].endswith(' ')
+        )
         if sample.get('prompt_boundary') or healed:
             raise ValueError('Healed prompt samples require their original model sequence; unsupported here')
         for field, expected in (
-                ('model_checkpoint_sha256', engine.info['checkpoint_sha256']),
-                ('tokenizer_sha256', engine.info['files']['tokenizer.json'])):
+            ('model_checkpoint_sha256', engine.info['checkpoint_sha256']),
+            ('tokenizer_sha256', engine.info['files']['tokenizer.json']),
+        ):
             if field in sample and sample[field] != expected:
                 raise ValueError(f'Sample/bundle mismatch: {field}')
         prompt_ids = engine.tokenizer.encode(sample['prompt'], add_special_tokens=False).ids
         sequence = [bos, *prompt_ids, *sample['new_token_ids']]
-        limit = min(engine.model.config.context_length,
-                    sample.get('config', {}).get('context_length', engine.model.config.context_length))
+        limit = min(
+            engine.model.config.context_length,
+            sample.get('config', {}).get('context_length', engine.model.config.context_length),
+        )
         if len(sequence) > limit or sample.get('context_truncated'):
             raise ValueError(f"{sample['id']} exceeds the context window")
         decoded_prompt = engine.tokenizer.decode(prompt_ids)
         decoded_text = engine.tokenizer.decode(prompt_ids + sample['new_token_ids'])
-        if (not decoded_text.startswith(decoded_prompt)
-                or decoded_text[len(decoded_prompt):] != sample['continuation']):
+        if not decoded_text.startswith(decoded_prompt) or decoded_text[len(decoded_prompt) :] != sample['continuation']:
             raise ValueError(f"{sample['id']} token IDs do not reproduce the reviewed continuation")
         weights, difference = capture_attention(engine.model, torch.tensor([sequence]))
         worst = max(worst, difference)
         layers = [region_shares(w, len(prompt_ids)) for w in weights]
-        row = {'id': sample['id'], 'prompt_tokens': len(prompt_ids),
-               'continuation_tokens': len(sample['new_token_ids']), 'layers': layers}
+        row = {
+            'id': sample['id'],
+            'prompt_tokens': len(prompt_ids),
+            'continuation_tokens': len(sample['new_token_ids']),
+            'layers': layers,
+        }
         row.update(labels.get(sample['id'], {}))
         rows.append(row)
         maps[sample['id']] = (sequence, len(prompt_ids), weights)
@@ -225,18 +243,21 @@ def summarise(rows, n_layer):
     scored = [r for r in rows if 'score' in r]
     if not scored:
         raise ValueError('No samples have complete scores from both reviewers')
-    summary = {'samples': len(rows), 'scored': len(scored),
-               'passed': sum(r['passed'] for r in scored), 'layers': []}
+    summary = {'samples': len(rows), 'scored': len(scored), 'passed': sum(r['passed'] for r in scored), 'layers': []}
     for layer in range(n_layer):
         entry = {'layer': layer + 1}
         for key in ('bos', 'prompt', 'prompt_excluding_bos', 'prompt_lift', 'continuation', 'entropy'):
             values = [r['layers'][layer][key] for r in scored]
-            groups = {name: [r['layers'][layer][key] for r in scored if r['passed'] is flag]
-                      for name, flag in (('passed', True), ('failed', False))}
-            entry[key] = {'all': sum(values) / len(values),
-                          **{name: (sum(v) / len(v) if v else None) for name, v in groups.items()},
-                          'spearman_with_score': spearman(values, [r['score'] for r in scored]),
-                          'spearman_with_prompt_tokens': spearman(values, [r['prompt_tokens'] for r in scored])}
+            groups = {
+                name: [r['layers'][layer][key] for r in scored if r['passed'] is flag]
+                for name, flag in (('passed', True), ('failed', False))
+            }
+            entry[key] = {
+                'all': sum(values) / len(values),
+                **{name: (sum(v) / len(v) if v else None) for name, v in groups.items()},
+                'spearman_with_score': spearman(values, [r['score'] for r in scored]),
+                'spearman_with_prompt_tokens': spearman(values, [r['prompt_tokens'] for r in scored]),
+            }
         summary['layers'].append(entry)
     return summary
 
@@ -250,8 +271,10 @@ def pick_cases(rows):
 
 def plot(path, engine, maps, cases, summary, rows):
     import matplotlib
+
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+
     plt.rcParams.update({'font.family': 'Times New Roman', 'font.size': 8})
     by_id = {r['id']: r for r in rows}
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={'width_ratios': [1, 1, 1.05]})
@@ -268,11 +291,13 @@ def plot(path, engine, maps, cases, summary, rows):
     layers = [e['layer'] for e in summary['layers']]
     for group, color in (('passed', 'tab:green'), ('failed', 'tab:red')):
         values = [e['prompt_lift'][group] for e in summary['layers']]
-        ax.plot(layers, values, '-', color=color, marker='o', ms=2.5,
-                label='Đạt' if group == 'passed' else 'Không đạt')
+        ax.plot(layers, values, '-', color=color, marker='o', ms=2.5, label='Đạt' if group == 'passed' else 'Không đạt')
     ax.axhline(1, color='grey', lw=0.6, ls=':')
-    ax.set_xlabel('Lớp'); ax.set_ylabel('Lift của prompt (1 = chia đều)'); ax.set_xticks(layers)
-    ax.set_ylim(bottom=0); ax.legend(fontsize=6, loc='lower right', frameon=False)
+    ax.set_xlabel('Lớp')
+    ax.set_ylabel('Lift của prompt (1 = chia đều)')
+    ax.set_xticks(layers)
+    ax.set_ylim(bottom=0)
+    ax.legend(fontsize=6, loc='lower right', frameon=False)
     ax.set_title(f"Trung bình {summary['scored']} mẫu ({summary['passed']} đạt)", fontsize=8)
     fig.tight_layout()
     fig.savefig(path, dpi=300)
@@ -304,21 +329,44 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     figure = args.output / 'attention-map.png'
     plot(figure, engine, maps, cases, summary, rows)
-    write_json(args.output / 'attention-summary.json', {
-        'schema': 'attention-map-v1',
-        'rules': {'score': 'sum of reviewer totals (0-12)', 'passed': 'either reviewer passes',
-                  'cases': 'highest and lowest score, ties to smallest id',
-                  'queries': 'positions predicting continuation tokens; mean over heads'},
-        'bundle': str(args.bundle), 'checkpoint_sha256': engine.info['checkpoint_sha256'],
-        'samples': str(args.samples), 'samples_sha256': file_hash(args.samples),
-        'packet_sha256': packet, 'reviews_sha256': [file_hash(p) for p in args.reviews],
-        'mapping_sha256': file_hash(args.mapping),
-        'reviewers': [{'slot': r['reviewer_slot'], 'identity': r['reviewer']} for r in reviews],
-        'arm': args.arm, 'max_recompute_difference': worst,
-        'cases': {'highest': cases[0], 'lowest': cases[1]},
-        'case_tokens': tokens, 'summary': summary, 'per_sample': rows})
-    print(json.dumps({'figure': str(figure), 'cases': cases, 'scored': summary['scored'],
-                      'passed': summary['passed'], 'max_recompute_difference': worst}, ensure_ascii=False))
+    write_json(
+        args.output / 'attention-summary.json',
+        {
+            'schema': 'attention-map-v1',
+            'rules': {
+                'score': 'sum of reviewer totals (0-12)',
+                'passed': 'either reviewer passes',
+                'cases': 'highest and lowest score, ties to smallest id',
+                'queries': 'positions predicting continuation tokens; mean over heads',
+            },
+            'bundle': str(args.bundle),
+            'checkpoint_sha256': engine.info['checkpoint_sha256'],
+            'samples': str(args.samples),
+            'samples_sha256': file_hash(args.samples),
+            'packet_sha256': packet,
+            'reviews_sha256': [file_hash(p) for p in args.reviews],
+            'mapping_sha256': file_hash(args.mapping),
+            'reviewers': [{'slot': r['reviewer_slot'], 'identity': r['reviewer']} for r in reviews],
+            'arm': args.arm,
+            'max_recompute_difference': worst,
+            'cases': {'highest': cases[0], 'lowest': cases[1]},
+            'case_tokens': tokens,
+            'summary': summary,
+            'per_sample': rows,
+        },
+    )
+    print(
+        json.dumps(
+            {
+                'figure': str(figure),
+                'cases': cases,
+                'scored': summary['scored'],
+                'passed': summary['passed'],
+                'max_recompute_difference': worst,
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == '__main__':

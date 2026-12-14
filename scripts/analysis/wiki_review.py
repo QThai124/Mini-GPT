@@ -1,7 +1,7 @@
 """Blind grading packets for encyclopedic continuations, and comparison of the returned labels.
 
-  export   pair two `scripts/analysis/wiki_eval.py generate` reports into a packet with a form per grader
-  compare  pass rates per grader, kappa between two graders, candidate - control by prompt
+export   pair two `scripts/analysis/wiki_eval.py generate` reports into a packet with a form per grader
+compare  pass rates per grader, kappa between two graders, candidate - control by prompt
 """
 
 import argparse
@@ -38,8 +38,7 @@ def main():
         if args.output.exists():
             parser.error("Output already exists")
         result = compare_labels(args.packet, read(args.mapping), [read(path) for path in args.labels])
-        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8",
-                               newline="\n")
+        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, ensure_ascii=False, indent=1)[:4000])
 
 

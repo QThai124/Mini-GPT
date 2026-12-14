@@ -13,11 +13,32 @@ from models import GPTConfig, GPTLanguageModel, LSTMConfig, LSTMLanguageModel, b
 class ModelHandoffTests(unittest.TestCase):
     def test_mapping_and_file_preserve_initialization_and_config(self):
         cases = (
-            ({"model_type": "gpt", "vocab_size": 32, "context_length": 8,
-              "n_layer": 1, "n_head": 2, "n_embd": 16, "dropout": 0.0,
-              "tie_embeddings": True}, GPTConfig, GPTLanguageModel),
-            ({"model_type": "lstm", "vocab_size": 32, "embedding_dim": 8,
-              "hidden_size": 12, "num_layers": 1, "dropout": 0.0}, LSTMConfig, LSTMLanguageModel),
+            (
+                {
+                    "model_type": "gpt",
+                    "vocab_size": 32,
+                    "context_length": 8,
+                    "n_layer": 1,
+                    "n_head": 2,
+                    "n_embd": 16,
+                    "dropout": 0.0,
+                    "tie_embeddings": True,
+                },
+                GPTConfig,
+                GPTLanguageModel,
+            ),
+            (
+                {
+                    "model_type": "lstm",
+                    "vocab_size": 32,
+                    "embedding_dim": 8,
+                    "hidden_size": 12,
+                    "num_layers": 1,
+                    "dropout": 0.0,
+                },
+                LSTMConfig,
+                LSTMLanguageModel,
+            ),
         )
         sample = torch.tensor([[0, 4, 5, 1, 2]])
         for config, config_class, model_class in cases:

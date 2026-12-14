@@ -10,6 +10,7 @@ Every run uses the base config with only ``learning_rate`` and ``seed``
 replaced. A completed run is reused; an incomplete run directory stops the
 script so it can be resumed or inspected by hand. The test split is not used.
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -37,9 +38,14 @@ def best_checkpoint(run_dir):
     state = torch.load(run_dir / 'best.pt', map_location='cpu', weights_only=True)['state']
     summary = json.loads((run_dir / 'summary.json').read_text(encoding='utf-8'))
     final = summary['state']['step']
-    return {'run': run_dir.name, 'best_val_nll': state['best_val_loss'], 'best_step': state['step'],
-            'targets_at_best': state['tokens_seen'], 'final_step': final,
-            'best_is_final_step': state['step'] == final}
+    return {
+        'run': run_dir.name,
+        'best_val_nll': state['best_val_loss'],
+        'best_step': state['step'],
+        'targets_at_best': state['tokens_seen'],
+        'final_step': final,
+        'best_is_final_step': state['step'] == final,
+    }
 
 
 def train(base, rate, seed, init, root):
@@ -54,8 +60,22 @@ def train(base, rate, seed, init, root):
     config_path = root / 'configs' / f'{run_name(rate, seed)}.json'
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config_path.write_text(json.dumps(config, indent=2), encoding='utf-8')
-    subprocess.run([sys.executable, '-X', 'utf8', '-m', 'scripts.training.train_quality', '--config', str(config_path),
-                    '--init', str(init), '--run-dir', str(run_dir)], check=True)
+    subprocess.run(
+        [
+            sys.executable,
+            '-X',
+            'utf8',
+            '-m',
+            'scripts.training.train_quality',
+            '--config',
+            str(config_path),
+            '--init',
+            str(init),
+            '--run-dir',
+            str(run_dir),
+        ],
+        check=True,
+    )
     return run_dir
 
 
@@ -64,16 +84,25 @@ def main():
     parser.add_argument('--config', type=Path, default=Path('configs/experiments/w2_gpt_kieu.json'))
     parser.add_argument('--init', type=Path, default=Path('artifacts/models/gpt-large-v2/model.pt'))
     parser.add_argument('--root', type=Path, default=Path('runs/w2-gpt-kieu'))
-    parser.add_argument('--grid', type=float, nargs=3, default=list(GRID),
-                        help='learning rates tried with seed 1201 (the LSTM arm used 3e-4 1e-3 3e-3)')
+    parser.add_argument(
+        '--grid',
+        type=float,
+        nargs=3,
+        default=list(GRID),
+        help='learning rates tried with seed 1201 (the LSTM arm used 3e-4 1e-3 3e-3)',
+    )
     args = parser.parse_args()
     base = json.loads(args.config.read_text(encoding='utf-8'))
     args.root.mkdir(parents=True, exist_ok=True)
     grid = {rate: best_checkpoint(train(base, rate, SEEDS[0], args.init, args.root)) for rate in args.grid}
     rate = select_rate({r: g['best_val_nll'] for r, g in grid.items()})
     second = best_checkpoint(train(base, rate, SEEDS[1], args.init, args.root))
-    record = {'grid': [dict(learning_rate=r, **g) for r, g in grid.items()], 'tie_tolerance_nat': TIE,
-              'selected_learning_rate': rate, 'seed_runs': [grid[rate], second]}
+    record = {
+        'grid': [dict(learning_rate=r, **g) for r, g in grid.items()],
+        'tie_tolerance_nat': TIE,
+        'selected_learning_rate': rate,
+        'seed_runs': [grid[rate], second],
+    }
     (args.root / 'selection.json').write_text(json.dumps(record, indent=2), encoding='utf-8')
     print(json.dumps(record, indent=2))
 

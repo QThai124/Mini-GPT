@@ -19,6 +19,7 @@
 
 These are post-hoc diagnostics; the primary score and the gates are unchanged.
 """
+
 import argparse
 from collections import Counter
 import json
@@ -69,10 +70,12 @@ def shared_run_rate(lines, training_lines, size=RUN):
     runs = set()
     for line in training_lines:
         words = syllables(line)
-        runs.update(tuple(words[i:i + size]) for i in range(len(words) - size + 1))
+        runs.update(tuple(words[i : i + size]) for i in range(len(words) - size + 1))
+
     def shares(line):
         words = syllables(line)
-        return any(tuple(words[i:i + size]) in runs for i in range(len(words) - size + 1))
+        return any(tuple(words[i : i + size]) in runs for i in range(len(words) - size + 1))
+
     return sum(shares(line) for line in lines) / len(lines)
 
 
@@ -88,9 +91,12 @@ def prompt_dependence(rows):
         distinct.append(len(counts) / len(indices))
         repeated.update(i for i in indices if counts[lines[i]] > 1)
     passing = [i for i, row in enumerate(rows) if row['primary']]
-    return {'distinct_share': sum(distinct) / len(distinct), 'repeated_share': len(repeated) / len(rows),
-            'primary_samples': len(passing),
-            'primary_from_repeated': sum(i in repeated for i in passing) / len(passing) if passing else None}
+    return {
+        'distinct_share': sum(distinct) / len(distinct),
+        'repeated_share': len(repeated) / len(rows),
+        'primary_samples': len(passing),
+        'primary_from_repeated': sum(i in repeated for i in passing) / len(passing) if passing else None,
+    }
 
 
 def real_line_recall(rows, flagged=()):
@@ -108,8 +114,11 @@ def main():
     parser.add_argument('--split', type=Path, required=True, help='Stanza JSONL used for the chance level')
     parser.add_argument('--train', type=Path, required=True, help='Training stanza JSONL')
     parser.add_argument('results', type=Path, nargs='+', help='Outputs of scripts.analysis.luc_bat_generate')
-    parser.add_argument('--flagged', type=Path,
-                        help='JSON list of stanza ids (or an object with flagged_test_stanzas) seen in pretraining')
+    parser.add_argument(
+        '--flagged',
+        type=Path,
+        help='JSON list of stanza ids (or an object with flagged_test_stanzas) seen in pretraining',
+    )
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     flagged = set()
@@ -120,15 +129,23 @@ def main():
         raise SystemExit(f'{args.output} exists; choose a new output path')
     pairs = stanzas(args.split)
     training_lines = [line for pair in stanzas(args.train) for line in pair]
-    report = {'split': args.split.as_posix(), 'chance_shuffled_sixes': chance(pairs),
-              'real_eight_tones': eight_tones([eight for _, eight in pairs]), 'runs': {}}
+    report = {
+        'split': args.split.as_posix(),
+        'chance_shuffled_sixes': chance(pairs),
+        'real_eight_tones': eight_tones([eight for _, eight in pairs]),
+        'runs': {},
+    }
     for path in args.results:
         rows = json.loads(path.read_text(encoding='utf-8'))['rows']
         lines = [row['generated_eight'] for row in rows]
         report['runs'][path.as_posix()] = {
-            'samples': len(rows), 'stop': dict(Counter(row['stop'] for row in rows)),
-            'eight_tones': eight_tones(lines), f'shares_{RUN}_syllable_run_with_train': shared_run_rate(lines, training_lines),
-            'prompt_dependence': prompt_dependence(rows), 'real_line_recall': real_line_recall(rows, flagged)}
+            'samples': len(rows),
+            'stop': dict(Counter(row['stop'] for row in rows)),
+            'eight_tones': eight_tones(lines),
+            f'shares_{RUN}_syllable_run_with_train': shared_run_rate(lines, training_lines),
+            'prompt_dependence': prompt_dependence(rows),
+            'real_line_recall': real_line_recall(rows, flagged),
+        }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))

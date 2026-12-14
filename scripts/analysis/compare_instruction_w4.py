@@ -10,6 +10,7 @@ Rule, written before any test generation:
   bound above -0.03.
 Exact match, the definition-category match, the v4only group and candidate - control are reported only.
 """
+
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,36 +28,58 @@ def pairs(values):
     out = {}
     for value in values:
         label, _, path = value.partition('=')
-        if not label or not path:raise ValueError(f'Expected LABEL=PATH, got {value}')
-        if label in out:raise ValueError(f'Duplicate label {label}')
+        if not label or not path:
+            raise ValueError(f'Expected LABEL=PATH, got {value}')
+        if label in out:
+            raise ValueError(f'Duplicate label {label}')
         out[label] = Path(path)
     return out
 
 
 def lock(a):
-    if a.output.exists():raise FileExistsError(a.output)
+    if a.output.exists():
+        raise FileExistsError(a.output)
     manifest_sha = file_hash(a.manifest)
     checkpoints = {}
     for label, folder in pairs(a.run).items():
         selection = read_json(folder / 'selection-lock.json')
-        if selection['manifest_sha256'] != manifest_sha:raise ValueError(f'{label} was selected under another manifest')
+        if selection['manifest_sha256'] != manifest_sha:
+            raise ValueError(f'{label} was selected under another manifest')
         path = Path(selection['selected']['checkpoint'])
-        if file_hash(path) != selection['selected']['sha256']:raise ValueError(f'{label} checkpoint changed after selection')
-        checkpoints[label] = {'checkpoint': str(path), 'sha256': selection['selected']['sha256'], 'selected': selection['selected']['label'],
-                              'validation_score': selection['selected']['score'], 'stop_reason': selection['stop_reason'],
-                              'selection_lock_sha256': file_hash(folder / 'selection-lock.json')}
+        if file_hash(path) != selection['selected']['sha256']:
+            raise ValueError(f'{label} checkpoint changed after selection')
+        checkpoints[label] = {
+            'checkpoint': str(path),
+            'sha256': selection['selected']['sha256'],
+            'selected': selection['selected']['label'],
+            'validation_score': selection['selected']['score'],
+            'stop_reason': selection['stop_reason'],
+            'selection_lock_sha256': file_hash(folder / 'selection-lock.json'),
+        }
     for label, path in pairs(a.checkpoint).items():
-        if label in checkpoints:raise ValueError(f'Duplicate label {label}')
+        if label in checkpoints:
+            raise ValueError(f'Duplicate label {label}')
         checkpoints[label] = {'checkpoint': str(path), 'sha256': file_hash(path), 'selected': 'fixed reference'}
-    record = {'created': datetime.now(timezone.utc).isoformat(), 'manifest': str(a.manifest), 'manifest_sha256': manifest_sha,
-              'checkpoints': checkpoints, 'test_checkpoint_sha256': sorted({c['sha256'] for c in checkpoints.values()}),
-              'candidates': a.candidates, 'control': a.control, 'reference': a.reference,
-              'rule': {'G1': 'candidate - reference token F1 on pretrain: 95% lower bound > 0 for every candidate',
-                       'G2': f'candidate - reference token F1 on known and reading: 95% lower bound > {G2_FLOOR} for every candidate',
-                       'bootstrap': '10000 resamples of items, seed 0', 'reported_only': 'exact match, category match, v4only, candidate - control'},
-              'test_generated_before_lock': False}
+    record = {
+        'created': datetime.now(timezone.utc).isoformat(),
+        'manifest': str(a.manifest),
+        'manifest_sha256': manifest_sha,
+        'checkpoints': checkpoints,
+        'test_checkpoint_sha256': sorted({c['sha256'] for c in checkpoints.values()}),
+        'candidates': a.candidates,
+        'control': a.control,
+        'reference': a.reference,
+        'rule': {
+            'G1': 'candidate - reference token F1 on pretrain: 95% lower bound > 0 for every candidate',
+            'G2': f'candidate - reference token F1 on known and reading: 95% lower bound > {G2_FLOOR} for every candidate',
+            'bootstrap': '10000 resamples of items, seed 0',
+            'reported_only': 'exact match, category match, v4only, candidate - control',
+        },
+        'test_generated_before_lock': False,
+    }
     missing = set(a.candidates + [a.control, a.reference]) - checkpoints.keys()
-    if missing:raise ValueError(f'Unknown labels {sorted(missing)}')
+    if missing:
+        raise ValueError(f'Unknown labels {sorted(missing)}')
     write_json(a.output, record)
     print(a.output, record['test_checkpoint_sha256'])
 
@@ -65,28 +88,39 @@ def item_scores(result):
     """{suite: {key: {metric: value}}} for scored items of one evaluation file."""
     out = {}
     for row in result['results']:
-        if row['scores'] is None:continue
+        if row['scores'] is None:
+            continue
         key = f"{row['article_id']}|{row['question_template']}"
-        values = {'token_f1': row['scores']['token_f1'], 'exact_match': row['scores']['exact_match'],
-                  'category_match': category_match(row['prediction'], row['response'])}
+        values = {
+            'token_f1': row['scores']['token_f1'],
+            'exact_match': row['scores']['exact_match'],
+            'category_match': category_match(row['prediction'], row['response']),
+        }
         out.setdefault(row['suite'], {})[key] = values
     return out
 
 
 def compare(a):
-    if a.output.exists():raise FileExistsError(a.output)
+    if a.output.exists():
+        raise FileExistsError(a.output)
     record = read_json(a.lock)
-    if file_hash(record['manifest']) != record['manifest_sha256']:raise ValueError('Manifest changed after lock')
+    if file_hash(record['manifest']) != record['manifest_sha256']:
+        raise ValueError('Manifest changed after lock')
     scores, answers = {}, {}
     for label, path in pairs(a.eval).items():
         result = read_json(path)
         expected = record['checkpoints'][label]['sha256']
-        if result['split'] != 'test' or result['checkpoint_sha256'] != expected or result['manifest_sha256'] != record['manifest_sha256']:
+        if (
+            result['split'] != 'test'
+            or result['checkpoint_sha256'] != expected
+            or result['manifest_sha256'] != record['manifest_sha256']
+        ):
             raise ValueError(f'{label}: evaluation does not match the lock')
         scores[label] = item_scores(result)
         answers[label] = {'file': str(path), 'sha256': file_hash(path)}
     labels = record['candidates'] + [record['control'], record['reference']]
-    if set(labels) - scores.keys():raise ValueError('Every locked model needs its test evaluation')
+    if set(labels) - scores.keys():
+        raise ValueError('Every locked model needs its test evaluation')
 
     means = {}
     for label in labels:
@@ -94,7 +128,9 @@ def compare(a):
             rows = scores[label].get(suite, {})
             for metric in METRICS:
                 values = [v[metric] for v in rows.values() if v[metric] is not None]
-                means.setdefault(label, {}).setdefault(suite, {})[metric] = sum(values) / len(values) if values else None
+                means.setdefault(label, {}).setdefault(suite, {})[metric] = (
+                    sum(values) / len(values) if values else None
+                )
             means[label][suite]['items'] = len(rows)
 
     def diff(first, second, suite, metric):
@@ -111,14 +147,25 @@ def compare(a):
                     comparisons[f'{candidate}-{other}|{suite}|{metric}'] = diff(candidate, other, suite, metric)
     reference = record['reference']
     g1 = {c: comparisons[f'{c}-{reference}|pretrain|token_f1']['low'] > 0 for c in record['candidates']}
-    g2 = {c: all(comparisons[f'{c}-{reference}|{s}|token_f1']['low'] > G2_FLOOR for s in ('known', 'reading'))
-          for c in record['candidates']}
+    g2 = {
+        c: all(comparisons[f'{c}-{reference}|{s}|token_f1']['low'] > G2_FLOOR for s in ('known', 'reading'))
+        for c in record['candidates']
+    }
     gate = {'G1': all(g1.values()), 'G2': all(g2.values()), 'G1_by_candidate': g1, 'G2_by_candidate': g2}
     gate['passed'] = gate['G1'] and gate['G2']
-    write_json(a.output, {'created': datetime.now(timezone.utc).isoformat(), 'lock_sha256': file_hash(a.lock),
-                          'evaluations': answers, 'means': means, 'comparisons': comparisons, 'gate': gate,
-                          'limitations': 'Token F1 and the category rule are lexical; they do not verify facts. '
-                                         'Definitions come from Wikipedia first sentences; no human grading.'})
+    write_json(
+        a.output,
+        {
+            'created': datetime.now(timezone.utc).isoformat(),
+            'lock_sha256': file_hash(a.lock),
+            'evaluations': answers,
+            'means': means,
+            'comparisons': comparisons,
+            'gate': gate,
+            'limitations': 'Token F1 and the category rule are lexical; they do not verify facts. '
+            'Definitions come from Wikipedia first sentences; no human grading.',
+        },
+    )
     print(gate)
 
 
@@ -141,4 +188,5 @@ def main():
     (lock if a.command == 'lock' else compare)(a)
 
 
-if __name__ == '__main__':main()
+if __name__ == '__main__':
+    main()

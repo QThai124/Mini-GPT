@@ -3,19 +3,42 @@
 from pathlib import Path
 
 
-PRODUCT_DOCS = frozenset({
-    'DEMO.md', 'ENVIRONMENT.md', 'TRAINING_GUIDE.md', 'GPU_TRAINING.md',
-    'GROUPED_SPLIT.md', 'RESULTS_MULTISEED.md', 'RESULTS_5090.md',
-    'SAMPLING_STUDY.md', 'RESULTS_V3.md', 'RESULTS_INSTRUCTION_V4.md', 'MODEL_CARD.md',
-    'REFERENCE_SEARCH.md', 'COURSE_TECHNICAL.md', 'RESULTS_PAIRED_NEWS.md',
-    'RESULTS_WIKI_EVAL.md', 'RESULTS_INSTRUCTION_V5.md',
-    'CODE_STRUCTURE.md', 'DATA_PIPELINE.md', 'MODEL_IMPLEMENTATION.md',
-})
-ROOT_FILES = frozenset({
-    'README.md', 'START_HERE.md',
-    'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml',
-    'requirements.txt', 'requirements-report.txt', 'requirements-cpu.txt', 'requirements-data.txt',
-})
+PRODUCT_DOCS = frozenset(
+    {
+        'DEMO.md',
+        'ENVIRONMENT.md',
+        'TRAINING_GUIDE.md',
+        'GPU_TRAINING.md',
+        'GROUPED_SPLIT.md',
+        'RESULTS_MULTISEED.md',
+        'RESULTS_5090.md',
+        'SAMPLING_STUDY.md',
+        'RESULTS_V3.md',
+        'RESULTS_INSTRUCTION_V4.md',
+        'MODEL_CARD.md',
+        'REFERENCE_SEARCH.md',
+        'COURSE_TECHNICAL.md',
+        'RESULTS_PAIRED_NEWS.md',
+        'RESULTS_WIKI_EVAL.md',
+        'RESULTS_INSTRUCTION_V5.md',
+        'CODE_STRUCTURE.md',
+        'DATA_PIPELINE.md',
+        'MODEL_IMPLEMENTATION.md',
+    }
+)
+ROOT_FILES = frozenset(
+    {
+        'README.md',
+        'START_HERE.md',
+        'RUN_DEMO.cmd',
+        'setup_cpu.ps1',
+        'pyproject.toml',
+        'requirements.txt',
+        'requirements-report.txt',
+        'requirements-cpu.txt',
+        'requirements-data.txt',
+    }
+)
 CODE_FOLDERS = frozenset({'data', 'models', 'train', 'evaluate', 'inference', 'scripts', 'tests'})
 
 
@@ -47,5 +70,10 @@ def validate_files(root, selected):
     for name in selected:
         path = Path(name)
         source = root / path
-        if path.is_absolute() or '..' in path.parts or not source.resolve().is_relative_to(root) or not source.is_file():
+        if (
+            path.is_absolute()
+            or '..' in path.parts
+            or not source.resolve().is_relative_to(root)
+            or not source.is_file()
+        ):
             raise ValueError(f'Missing or external file: {name}')
