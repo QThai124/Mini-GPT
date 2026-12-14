@@ -27,6 +27,8 @@ Mỗi thư mục pool có `sources.jsonl`, `review.jsonl`, `train.jsonl`, `manif
 
 ## Dựng lại từ gói nguồn riêng
 
+Mã dựng, kiểm và đối chiếu hai pool (`data.build_paired_news`, `data.prepare_paired_news`, `data.audit_paired_news`, `data.profile_paired_news`, `tools/check_paired_news_group.py` và các bộ trích nguồn) không còn trong repository hiện hành. Các lệnh trong mục này chạy trên checkout của [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6).
+
 Chạy tại gốc repo, trong môi trường nhóm đã có PyTorch. Gói nguồn cần được chia sẻ riêng trong nhóm; HTML và `train.jsonl` dẫn xuất không đưa vào Git/Release công khai. Repo lưu mã và metadata để dựng lại. Bộ trích tái sử dụng nguyên bản từ commit nhóm `9ebae2e` (`newspaper_narrative`, `vnexpress_prose`, `news_html` và các module phụ thuộc).
 
 ```powershell

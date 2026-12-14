@@ -1,9 +1,0 @@
-{
-  "manifest_sha256": "9f7c1eb1ab236b613a07709114a18ef856e80896dab9af73afcbd8163a4ced12",
-  "rows": 12,
-  "targets": 6060,
-  "windows": 31,
-  "ignored_padding": 1876,
-  "context": 256,
-  "full_loader_pass": true
-}

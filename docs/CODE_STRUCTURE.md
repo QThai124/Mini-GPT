@@ -51,11 +51,13 @@ Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduc
 | Mô hình ứng dụng `gpt-wiki-v5` và kho `wiki-reference-v8` | `experiments/`, `scripts.build_name_store`, `scripts.prepare_redirects`, `scripts.prepare_short_articles` | [Mã dựng](../experiments/README.md), [model card](MODEL_CARD.md) |
 | Viết tiếp bách khoa | `scripts.analysis.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
 | Instruction tuning | `scripts.training.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
-| Dữ liệu mở rộng và continuation | `scripts.training.train_continuation`, `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
+| Dữ liệu mở rộng | `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
 | Đối chứng văn kể | `scripts.analysis.paired_continuation`, `scripts.analysis.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
 | Thơ lục bát | `scripts.training.train_luc_bat`, `scripts.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
 
 Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cùng các công cụ chạy thử lịch sử, có trong [snapshot 34c2c94](https://github.com/QThai124/Mini-GPT/tree/34c2c94ea8fe52b55d11345db13fee5780738500). Các thử nghiệm này khác với bundle hỏi đáp `gpt-instruction-v5`; mã huấn luyện, suy luận và kết quả kiểm định của bundle hỏi đáp vẫn nằm trong repository hiện hành. Khi tái lập một thí nghiệm lịch sử, dùng snapshot tương ứng với khóa nguồn của thí nghiệm.
+
+Mã không thuộc đường dựng mô hình hay số liệu của báo cáo đã được bỏ khỏi repository và vẫn có trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6). Phần này gồm chuỗi dữ liệu và huấn luyện viết tiếp tin tức của mô hình 6×512, mã dựng và kiểm hai pool VnExpress, kho nền gần 100 triệu token, lô văn kể Global African Storybook, công cụ của đợt quality-v5, tokenizer thử ngày đầu, sweep LSTM của lượt lục bát W2, script sinh từ checkpoint huấn luyện cùng các chẩn đoán decoding và attention không dùng tới.
 
 ## Tệp dữ liệu và kết quả
 

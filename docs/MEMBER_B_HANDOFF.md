@@ -64,7 +64,7 @@ Source runner đã thay đổi nên contract dùng source hash cũ sẽ bị t�
 
 Checkpoint xuất nhận từ C có SHA256 `c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13`. Bản xuất không chứa optimizer/RNG, dùng để suy luận hoặc warm-start với optimizer mới; không exact-resume lần train parent. Khi nạp phải kiểm hash, config, tokenizer và `load_state_dict(strict=True)`; không dùng `strict=False` để bỏ qua khác biệt kiến trúc.
 
-Script `tests/check_model_handoff.py` kiểm CPU với checkpoint thật và manifest nhận từ A. Thay `<checkpoint.pt>` bằng đường dẫn checkpoint đã tải và chọn thư mục kết quả mới:
+Script `tests/check_model_handoff.py` kiểm CPU với checkpoint thật và manifest nhận từ A. Lô dữ liệu này không còn trong repository hiện hành; lấy thư mục `datasets/reviewed-narrative-20261202` từ [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6) trước khi chạy. Thay `<checkpoint.pt>` bằng đường dẫn checkpoint đã tải và chọn thư mục kết quả mới:
 
 ```powershell
 python -B -m tests.check_model_handoff --checkpoint "<checkpoint.pt>" --checkpoint-sha256 c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13 --manifest datasets/reviewed-narrative-20261202/accepted/manifest.json --output outputs/member-b-integration-new

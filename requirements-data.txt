@@ -3,5 +3,4 @@ tokenizers==0.23.3
 numpy==2.3.3
 pyarrow==26.0.1
 mwparserfromhell==0.7.2
-pyahocorasick==2.3.1
 huggingface-hub==2.4.0
