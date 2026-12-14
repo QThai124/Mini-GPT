@@ -625,7 +625,7 @@ GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
 \item RTX 5090 32 GB, WSL2 Ubuntu 24, Python 3.12.3, PyTorch 2.10.0+cu128, CUDA 12.8.
 \item Deterministic algorithms bật, TF32 tắt; train BF16, validation/test FP32.
 \item Hash của mã nguồn, cấu hình, dữ liệu và checkpoint ghi trước khi mở test.
-\item Tải dữ liệu: \texttt{python -m scripts.fetch\_expanded\_wiki}; tái tạo bảng: \texttt{python -m scripts.benchmark\_v4 tables}.
+\item Tải dữ liệu: \texttt{python -m scripts.fetch\_expanded\_wiki}; tái tạo bảng: \texttt{python -m scripts.analysis.benchmark\_v4 tables}.
 \item Kiểm thử: \texttt{python -m unittest discover -s tests}.
 \end{itemize}
 \end{frame}
