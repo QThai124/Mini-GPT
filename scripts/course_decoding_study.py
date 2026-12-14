@@ -47,48 +47,55 @@ def metrics(result):
                 replacement_characters=result['continuation'].count('\ufffd'), short_under_3_tokens=len(ids)<3)
 
 
-def run(root, output):
-    root, output = Path(root), Path(output)
+def run(root, output, models=MODELS, bigram='outputs/ngram-v2-grouped/bigram.json.gz', context_length=128):
+    """Generate every model x profile x prompt sample, the bigram samples and the reading subset.
+
+    The defaults reproduce the 29/11 study of the v2/v3 bundles; the v4 study passes its own
+    bundles, bigram and context length.
+    """
+    root, output, models = Path(root), Path(output), tuple(models)
     if output.exists():
         raise FileExistsError('Choose a new directory; partial or completed evidence is preserved')
-    bundles = {name: json.loads((root/'artifacts/models'/name/'bundle.json').read_text(encoding='utf-8')) for name in MODELS}
+    bundles = {name: json.loads((root/'artifacts/models'/name/'bundle.json').read_text(encoding='utf-8')) for name in models}
     if len({b['files']['tokenizer.json'] for b in bundles.values()}) != 1:
         raise ValueError('Token-level comparisons require an identical tokenizer')
-    design = dict(models=MODELS, prompts=[dict(id=i, group=g, text=p, seed=4200+i) for i,(g,p) in enumerate(PROMPTS)],
-                  profiles=PROFILES, tokens=48, context_length=128, device='cpu', use_kv_cache=False,
+    design = dict(models=models, prompts=[dict(id=i, group=g, text=p, seed=4200+i) for i,(g,p) in enumerate(PROMPTS)],
+                  profiles=PROFILES, tokens=48, context_length=context_length, device='cpu', use_kv_cache=False,
                   bundles=bundles, qualitative_subset=dict(prompt_ids=[0,3,6,9], neural_profile='temperature_1.0', include_bigram=True),
                   rubric=dict(grammar='0 largely broken; 1 understandable fragments with errors; 2 mostly grammatical',
                               prompt_connection='0 unrelated/contradicts; 1 partial relation; 2 sustained connection',
                               coherence='0 broken/repetitive; 1 local coherence; 2 sustained coherent continuation',
                               flags=['repetition','topic_drift','unsupported_assertion','broken_grammar','truncated']),
                   purpose='Diagnostic continuation study; not independent held-out acceptance, human grading, speed benchmark or hyperparameter selection.',
-                  limitations='12 authored prompts, one sampling seed per prompt shared across models/profiles. V3 has different training data/budget. Demo changes several constraints together; no single-component attribution. Bigram uses its native categorical sampler, a different RNG implementation.',
-                  sources={p:digest(root/p) for p in ['scripts/course_decoding_study.py','evaluate/generation.py','evaluate/utf8.py','inference/engine.py','data/ngram_baseline.py','outputs/ngram-v2-grouped/bigram.json.gz']})
+                  limitations=('12 authored prompts, one sampling seed per prompt shared across models/profiles. '
+                               + ('V3 has different training data/budget. ' if 'gpt-quality-v3' in models else '')
+                               + 'Demo changes several constraints together; no single-component attribution. Bigram uses its native categorical sampler, a different RNG implementation.'),
+                  sources={p:digest(root/p) for p in ['scripts/course_decoding_study.py','evaluate/generation.py','evaluate/utf8.py','inference/engine.py','data/ngram_baseline.py',bigram]})
     output.mkdir(parents=True)
     write(output/'design.json',design)
     results=[]
-    for model in MODELS:
+    for model in models:
         engine=InferenceEngine(root/'artifacts/models'/model, device='cpu', use_kv_cache=False)
         for profile, values in PROFILES.items():
             for row in design['prompts']:
-                settings=GenerationConfig(max_new_tokens=48,context_length=128,seed=row['seed'],use_kv_cache=False,**values)
+                settings=GenerationConfig(max_new_tokens=48,context_length=context_length,seed=row['seed'],use_kv_cache=False,**values)
                 result=engine.complete(row['text'],settings)
                 result.update(id=f'{model}:{profile}:{row["id"]}',model=model,profile=profile,prompt_id=row['id'],prompt_group=row['group'])
                 result.update(metrics(result));results.append(result)
                 write(output/f'{model}-{profile}-{row["id"]:02d}.json',result)
         print(model,'84 samples complete',flush=True)
         del engine
-    folder=root/'artifacts/models/lstm-v2'
-    tok=load_text_tokenizer(folder/'tokenizer.json',expected_sha256=bundles['lstm-v2']['files']['tokenizer.json'])
-    ng,provenance=NGram.load(root/'outputs/ngram-v2-grouped/bigram.json.gz')
-    if provenance['tokenizer_sha256'] != bundles['lstm-v2']['files']['tokenizer.json']:
+    folder=root/'artifacts/models'/models[0]
+    tok=load_text_tokenizer(folder/'tokenizer.json',expected_sha256=bundles[models[0]]['files']['tokenizer.json'])
+    ng,provenance=NGram.load(root/bigram)
+    if provenance['tokenizer_sha256'] != bundles[models[0]]['files']['tokenizer.json']:
         raise ValueError('Bigram tokenizer mismatch')
     special=json.loads((folder/'manifest.json').read_text())['tokenizer']['special_token_ids']
     for row in design['prompts']:
         result=ng.generate(tok,row['text'],special_ids=special,seed=row['seed'],max_new_tokens=48)
         result.update(id=f'bigram:categorical:{row["id"]}',model='bigram',profile='categorical',prompt_id=row['id'],prompt_group=row['group'],
                       text=tok.decode(tok.encode(row['text'],add_special_tokens=False).ids+result['new_token_ids']),
-                      model_sha256=design['sources']['outputs/ngram-v2-grouped/bigram.json.gz'],provenance=provenance)
+                      model_sha256=design['sources'][bigram],provenance=provenance)
         result.update(metrics(result));results.append(result);write(output/f'bigram-categorical-{row["id"]:02d}.json',result)
     write(output/'results.json',results)
     groups=defaultdict(list)
@@ -111,7 +118,7 @@ def run(root, output):
         code=f'Q{i:02d}';mapping.append(dict(code=code,result_id=r['id']))
         reading.append(dict(code=code,prompt=r['prompt'],text=r['text'],stop=r['stop'],source_sha256=digest(output/f'{r["model"]}-{r["profile"]}-{r["prompt_id"]:02d}.json')))
     write(output/'reading.json',reading);write(output/'reading-map.json',mapping)
-    write(output/'verification.json',dict(samples=len(results),groups=len(summary),expected_samples=432,
+    write(output/'verification.json',dict(samples=len(results),groups=len(summary),expected_samples=len(models)*len(PROFILES)*len(PROMPTS)+len(PROMPTS),
           design_sha256=digest(output/'design.json'),results_sha256=digest(output/'results.json'),
           files={p.name:digest(p) for p in output.glob('*.json')},status='completed'))
     print('Completed',len(results),'samples; qualitative subset',len(subset),flush=True)
@@ -119,4 +126,7 @@ def run(root, output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();run(a.root,a.output)
+    p.add_argument('--models',nargs='+',default=list(MODELS),help='bundle names under artifacts/models; the first gives the tokenizer')
+    p.add_argument('--bigram',default='outputs/ngram-v2-grouped/bigram.json.gz',help='bigram model, relative to --root')
+    p.add_argument('--context-length',type=int,default=128)
+    a=p.parse_args();run(a.root,a.output,a.models,a.bigram,a.context_length)

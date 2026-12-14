@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.luc_bat_diagnostics import chance, eight_tones, prompt_dependence, shared_run_rate
+from scripts.luc_bat_diagnostics import chance, eight_tones, prompt_dependence, real_line_recall, shared_run_rate
 
 PAIRS = [('Trăm năm trong cõi người ta,', 'Chữ tài chữ mệnh khéo là ghét nhau.'),
          ('Trải qua một cuộc bể dâu,', 'Những điều trông thấy mà đau đớn lòng.')]
@@ -37,6 +37,14 @@ class LucBatDiagnosticsTests(unittest.TestCase):
         self.assertEqual(result['primary_from_repeated'], 0.5)
         self.assertIsNone(prompt_dependence([row(1, 'Một')])['primary_from_repeated'])
 
+
+    def test_real_line_recall_ignores_case_and_punctuation(self):
+        rows = [{'id': 'a', 'generated_eight': 'Chữ tài chữ mệnh khéo là ghét nhau', 'real_eight': 'Chữ tài chữ mệnh khéo là ghét nhau.'},
+                {'id': 'b', 'generated_eight': 'Một dòng khác', 'real_eight': 'Những điều trông thấy mà đau đớn lòng.'},
+                {'id': 'b', 'generated_eight': 'NHỮNG điều trông thấy, mà đau đớn lòng', 'real_eight': 'Những điều trông thấy mà đau đớn lòng.'}]
+        self.assertEqual(real_line_recall(rows), {'samples': 3, 'equal_to_real': 2 / 3})
+        flagged = real_line_recall(rows, {'b'})
+        self.assertEqual((flagged['flagged_samples'], flagged['flagged_equal_to_real']), (2, 0.5))
 
 if __name__ == '__main__':
     unittest.main()

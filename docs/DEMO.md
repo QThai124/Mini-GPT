@@ -80,9 +80,11 @@ Kết quả JSON giữ prompt, tham số, token sinh và hash mô hình. Dùng c
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.doctor --require-models --require-gui
+.venv\Scripts\python.exe -m scripts.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
+.venv\Scripts\python.exe -m scripts.verify_course_decoding outputs/course-decoding-v4
 .venv\Scripts\python.exe -m scripts.reproduce_course_tables --output results/course-tables-new
 ```
 
-Bảng được tính lại từ 12 hồ sơ đã lưu, kiểm dữ liệu, số target, ngân sách, lựa chọn checkpoint và NLL/PPL. Lệnh này không chạy lại huấn luyện. [COURSE_TECHNICAL.md](COURSE_TECHNICAL.md) hướng dẫn kiểm validation từ năm bundle và tái tạo biểu đồ.
+Lệnh thứ hai dựng lại bảng và hình chính của báo cáo (benchmark v4: bigram, LSTM, GPT-S/M/L, mỗi mạng ba seed) từ 12 hồ sơ đã lưu; vẽ hình cần `requirements-report.txt`, thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ ba kiểm 348 mẫu của khảo sát decoding v4 theo thiết kế viết trước và hash tệp. Lệnh cuối tính lại bảng benchmark v2, kiểm dữ liệu, số target, ngân sách, lựa chọn checkpoint và NLL/PPL. Các lệnh này không chạy lại huấn luyện. [COURSE_TECHNICAL.md](COURSE_TECHNICAL.md) có lệnh tính lại gate lục bát, chấm lại bundle v4 trên CPU, kiểm validation năm bundle v2 và tái tạo biểu đồ.
 
 [Báo cáo](../report/README.md), [benchmark nhiều seed](RESULTS_MULTISEED.md), [dữ liệu](GROUPED_SPLIT.md) và [sampling](SAMPLING_STUDY.md) trình bày kết quả, điều kiện so sánh và giới hạn. Weights/corpus lớn được phân phối riêng; một bản clone mã nguồn không có sẵn đầy đủ mô hình.

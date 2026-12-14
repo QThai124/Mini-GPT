@@ -16,6 +16,7 @@ from functools import partial
 from evaluate.metrics import evaluate, metrics_from_totals, token_loss, sequence_loss
 from .checkpoint import load_checkpoint, restore_rng, rng_state, save_checkpoint
 from .common import resolve_device, write_json
+from .distillation import soft_target_loss, teacher_probabilities
 from .runtime import configure_runtime, prepare_cuda_environment, runtime_provenance
 
 
@@ -106,7 +107,18 @@ def epoch_loader(dataset, config, epoch, offset):
 
 
 def train_model(model, train_dataset, val_loader, config, run_dir, provenance, model_config,
-                *, resume=None, stop_after_steps=None):
+                *, resume=None, stop_after_steps=None, teachers=None, distillation_weight=0.0,
+                distillation_temperature=1.0):
+    """Train to the scheduled end or a pause.
+
+    ``teachers`` (frozen models in evaluation mode) add soft targets: the loss becomes
+    (1 - weight) * next-token loss + weight * cross entropy with the mean of the teachers'
+    predictions (``train.distillation``). The caller records them in ``provenance``.
+    """
+    if bool(teachers) != (distillation_weight > 0):
+        raise ValueError("Teachers and a positive distillation weight go together")
+    if teachers and config.loss_reduction != 'token_mean':
+        raise ValueError("Distillation supports the token-mean loss only")
     device = resolve_device(config.device)
     if device.type == "cuda":
         # Capability queries may initialize CUDA too; establish policy first.
@@ -124,6 +136,8 @@ def train_model(model, train_dataset, val_loader, config, run_dir, provenance, m
             raise ValueError('Unlikelihood must use native language data, not instruction prompts')
     configure_runtime(config, model, device)
     model.to(device)
+    for teacher in teachers or ():
+        teacher.to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay,
                                   betas=(config.adam_beta1, config.adam_beta2))
     per_epoch = math.ceil(math.ceil(len(train_dataset) / config.batch_size) / config.grad_accumulation)
@@ -199,7 +213,7 @@ def train_model(model, train_dataset, val_loader, config, run_dir, provenance, m
             for parameters in optimizer.param_groups:
                 parameters["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
-            nlls = []
+            nlls, softs = [], []
             for batch in group:
                 x, y = (batch[key].to(device) for key in ("input_ids", "targets"))
                 context = torch.autocast(device_type="cuda", dtype=torch.bfloat16) if config.precision == "bf16" else nullcontext()
@@ -208,8 +222,15 @@ def train_model(model, train_dataset, val_loader, config, run_dir, provenance, m
                         nll, count, example_sum = sequence_loss(model(x), y)
                         loss = example_sum / total_examples
                     else:
-                        nll, count = token_loss(model(x), y)
+                        logits = model(x)
+                        nll, count = token_loss(logits, y)
                         loss = nll / total_targets
+                        if teachers:
+                            soft = soft_target_loss(
+                                logits, teacher_probabilities(teachers, x, distillation_temperature), y,
+                                distillation_temperature)
+                            loss = (1 - distillation_weight) * loss + distillation_weight * soft / total_targets
+                            softs.append(soft.item())
                 loss.backward()
                 nlls.append(nll.item())
             auxiliary = None
@@ -244,6 +265,8 @@ def train_model(model, train_dataset, val_loader, config, run_dir, provenance, m
                      "train": metrics_from_totals(math.fsum(nlls), total_targets)}
             if auxiliary is not None:
                 event['unlikelihood'] = auxiliary
+            if teachers:
+                event["distillation"] = {"mean_soft_loss": math.fsum(softs) / total_targets}
             improved = False
             if state["step"] % config.eval_every == 0 or end_epoch or final:
                 validation = evaluate(model, val_loader, device=device,

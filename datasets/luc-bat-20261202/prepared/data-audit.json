@@ -1,0 +1,67 @@
+{
+  "original_lines": 3254,
+  "original_couplets": 1627,
+  "rejected": [
+    {
+      "line_start": 2599,
+      "split": "train",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2601,
+      "split": "train",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2603,
+      "split": "val",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2605,
+      "split": "val",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2677,
+      "split": "val",
+      "reason": "line_overlap_with_earlier_split"
+    },
+    {
+      "line_start": 2889,
+      "split": "val",
+      "reason": "line_overlap_with_earlier_split"
+    },
+    {
+      "line_start": 2925,
+      "split": "val",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2927,
+      "split": "val",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2929,
+      "split": "test",
+      "reason": "boundary_guard"
+    },
+    {
+      "line_start": 2931,
+      "split": "test",
+      "reason": "boundary_guard"
+    }
+  ],
+  "retained": {
+    "train": 1299,
+    "val": 157,
+    "test": 161
+  },
+  "normalized_line_overlap": {
+    "train/val": 0,
+    "train/test": 0,
+    "val/test": 0
+  },
+  "builder_sha256": "10d8063e527d975a4154d1bc5a8b6416a4d77bb816411301e1d0d038d9829e72"
+}

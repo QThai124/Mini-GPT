@@ -1,0 +1,41 @@
+opened_utc 2026-12-14T15:40:04+00:00
+manifest aa394b9766f97779ae8e47767719511c17df9e16fc0432bb3534c167e8a389c6
+83a9838536ca8d022ff32e30969ae449920c302e4231eea15a09c233873c471c  design-lock.json
+cf4d74dadf4b57c9a8c1ff2cfef88fcc139557765114e476adf68affdebb1b8a  lock-amendment-1.json
+bbe4fed069c0462117e3794ef71380bddd1de11b8a84baf8b2ec3a5225984448  lock-amendment-2.json
+gpt-wiki-v4-base 9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de
+gpt-ft-lr0.0003-s1201 93e7ade301953aa94959987f3a788825ab096f90e50b6fefde74108cf40be1ae
+gpt-ft-lr0.0003-s1202 c712a5ce6839f4d845b85cdc85cab61685254784a6132cc33e8a5d379dda40ae
+lstm-ft-lr0.003-s1201 77bd6435e948f276735f2c458980b0957f3a9e5c429f7dc796e6c26ea61a968f
+lstm-ft-lr0.003-s1202 768a5e4fe178c549addb13e997d0f2f907523d073102d96b137fd3d38be6f1a7
+GEN gpt-wiki-v4-base sampling 2026-12-14T15:40:04+00:00
+{"prompts": 161, "samples": 483, "primary": 0.0020703933747412005, "length_ok": 0.039337474120082816, "tones_ok": 0.004140786749482402, "rhyme_strict": 0.002070393374741201, "rhyme_lenient": 0.006211180124223602, "passed": 0.002070393374741201, "copied": 0.0, "malformed_samples": 0}
+GEN gpt-wiki-v4-base greedy 2026-12-14T15:41:59+00:00
+{"prompts": 161, "samples": 161, "primary": 0.0, "length_ok": 0.006211180124223602, "tones_ok": 0.0, "rhyme_strict": 0.0, "rhyme_lenient": 0.0, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+NLL gpt-wiki-v4-base 2026-12-14T15:42:38+00:00
+{'test': 7.1529}
+GEN gpt-ft-lr0.0003-s1201 sampling 2026-12-14T15:42:45+00:00
+{"prompts": 161, "samples": 483, "primary": 0.008281573498964802, "length_ok": 0.4140786749482402, "tones_ok": 0.09730848861283643, "rhyme_strict": 0.026915113871635612, "rhyme_lenient": 0.053830227743271224, "passed": 0.008281573498964804, "copied": 0.0, "malformed_samples": 0}
+GEN gpt-ft-lr0.0003-s1201 greedy 2026-12-14T15:43:29+00:00
+{"prompts": 161, "samples": 161, "primary": 0.0, "length_ok": 0.2981366459627329, "tones_ok": 0.049689440993788817, "rhyme_strict": 0.012422360248447204, "rhyme_lenient": 0.037267080745341616, "passed": 0.0, "copied": 0.0, "malformed_samples": 0}
+NLL gpt-ft-lr0.0003-s1201 2026-12-14T15:43:45+00:00
+{'test': 4.279055}
+GEN gpt-ft-lr0.0003-s1202 sampling 2026-12-14T15:43:52+00:00
+{"prompts": 161, "samples": 483, "primary": 0.018633540372670808, "length_ok": 0.4161490683229814, "tones_ok": 0.11387163561076605, "rhyme_strict": 0.024844720496894408, "rhyme_lenient": 0.060041407867494824, "passed": 0.018633540372670808, "copied": 0.0, "malformed_samples": 0}
+GEN gpt-ft-lr0.0003-s1202 greedy 2026-12-14T15:44:39+00:00
+{"prompts": 161, "samples": 161, "primary": 0.012422360248447204, "length_ok": 0.16149068322981366, "tones_ok": 0.031055900621118012, "rhyme_strict": 0.006211180124223602, "rhyme_lenient": 0.024844720496894408, "passed": 0.012422360248447204, "copied": 0.0, "malformed_samples": 0}
+NLL gpt-ft-lr0.0003-s1202 2026-12-14T15:45:00+00:00
+{'test': 4.26614}
+GEN lstm-ft-lr0.003-s1201 sampling 2026-12-14T15:45:05+00:00
+{"prompts": 161, "samples": 483, "primary": 0.004140786749482401, "length_ok": 0.2546583850931677, "tones_ok": 0.018633540372670808, "rhyme_strict": 0.004140786749482402, "rhyme_lenient": 0.024844720496894408, "passed": 0.004140786749482402, "copied": 0.0, "malformed_samples": 0}
+GEN lstm-ft-lr0.003-s1201 greedy 2026-12-14T15:45:42+00:00
+{"prompts": 161, "samples": 161, "primary": 0.018633540372670808, "length_ok": 0.2732919254658385, "tones_ok": 0.09316770186335403, "rhyme_strict": 0.018633540372670808, "rhyme_lenient": 0.031055900621118012, "passed": 0.018633540372670808, "copied": 0.0, "malformed_samples": 0}
+NLL lstm-ft-lr0.003-s1201 2026-12-14T15:46:00+00:00
+{'test': 4.521935}
+GEN lstm-ft-lr0.003-s1202 sampling 2026-12-14T15:46:02+00:00
+{"prompts": 161, "samples": 483, "primary": 0.0020703933747412005, "length_ok": 0.33540372670807456, "tones_ok": 0.020703933747412008, "rhyme_strict": 0.010351966873706004, "rhyme_lenient": 0.049689440993788817, "passed": 0.002070393374741201, "copied": 0.0, "malformed_samples": 0}
+GEN lstm-ft-lr0.003-s1202 greedy 2026-12-14T15:46:32+00:00
+{"prompts": 161, "samples": 161, "primary": 0.006211180124223602, "length_ok": 0.13043478260869565, "tones_ok": 0.012422360248447204, "rhyme_strict": 0.012422360248447204, "rhyme_lenient": 0.037267080745341616, "passed": 0.006211180124223602, "copied": 0.0, "malformed_samples": 0}
+NLL lstm-ft-lr0.003-s1202 2026-12-14T15:46:43+00:00
+{'test': 4.552452}
+TEST_V4_DONE 2026-12-14T15:46:46+00:00

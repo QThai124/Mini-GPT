@@ -1,0 +1,94 @@
+{
+  "purpose": "validation NLL scored again from the exported inference bundles (CPU, FP32) against the training checkpoint scores of seed 3101",
+  "rows": [
+    {
+      "bundle": "lstm-v4",
+      "bundle_model_sha256": "eeb22074c23d6536e487a4256eda855360947f630cafb7221f470749cea7dd0b",
+      "run": "lstm-s3101",
+      "checkpoint_sha256": "610deb8f368c292df896c7b90d28289c1e90839eeaa2201185cac1a9fc2ddf2b",
+      "split": "val",
+      "targets": 644994,
+      "bundle_cpu_fp32_nll": 3.52552944957143,
+      "checkpoint_cuda_nll": 3.5255323156954756,
+      "abs_diff": 2.866124045652896e-06
+    },
+    {
+      "bundle": "lstm-v4",
+      "bundle_model_sha256": "eeb22074c23d6536e487a4256eda855360947f630cafb7221f470749cea7dd0b",
+      "run": "lstm-s3101",
+      "checkpoint_sha256": "610deb8f368c292df896c7b90d28289c1e90839eeaa2201185cac1a9fc2ddf2b",
+      "split": "val_new",
+      "targets": 1238544,
+      "bundle_cpu_fp32_nll": 3.589161053378251,
+      "checkpoint_cuda_nll": 3.5891614894056043,
+      "abs_diff": 4.3602735333436726e-07
+    },
+    {
+      "bundle": "gpt-small-v4",
+      "bundle_model_sha256": "dcf20b40ff9a300e94e0e5b651f8785e636e8f04789e68aa2b46bbea7fa784bb",
+      "run": "gpt-s-s3101",
+      "checkpoint_sha256": "9ed8777d02b73b92430973a1406d104d072e8ffe6b55a05be4505341b2db15b8",
+      "split": "val",
+      "targets": 644994,
+      "bundle_cpu_fp32_nll": 3.0533292539591455,
+      "checkpoint_cuda_nll": 3.053331255552377,
+      "abs_diff": 2.001593231604204e-06
+    },
+    {
+      "bundle": "gpt-small-v4",
+      "bundle_model_sha256": "dcf20b40ff9a300e94e0e5b651f8785e636e8f04789e68aa2b46bbea7fa784bb",
+      "run": "gpt-s-s3101",
+      "checkpoint_sha256": "9ed8777d02b73b92430973a1406d104d072e8ffe6b55a05be4505341b2db15b8",
+      "split": "val_new",
+      "targets": 1238544,
+      "bundle_cpu_fp32_nll": 3.1251880235892155,
+      "checkpoint_cuda_nll": 3.125190023953403,
+      "abs_diff": 2.000364187626502e-06
+    },
+    {
+      "bundle": "gpt-medium-v4",
+      "bundle_model_sha256": "1d47e18b40e6aedfeccfec0958c3730ce3d76e23adc15f756c7720dad47eedea",
+      "run": "gpt-m-s3101",
+      "checkpoint_sha256": "3d4d63f1bffc4279d8664ddad6bb4b2ee2f6e4ee8a531f58d3983ea1b1367b99",
+      "split": "val",
+      "targets": 644994,
+      "bundle_cpu_fp32_nll": 2.906732876039835,
+      "checkpoint_cuda_nll": 2.9067348700627447,
+      "abs_diff": 1.9940229094572715e-06
+    },
+    {
+      "bundle": "gpt-medium-v4",
+      "bundle_model_sha256": "1d47e18b40e6aedfeccfec0958c3730ce3d76e23adc15f756c7720dad47eedea",
+      "run": "gpt-m-s3101",
+      "checkpoint_sha256": "3d4d63f1bffc4279d8664ddad6bb4b2ee2f6e4ee8a531f58d3983ea1b1367b99",
+      "split": "val_new",
+      "targets": 1238544,
+      "bundle_cpu_fp32_nll": 2.9767056620515704,
+      "checkpoint_cuda_nll": 2.976707644280805,
+      "abs_diff": 1.9822292345317294e-06
+    },
+    {
+      "bundle": "gpt-wiki-v4",
+      "bundle_model_sha256": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de",
+      "run": "gpt-l-s3101",
+      "checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+      "split": "val",
+      "targets": 644994,
+      "bundle_cpu_fp32_nll": 2.842227559723424,
+      "checkpoint_cuda_nll": 2.8422295855416873,
+      "abs_diff": 2.0258182633625665e-06
+    },
+    {
+      "bundle": "gpt-wiki-v4",
+      "bundle_model_sha256": "9da0ebdb357712a5c92c83b09135f9763e09cfc79988e9af80d7c2b85f89c6de",
+      "run": "gpt-l-s3101",
+      "checkpoint_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+      "split": "val_new",
+      "targets": 1238544,
+      "bundle_cpu_fp32_nll": 2.9098689978603405,
+      "checkpoint_cuda_nll": 2.909871016359481,
+      "abs_diff": 2.018499140721275e-06
+    }
+  ],
+  "max_abs_diff": 2.866124045652896e-06
+}

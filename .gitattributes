@@ -14,3 +14,5 @@
 /configs/instruction-eval-w5/** -text
 /configs/wiki-eval-v3-test/** -text
 /configs/wiki-eval-v4-test/** -text
+# Training code kept with the bytes whose SHA-256 the gpt-wiki-v5 bundle records.
+/experiments/**/*.py -text

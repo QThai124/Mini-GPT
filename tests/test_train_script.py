@@ -4,10 +4,35 @@ import unittest
 
 import torch
 
-from scripts.train import build_model
+from scripts.train import build_model, check_contract
 
 CONFIG = {"model_type": "gpt", "vocab_size": 64, "context_length": 16, "n_layer": 2, "n_head": 2,
           "n_embd": 32, "dropout": 0.1, "pad_token_id": 2}
+LSTM = {"model_type": "lstm", "vocab_size": 64, "embedding_dim": 8, "hidden_size": 8, "num_layers": 1,
+        "dropout": 0.1, "pad_token_id": 2}
+
+
+def manifest(context):
+    return {"tokenizer": {"vocab_size": 64, "special_token_ids": {"<pad>": 2}},
+            "batch_contract": {"context_length": context}}
+
+
+class ContractTests(unittest.TestCase):
+    def test_gpt_context_must_match_the_manifest(self):
+        check_contract(CONFIG, manifest(16))
+        check_contract({key: value for key, value in CONFIG.items() if key != "context_length"}, manifest(128))
+        with self.assertRaises(ValueError):
+            check_contract(CONFIG, manifest(256))
+
+    def test_lstm_reads_any_window_length(self):
+        check_contract(LSTM, manifest(128))
+        check_contract(LSTM, manifest(256))
+
+    def test_tokenizer_must_match(self):
+        with self.assertRaises(ValueError):
+            check_contract({**LSTM, "vocab_size": 65}, manifest(256))
+        with self.assertRaises(ValueError):
+            check_contract({**CONFIG, "pad_token_id": 0}, manifest(16))
 
 
 class BuildModelTests(unittest.TestCase):

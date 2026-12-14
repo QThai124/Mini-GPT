@@ -1,0 +1,289 @@
+{
+  "reviewer_type": "assisted qualitative reading, not independent human evaluation",
+  "rubric_source": "design.json",
+  "subset_predefined": true,
+  "blindness": "Scored from reading.json only; reading-map.json was opened after every record was written. Not a formal blinded evaluation.",
+  "records": [
+    {
+      "code": "Q01",
+      "source_sha256": "8daf333f1b3736b94875d2df93d30d4adc860968908e6a3642805649ae0af08f",
+      "grammar": 2,
+      "prompt_connection": 1,
+      "coherence": 2,
+      "flags": [
+        "unsupported_assertion",
+        "truncated"
+      ],
+      "evidence": "Câu định nghĩa, mục Địa lý và giáp ranh nối liền nhau, nhưng gọi Hà Nội là một huyện của Bắc Ninh.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q02",
+      "source_sha256": "3dba56a414db505a2881be979695307aea3d10268c3b772d7fb04f6ba41dfd7e",
+      "grammar": 0,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Chuỗi từ và tên riêng không thành câu, không nói gì về Hà Nội.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q03",
+      "source_sha256": "3b281261953dd20876e110905794b600d84b0f457e58b1842eba6b77da61344c",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "repetition",
+        "topic_drift",
+        "broken_grammar",
+        "truncated"
+      ],
+      "evidence": "Liệt kê lặp “kỹ thuật”, không nêu bước chuẩn bị thuyết trình nào.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q04",
+      "source_sha256": "0d21bb8309031487b200305756325f879cbdd1b9aec7de377c0a21070ecda2e1",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Câu đầu có cấu trúc nhưng gọi trí tuệ nhân tạo là phong trào kinh tế trị liệu; câu sau rối.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q05",
+      "source_sha256": "19027a4ff13f8141e599113393e01701bf44cafb5d154ece334b0ad8800b9dc9",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Đổi Hà Nội thành một tiểu thuyết; phần nội dung có khung truyện nhưng câu chữ rời.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q06",
+      "source_sha256": "f1736769fc03cc3e26e378c2eddb675e8ee5cc6311465afba63626fbb81329f0",
+      "grammar": 1,
+      "prompt_connection": 1,
+      "coherence": 0,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Có chữ “khoa học”, “kỹ thuật” gần chủ đề, nhưng chỉ là danh sách ngành không liên quan.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q07",
+      "source_sha256": "7508349f4d46fd5078080e359d54ae5d31a72a9a65993607c8446bf09759692f",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Các cụm “câu hỏi mầm bệnh”, “thần học” không nối được với trí tuệ nhân tạo.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q08",
+      "source_sha256": "282763136354113db08e5e2167e6991f12afa804f184eb922e3481f1ef87dacf",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "topic_drift",
+        "unsupported_assertion",
+        "truncated"
+      ],
+      "evidence": "Chuyển sang niên hiệu và mốc năm sai, không kể chuyện buổi sáng.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q09",
+      "source_sha256": "5a4077cfe58bffb467158ef67553843ee7eb2ac197385d59742c58c4c4a30816",
+      "grammar": 1,
+      "prompt_connection": 1,
+      "coherence": 0,
+      "flags": [
+        "topic_drift",
+        "broken_grammar",
+        "truncated"
+      ],
+      "evidence": "Có nhân vật và cuộc trò chuyện giống truyện, nhưng câu không nối và không thành mạch.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q10",
+      "source_sha256": "bfa33232fd4d15ecc80885be2bcd93f30c6b5052fc09b01ae2d78a23c42158aa",
+      "grammar": 0,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Các cụm từ ghép ngẫu nhiên, tên riêng và số không tạo nghĩa.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q11",
+      "source_sha256": "5d42175b53d18db68cca3ba5c372b2e5b21f4cc2ce289f4d533a499491751ba7",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "unsupported_assertion",
+        "truncated"
+      ],
+      "evidence": "Mệnh đề đầu hỏng; câu sau về học giả có nối với “nó” nhưng không phải cách chuẩn bị.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q12",
+      "source_sha256": "3a607f5757e90a820c1d065ef6f0cf41893b223e5d8788808ac31780f1269da8",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "topic_drift",
+        "unsupported_assertion",
+        "truncated"
+      ],
+      "evidence": "Chuyển sang định nghĩa toán học; câu thứ hai tiếp chủ đề toán nhưng bị hụt chữ.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q13",
+      "source_sha256": "365223ce701226202f3b96f9d58524a02deae618066268813c6503e76cdfcaaf",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Đổi Hà Nội thành trò chơi trực tuyến, số lượt tải mâu thuẫn “30 đến 10 triệu”.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q14",
+      "source_sha256": "bb36dbaa6d2720c4b439460c754e40c05fb213729648ff9c73ef25af76922fcc",
+      "grammar": 0,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Câu vỡ, nhảy từ thợ sang nhạc, khí quyển và Hàn Quốc.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q15",
+      "source_sha256": "755d797b3bb8b15168fa2b39808b7837b8f28b1e7a59b7d8a68cb76b653aff2e",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar"
+      ],
+      "evidence": "Một câu ngắn có dạng câu nhưng “chắp hành một số báo bí ẩn để chạy được” không có nghĩa.",
+      "truncated_at_token_budget": false
+    },
+    {
+      "code": "Q16",
+      "source_sha256": "8ae9830a17bca43f3ff4ea5bd713dd9e7a365772e7f70b1fe5f849c79e7444f9",
+      "grammar": 0,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Không thành câu; tên album, quần đảo và tổng thống không liên quan.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q17",
+      "source_sha256": "bbac3e156bfa2215c58bba7b99dfdc318fd8f4292ff1fe4d44719f71db078171",
+      "grammar": 1,
+      "prompt_connection": 1,
+      "coherence": 0,
+      "flags": [
+        "topic_drift",
+        "broken_grammar",
+        "truncated"
+      ],
+      "evidence": "Có sự kiện (trận động đất) như mở đầu truyện, rồi nhảy sang trận chiến và nhà văn.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q18",
+      "source_sha256": "b4e38843a2ff3c5086f531709ef0db5bc9f8b8478682ebdd36718bb043e1bddf",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Đổi trí tuệ nhân tạo thành phim kinh dị của Sudan; câu sau tiếp ý phim nhưng danh sách hỏng.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q19",
+      "source_sha256": "b507bc87f8ad003b7d49a7d4e47cd00413699401766a782ddfbc49bc62e732fc",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 0,
+      "flags": [
+        "broken_grammar",
+        "topic_drift",
+        "unsupported_assertion",
+        "truncated"
+      ],
+      "evidence": "Ngày lễ, tác giả và chữ tiếng Anh xen kẽ, không kể chuyện.",
+      "truncated_at_token_budget": true
+    },
+    {
+      "code": "Q20",
+      "source_sha256": "4e1dd1ee8fbeee845232344b70baf4d50abdd94a33c2de99fe97ff46b7bcc400",
+      "grammar": 1,
+      "prompt_connection": 0,
+      "coherence": 1,
+      "flags": [
+        "unsupported_assertion",
+        "topic_drift",
+        "truncated"
+      ],
+      "evidence": "Đổi Hà Nội thành tiểu thuyết; câu sau về xuất bản, dịch còn tiếp ý nhưng thiếu động từ.",
+      "truncated_at_token_budget": true
+    }
+  ],
+  "conclusion": "0 of 20 samples sustain the prompt connection (score 2). The most fluent sample keeps the subject but asserts a false fact; fluent syntax is not treated as a good continuation."
+}

@@ -1,0 +1,85 @@
+{
+  "architectures": [
+    {
+      "model": "LSTM",
+      "parameters": 9977856,
+      "runs": 3,
+      "test_nll_mean": 3.499976660336135,
+      "test_nll_sd": 0.007741373102025351,
+      "test_ppl_mean": 33.11533964299545,
+      "test_ppl_sd": 0.255813483703481,
+      "val_ppl_mean": 35.68750497667622,
+      "val_ppl_sd": 0.23818420879897323,
+      "best_val_nll_mean": 3.532883403443653,
+      "best_val_nll_sd": 0.006833657789192051,
+      "final_val_nll_mean": 3.5330534641114295,
+      "final_val_nll_sd": 0.006540199239656523,
+      "hours_mean": 37.28204329537879,
+      "hours_sd": 0.33220333114001827
+    },
+    {
+      "model": "GPT-S",
+      "parameters": 13488384,
+      "runs": 3,
+      "test_nll_mean": 3.0263811563837177,
+      "test_nll_sd": 0.0032040618374684984,
+      "test_ppl_mean": 20.62253848244432,
+      "test_ppl_sd": 0.06608761409204622,
+      "val_ppl_mean": 22.132749540383045,
+      "val_ppl_sd": 0.07515368721995783,
+      "best_val_nll_mean": 3.0490008747093644,
+      "best_val_nll_sd": 0.0036958567935515348,
+      "final_val_nll_mean": 3.049569843924804,
+      "final_val_nll_sd": 0.0035367494776520013,
+      "hours_mean": 5.877429361887408,
+      "hours_sd": 0.007374547237316574
+    },
+    {
+      "model": "GPT-M",
+      "parameters": 20586240,
+      "runs": 3,
+      "test_nll_mean": 2.8895732680975277,
+      "test_nll_sd": 0.0014944921041689123,
+      "test_ppl_mean": 17.985646306867583,
+      "test_ppl_sd": 0.026867804931981466,
+      "val_ppl_mean": 19.21489836513192,
+      "val_ppl_sd": 0.04955614842205743,
+      "best_val_nll_mean": 2.9102137777943575,
+      "best_val_nll_sd": 0.003527012186537097,
+      "final_val_nll_mean": 2.910510083681243,
+      "final_val_nll_sd": 0.0033731618258724715,
+      "hours_mean": 8.810815215577962,
+      "hours_sd": 0.01606114092353908
+    },
+    {
+      "model": "GPT-L",
+      "parameters": 27684096,
+      "runs": 3,
+      "test_nll_mean": 2.8246294639355933,
+      "test_nll_sd": 0.002111963602327233,
+      "test_ppl_mean": 16.85472360750892,
+      "test_ppl_sd": 0.035581116183440994,
+      "val_ppl_mean": 17.963503894902342,
+      "val_ppl_sd": 0.025400806496378926,
+      "best_val_nll_mean": 2.843413580962141,
+      "best_val_nll_sd": 0.0014684775434167133,
+      "final_val_nll_mean": 2.843537054181546,
+      "final_val_nll_sd": 0.001275293446705355,
+      "hours_mean": 9.185669464713516,
+      "hours_sd": 0.8728809823308318
+    }
+  ],
+  "bigram": {
+    "k": 20,
+    "test": {
+      "sum_nll": 8516812.42840425,
+      "n_scored_tokens": 1764909,
+      "mean_nll": 4.825638278463224,
+      "perplexity": 124.66601462639976
+    },
+    "test_splits": {
+      "test": 125.25093692575102,
+      "test_new": 124.236375372809
+    }
+  }
+}

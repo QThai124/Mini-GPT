@@ -1,0 +1,93 @@
+{
+  "version": "luc-bat-kieu-20261202-v1",
+  "source": {
+    "title": "Truyện Kiều",
+    "author": "Nguyễn Du",
+    "url": "https://vi.wikisource.org/w/index.php?oldid=206607",
+    "revision": 206607,
+    "retrieved_local_date": "2026-12-02",
+    "retrieved_timezone": "Asia/Saigon",
+    "raw_file": "datasets/luc-bat-20261202/source/truyen-kieu-revision.json",
+    "raw_sha256": "f93478bbdf54a39083b053731a6a8df61124d70337c1091c17bd2906ed944d77",
+    "work_status": "Source page marks the original work PD-old (public domain).",
+    "transcription_attribution": "Nguyễn Du; contributors to Vietnamese Wikisource, revision 206607.",
+    "transcription_license": "CC BY-SA 4.0 as linked in the source page footer",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Extract poem only; remove numbering templates; NFC; normalize within-line whitespace; split consecutive couplets; deduplicate and exclude boundary guards."
+  },
+  "tokenizer": {
+    "file": "datasets/luc-bat-20261202/prepared/tokenizer.json",
+    "config": "outputs/v2-grouped/tokenizer/config.json",
+    "sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+    "algorithm": "byte-level BPE",
+    "vocab_size": 8192,
+    "special_token_ids": {
+      "<bos>": 0,
+      "<eos>": 1,
+      "<pad>": 2
+    },
+    "training_split": "train",
+    "training_file_sha256": "1ae1ed0642a5dfb7188f572ebc360f8fa1c3e5cb9a28b60a8bc05ccc44cdb350",
+    "tokenizers_version": "0.23.3",
+    "encode_special_tokens": true
+  },
+  "batch_contract": {
+    "context_length": 128,
+    "target_ignore_index": -100,
+    "padding_side": "right"
+  },
+  "split": {
+    "rule": "First 80%, next 10%, final 10% of original consecutive couplets before filtering; no line shuffle",
+    "boundary_couplet_indices_zero_based": [
+      1301,
+      1464
+    ],
+    "guard_couplets_per_side": 2,
+    "files": {
+      "train": {
+        "file": "datasets/luc-bat-20261202/prepared/train.jsonl",
+        "sha256": "7ee876b734962874d54fb564e453b36ae19da3d096fe3744da6e24661ba2901a",
+        "articles": 1299,
+        "stanzas": 1299,
+        "verse_lines": 2598,
+        "content_tokens": 26631,
+        "expected_targets_with_eos": 27930
+      },
+      "val": {
+        "file": "datasets/luc-bat-20261202/prepared/val.jsonl",
+        "sha256": "c45ec5fc78904d54dfe488d22544b0633d0b93192de94189e571aaed57578537",
+        "articles": 157,
+        "stanzas": 157,
+        "verse_lines": 314,
+        "content_tokens": 3143,
+        "expected_targets_with_eos": 3300
+      },
+      "test": {
+        "file": "datasets/luc-bat-20261202/prepared/test.jsonl",
+        "sha256": "2fb6cea9ea375028ce23e183e762003d920faf13f71dd4880b414f3fabf73e09",
+        "articles": 161,
+        "stanzas": 161,
+        "verse_lines": 322,
+        "content_tokens": 3223,
+        "expected_targets_with_eos": 3384
+      }
+    },
+    "normalized_line_overlap": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    }
+  },
+  "encoding": "BOS + existing byte-level BPE(text) + EOS per two-line stanza; EOS inserted by NextTokenDataset, not literal text",
+  "experiment_ready": false,
+  "pending": [
+    "C validates and freezes rhyme/tone metrics, decoder, training seeds and equal target budget",
+    "Receive exact LSTM-v2 and GPT-L-v2 checkpoints",
+    "Audit possible source overlap in the original v2 pretraining corpus"
+  ],
+  "limitations": [
+    "One work only; contiguous split estimates continuation within this work, not generalization to other authors.",
+    "No rhyme/tone filtering or claim that automatic poetic-form metrics have passed.",
+    "Test is prepared but not scored or used to select any model."
+  ]
+}

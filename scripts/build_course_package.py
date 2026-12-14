@@ -9,7 +9,7 @@ import subprocess
 from scripts.package_contents import PRODUCT_DOCS, is_product_source, validate_files
 from train.common import write_json
 
-MODELS = ('gpt-wiki-v5', 'gpt-wiki-v4', 'lstm-v2', 'gpt-small-v2', 'gpt-medium-v2', 'gpt-large-v2', 'gpt-quality-v3')
+MODELS = ('gpt-wiki-v5', 'gpt-wiki-v4', 'lstm-v4', 'gpt-small-v4', 'gpt-medium-v4', 'lstm-v2', 'gpt-small-v2', 'gpt-medium-v2', 'gpt-large-v2', 'gpt-quality-v3')
 KNOWLEDGE = 'artifacts/knowledge/wiki-reference-v8'
 KNOWLEDGE_FILES = ('index.json', 'knowledge.sqlite', 'names.sqlite', 'deep.sqlite')
 # Bundles exported under a run name are distributed under their folder name.
@@ -33,7 +33,11 @@ def collect_files():
                    'outputs/course-bundle-validation-20261129',
                    'outputs/member-c-attention-20261202',
                    'outputs/wiki-v4-results',
-                   'outputs/instruction-v5-results'):
+                   'outputs/instruction-v5-results',
+                   'outputs/benchmark-v4-20261208',
+                   'outputs/benchmark-v4-tables',
+                   'outputs/course-decoding-v4',
+                   'outputs/luc-bat-v4-20261209'):
         selected.update(p for p in Path(folder).rglob('*') if p.is_file())
     selected.update(Path(p) for p in ('outputs/v3-expanded/manifest-256.json',
                                       'outputs/v3-expanded/splits/val.jsonl'))
@@ -51,8 +55,7 @@ def collect_files():
     selected.update(Path(n) for n in ('README.md', 'START_HERE.md', 'README-manhnguyen.md',
                                      'RUN_DEMO.cmd', 'setup_cpu.ps1', 'pyproject.toml', 'requirements.txt',
                                      'requirements-report.txt', 'requirements-cpu.txt', 'output/pdf/Nhom14_DeTai09.pdf',
-                                     'output/presentation/Nhom14_DeTai09-research.pptx',
-                                     'output/presentation/Nhom14_DeTai09-research.pdf'))
+                                     'output/presentation/Nhom14_DeTai09-slides-beamer.pdf'))
     selected.update(Path('docs', name) for name in PRODUCT_DOCS)
     validate_files(root, selected)
     return selected
@@ -139,11 +142,12 @@ def build(destination):
         with dest.open('rb') as f:
             digest = hashlib.file_digest(f, 'sha256').hexdigest()
         manifest[p.as_posix()] = dict(sha256=digest, bytes=dest.stat().st_size)
-    record = dict(version='1.5.0-course', files=manifest, bundle_manifest_edits=edits, bundle_name_edits=names,
+    record = dict(version='1.6.0-course', files=manifest, bundle_manifest_edits=edits, bundle_name_edits=names,
                   scope='Topic9 LM demo, source, v2 data, saved results, report and group-14 slides. The app runs '
                         'gpt-wiki-v5 and reads Wikipedia passages from the bundled reference database with its name '
-                        'and sentence stores; gpt-wiki-v4 is the previous app model and five earlier LM bundles '
-                        'reproduce the report tables. No instruction model. Not an exact-resume training '
+                        'and sentence stores; gpt-wiki-v4 is the previous app model and, with the LSTM, GPT-S and GPT-M '
+                        'v4 bundles, the seed-3101 networks of the report benchmark; five earlier LM bundles '
+                        'reproduce earlier results. No instruction model. Not an exact-resume training '
                         'checkpoint package.')
     (target / 'RELEASE_MANIFEST.json').write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')
     return dict(path=str(target), files=len(manifest), bytes=sum(r['bytes'] for r in manifest.values()))

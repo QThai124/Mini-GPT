@@ -1,0 +1,153 @@
+{
+  "split": "datasets/luc-bat-20261202/prepared/test.jsonl",
+  "chance_shuffled_sixes": {
+    "rhyme_lenient": 0.13136645962732918,
+    "passed": 0.12546583850931678
+  },
+  "real_eight_tones": {
+    "lines": 161,
+    "pattern_ok": 0.9875776397515528,
+    "position_ok": {
+      "2": 1.0,
+      "4": 1.0,
+      "6": 1.0,
+      "8": 0.9875776397515528
+    }
+  },
+  "runs": {
+    "outputs/w2-luc-bat-20261203/test/gpt-large-v2-base-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "max_new_tokens": 395,
+        "eos": 88
+      },
+      "eight_tones": {
+        "lines": 8,
+        "pattern_ok": 0.25,
+        "position_ok": {
+          "2": 0.5,
+          "4": 0.875,
+          "6": 0.625,
+          "8": 0.625
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.0,
+      "prompt_dependence": {
+        "distinct_share": 0.5962732919254659,
+        "repeated_share": 0.4472049689440994,
+        "primary_samples": 0,
+        "primary_from_repeated": null
+      }
+    },
+    "outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1201-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 475,
+        "max_new_tokens": 8
+      },
+      "eight_tones": {
+        "lines": 156,
+        "pattern_ok": 0.32051282051282054,
+        "position_ok": {
+          "2": 0.8525641025641025,
+          "4": 0.5064102564102564,
+          "6": 0.7307692307692307,
+          "8": 0.9487179487179487
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.028985507246376812,
+      "prompt_dependence": {
+        "distinct_share": 0.7991718426501034,
+        "repeated_share": 0.32298136645962733,
+        "primary_samples": 6,
+        "primary_from_repeated": 0.6666666666666666
+      }
+    },
+    "outputs/w2-luc-bat-20261203/test/gpt-ft-lr0.0003-s1202-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 481,
+        "max_new_tokens": 2
+      },
+      "eight_tones": {
+        "lines": 216,
+        "pattern_ok": 0.2361111111111111,
+        "position_ok": {
+          "2": 0.8703703703703703,
+          "4": 0.39814814814814814,
+          "6": 0.5324074074074074,
+          "8": 0.8842592592592593
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.033126293995859216,
+      "prompt_dependence": {
+        "distinct_share": 0.6956521739130435,
+        "repeated_share": 0.422360248447205,
+        "primary_samples": 5,
+        "primary_from_repeated": 0.2
+      }
+    },
+    "outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1201-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 483
+      },
+      "eight_tones": {
+        "lines": 169,
+        "pattern_ok": 0.7159763313609467,
+        "position_ok": {
+          "2": 0.9763313609467456,
+          "4": 0.7455621301775148,
+          "6": 0.9644970414201184,
+          "8": 1.0
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.10351966873706005,
+      "prompt_dependence": {
+        "distinct_share": 0.15734989648033126,
+        "repeated_share": 0.9420289855072463,
+        "primary_samples": 6,
+        "primary_from_repeated": 0.6666666666666666
+      }
+    },
+    "outputs/w2-luc-bat-20261203/test/lstm-lr0.003-s1202-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 483
+      },
+      "eight_tones": {
+        "lines": 224,
+        "pattern_ok": 0.7276785714285714,
+        "position_ok": {
+          "2": 1.0,
+          "4": 0.7321428571428571,
+          "6": 0.8303571428571429,
+          "8": 0.9821428571428571
+        }
+      },
+      "shares_4_syllable_run_with_train": 0.014492753623188406,
+      "prompt_dependence": {
+        "distinct_share": 0.11387163561076603,
+        "repeated_share": 0.9565217391304348,
+        "primary_samples": 30,
+        "primary_from_repeated": 0.9666666666666667
+      }
+    },
+    "outputs/w2-luc-bat-20261203/test/ngram-bigram-sampling.json": {
+      "samples": 483,
+      "stop": {
+        "eos": 483
+      },
+      "eight_tones": {
+        "lines": 0
+      },
+      "shares_4_syllable_run_with_train": 0.0,
+      "prompt_dependence": {
+        "distinct_share": 0.006211180124223603,
+        "repeated_share": 1.0,
+        "primary_samples": 0,
+        "primary_from_repeated": null
+      }
+    }
+  }
+}

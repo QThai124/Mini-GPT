@@ -1,0 +1,984 @@
+{
+  "updates": 116124,
+  "targets": 885938088,
+  "peak_vram_bytes": 1701019136,
+  "points": [
+    {
+      "step": 1000,
+      "tokens_seen": 7614265,
+      "learning_rate": 0.0006,
+      "train_nll": 4.848606438903962,
+      "val_nll": 4.834640420460488,
+      "val_targets": 644994
+    },
+    {
+      "step": 2000,
+      "tokens_seen": 15243432,
+      "learning_rate": 0.0005998996740233857,
+      "train_nll": 4.259893029764938,
+      "val_nll": 4.252393630607992,
+      "val_targets": 644994
+    },
+    {
+      "step": 3000,
+      "tokens_seen": 22876330,
+      "learning_rate": 0.0005995983690194715,
+      "train_nll": 4.130164147660913,
+      "val_nll": 4.001444629002091,
+      "val_targets": 644994
+    },
+    {
+      "step": 4000,
+      "tokens_seen": 30506500,
+      "learning_rate": 0.0005990963092526374,
+      "train_nll": 3.897560954093933,
+      "val_nll": 3.7993652741948956,
+      "val_targets": 644994
+    },
+    {
+      "step": 5000,
+      "tokens_seen": 38126546,
+      "learning_rate": 0.0005983938685785924,
+      "train_nll": 3.7596727334460844,
+      "val_nll": 3.6716553876925904,
+      "val_targets": 644994
+    },
+    {
+      "step": 6000,
+      "tokens_seen": 45755156,
+      "learning_rate": 0.0005974915700654529,
+      "train_nll": 3.6273244462936884,
+      "val_nll": 3.5829155842089833,
+      "val_targets": 644994
+    },
+    {
+      "step": 7000,
+      "tokens_seen": 53393739,
+      "learning_rate": 0.0005963900856042421,
+      "train_nll": 3.5221093537241286,
+      "val_nll": 3.5177921124632676,
+      "val_targets": 644994
+    },
+    {
+      "step": 8000,
+      "tokens_seen": 61019876,
+      "learning_rate": 0.0005950902354085717,
+      "train_nll": 3.6788872612847223,
+      "val_nll": 3.4714007438320165,
+      "val_targets": 644994
+    },
+    {
+      "step": 9000,
+      "tokens_seen": 68653090,
+      "learning_rate": 0.0005935929874038735,
+      "train_nll": 3.4854741332991668,
+      "val_nll": 3.4302369195518922,
+      "val_targets": 644994
+    },
+    {
+      "step": 10000,
+      "tokens_seen": 76280784,
+      "learning_rate": 0.0005918994565066413,
+      "train_nll": 3.6066041524397816,
+      "val_nll": 3.4003950068918396,
+      "val_targets": 644994
+    },
+    {
+      "step": 11000,
+      "tokens_seen": 83922587,
+      "learning_rate": 0.0005900109037942137,
+      "train_nll": 3.420822258744338,
+      "val_nll": 3.37187428960095,
+      "val_targets": 644994
+    },
+    {
+      "step": 12000,
+      "tokens_seen": 91555740,
+      "learning_rate": 0.0005879287355657218,
+      "train_nll": 3.619143847978548,
+      "val_nll": 3.35011023632781,
+      "val_targets": 644994
+    },
+    {
+      "step": 13000,
+      "tokens_seen": 99189759,
+      "learning_rate": 0.0005856545022948963,
+      "train_nll": 3.3255643089345637,
+      "val_nll": 3.3281031656762505,
+      "val_targets": 644994
+    },
+    {
+      "step": 14000,
+      "tokens_seen": 106822023,
+      "learning_rate": 0.0005831898974755179,
+      "train_nll": 3.418819167830158,
+      "val_nll": 3.311454762942199,
+      "val_targets": 644994
+    },
+    {
+      "step": 15000,
+      "tokens_seen": 114456593,
+      "learning_rate": 0.0005805367563603663,
+      "train_nll": 3.350945954595005,
+      "val_nll": 3.2900156138996364,
+      "val_targets": 644994
+    },
+    {
+      "step": 16000,
+      "tokens_seen": 122089604,
+      "learning_rate": 0.0005776970545946111,
+      "train_nll": 3.3768095845510966,
+      "val_nll": 3.277113083223994,
+      "val_targets": 644994
+    },
+    {
+      "step": 17000,
+      "tokens_seen": 129698384,
+      "learning_rate": 0.0005746729067446606,
+      "train_nll": 3.5898285598646997,
+      "val_nll": 3.2625054270505447,
+      "val_targets": 644994
+    },
+    {
+      "step": 18000,
+      "tokens_seen": 137322054,
+      "learning_rate": 0.0005714665647235616,
+      "train_nll": 3.428961389791323,
+      "val_nll": 3.2493961857893736,
+      "val_targets": 644994
+    },
+    {
+      "step": 19000,
+      "tokens_seen": 144961139,
+      "learning_rate": 0.0005680804161141273,
+      "train_nll": 3.4975050908792196,
+      "val_nll": 3.2360268773643934,
+      "val_targets": 644994
+    },
+    {
+      "step": 19354,
+      "tokens_seen": 147656348,
+      "learning_rate": 0.0005668390975578564,
+      "train_nll": 3.174675761075694,
+      "val_nll": 3.2342324618069362,
+      "val_targets": 644994
+    },
+    {
+      "step": 20000,
+      "tokens_seen": 152587830,
+      "learning_rate": 0.0005645169823910377,
+      "train_nll": 3.3507446711559417,
+      "val_nll": 3.224515990720759,
+      "val_targets": 644994
+    },
+    {
+      "step": 21000,
+      "tokens_seen": 160217507,
+      "learning_rate": 0.0005607789170432397,
+      "train_nll": 3.394136828694939,
+      "val_nll": 3.2146443999442726,
+      "val_targets": 644994
+    },
+    {
+      "step": 22000,
+      "tokens_seen": 167856630,
+      "learning_rate": 0.0005568690035980423,
+      "train_nll": 3.425648783329019,
+      "val_nll": 3.2055464743482593,
+      "val_targets": 644994
+    },
+    {
+      "step": 23000,
+      "tokens_seen": 175481852,
+      "learning_rate": 0.0005527901535483809,
+      "train_nll": 3.2301396979180446,
+      "val_nll": 3.19604073794709,
+      "val_targets": 644994
+    },
+    {
+      "step": 24000,
+      "tokens_seen": 183103329,
+      "learning_rate": 0.0005485454041847911,
+      "train_nll": 3.2186561517295598,
+      "val_nll": 3.185479086264544,
+      "val_targets": 644994
+    },
+    {
+      "step": 25000,
+      "tokens_seen": 190728279,
+      "learning_rate": 0.00054413791633371,
+      "train_nll": 3.3272139967604195,
+      "val_nll": 3.177121732752583,
+      "val_targets": 644994
+    },
+    {
+      "step": 26000,
+      "tokens_seen": 198376046,
+      "learning_rate": 0.0005395709720037855,
+      "train_nll": 3.383558922885369,
+      "val_nll": 3.169204913048065,
+      "val_targets": 644994
+    },
+    {
+      "step": 27000,
+      "tokens_seen": 206011479,
+      "learning_rate": 0.0005348479719419494,
+      "train_nll": 3.2981449738403095,
+      "val_nll": 3.162738466895501,
+      "val_targets": 644994
+    },
+    {
+      "step": 28000,
+      "tokens_seen": 213641585,
+      "learning_rate": 0.0005299724331010715,
+      "train_nll": 3.246398089683219,
+      "val_nll": 3.1551402991869524,
+      "val_targets": 644994
+    },
+    {
+      "step": 29000,
+      "tokens_seen": 221267552,
+      "learning_rate": 0.0005249479860210833,
+      "train_nll": 3.323115819272119,
+      "val_nll": 3.1463061940259447,
+      "val_targets": 644994
+    },
+    {
+      "step": 30000,
+      "tokens_seen": 228883761,
+      "learning_rate": 0.0005197783721255178,
+      "train_nll": 3.299638478769421,
+      "val_nll": 3.1414647126471573,
+      "val_targets": 644994
+    },
+    {
+      "step": 31000,
+      "tokens_seen": 236509807,
+      "learning_rate": 0.000514467440935482,
+      "train_nll": 3.253610800081433,
+      "val_nll": 3.1340037903407945,
+      "val_targets": 644994
+    },
+    {
+      "step": 32000,
+      "tokens_seen": 244144464,
+      "learning_rate": 0.0005090191472031352,
+      "train_nll": 3.2252215466339975,
+      "val_nll": 3.1272504094772224,
+      "val_targets": 644994
+    },
+    {
+      "step": 33000,
+      "tokens_seen": 251770992,
+      "learning_rate": 0.0005034375479668061,
+      "train_nll": 3.2182302187866547,
+      "val_nll": 3.1237038006997206,
+      "val_targets": 644994
+    },
+    {
+      "step": 34000,
+      "tokens_seen": 259402675,
+      "learning_rate": 0.0004977267995299455,
+      "train_nll": 3.29816463471448,
+      "val_nll": 3.116993985811151,
+      "val_targets": 644994
+    },
+    {
+      "step": 35000,
+      "tokens_seen": 267029146,
+      "learning_rate": 0.0004918911543661594,
+      "train_nll": 3.301345156645359,
+      "val_nll": 3.111308178336131,
+      "val_targets": 644994
+    },
+    {
+      "step": 36000,
+      "tokens_seen": 274662025,
+      "learning_rate": 0.0004859349579526316,
+      "train_nll": 3.1694553340103635,
+      "val_nll": 3.1066325682087257,
+      "val_targets": 644994
+    },
+    {
+      "step": 37000,
+      "tokens_seen": 282291596,
+      "learning_rate": 0.0004798626455342905,
+      "train_nll": 3.2448868510735425,
+      "val_nll": 3.1014497156341645,
+      "val_targets": 644994
+    },
+    {
+      "step": 38000,
+      "tokens_seen": 289911549,
+      "learning_rate": 0.0004736787388211315,
+      "train_nll": 3.106381145377034,
+      "val_nll": 3.0943991123700134,
+      "val_targets": 644994
+    },
+    {
+      "step": 38708,
+      "tokens_seen": 295312696,
+      "learning_rate": 0.00046923556939410373,
+      "train_nll": 3.0208470089704047,
+      "val_nll": 3.0904399032336567,
+      "val_targets": 644994
+    },
+    {
+      "step": 39000,
+      "tokens_seen": 297545614,
+      "learning_rate": 0.00046738784262115323,
+      "train_nll": 3.2776841659301628,
+      "val_nll": 3.089507796410794,
+      "val_targets": 644994
+    },
+    {
+      "step": 40000,
+      "tokens_seen": 305185290,
+      "learning_rate": 0.0004609946414114162,
+      "train_nll": 2.9947642848634053,
+      "val_nll": 3.0889887970637555,
+      "val_targets": 644994
+    },
+    {
+      "step": 41000,
+      "tokens_seen": 312805997,
+      "learning_rate": 0.0004545038958497753,
+      "train_nll": 3.235622705610939,
+      "val_nll": 3.0862758605732004,
+      "val_targets": 644994
+    },
+    {
+      "step": 42000,
+      "tokens_seen": 320422207,
+      "learning_rate": 0.00044792043922988573,
+      "train_nll": 3.237654268392434,
+      "val_nll": 3.074302069346406,
+      "val_targets": 644994
+    },
+    {
+      "step": 43000,
+      "tokens_seen": 328057894,
+      "learning_rate": 0.00044124917388212024,
+      "train_nll": 3.159518852073999,
+      "val_nll": 3.073364790384678,
+      "val_targets": 644994
+    },
+    {
+      "step": 44000,
+      "tokens_seen": 335688230,
+      "learning_rate": 0.0004344950675230793,
+      "train_nll": 3.2809706610853526,
+      "val_nll": 3.0697311149512028,
+      "val_targets": 644994
+    },
+    {
+      "step": 45000,
+      "tokens_seen": 343323397,
+      "learning_rate": 0.00042766314955641196,
+      "train_nll": 2.9862870065789475,
+      "val_nll": 3.0656788499929664,
+      "val_targets": 644994
+    },
+    {
+      "step": 46000,
+      "tokens_seen": 350958902,
+      "learning_rate": 0.0004207585073277005,
+      "train_nll": 3.1325916456571243,
+      "val_nll": 3.060077118991217,
+      "val_targets": 644994
+    },
+    {
+      "step": 47000,
+      "tokens_seen": 358590677,
+      "learning_rate": 0.0004137862823362007,
+      "train_nll": 3.09081581099173,
+      "val_nll": 3.057554387985495,
+      "val_targets": 644994
+    },
+    {
+      "step": 48000,
+      "tokens_seen": 366217613,
+      "learning_rate": 0.0004067516664062562,
+      "train_nll": 3.051612995178525,
+      "val_nll": 3.0507492555466116,
+      "val_targets": 644994
+    },
+    {
+      "step": 49000,
+      "tokens_seen": 373861372,
+      "learning_rate": 0.00039965989782123746,
+      "train_nll": 3.1710676494916075,
+      "val_nll": 3.0486967556820295,
+      "val_targets": 644994
+    },
+    {
+      "step": 50000,
+      "tokens_seen": 381494901,
+      "learning_rate": 0.0003925162574228877,
+      "train_nll": 3.2462917297098075,
+      "val_nll": 3.0463647494852544,
+      "val_targets": 644994
+    },
+    {
+      "step": 51000,
+      "tokens_seen": 389109463,
+      "learning_rate": 0.0003853260646789758,
+      "train_nll": 3.2125993738847822,
+      "val_nll": 3.043866108759345,
+      "val_targets": 644994
+    },
+    {
+      "step": 52000,
+      "tokens_seen": 396732893,
+      "learning_rate": 0.00037809467372218784,
+      "train_nll": 3.1308812105418915,
+      "val_nll": 3.0379323509892266,
+      "val_targets": 644994
+    },
+    {
+      "step": 53000,
+      "tokens_seen": 404363962,
+      "learning_rate": 0.00037082746936320483,
+      "train_nll": 2.9969761920580464,
+      "val_nll": 3.0353758609826036,
+      "val_targets": 644994
+    },
+    {
+      "step": 54000,
+      "tokens_seen": 412000364,
+      "learning_rate": 0.00036352986308093693,
+      "train_nll": 3.049278361632482,
+      "val_nll": 3.0294075774325577,
+      "val_targets": 644994
+    },
+    {
+      "step": 55000,
+      "tokens_seen": 419628774,
+      "learning_rate": 0.0003562072889928993,
+      "train_nll": 3.150124941630169,
+      "val_nll": 3.0245079935457735,
+      "val_targets": 644994
+    },
+    {
+      "step": 56000,
+      "tokens_seen": 427246294,
+      "learning_rate": 0.00034886519980872926,
+      "train_nll": 3.1460697444253993,
+      "val_nll": 3.022853180978143,
+      "val_targets": 644994
+    },
+    {
+      "step": 57000,
+      "tokens_seen": 434877652,
+      "learning_rate": 0.0003415090627698603,
+      "train_nll": 3.1365496977905765,
+      "val_nll": 3.0186552989767397,
+      "val_targets": 644994
+    },
+    {
+      "step": 58000,
+      "tokens_seen": 442499795,
+      "learning_rate": 0.0003341443555783744,
+      "train_nll": 3.1588882342567652,
+      "val_nll": 3.015425134216062,
+      "val_targets": 644994
+    },
+    {
+      "step": 58062,
+      "tokens_seen": 442969044,
+      "learning_rate": 0.0003336875856613173,
+      "train_nll": 3.1877002224126674,
+      "val_nll": 3.0147345428196632,
+      "val_targets": 644994
+    },
+    {
+      "step": 59000,
+      "tokens_seen": 450115995,
+      "learning_rate": 0.0003267765623180646,
+      "train_nll": 3.0764430134209424,
+      "val_nll": 3.014728924031779,
+      "val_targets": 644994
+    },
+    {
+      "step": 60000,
+      "tokens_seen": 457742747,
+      "learning_rate": 0.00031941116937074613,
+      "train_nll": 3.236899434884728,
+      "val_nll": 3.009677453171591,
+      "val_targets": 644994
+    },
+    {
+      "step": 61000,
+      "tokens_seen": 465385061,
+      "learning_rate": 0.00031205366133085625,
+      "train_nll": 3.0363034182925275,
+      "val_nll": 3.0096334073327804,
+      "val_targets": 644994
+    },
+    {
+      "step": 62000,
+      "tokens_seen": 473008511,
+      "learning_rate": 0.0003047095169213841,
+      "train_nll": 3.1751902876817675,
+      "val_nll": 3.0041433331919802,
+      "val_targets": 644994
+    },
+    {
+      "step": 63000,
+      "tokens_seen": 480645171,
+      "learning_rate": 0.00029738420491417394,
+      "train_nll": 3.0912942708333335,
+      "val_nll": 3.001189456808719,
+      "val_targets": 644994
+    },
+    {
+      "step": 64000,
+      "tokens_seen": 488267731,
+      "learning_rate": 0.0002900831800576381,
+      "train_nll": 3.06908548655752,
+      "val_nll": 2.9976932814241475,
+      "val_targets": 644994
+    },
+    {
+      "step": 65000,
+      "tokens_seen": 495911521,
+      "learning_rate": 0.0002828118790149117,
+      "train_nll": 2.9899154016445286,
+      "val_nll": 2.9972357838491037,
+      "val_targets": 644994
+    },
+    {
+      "step": 66000,
+      "tokens_seen": 503547912,
+      "learning_rate": 0.00027557571631547505,
+      "train_nll": 3.135509177906535,
+      "val_nll": 2.9952309049080665,
+      "val_targets": 644994
+    },
+    {
+      "step": 67000,
+      "tokens_seen": 511172301,
+      "learning_rate": 0.00026838008032325817,
+      "train_nll": 3.195084498643207,
+      "val_nll": 2.9904421288705785,
+      "val_targets": 644994
+    },
+    {
+      "step": 68000,
+      "tokens_seen": 518803045,
+      "learning_rate": 0.00026123032922422844,
+      "train_nll": 3.0964020666724617,
+      "val_nll": 2.9864262759327147,
+      "val_targets": 644994
+    },
+    {
+      "step": 69000,
+      "tokens_seen": 526427128,
+      "learning_rate": 0.00025413178703645017,
+      "train_nll": 3.0129618093945107,
+      "val_nll": 2.98420119845743,
+      "val_targets": 644994
+    },
+    {
+      "step": 70000,
+      "tokens_seen": 534055879,
+      "learning_rate": 0.000247089739645588,
+      "train_nll": 3.182557182307098,
+      "val_nll": 2.9791311910005414,
+      "val_targets": 644994
+    },
+    {
+      "step": 71000,
+      "tokens_seen": 541684146,
+      "learning_rate": 0.00024010943086880427,
+      "train_nll": 3.0941161072831163,
+      "val_nll": 2.9792722588477445,
+      "val_targets": 644994
+    },
+    {
+      "step": 72000,
+      "tokens_seen": 549323037,
+      "learning_rate": 0.00023319605854998332,
+      "train_nll": 3.267280166130174,
+      "val_nll": 2.9749217321782986,
+      "val_targets": 644994
+    },
+    {
+      "step": 73000,
+      "tokens_seen": 556952981,
+      "learning_rate": 0.0002263547706891884,
+      "train_nll": 2.9029532610107833,
+      "val_nll": 2.973017446355969,
+      "val_targets": 644994
+    },
+    {
+      "step": 74000,
+      "tokens_seen": 564587693,
+      "learning_rate": 0.00021959066160923623,
+      "train_nll": 3.09886607791317,
+      "val_nll": 2.9712651970209096,
+      "val_targets": 644994
+    },
+    {
+      "step": 75000,
+      "tokens_seen": 572211473,
+      "learning_rate": 0.00021290876816223978,
+      "train_nll": 3.189110431543282,
+      "val_nll": 2.9677271175363527,
+      "val_targets": 644994
+    },
+    {
+      "step": 76000,
+      "tokens_seen": 579829367,
+      "learning_rate": 0.0002063140659789483,
+      "train_nll": 2.925948229798676,
+      "val_nll": 2.967289795722058,
+      "val_targets": 644994
+    },
+    {
+      "step": 77000,
+      "tokens_seen": 587456910,
+      "learning_rate": 0.0001998114657636742,
+      "train_nll": 3.1003383829778706,
+      "val_nll": 2.9642939385892966,
+      "val_targets": 644994
+    },
+    {
+      "step": 77416,
+      "tokens_seen": 590625392,
+      "learning_rate": 0.00019713466166153046,
+      "train_nll": 2.917688468632886,
+      "val_nll": 2.9638348447171543,
+      "val_targets": 644994
+    },
+    {
+      "step": 78000,
+      "tokens_seen": 595072148,
+      "learning_rate": 0.000193405809637567,
+      "train_nll": 2.97833375558405,
+      "val_nll": 2.961159548721032,
+      "val_targets": 644994
+    },
+    {
+      "step": 79000,
+      "tokens_seen": 602709696,
+      "learning_rate": 0.0001871018675329585,
+      "train_nll": 2.9913495100013425,
+      "val_nll": 2.958896042207612,
+      "val_targets": 644994
+    },
+    {
+      "step": 80000,
+      "tokens_seen": 610334038,
+      "learning_rate": 0.00018090433364146145,
+      "train_nll": 3.206862607657559,
+      "val_nll": 2.9579575162245333,
+      "val_targets": 644994
+    },
+    {
+      "step": 81000,
+      "tokens_seen": 617966505,
+      "learning_rate": 0.00017481782291846914,
+      "train_nll": 3.040189550397605,
+      "val_nll": 2.9556811961834866,
+      "val_targets": 644994
+    },
+    {
+      "step": 82000,
+      "tokens_seen": 625599424,
+      "learning_rate": 0.0001688468676466566,
+      "train_nll": 2.9135179102753277,
+      "val_nll": 2.955650060110025,
+      "val_targets": 644994
+    },
+    {
+      "step": 83000,
+      "tokens_seen": 633243403,
+      "learning_rate": 0.00016299591406104518,
+      "train_nll": 3.319262227657618,
+      "val_nll": 2.951253915435072,
+      "val_targets": 644994
+    },
+    {
+      "step": 84000,
+      "tokens_seen": 640871122,
+      "learning_rate": 0.00015726931903814047,
+      "train_nll": 3.042850083015518,
+      "val_nll": 2.950056373427444,
+      "val_targets": 644994
+    },
+    {
+      "step": 85000,
+      "tokens_seen": 648507581,
+      "learning_rate": 0.00015167134685161143,
+      "train_nll": 3.163112652745365,
+      "val_nll": 2.9482120147500583,
+      "val_targets": 644994
+    },
+    {
+      "step": 86000,
+      "tokens_seen": 656128759,
+      "learning_rate": 0.00014620616599692466,
+      "train_nll": 3.1424404886744965,
+      "val_nll": 2.9464360878123843,
+      "val_targets": 644994
+    },
+    {
+      "step": 87000,
+      "tokens_seen": 663751764,
+      "learning_rate": 0.00014087784608730105,
+      "train_nll": 3.1170722785169143,
+      "val_nll": 2.943691243359374,
+      "val_targets": 644994
+    },
+    {
+      "step": 88000,
+      "tokens_seen": 671378176,
+      "learning_rate": 0.00013569035482330214,
+      "train_nll": 2.9641473854138694,
+      "val_nll": 2.941255307992085,
+      "val_targets": 644994
+    },
+    {
+      "step": 89000,
+      "tokens_seen": 679020004,
+      "learning_rate": 0.0001306475550383073,
+      "train_nll": 2.9594774389447562,
+      "val_nll": 2.9407159603755764,
+      "val_targets": 644994
+    },
+    {
+      "step": 90000,
+      "tokens_seen": 686629975,
+      "learning_rate": 0.00012575320182207827,
+      "train_nll": 2.964545934001551,
+      "val_nll": 2.939644751812856,
+      "val_targets": 644994
+    },
+    {
+      "step": 91000,
+      "tokens_seen": 694243943,
+      "learning_rate": 0.00012101093972455492,
+      "train_nll": 2.89164788661859,
+      "val_nll": 2.9374744962463737,
+      "val_targets": 644994
+    },
+    {
+      "step": 92000,
+      "tokens_seen": 701884927,
+      "learning_rate": 0.00011642430004196322,
+      "train_nll": 3.1059917164973787,
+      "val_nll": 2.934776027304251,
+      "val_targets": 644994
+    },
+    {
+      "step": 93000,
+      "tokens_seen": 709505612,
+      "learning_rate": 0.00011199669818725785,
+      "train_nll": 3.0694348876182964,
+      "val_nll": 2.9342457788367025,
+      "val_targets": 644994
+    },
+    {
+      "step": 94000,
+      "tokens_seen": 717154762,
+      "learning_rate": 0.00010773143114685555,
+      "train_nll": 3.1195492018771973,
+      "val_nll": 2.93207428788824,
+      "val_targets": 644994
+    },
+    {
+      "step": 95000,
+      "tokens_seen": 724796045,
+      "learning_rate": 0.00010363167502555485,
+      "train_nll": 3.1612887754978733,
+      "val_nll": 2.9299681287271118,
+      "val_targets": 644994
+    },
+    {
+      "step": 96000,
+      "tokens_seen": 732403824,
+      "learning_rate": 9.970048268146873e-05,
+      "train_nll": 3.089118193178607,
+      "val_nll": 2.9296679923201987,
+      "val_targets": 644994
+    },
+    {
+      "step": 96770,
+      "tokens_seen": 738281740,
+      "learning_rate": 9.679017886098066e-05,
+      "train_nll": 3.195037922745358,
+      "val_nll": 2.9288107145379576,
+      "val_targets": 644994
+    },
+    {
+      "step": 97000,
+      "tokens_seen": 740038915,
+      "learning_rate": 9.594078145273329e-05,
+      "train_nll": 3.071772911072753,
+      "val_nll": 2.9282181857853886,
+      "val_targets": 644994
+    },
+    {
+      "step": 98000,
+      "tokens_seen": 747669664,
+      "learning_rate": 9.235537097768307e-05,
+      "train_nll": 2.9557288983065404,
+      "val_nll": 2.9278993925082784,
+      "val_targets": 644994
+    },
+    {
+      "step": 99000,
+      "tokens_seen": 755306793,
+      "learning_rate": 8.894692111011749e-05,
+      "train_nll": 2.9618643506080318,
+      "val_nll": 2.926762997603042,
+      "val_targets": 644994
+    },
+    {
+      "step": 100000,
+      "tokens_seen": 762931755,
+      "learning_rate": 8.57179699312113e-05,
+      "train_nll": 2.9905976891426382,
+      "val_nll": 2.9267595579324492,
+      "val_targets": 644994
+    },
+    {
+      "step": 101000,
+      "tokens_seen": 770557359,
+      "learning_rate": 8.267092185954721e-05,
+      "train_nll": 2.992056854116472,
+      "val_nll": 2.925021984518945,
+      "val_targets": 644994
+    },
+    {
+      "step": 102000,
+      "tokens_seen": 778177819,
+      "learning_rate": 7.980804586068128e-05,
+      "train_nll": 2.978828477006334,
+      "val_nll": 2.923183653237593,
+      "val_targets": 644994
+    },
+    {
+      "step": 103000,
+      "tokens_seen": 785803376,
+      "learning_rate": 7.713147375757109e-05,
+      "train_nll": 3.104107955992867,
+      "val_nll": 2.923078962114134,
+      "val_targets": 644994
+    },
+    {
+      "step": 104000,
+      "tokens_seen": 793426138,
+      "learning_rate": 7.46431986431273e-05,
+      "train_nll": 2.923495761126264,
+      "val_nll": 2.921077920285614,
+      "val_targets": 644994
+    },
+    {
+      "step": 105000,
+      "tokens_seen": 801054041,
+      "learning_rate": 7.2345073396069e-05,
+      "train_nll": 3.0524204487424997,
+      "val_nll": 2.919661070581422,
+      "val_targets": 644994
+    },
+    {
+      "step": 106000,
+      "tokens_seen": 808694098,
+      "learning_rate": 7.023880930118924e-05,
+      "train_nll": 3.0779532090598263,
+      "val_nll": 2.9201365811707465,
+      "val_targets": 644994
+    },
+    {
+      "step": 107000,
+      "tokens_seen": 816312532,
+      "learning_rate": 6.832597477505734e-05,
+      "train_nll": 3.120793176672622,
+      "val_nll": 2.918728201900243,
+      "val_targets": 644994
+    },
+    {
+      "step": 108000,
+      "tokens_seen": 823945806,
+      "learning_rate": 6.660799419810701e-05,
+      "train_nll": 3.0155763675228964,
+      "val_nll": 2.9181230176505277,
+      "val_targets": 644994
+    },
+    {
+      "step": 109000,
+      "tokens_seen": 831562091,
+      "learning_rate": 6.508614685398036e-05,
+      "train_nll": 2.997575171999337,
+      "val_nll": 2.9172249217310426,
+      "val_targets": 644994
+    },
+    {
+      "step": 110000,
+      "tokens_seen": 839205940,
+      "learning_rate": 6.376156597691718e-05,
+      "train_nll": 3.046166472477642,
+      "val_nll": 2.914710455908644,
+      "val_targets": 644994
+    },
+    {
+      "step": 111000,
+      "tokens_seen": 846832541,
+      "learning_rate": 6.263523790789911e-05,
+      "train_nll": 3.0414857878432686,
+      "val_nll": 2.9138381411004706,
+      "val_targets": 644994
+    },
+    {
+      "step": 112000,
+      "tokens_seen": 854460268,
+      "learning_rate": 6.170800136017686e-05,
+      "train_nll": 2.9588602589991955,
+      "val_nll": 2.913934998075836,
+      "val_targets": 644994
+    },
+    {
+      "step": 113000,
+      "tokens_seen": 862101525,
+      "learning_rate": 6.098054679472759e-05,
+      "train_nll": 3.0123843355418343,
+      "val_nll": 2.914717699051134,
+      "val_targets": 644994
+    },
+    {
+      "step": 114000,
+      "tokens_seen": 869717419,
+      "learning_rate": 6.0453415906107336e-05,
+      "train_nll": 3.0051325220888483,
+      "val_nll": 2.9140920632443628,
+      "val_targets": 644994
+    },
+    {
+      "step": 115000,
+      "tokens_seen": 877350418,
+      "learning_rate": 6.01270012190816e-05,
+      "train_nll": 2.99608159147351,
+      "val_nll": 2.913783587938112,
+      "val_targets": 644994
+    },
+    {
+      "step": 116000,
+      "tokens_seen": 884991099,
+      "learning_rate": 6.0001545796334096e-05,
+      "train_nll": 3.093293135295543,
+      "val_nll": 2.912863261104615,
+      "val_targets": 644994
+    },
+    {
+      "step": 116124,
+      "tokens_seen": 885938088,
+      "learning_rate": 5.9999999999999995e-05,
+      "train_nll": 2.8747031566295544,
+      "val_nll": 2.913227739573843,
+      "val_targets": 644994
+    }
+  ],
+  "metrics_sha256": "950f31b0d50cbc0b7ce6bbdb3cce3c533fab72cdb618c2c35ce350c670bd654e"
+}

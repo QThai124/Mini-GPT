@@ -1,0 +1,9 @@
+{
+  "model_type": "lstm",
+  "vocab_size": 8192,
+  "embedding_dim": 256,
+  "hidden_size": 512,
+  "num_layers": 2,
+  "dropout": 0.1,
+  "pad_token_id": 2
+}

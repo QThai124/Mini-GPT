@@ -2,7 +2,36 @@
 
 Ngày 29/11/2026. Phạm vi là mô hình ngôn ngữ tự huấn luyện, baseline, đánh giá, demo và tái lập kết quả. Không dùng tra cứu để thay đầu ra mô hình.
 
-## Bằng chứng chính
+## Benchmark v4 trong báo cáo hiện hành
+
+Bảng kết quả chính, khảo sát decoding và thí nghiệm lục bát của báo cáo dùng benchmark v4 trên `v4-wiki-r3` (87.018 bài train). Các mục từ "Bằng chứng chính, đợt 29/11" trở xuống thuộc benchmark v2 và được giữ làm hồ sơ.
+
+- 12 run: LSTM, GPT-S, GPT-M, GPT-L × seed 3101–3103, mỗi run 116.124 update và 885.938.088 target. Bigram chọn k trên validation. Test chỉ mở sau khi khóa lựa chọn. Hồ sơ từng run ở `outputs/benchmark-v4-20261208`; bảng và hình ở `outputs/benchmark-v4-tables`.
+- Bốn bundle seed 3101 (`lstm-v4`, `gpt-small-v4`, `gpt-medium-v4`, `gpt-wiki-v4`) được chấm lại toàn bộ val (644.994 target) và val_new (1.238.544 target) trên CPU FP32. Sai lệch NLL lớn nhất so với điểm của checkpoint là 2,9e-6 (`outputs/benchmark-v4-20261208/bundle-check`).
+- Khảo sát decoding v4: 4 mô hình × 7 profile × 12 prompt, thêm 12 mẫu bigram, tổng 348 mẫu; thiết kế và seed được ghi trước khi sinh (`outputs/course-decoding-v4`).
+- Lục bát v4: gate G1, G2 trên toàn bộ test (`gates.json`) và khi bỏ 17 khổ trùng corpus học trước (`gates-clean.json`), trong `outputs/luc-bat-v4-20261209/test`.
+
+Tái lập từ gốc gói hoặc repo; thư mục và tệp đích phải chưa tồn tại:
+
+```powershell
+python -m scripts.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
+python -m scripts.verify_course_decoding outputs/course-decoding-v4
+$T = "outputs/luc-bat-v4-20261209/test"
+python -m scripts.luc_bat_gates --base "$T/gpt-wiki-v4-base-sampling.json" --gpt "$T/gpt-ft-lr0.0003-s1201-sampling.json" "$T/gpt-ft-lr0.0003-s1202-sampling.json" --lstm "$T/lstm-ft-lr0.003-s1201-sampling.json" "$T/lstm-ft-lr0.003-s1202-sampling.json" --output results/luc-bat-gates-new.json
+python -m scripts.luc_bat_gates --base "$T/gpt-wiki-v4-base-sampling.json" --gpt "$T/gpt-ft-lr0.0003-s1201-sampling.json" "$T/gpt-ft-lr0.0003-s1202-sampling.json" --lstm "$T/lstm-ft-lr0.003-s1201-sampling.json" "$T/lstm-ft-lr0.003-s1202-sampling.json" --exclude outputs/luc-bat-v4-20261209/flagged-stanzas.json --output results/luc-bat-gates-clean-new.json
+```
+
+Lệnh đầu dựng lại bảng, hình và `verification.json` từ hồ sơ đã lưu, không huấn luyện hay chấm lại. Vẽ hình cần thư viện trong `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ hai kiểm từng mẫu theo thiết kế viết trước và hash tệp. Hai lệnh `luc_bat_gates` tính lại G1, G2 từ kết quả sinh đã lưu; bootstrap dùng seed cố định. Chạy từ gói giải nén, các tệp dựng lại trùng từng byte với `outputs/benchmark-v4-tables`, `gates.json` và `gates-clean.json`. Bảng lục bát dựng bằng `scripts.luc_bat_table` theo lệnh trong [report/README.md](../report/README.md).
+
+Chấm lại bundle cần validation của `v4-wiki-r3` tại `outputs/v4-wiki-r3`. Dữ liệu này không có trong gói; cách dựng ở [TRAINING_GUIDE.md](TRAINING_GUIDE.md). Mỗi bundle cần một `--reference`:
+
+```powershell
+python -m scripts.verify_bundles --reference lstm-v4=outputs/benchmark-v4-20261208/runs/lstm-s3101/val.json --reference gpt-small-v4=outputs/benchmark-v4-20261208/runs/gpt-s-s3101/val.json --reference gpt-medium-v4=outputs/benchmark-v4-20261208/runs/gpt-m-s3101/val.json --reference gpt-wiki-v4=outputs/benchmark-v4-20261208/runs/gpt-l-s3101/val.json --splits val val_new --output results/bundle-check-v4-new
+```
+
+Lệnh chấm đủ hai tập validation trên CPU. Nó dừng khi bundle không được xuất từ checkpoint mà tệp tham chiếu đã chấm hoặc khi manifest dữ liệu khác, và từ chối tập test. Kiểm tra này chỉ xác nhận trọng số xuất ra cho lại điểm đã lưu, không đánh giá mô hình.
+
+## Bằng chứng chính, đợt 29/11 (benchmark v2)
 
 - 12 run, bốn kiến trúc, ba seed: kiểm 67.560 update lịch sử, mỗi run 21.470.230 target. Đối chiếu cấu hình, provenance, checkpoint tốt nhất, validation cuối và công thức NLL/PPL. Scaling và đường validation tổng hợp ba seed với SD mẫu.
 - Năm bundle được chấm lại toàn validation bằng CPU FP32. Bốn bundle v2 có 119.909 target mỗi mô hình; v3 có 644.994 target. Tất cả khớp điểm lưu trong ngưỡng NLL tuyệt đối 1e-5; sai lệch lớn nhất 1.820663e-6. Không mở lại test.
@@ -11,7 +40,7 @@ Ngày 29/11/2026. Phạm vi là mô hình ngôn ngữ tự huấn luyện, basel
 - Năm weights có hash khác nhau; greedy token đầu khớp phép forward trực tiếp; đổi phần đầu prompt cùng hậu tố làm logits đổi. Kiểm tra này không chứng minh hiểu ngữ nghĩa.
 - 1.419/2.031 bài train v2 chứa nguyên cụm “là một loài”, so với 883/22.043 bài v3. Đây là đếm chuỗi, không phải phân loại chủ đề hoặc bằng chứng nhân quả. V3 vẫn lạc chủ đề.
 
-## Tái lập từ gói giải nén
+## Tái lập đợt 29/11 từ gói giải nén
 
 Chạy từ gốc gói. Dùng Python đã cài theo `START_HERE.md`; các thư mục đích phải chưa tồn tại.
 
@@ -42,7 +71,7 @@ python -m tensorboard.main --logdir outputs/course-training-analysis-20261129-r2
 
 Mở `http://127.0.0.1:6006` trên cùng máy. Event được xuất lại từ JSONL và đọc ngược kiểm đủ 5.630 điểm train/run. Thời gian event là lúc xuất ngày 29/11, không phải thời gian chạy lịch sử hoặc bằng chứng đã chia sẻ. Có thể thêm `--tensorboard` vào lệnh tái tạo để xuất bản mới. Không cần TensorBoard cho demo suy luận.
 
-## Tệp bằng chứng
+## Tệp bằng chứng đợt 29/11
 
 - `outputs/course-training-analysis-20261129-r2`: bảng, hình, log nén và TensorBoard.
 - `outputs/course-decoding-balanced-20261129`: thiết kế, 432 mẫu, metric, phiếu đọc và chẩn đoán dữ liệu/model.

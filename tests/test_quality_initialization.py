@@ -25,4 +25,20 @@ class QualityInitializationTests(unittest.TestCase):
         self.assertTrue(torch.equal(old(x),new.eval()(x)))
 
 
+    def test_lstm_warm_start_keeps_weights(self):
+        config={'model_type':'lstm','vocab_size':32,'embedding_dim':8,'hidden_size':8,'num_layers':1,'dropout':0.1,'pad_token_id':2}
+        torch.manual_seed(7);old=create_model(config).eval()
+        new=initialize({'model_config':config,'model':old.state_dict()},{**config,'dropout':0.0}).eval()
+        x=torch.tensor([[0,3,5,7]])
+        self.assertTrue(torch.equal(old(x),new(x)))
+        with self.assertRaisesRegex(ValueError,'architecture'):
+            initialize({'model_config':config,'model':old.state_dict()},{**config,'hidden_size':16})
+
+    def test_model_type_cannot_change(self):
+        lstm={'model_type':'lstm','vocab_size':32,'embedding_dim':8,'hidden_size':8,'num_layers':1,'dropout':0.1,'pad_token_id':2}
+        gpt={'model_type':'gpt','vocab_size':32,'context_length':8,'n_layer':1,'n_head':2,'n_embd':16,'dropout':0.1,'pad_token_id':2}
+        with self.assertRaisesRegex(ValueError,'model type'):
+            initialize({'model_config':lstm,'model':create_model(lstm).state_dict()},gpt)
+
+
 if __name__=='__main__':unittest.main()

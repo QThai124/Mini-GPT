@@ -2,21 +2,21 @@
 \centering
 \begin{tabular}{lrrr}
 \toprule
-Model & Seed & Best step & Test PPL\\
+Model & Seed & Best val step & Test PPL\\
 \midrule
-LSTM & 42 & 5600 & 104.984\\
-GPT-S & 42 & 5600 & 96.260\\
-GPT-M & 42 & 5600 & 86.220\\
-GPT-L & 42 & 5000 & 85.070\\
-LSTM & 43 & 5630 & 107.615\\
-GPT-S & 43 & 5600 & 95.545\\
-GPT-M & 43 & 5630 & 88.097\\
-GPT-L & 43 & 5000 & 86.716\\
-LSTM & 44 & 5600 & 103.727\\
-GPT-S & 44 & 5630 & 94.492\\
-GPT-M & 44 & 5630 & 86.745\\
-GPT-L & 44 & 5067 & 85.119\\
+LSTM & 3101 & 116000 & 32.822\\
+GPT-S & 3101 & 115000 & 20.691\\
+GPT-M & 3101 & 116000 & 17.955\\
+GPT-L & 3101 & 116000 & 16.815\\
+LSTM & 3102 & 116124 & 33.290\\
+GPT-S & 3102 & 116124 & 20.618\\
+GPT-M & 3102 & 116124 & 18.001\\
+GPT-L & 3102 & 116124 & 16.884\\
+LSTM & 3103 & 116124 & 33.234\\
+GPT-S & 3103 & 114000 & 20.559\\
+GPT-M & 3103 & 116000 & 18.001\\
+GPT-L & 3103 & 116124 & 16.865\\
 \bottomrule
 \end{tabular}
-\caption{Toàn bộ 12 run hợp lệ. Không chọn seed theo test.}
+\caption{Toàn bộ 12 run; test chấm ở checkpoint cuối, không chọn seed hay checkpoint theo test.}
 \end{table}
