@@ -15,7 +15,7 @@ from train.common import create_model, file_hash, read_json, write_json
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint', type=Path, required=True)
-    p.add_argument('--manifest', type=Path, default=Path('outputs/instruction-v4/manifest.json'))
+    p.add_argument('--manifest', type=Path, required=True)
     p.add_argument('--split', choices=('val', 'test'), required=True)
     p.add_argument('--selection-lock', type=Path)
     p.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
