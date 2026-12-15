@@ -60,6 +60,8 @@ def collect_files():
         'outputs/benchmark-v4-tables',
         'outputs/course-decoding-v4',
         'outputs/luc-bat-v4-20261209',
+        'outputs/gpt-wiki-v5-heldout',
+        'outputs/course-decoding-v5',
     ):
         selected.update(p for p in Path(folder).rglob('*') if p.is_file())
     selected.update(Path(p) for p in ('outputs/v3-expanded/manifest-256.json', 'outputs/v3-expanded/splits/val.jsonl'))

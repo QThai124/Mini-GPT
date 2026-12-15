@@ -375,9 +375,11 @@ LSTM & 35,69 $\pm$ 0,24 & 33,12 $\pm$ 0,26\\
 GPT-S & 22,13 $\pm$ 0,08 & 20,62 $\pm$ 0,07\\
 GPT-M & 19,22 $\pm$ 0,05 & 17,99 $\pm$ 0,03\\
 GPT-L & \textbf{17,96 $\pm$ 0,03} & \textbf{16,85 $\pm$ 0,04}\\
+\midrule
+\texttt{gpt-wiki-v5} & 16,03 $\pm$ 0,04 & 15,10 $\pm$ 0,04\\
 \bottomrule
 \end{tabular*}\par
-\footnotesize Trung bình $\pm$ độ lệch chuẩn mẫu của ba seed.
+\footnotesize Trung bình $\pm$ độ lệch chuẩn mẫu của ba seed. \texttt{gpt-wiki-v5} là công thức của mô hình ứng dụng: học gấp bốn lần số target, chấm thêm sau.
 \column{0.48\textwidth}
 \centering
 \begin{tikzpicture}
@@ -393,7 +395,7 @@ GPT-L & \textbf{17,96 $\pm$ 0,03} & \textbf{16,85 $\pm$ 0,04}\\
 \medskip
 \small Test cho cùng thứ hạng ở cả ba seed; PPL test của LSTM cao hơn GPT-S khoảng 61\%, dù GPT-S chỉ nhiều hơn 3,5 triệu tham số.
 \note{Khoảng 55 giây (Trường).\par
-Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L là 20,6; 18,0 và 16,9, của LSTM là 33,1 và của bigram là 124,7; thứ hạng giống nhau ở cả ba seed và giống validation. Thêm khối vẫn giúp nhưng lợi ích nhỏ dần: từ 4 lên 8 khối NLL giảm 0,141, từ 8 lên 12 chỉ giảm 0,067. Với ba seed, nhóm không khẳng định ý nghĩa thống kê hay suy ra scaling law.}
+Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L là 20,6; 18,0 và 16,9, của LSTM là 33,1 và của bigram là 124,7; thứ hạng giống nhau ở cả ba seed và giống validation. Thêm khối vẫn giúp nhưng lợi ích nhỏ dần: từ 4 lên 8 khối NLL giảm 0,141, từ 8 lên 12 chỉ giảm 0,067. Với ba seed, nhóm không khẳng định ý nghĩa thống kê hay suy ra scaling law. Dòng cuối là công thức của mô hình ứng dụng, ba seed, chấm thêm sau trên cùng test: perplexity 15,1, thấp hơn GPT-L, nhưng nó học gấp bốn lần số target nên không thuộc phép so cùng ngân sách.}
 \end{frame}
 
 % ======================================================================== 7
@@ -465,10 +467,10 @@ Bên trái là câu thật của ứng dụng khi có đoạn nguồn. Bên ph�
 \column{0.50\textwidth}
 \begin{block}{Bước 1: GPT-L train lại từ đầu}
 \small Cùng kiến trúc GPT-L, batch 128, LR $2\cdot10^{-3}$, 24 epoch (116.112 update).\par
-Validation NLL phần cũ 2,733 so với 2,842 của \texttt{gpt-wiki-v4}; câu viết có đoạn văn chưa tốt hơn.
+PPL test 15,09 so với 16,82 của \texttt{gpt-wiki-v4}; câu viết có đoạn văn chưa tốt hơn.
 \end{block}
 \begin{block}{Bước 2: tinh chỉnh 4.000 update}
-\small Loss trên câu đích, cộng cross-entropy 0,1 với phân phối của mô hình trước tinh chỉnh để giữ khả năng viết văn bản thường.
+\small Loss trên câu đích, cộng cross-entropy 0,1 với phân phối của mô hình trước tinh chỉnh để giữ khả năng viết văn bản thường. PPL test sau tinh chỉnh 15,11.
 \end{block}
 \column{0.46\textwidth}
 \small\textbf{Ba loại mục trộn theo tỷ lệ}\par\medskip
@@ -484,7 +486,7 @@ Validation NLL phần cũ 2,733 so với 2,842 của \texttt{gpt-wiki-v4}; câu 
 \end{itemize}
 \end{columns}
 \note{Khoảng 45 giây (Trường).\par
-Mô hình của ứng dụng là gpt-wiki-v5, làm theo hai bước. Bước một train lại GPT-L từ đầu với batch lớn hơn; NLL thấp hơn nhưng tự nó chưa làm câu có đoạn văn tốt hơn. Bước hai tinh chỉnh 4.000 update trên ba loại mục: một nửa là đoạn văn kèm phần đầu một câu, mô hình học viết nốt câu đó; 10\% là prompt không có đoạn, đích là phân phối của chính mô hình cũ; còn lại là văn bản thường. Một phần loss nhỏ giữ mô hình gần mô hình cũ.}
+Mô hình của ứng dụng là gpt-wiki-v5, làm theo hai bước. Bước một train lại GPT-L từ đầu với batch lớn hơn; perplexity trên test giảm từ 16,8 xuống 15,1 nhưng tự nó chưa làm câu có đoạn văn tốt hơn. Bước hai tinh chỉnh 4.000 update trên ba loại mục: một nửa là đoạn văn kèm phần đầu một câu, mô hình học viết nốt câu đó; 10\% là prompt không có đoạn, đích là phân phối của chính mô hình cũ; còn lại là văn bản thường. Một phần loss nhỏ giữ mô hình gần mô hình cũ, nên perplexity sau tinh chỉnh gần như không đổi.}
 \end{frame}
 
 % ======================================================================== 10
@@ -550,7 +552,7 @@ Không cần tài khoản, API key hay mạng sau khi cài. Thanh trạng thái 
 \begin{block}{Kết quả}
 \small
 \begin{itemize}
-\item PPL test: bigram 124,7; LSTM 33,1; GPT-S/M/L 20,6 / 18,0 / 16,9, cùng thứ hạng ở cả ba seed.
+\item PPL test: bigram 124,7; LSTM 33,1; GPT-S/M/L 20,6 / 18,0 / 16,9, cùng thứ hạng ở cả ba seed; công thức của ứng dụng 15,1 (ba seed) với gấp bốn lần số target.
 \item Thêm khối giảm loss nhưng lợi ích nhỏ dần.
 \item Pipeline giữ đúng số target, truy vết nguồn, phát hiện lỗi resume của LSTM cuDNN.
 \item Có đoạn nguồn và mô hình tinh chỉnh: câu chép đúng 328/339 trên bài chưa thấy.
@@ -584,9 +586,11 @@ LSTM & 35,42 / 32,82 & 35,89 / 33,29 & 35,75 / 33,23\\
 GPT-S & 22,21 / 20,69 & 22,13 / 20,62 & 22,06 / 20,56\\
 GPT-M & 19,16 / 17,95 & 19,23 / 18,00 & 19,25 / 18,00\\
 GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
+\midrule
+\texttt{gpt-wiki-v5} & 16,04 / 15,11 & 15,98 / 15,06 & 16,06 / 15,14\\
 \bottomrule
 \end{tabular}\par\medskip
-\footnotesize PPL validation / PPL test, chấm ở checkpoint cuối. Bước có validation tốt nhất của cả 12 run nằm trong 114.000--116.124 update, chênh với cuối ngân sách khoảng 0,001 nat trở xuống.
+\footnotesize PPL validation / PPL test, chấm ở checkpoint cuối. Bước có validation tốt nhất của cả 12 run nằm trong 114.000--116.124 update, chênh với cuối ngân sách khoảng 0,001 nat trở xuống. Dòng \texttt{gpt-wiki-v5} là công thức của ứng dụng, chấm thêm sau; seed 3103 được train sau hai seed đầu; ứng dụng dùng seed 3101.
 \end{frame}
 
 \begin{frame}{Phụ lục: bộ đo bách khoa và lựa chọn \texttt{gpt-wiki-v4}}
