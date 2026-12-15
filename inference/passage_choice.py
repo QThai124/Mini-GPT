@@ -678,14 +678,3 @@ def stored_sentence(search, prompt, tokenizer, room, *, leave_out=None):
                 "sentence": index,
             }
     return None
-
-
-def aligned(sentence, prompt):
-    """``sentence`` with its opening words written as the prompt writes them (capitals, spacing)."""
-    end = [match.end() for match in _WORD.finditer(sentence)][len(lowered(prompt)) - 1]
-    rest, head = sentence[end:], prompt.rstrip()
-    if head[-1:] in ",;:" and rest[:1] in ",;:":
-        rest = rest[1:]
-    if not rest.startswith((" ", ",", ";", ":", ".")):
-        rest = " " + rest
-    return head + rest

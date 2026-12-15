@@ -1,9 +1,0 @@
-{
-  "val_exact_match": true,
-  "val_pairs": 157,
-  "passed": 0.9299363057324841,
-  "train_prompt_prefix_matches": 1299,
-  "val_prompt_prefix_matches": 157,
-  "metric_sha256": "23f058d766b5b60ece732ca8303cb2e89b9385aa0dc54c4442612d67435211d1",
-  "test_opened": false
-}
