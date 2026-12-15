@@ -10,7 +10,6 @@ from evaluate.generation import GenerationConfig
 from inference.defaults import SENTENCE_FOLLOW, app_settings, free_settings, sentence_settings
 from inference.grounding import SEPARATOR, Grounding
 from inference.passage_choice import (
-    aligned,
     cut_short,
     definition_rest,
     head_noun,
@@ -121,12 +120,6 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(referring_subject("Con sông này chảy về đông.", "con sông"), "chảy về đông.")
         self.assertEqual(referring_subject("Con sông có ba nhánh.", "con sông"), "có ba nhánh.")
         self.assertIsNone(referring_subject("Con sông lớn nhất vùng là sông Cái.", "con sông"))
-
-    def test_a_sentence_written_as_the_prompt_writes_its_opening(self):
-        self.assertEqual(
-            aligned("Vào mùa đông, nhiều loài chim bay đi.", "vào mùa đông,  nhiều loài"),
-            "vào mùa đông,  nhiều loài chim bay đi.",
-        )
 
 
 class SentenceTests(unittest.TestCase):

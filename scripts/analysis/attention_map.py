@@ -32,8 +32,6 @@ from evaluate.utf8 import byte_level_tokens
 from inference.engine import InferenceEngine
 from train.common import file_hash, read_json, write_json
 
-REGIONS = ('bos', 'prompt', 'continuation')
-
 
 def capture_attention(model, input_ids, *, tolerance=1e-4):
     """Return per-layer weights ``[heads, T, T]`` for one sequence and the

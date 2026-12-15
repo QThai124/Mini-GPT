@@ -427,9 +427,6 @@ def defined_as(body, kind, *, words=12):
     return re.search(r"(?<!\w)" + re.escape(kind) + r"(?!\w)", after) is not None
 
 
-MEANING_MATCHES = ("best-known meaning", "kind before the name")
-
-
 class ReferenceSearch:
     # Several articles for one name: the best known wins when it is mentioned at least RATIO times as often as
     # the next and at least LEAST times. A short name ("Messi") is tried only when at most SHORT_CANDIDATES
