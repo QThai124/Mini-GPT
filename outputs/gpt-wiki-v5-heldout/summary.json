@@ -1,0 +1,443 @@
+{
+  "purpose": "Held-out NLL/PPL of gpt-wiki-v5 and its step-1 base on the benchmark-v4 splits, scored after the benchmark lock. Descriptive only: nothing is selected, retrained or changed from these scores. Not part of the locked benchmark design and not a same-budget comparison.",
+  "scorer": "scripts/heldout_nll.py, the code and manifest that produced outputs/benchmark-v4-20261208/runs/*/test.json",
+  "manifest": "outputs/v4-wiki-r3/manifest-256.json",
+  "manifest_sha256": "f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31",
+  "split_overlap": "gpt-wiki-v5 training and fine-tuning used only train articles of the same grouped split (test and test_new split files have the same SHA-256 in its training manifest) and excluded the val, val_new, test and test_new split files when building fine-tune passages",
+  "model_hashes_recorded_utc": {
+    "seeds 3101-3102": "2026-12-14T21:15:00+00:00",
+    "seed 3103": "2026-12-15T00:48:52+00:00"
+  },
+  "scored_utc": {
+    "seeds 3101-3102": "2026-12-14T21:15:00+00:00 to 2026-12-14T21:16:10+00:00",
+    "seed 3103": "2026-12-15T00:49:03+00:00 to 2026-12-15T00:49:30+00:00"
+  },
+  "seed_3103_note": "trained after seeds 3101-3102 had been scored, from their configs with only the seed changed (step-1 base, then its own prompt-only rows and the fine-tune); nothing else was changed",
+  "runtime": {
+    "device": "cuda",
+    "attention_backend": "manual",
+    "precision": "fp32",
+    "tf32": false,
+    "torch": "2.10.0+cu128",
+    "python": "3.12.3"
+  },
+  "pooling": "PPL = exp(sum NLL / sum targets) over val+val_new or test+test_new, as in the benchmark table",
+  "aggregation": "mean and sample SD of the per-run values over seeds 3101-3103, as in the benchmark table",
+  "models": [
+    {
+      "model": "gpt-wiki-v5",
+      "seed": 3101,
+      "model_sha256": "843cc77cec858779c682c1cbbc04cc56f7b085ca1c30bfcfe6620c40c9e97721",
+      "bundle_in_repository": "artifacts/models/gpt-wiki-v5/model.pt",
+      "role": "app model: step-1 base after the passage-following fine-tune (4,000 updates)",
+      "splits": {
+        "val": {
+          "sum_nll": 1763476.890625,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.7340981321144073,
+          "perplexity": 15.39585214819394,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3463695.5107421875,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.7965865651460002,
+          "perplexity": 16.38860973444368,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2029909.755859375,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.7096389423920835,
+          "perplexity": 15.02385006011908,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2762472.9846191406,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.719598514045218,
+          "perplexity": 15.17422878208521,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.775188183815345,
+        "perplexity": 16.041645489683564
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.7153710137341447,
+        "perplexity": 15.110215129393335
+      }
+    },
+    {
+      "model": "gpt-wiki-v5 recipe, seed 3102",
+      "seed": 3102,
+      "model_sha256": "bade797ad8b2717f8ed321adaa3652ae226b2f639b473caa50a71db0d0174ab2",
+      "bundle_in_repository": null,
+      "role": "confirmation seed of the same recipe; bundle not shipped",
+      "splits": {
+        "val": {
+          "sum_nll": 1761222.177734375,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.7306024206959676,
+          "perplexity": 15.34212665117004,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3458710.728515625,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.7925618536891905,
+          "perplexity": 16.322782865018986,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2027271.0654296875,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.706116668397114,
+          "perplexity": 14.971025030476186,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2759737.1259765625,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.716905116810052,
+          "perplexity": 15.133413546732921,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.7713446217968527,
+        "perplexity": 15.980106770067101
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.71232578643219,
+        "perplexity": 15.064271080284078
+      }
+    },
+    {
+      "model": "gpt-wiki-v5 step-1 base",
+      "seed": 3101,
+      "model_sha256": "3779987c155fd64eedff694367470d85d6b72b29401160fe0380fe151d6464fc",
+      "bundle_in_repository": null,
+      "role": "GPT-L retrained from scratch: batch 128, LR 2e-3, 24 epochs, 116,112 updates, 3,542,994,480 targets",
+      "splits": {
+        "val": {
+          "sum_nll": 1762692.7607421875,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.7328824155607454,
+          "perplexity": 15.37714652854923,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3462104.6166992188,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.795302077842385,
+          "perplexity": 16.367572287375197,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2029226.4423828125,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.70872681671723,
+          "perplexity": 15.010152668565008,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2761296.9372558594,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.718440719315845,
+          "perplexity": 15.15667030649567,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.773927246193815,
+        "perplexity": 16.021430722832786
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.7143174971846546,
+        "perplexity": 15.094304650136351
+      }
+    },
+    {
+      "model": "gpt-wiki-v5 step-1 base, seed 3102",
+      "seed": 3102,
+      "model_sha256": "53b4f9f8e4070f3f9054a7ef5b6e2745fd83675461d76096d9777766182f7569",
+      "bundle_in_repository": null,
+      "role": "same recipe as the step-1 base, seed 3102",
+      "splits": {
+        "val": {
+          "sum_nll": 1760011.05078125,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.7287246870222823,
+          "perplexity": 15.313345253687462,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3456190.544921875,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.7905270583216057,
+          "perplexity": 16.289603110512637,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2025757.6767578125,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.7040965111618225,
+          "perplexity": 14.940811734020986,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2758056.1215820312,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.715250202145212,
+          "perplexity": 15.108389750560114,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.769363610239414,
+        "perplexity": 15.948481329390827
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.710515838686212,
+        "perplexity": 15.037030196522158
+      }
+    },
+    {
+      "model": "gpt-wiki-v5 recipe, seed 3103",
+      "seed": 3103,
+      "model_sha256": "93197d95af4cd631112e0ed1084df7649f0b4aefd0e57ed8e8940b85f0f55328",
+      "bundle_in_repository": null,
+      "role": "third seed of the same recipe, trained 2026-12-15 with the seed-3102 configs and seed 3103; bundle not shipped",
+      "splits": {
+        "val": {
+          "sum_nll": 1764223.87890625,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.7352562642540086,
+          "perplexity": 15.413692908368082,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3465249.67578125,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.7978413974644827,
+          "perplexity": 16.409187599778523,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2031011.8447265625,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.711110073265704,
+          "perplexity": 15.04596837526222,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2764506.496826172,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.7216004654877572,
+          "perplexity": 15.204637279296401,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.7764099023685747,
+        "perplexity": 16.061255842329274
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.7171476498520515,
+        "perplexity": 15.13708434468315
+      }
+    },
+    {
+      "model": "gpt-wiki-v5 step-1 base, seed 3103",
+      "seed": 3103,
+      "model_sha256": "e48be626a8b0ee4b14396b8f5cd9935e82c3b73d81962f9d21bd5ae548485374",
+      "bundle_in_repository": null,
+      "role": "same recipe as the step-1 base, seed 3103",
+      "splits": {
+        "val": {
+          "sum_nll": 1762949.544921875,
+          "n_scored_tokens": 644994,
+          "mean_nll": 2.733280534271443,
+          "perplexity": 15.383269677088506,
+          "articles": 458,
+          "targets": 644994
+        },
+        "val_new": {
+          "sum_nll": 3463172.6376953125,
+          "n_scored_tokens": 1238544,
+          "mean_nll": 2.796164397627628,
+          "perplexity": 16.381692455970395,
+          "articles": 650,
+          "targets": 1238544
+        },
+        "test": {
+          "sum_nll": 2029485.0341796875,
+          "n_scored_tokens": 749144,
+          "mean_nll": 2.70907199974863,
+          "perplexity": 15.015334812907613,
+          "articles": 489,
+          "targets": 749144
+        },
+        "test_new": {
+          "sum_nll": 2762645.3530273438,
+          "n_scored_tokens": 1015765,
+          "mean_nll": 2.719768207240202,
+          "perplexity": 15.176803963937902,
+          "articles": 616,
+          "targets": 1015765
+        }
+      },
+      "validation": {
+        "splits": [
+          "val",
+          "val_new"
+        ],
+        "targets": 1883538,
+        "mean_nll": 2.7746306061344064,
+        "perplexity": 16.032703519346192
+      },
+      "test": {
+        "splits": [
+          "test",
+          "test_new"
+        ],
+        "targets": 1764909,
+        "mean_nll": 2.7152280300043974,
+        "perplexity": 15.10805476892873
+      }
+    }
+  ],
+  "aggregates": {
+    "gpt-wiki-v5 recipe (fine-tuned), seeds 3101-3103": {
+      "seeds": [
+        3101,
+        3102,
+        3103
+      ],
+      "test_nll": {
+        "mean": 2.7149481500061285,
+        "sd": 0.002438586067643189
+      },
+      "test_ppl": {
+        "mean": 15.103856851453521,
+        "sd": 0.03682069583647522
+      },
+      "val_ppl": {
+        "mean": 16.02766936735998,
+        "sd": 0.042341374312316424
+      }
+    },
+    "step-1 base, seeds 3101-3103": {
+      "seeds": [
+        3101,
+        3102,
+        3103
+      ],
+      "test_nll": {
+        "mean": 2.713353788625088,
+        "sd": 0.0024995474381639196
+      },
+      "test_ppl": {
+        "mean": 15.079796538529079,
+        "sd": 0.037669436526059974
+      },
+      "val_ppl": {
+        "mean": 16.000871857189935,
+        "sd": 0.04572028584348555
+      }
+    }
+  },
+  "benchmark_gpt_l_reference": [
+    {
+      "run": "gpt-l-s3101",
+      "model_sha256": "65135ae1ccb56764abd0e1b5c1bc88c38992a9fc0c8a26caf38662789a0d6110",
+      "validation_ppl": 17.93417401336286,
+      "test_ppl": 16.81502463809161
+    },
+    {
+      "run": "gpt-l-s3102",
+      "model_sha256": "4fe8d865cbf274db108c901ef3117c2a8d30e0357ef34431e68206f84fba42a9",
+      "validation_ppl": 17.97802916704121,
+      "test_ppl": 16.883738772730347
+    },
+    {
+      "run": "gpt-l-s3103",
+      "model_sha256": "8aabfddfb9aeeb195798793700b2494284941b545f02374a1a546e0e1f09f043",
+      "validation_ppl": 17.978308504302955,
+      "test_ppl": 16.8654074117048
+    }
+  ],
+  "path_note": "checkpoint paths of the scoring machine are replaced by model labels; metrics are unchanged"
+}

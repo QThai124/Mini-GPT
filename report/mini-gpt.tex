@@ -27,7 +27,7 @@ với dữ liệu theo nhóm và huấn luyện tái lập}
 \begin{document}
 \maketitle
 \begin{abstract}
-Chúng tôi xây dựng pipeline mô hình ngôn ngữ tiếng Việt từ đầu, gồm bigram, LSTM và ba Transformer decoder 13,5--27,7 triệu tham số. Corpus gồm 87.018 bài Wikipedia; validation và test tách theo nhóm bài chung đoạn dài hoặc khuôn mở đầu để giảm rò rỉ; tokenizer byte-level BPE 8.192 token dùng chung cho mọi mô hình. Mỗi mạng học 886 triệu target trong 6 epoch trên RTX 5090, ba seed, theo thiết kế khóa trước khi chạy. Test perplexity trung bình của LSTM, GPT-S, GPT-M và GPT-L lần lượt là 33,12; 20,62; 17,99 và 16,85, so với 124,67 của bigram. Thí nghiệm dừng/tiếp tục phát hiện LSTM cuDNN không khớp từng bit, nên benchmark dùng native CUDA. Ứng dụng viết tiếp chạy cục bộ dùng một mô hình cùng kiến trúc GPT-L, train lại với batch lớn hơn rồi tinh chỉnh để bám đoạn văn Wikipedia đặt trước prompt. Trên bài chưa thấy, rút không xét dạng đoạn mở đầu, bản này chép đúng câu định nghĩa ở 96,8\% prompt có câu chuẩn, so với 2,1\% của bản trước; khi không có đoạn văn, cả hai không viết đúng câu nào trong 60 câu được đọc. Tinh chỉnh trên \emph{Truyện Kiều} cho GPT-L câu tám đạt luật lục bát ở 1,3\% mẫu test, hơn LSTM (0,31\%), nhưng xa 93,2\% của câu thật. Cải thiện perplexity không được diễn giải thành khả năng hội thoại hay tính đúng sự thật.
+Chúng tôi xây dựng pipeline mô hình ngôn ngữ tiếng Việt từ đầu, gồm bigram, LSTM và ba Transformer decoder 13,5--27,7 triệu tham số. Corpus gồm 87.018 bài Wikipedia; validation và test tách theo nhóm bài chung đoạn dài hoặc khuôn mở đầu để giảm rò rỉ; tokenizer byte-level BPE 8.192 token dùng chung cho mọi mô hình. Mỗi mạng học 886 triệu target trong 6 epoch trên RTX 5090, ba seed, theo thiết kế khóa trước khi chạy. Test perplexity trung bình của LSTM, GPT-S, GPT-M và GPT-L lần lượt là 33,12; 20,62; 17,99 và 16,85, so với 124,67 của bigram. Thí nghiệm dừng/tiếp tục phát hiện LSTM cuDNN không khớp từng bit, nên benchmark dùng native CUDA. Ứng dụng viết tiếp chạy cục bộ dùng một mô hình cùng kiến trúc GPT-L, train lại với batch lớn hơn và gấp bốn lần số target, rồi tinh chỉnh để bám đoạn văn Wikipedia đặt trước prompt; test perplexity của công thức này là 15,10 (ba seed). Trên bài chưa thấy, rút không xét dạng đoạn mở đầu, bản này chép đúng câu định nghĩa ở 96,8\% prompt có câu chuẩn, so với 2,1\% của bản trước; khi không có đoạn văn, cả hai không viết đúng câu nào trong 60 câu được đọc. Tinh chỉnh trên \emph{Truyện Kiều} cho GPT-L câu tám đạt luật lục bát ở 1,3\% mẫu test, hơn LSTM (0,31\%), nhưng xa 93,2\% của câu thật. Cải thiện perplexity không được diễn giải thành khả năng hội thoại hay tính đúng sự thật.
 \end{abstract}
 
 \section{Giới thiệu}
@@ -55,7 +55,7 @@ Tokenizer byte-level BPE có vocab 8.192, học trên train của phiên bản d
 Mỗi bài được chia thành cửa sổ ngữ cảnh 256 token, không nối chéo bài. Dataset tạo input và target dịch một token, thêm EOS và giữ toàn bộ target hợp lệ. Đệm phải dùng PAD ở input và $-100$ ở target. Loss bỏ qua padding nhưng vẫn chấm EOS. Không mask BOS/PAD khỏi phân phối softmax khi tính NLL; cấm sinh các token điều khiển này là quy tắc riêng của generation.
 
 \subsection{Kiến trúc}
-Bigram là baseline thống kê với tham số smoothing $k$ chọn trên validation trong \{1; 5; 20\}; $k=20$ được chọn. LSTM có hai lớp, embedding 256, hidden size 512 và 9.977.856 tham số; trạng thái được đặt lại ở mỗi cửa sổ. GPT-S/M/L (Hình~\ref{fig:arch}) lần lượt có 4/8/12 lớp, cùng $d_{model}=384$, sáu attention head, feed-forward 4 lần chiều ẩn, context 256 và dropout 0,1; số tham số lần lượt là 13.488.384, 20.586.240 và 27.684.096. GPT-L seed 3101 chính là \texttt{gpt-wiki-v4}; mô hình của ứng dụng (Mục~\ref{sec:follow}) cùng kiến trúc này nhưng được train theo công thức khác, nên không nằm trong bảng so sánh. Attention causal được cài trong dự án; embedding và output head không chia sẻ trọng số.
+Bigram là baseline thống kê với tham số smoothing $k$ chọn trên validation trong \{1; 5; 20\}; $k=20$ được chọn. LSTM có hai lớp, embedding 256, hidden size 512 và 9.977.856 tham số; trạng thái được đặt lại ở mỗi cửa sổ. GPT-S/M/L (Hình~\ref{fig:arch}) lần lượt có 4/8/12 lớp, cùng $d_{model}=384$, sáu attention head, feed-forward 4 lần chiều ẩn, context 256 và dropout 0,1; số tham số lần lượt là 13.488.384, 20.586.240 và 27.684.096. GPT-L seed 3101 chính là \texttt{gpt-wiki-v4}; mô hình của ứng dụng (Mục~\ref{sec:follow}) cùng kiến trúc này nhưng được train theo công thức khác, nên chỉ là dòng tham khảo trong Bảng~\ref{tab:main}. Attention causal được cài trong dự án; embedding và output head không chia sẻ trọng số.
 
 \begin{figure}[t]
 \centering
@@ -162,7 +162,7 @@ Chỉ số chính của benchmark là NLL và PPL trên toàn bộ target của 
 
 \subsection{Kết quả so với baseline}
 \input{results-table.tex}
-Bảng~\ref{tab:main} và Hình~\ref{fig:curves} báo trung bình và độ lệch chuẩn mẫu trên ba seed 3101--3103, chấm ở checkpoint cuối ngân sách. Bigram là một baseline cố định, validation PPL 132,72 và test PPL 124,67; không tạo ba phép lặp giả cho nó. Trên validation, PPL của GPT-S, GPT-M và GPT-L là $22{,}13\pm0{,}08$; $19{,}22\pm0{,}05$ và $17{,}96\pm0{,}03$; của LSTM là $35{,}69\pm0{,}24$. Trên test, thứ hạng giống validation ở cả ba seed: GPT-L thấp nhất, rồi GPT-M, GPT-S, LSTM và bigram. Test PPL của LSTM là $33{,}12\pm0{,}26$, cao hơn GPT-S khoảng 61\% dù GPT-S chỉ nhiều hơn 3,5 triệu tham số; độ lệch giữa các seed (SD tối đa 0,26) nhỏ hơn nhiều so với khoảng cách giữa các mạng. Với $n=3$, chúng tôi không khẳng định ý nghĩa thống kê hay lợi thế tổng quát cho mọi corpus.
+Bảng~\ref{tab:main} và Hình~\ref{fig:curves} báo trung bình và độ lệch chuẩn mẫu trên ba seed 3101--3103, chấm ở checkpoint cuối ngân sách. Bigram là một baseline cố định, validation PPL 132,72 và test PPL 124,67; không tạo ba phép lặp giả cho nó. Trên validation, PPL của GPT-S, GPT-M và GPT-L là $22{,}13\pm0{,}08$; $19{,}22\pm0{,}05$ và $17{,}96\pm0{,}03$; của LSTM là $35{,}69\pm0{,}24$. Trên test, thứ hạng giống validation ở cả ba seed: GPT-L thấp nhất, rồi GPT-M, GPT-S, LSTM và bigram. Test PPL của LSTM là $33{,}12\pm0{,}26$, cao hơn GPT-S khoảng 61\% dù GPT-S chỉ nhiều hơn 3,5 triệu tham số; độ lệch giữa các seed (SD tối đa 0,26) nhỏ hơn nhiều so với khoảng cách giữa các mạng. Với $n=3$, chúng tôi không khẳng định ý nghĩa thống kê hay lợi thế tổng quát cho mọi corpus. Công thức của \texttt{gpt-wiki-v5}, chấm thêm sau, có test PPL $15{,}10\pm0{,}04$ nhưng học gấp bốn lần số target, nên phần chênh không quy được cho kiến trúc (Phụ lục~\ref{app:v5}).
 
 Mean PPL là trung bình PPL từng run; nó không bằng phép lấy mũ của mean NLL. Cùng tokenizer, split và target giúp bảng có thể đối chiếu. Số đo trên các phiên bản dữ liệu trước (2.031 và 22.043 bài) không xuất hiện trong bảng; chúng được giữ trong tài liệu của repository.
 
@@ -239,21 +239,7 @@ Phần này dùng checkpoint seed 3101 của bốn mạng, cùng seed với \tex
 
 Greedy lặp nhiều nhất ở mọi mạng, 27--55\% trigram. Bigram lặp trung bình 0,18\% và sampling $T=1$ của LSTM lặp 0\%, nhưng các câu đọc vẫn rời rạc, nên ít lặp không chứng minh nội dung tốt. Demo cấm trigram lặp theo cấu hình, nên kết quả 0 là hệ quả decoding. Không mẫu nào chứa ký tự thay thế.
 
-Tập đọc được ấn định trước gồm prompt số 0/3/6/9, profile $T=1$ của bốn mạng và categorical bigram, tổng 20 mẫu. Tiêu chí 0--2 tách ngữ pháp, liên hệ prompt và mạch lạc; phiếu đọc chỉ có mã, bảng nối mã với mô hình được mở sau khi chấm xong. Đây là phiếu đọc định tính có công cụ hỗ trợ, chưa phải chấm độc lập hoặc kiểm định mù. Không mẫu nào duy trì liên hệ prompt ở mức 2. Lỗi hay gặp là đổi loại chủ thể, như Hà Nội thành tiểu thuyết hay trò chơi trực tuyến, trí tuệ nhân tạo thành phim. Mẫu duy nhất được 2 điểm cả ngữ pháp lẫn mạch lạc, của GPT-L, gọi Hà Nội là một huyện của tỉnh Bắc Ninh; bốn mẫu bigram đều được 0 ở cả ba tiêu chí.
-
-\begin{table}[t]
-\centering
-\begin{tabular}{@{}p{0.22\columnwidth}p{0.68\columnwidth}@{}}
-\toprule
-Mẫu cố định & Trích nguyên văn và nhận xét\\
-\midrule
-Q13, LSTM & ``Hà Nội là trò chơi trực tuyến đầu tiên được phát hành lần lượt ở Việt Nam khoảng 30 đến 10 triệu lượt''. Đổi loại chủ thể, số tự mâu thuẫn.\\
-Q14, bigram & ``Để chuẩn bị một bài thuyết trình, người thợ mới bắt làm kinh nghiệm, Hà Lan.'' Rời rạc, không phát triển prompt.\\
-\bottomrule
-\end{tabular}
-\caption{Hai mức lỗi trong tập đọc cố định; không sửa lời sinh. Toàn bộ văn bản, cấu hình và nhận xét được giữ để kiểm lại.}
-\end{table}
-
+Tập đọc được ấn định trước gồm prompt số 0/3/6/9, profile $T=1$ của bốn mạng và categorical bigram, tổng 20 mẫu. Tiêu chí 0--2 tách ngữ pháp, liên hệ prompt và mạch lạc; phiếu đọc chỉ có mã, bảng nối mã với mô hình được mở sau khi chấm xong. Đây là phiếu đọc định tính có công cụ hỗ trợ, chưa phải chấm độc lập hoặc kiểm định mù. Không mẫu nào duy trì liên hệ prompt ở mức 2. Lỗi hay gặp là đổi loại chủ thể, như Hà Nội thành tiểu thuyết hay trò chơi trực tuyến, trí tuệ nhân tạo thành phim. Mẫu duy nhất được 2 điểm cả ngữ pháp lẫn mạch lạc, của GPT-L, gọi Hà Nội là một huyện của tỉnh Bắc Ninh; bốn mẫu bigram đều được 0 ở cả ba tiêu chí (hai mẫu trích ở Bảng~\ref{tab:reading}).
 Cụm ``là một loài'' có trong 1.469/87.018 bài train v4 (1,69\%, đếm trước khi sinh) và chỉ xuất hiện ở 1/348 mẫu; lỗi chính là gán chủ thể vào một loại bài Wikipedia khác. Bốn bundle có weights hash khác nhau, và điểm validation chấm lại từ bundle khớp điểm của checkpoint (Phụ lục~\ref{app:tests}); chưa thấy dấu hiệu nạp nhầm weights. Phân tích attention trên một GPT 6×512 cũ (Phụ lục~\ref{app:extra}) cũng không thấy câu lạc mạch nhìn prompt ít hơn rõ rệt.
 
 \subsection{Đóng góp của từng thành phần trong ứng dụng}
@@ -265,10 +251,10 @@ Tách từng thay đổi trên 339 prompt có câu chuẩn: chỉ đổi kho cho
 Hai họ mô hình sai theo hai mức. Trong các câu sinh đủ 8 tiếng, chỉ khoảng 7\% câu của LSTM đúng luật thanh câu tám, so với 24--28\% ở GPT và 98,8\% ở câu thật. LSTM cũng gần như bỏ qua câu sáu: trong cùng một seed sinh, chỉ 15--20\% câu tám của LSTM khác nhau trên 161 prompt, so với 49--54\% ở GPT. Vần nới của GPT là 5,7\% và của LSTM 3,7\%, dưới mức 13,1\% khi ghép câu tám thật với câu sáu xáo trộn, nên chưa mô hình nào dùng vần của câu sáu. Không mẫu nào chép nguyên văn một dòng train, và 0--5\% mẫu lấy mẫu có chuỗi bốn tiếng trùng train. Một giải thích phù hợp, chưa được kiểm chứng, là token BPE không trùng ranh giới tiếng nên mô hình phải tự đếm tiếng để đặt thanh và vần đúng chỗ, và 56 nghìn target trước khi quá khớp chưa đủ để học điều đó.
 
 \section{Kết luận}
-Trên dữ liệu v4, cùng 886 triệu target, test PPL giảm từ 124,67 của bigram xuống 33,12 của LSTM và 20,62--16,85 của ba GPT, với thứ hạng giống nhau ở cả ba seed. Pipeline bảo toàn số target, truy vết nguồn và công bố mọi seed. \texttt{gpt-wiki-v4} điền đúng sự thật nhiều hơn mô hình trước nhưng nhớ ít về từng chủ thể. Đặt đoạn Wikipedia trước prompt sửa lỗi sai loại; chỉ sau khi mô hình được tinh chỉnh để bám đoạn văn thì câu viết mới khớp đoạn ở phần lớn prompt của bộ test kín. Phần đúng đó là nhắc lại văn bản Wikipedia, không phải kiến thức trong trọng số: không có đoạn văn, mô hình vẫn viết sai. Với thơ lục bát, tinh chỉnh dạy được khung một dòng và GPT hơn LSTM trên test, nhưng câu tám đạt luật chỉ ở khoảng 1\% mẫu, xa 93,2\% của câu thật. Trước khi dùng thực tế cần corpus lớn hơn có kiểm soát chất lượng, đánh giá trùng lặp ngữ nghĩa, nhiều seed và người chấm câu sinh.
+Trên dữ liệu v4, cùng 886 triệu target, test PPL giảm từ 124,67 của bigram xuống 33,12 của LSTM và 20,62--16,85 của ba GPT, với thứ hạng giống nhau ở cả ba seed. Công thức của mô hình ứng dụng, học gấp bốn lần số target, đạt $15{,}10\pm0{,}04$. Pipeline bảo toàn số target, truy vết nguồn và công bố mọi seed. \texttt{gpt-wiki-v4} điền đúng sự thật nhiều hơn mô hình trước nhưng nhớ ít về từng chủ thể. Đặt đoạn Wikipedia trước prompt sửa lỗi sai loại; chỉ sau khi mô hình được tinh chỉnh để bám đoạn văn thì câu viết mới khớp đoạn ở phần lớn prompt của bộ test kín. Phần đúng đó là nhắc lại văn bản Wikipedia, không phải kiến thức trong trọng số: không có đoạn văn, mô hình vẫn viết sai. Với thơ lục bát, tinh chỉnh dạy được khung một dòng và GPT hơn LSTM trên test, nhưng câu tám đạt luật chỉ ở khoảng 1\% mẫu, xa 93,2\% của câu thật. Trước khi dùng thực tế cần corpus lớn hơn có kiểm soát chất lượng, đánh giá trùng lặp ngữ nghĩa, nhiều seed và người chấm câu sinh.
 
 \section*{Limitations}
-Corpus là tập con có quy tắc của Wikipedia; theo ước tính trên nhãn của 200 bài mẫu, chưa được chấm độc lập, khoảng một phần tư ký tự train là văn dịch máy kém. Gom nhóm bài không loại hết tương đồng ngữ nghĩa. Benchmark chỉ có ba seed, không tìm learning rate riêng cho từng mạng và không đo FLOPs; các run chia GPU nên thời gian chỉ là quan sát. Hàng GPT-L của bảng so sánh không phải mô hình của ứng dụng: mô hình ứng dụng dùng công thức train khác và có thêm bước tinh chỉnh, nên không so được cùng ngân sách. Văn bản sinh còn lặp, đổi chủ đề và sai kiến thức; ít lặp hay PPL thấp không chứng minh hội thoại tốt. Bộ đo bách khoa chỉ chấm tự động, trên dev đã dùng nhiều lần, và bốn bộ test nhỏ của nó đã dùng hết. Ba bộ test kín của mô hình bám đoạn văn chỉ dùng prompt ``<tên bài> là'' với tên không ngoặc, tối đa sáu từ; lớp chép tự động chỉ có ở 339/600 prompt có câu chuẩn; hai lượt đọc che nhãn không phải người chấm độc lập. Phần đúng hơn đến từ văn bản Wikipedia được đặt trước prompt; không có đoạn văn thì không cải thiện, và mô hình tinh chỉnh chưa đạt ngưỡng về độ lệch khi không có đoạn văn. Các luật chọn đoạn thêm sau test kín thứ ba chỉ có xác nhận trên dev. Tên gõ tự nhiên có thể ra bài khác; kho thiếu một số bài. Kiểm định hỏi đáp chỉ chấm trùng từ với câu đầu bài, chưa có người chấm. Đối chứng văn kể chỉ thử một liều nhỏ, hai pool lệch chuyên mục và ngày đăng, và chưa có hai người chấm độc lập như thiết kế yêu cầu. Khảo sát decoding có 12 prompt và một seed sinh mỗi prompt; tập đọc 20 mẫu do một lượt đọc có công cụ hỗ trợ. Thí nghiệm lục bát chỉ có hai seed tinh chỉnh, dùng lại split test đã chấm cho mô hình trước, và 17/161 khổ test có chuỗi năm tiếng trùng corpus học trước. Kiểm thử phần mềm không thay thử nghiệm người dùng; chưa nghiệm thu macOS hoặc dịch vụ nhiều người dùng.
+Corpus là tập con có quy tắc của Wikipedia; theo ước tính trên nhãn của 200 bài mẫu, chưa được chấm độc lập, khoảng một phần tư ký tự train là văn dịch máy kém. Gom nhóm bài không loại hết tương đồng ngữ nghĩa. Benchmark chỉ có ba seed, không tìm learning rate riêng cho từng mạng và không đo FLOPs; các run chia GPU nên thời gian chỉ là quan sát. Hàng GPT-L của bảng so sánh không phải mô hình của ứng dụng. Dòng \texttt{gpt-wiki-v5} được chấm sau khi khóa benchmark, và seed 3103 của nó được train sau khi đã chấm hai seed đầu; nó học gấp bốn lần số target và có thêm bước tinh chỉnh, nên không so được cùng ngân sách. Văn bản sinh còn lặp, đổi chủ đề và sai kiến thức; ít lặp hay PPL thấp không chứng minh hội thoại tốt. Bộ đo bách khoa chỉ chấm tự động, trên dev đã dùng nhiều lần, và bốn bộ test nhỏ của nó đã dùng hết. Ba bộ test kín của mô hình bám đoạn văn chỉ dùng prompt ``<tên bài> là'' với tên không ngoặc, tối đa sáu từ; lớp chép tự động chỉ có ở 339/600 prompt có câu chuẩn; hai lượt đọc che nhãn không phải người chấm độc lập. Phần đúng hơn đến từ văn bản Wikipedia được đặt trước prompt; không có đoạn văn thì không cải thiện, và mô hình tinh chỉnh chưa đạt ngưỡng về độ lệch khi không có đoạn văn. Các luật chọn đoạn thêm sau test kín thứ ba chỉ có xác nhận trên dev. Tên gõ tự nhiên có thể ra bài khác; kho thiếu một số bài. Kiểm định hỏi đáp chỉ chấm trùng từ với câu đầu bài, chưa có người chấm. Đối chứng văn kể chỉ thử một liều nhỏ, hai pool lệch chuyên mục và ngày đăng, và chưa có hai người chấm độc lập như thiết kế yêu cầu. Khảo sát decoding có 12 prompt và một seed sinh mỗi prompt; tập đọc 20 mẫu do một lượt đọc có công cụ hỗ trợ. Thí nghiệm lục bát chỉ có hai seed tinh chỉnh, dùng lại split test đã chấm cho mô hình trước, và 17/161 khổ test có chuỗi năm tiếng trùng corpus học trước. Kiểm thử phần mềm không thay thử nghiệm người dùng; chưa nghiệm thu macOS hoặc dịch vụ nhiều người dùng.
 
 \section*{Đóng góp của thành viên}
 Nguyễn Đức Mạnh (24022394, A) phụ trách dữ liệu, tokenizer, Dataset/DataLoader và baseline. Tống Quang Thái (24022450, B) phụ trách LSTM/GPT. Nguyễn Thiên Trường (24022480, C) phụ trách tích hợp, kiểm tra, split v2, trainer/evaluator, thí nghiệm và báo cáo. Theo phân bổ nhóm xác nhận ngày 29/11, mỗi người đóng góp $1/3$ (xấp xỉ 33,33\%).
@@ -283,7 +269,7 @@ Dữ liệu ghi nguồn người đóng góp Wikipedia tiếng Việt, URL bài 
 
 \appendix
 \section{Bằng chứng và cách chạy}
-\texttt{docs/DEMO.md} hướng dẫn demo đề tài 9 và tái tạo bảng; \texttt{docs/ENVIRONMENT.md} tách môi trường CPU và CUDA. Hồ sơ benchmark v4 nằm trong \texttt{outputs/benchmark-v4-20261208}: cấu hình, môi trường, đường validation đã kiểm từng update, điểm validation và test của 12 run, bigram, và khóa mở test ghi hash từng checkpoint; \texttt{python -m scripts.analysis.benchmark\_v4 tables} dựng lại bảng và hình vào \texttt{outputs/benchmark-v4-tables}. Khảo sát decoding nằm trong \texttt{outputs/course-decoding-v4}, thí nghiệm lục bát trong \texttt{outputs/luc-bat-v4-20261209}. \texttt{outputs/sampling-study} giữ tất cả mẫu bổ sung và thiết kế. Bộ đo bách khoa, cách sinh của ứng dụng, đoạn nguồn, tra tên và các hướng không đạt nằm trong \texttt{docs/RESULTS\_WIKI\_EVAL.md}; \texttt{docs/MODEL\_CARD.md} mô tả mô hình của ứng dụng. Ba bộ test kín của mô hình bám đoạn văn, luật niêm trước và bảng số được tóm tắt trong \texttt{docs/MODEL\_CARD.md}; hồ sơ gốc của chúng nằm ngoài Git. Kết quả hỏi đáp nằm trong \texttt{docs/RESULTS\_INSTRUCTION\_V5.md} và \texttt{outputs/instruction-v5-results}. Gói mô hình nằm trong \texttt{artifacts/models}, kho tra cứu trong \texttt{artifacts/knowledge}; checkpoint đầy đủ nằm trong \texttt{runs}, ngoài Git.
+\texttt{docs/DEMO.md} hướng dẫn demo đề tài 9 và tái tạo bảng; \texttt{docs/ENVIRONMENT.md} tách môi trường CPU và CUDA. Hồ sơ benchmark v4 nằm trong \texttt{outputs/benchmark-v4-20261208}: cấu hình, môi trường, đường validation đã kiểm từng update, điểm validation và test của 12 run, bigram, và khóa mở test ghi hash từng checkpoint; \texttt{python -m scripts.analysis.benchmark\_v4 tables} dựng lại bảng và hình vào \texttt{outputs/benchmark-v4-tables}. Khảo sát decoding nằm trong \texttt{outputs/course-decoding-v4}, thí nghiệm lục bát trong \texttt{outputs/luc-bat-v4-20261209}. PPL của \texttt{gpt-wiki-v5} và mô hình nền nằm trong \texttt{outputs/gpt-wiki-v5-heldout}, khảo sát decoding của nó trong \texttt{outputs/course-decoding-v5}. \texttt{outputs/sampling-study} giữ tất cả mẫu bổ sung và thiết kế. Bộ đo bách khoa, cách sinh của ứng dụng, đoạn nguồn, tra tên và các hướng không đạt nằm trong \texttt{docs/RESULTS\_WIKI\_EVAL.md}; \texttt{docs/MODEL\_CARD.md} mô tả mô hình của ứng dụng. Ba bộ test kín của mô hình bám đoạn văn, luật niêm trước và bảng số được tóm tắt trong \texttt{docs/MODEL\_CARD.md}; hồ sơ gốc của chúng nằm ngoài Git. Kết quả hỏi đáp nằm trong \texttt{docs/RESULTS\_INSTRUCTION\_V5.md} và \texttt{outputs/instruction-v5-results}. Gói mô hình nằm trong \texttt{artifacts/models}, kho tra cứu trong \texttt{artifacts/knowledge}; checkpoint đầy đủ nằm trong \texttt{runs}, ngoài Git.
 
 Từ gốc repo, kiểm tra bằng \texttt{python -m unittest discover -s tests -v}, xác minh gói bằng \texttt{python -m scripts.doctor --require-models --require-knowledge}, mở ứng dụng bằng \texttt{python -m scripts.demo\_gui} và chạy dòng lệnh bằng \texttt{python -m scripts.demo}. Khi tái lập benchmark cũ phải dùng snapshot nguồn đóng băng cùng runtime; không resume bằng trainer đã thay đổi. Hồ sơ thực nghiệm ghi hash mã nguồn, cấu hình, môi trường, dữ liệu và checkpoint để kiểm chứng kết quả.
 
@@ -304,7 +290,52 @@ Bốn bundle suy luận của seed 3101 (\texttt{lstm-v4}, \texttt{gpt-small-v4}
 
 Checkpoint lưu model, optimizer, lịch learning rate, vị trí shuffle, số target đã học, RNG và provenance. Snapshot benchmark được giữ riêng. Bản sản phẩm mới thêm fingerprint runtime chi tiết và checkpoint format 2; checkpoint cũ vẫn chấm/sinh được nhưng phải dùng nguồn cũ nếu muốn exact resume. Log bị cắt hoặc lệch checkpoint được giữ nguyên để đối chiếu và tiếp tục sang thư mục mới.
 
+\section{\texttt{gpt-wiki-v5} trên các phép đo của benchmark}\label{app:v5}
+Mô hình của ứng dụng được chấm thêm sau khi khóa benchmark, bằng \texttt{scripts.analysis.heldout\_nll} với cùng manifest, target và runtime như Bảng~\ref{tab:main}: CUDA, FP32, attention thủ công, TF32 tắt. Hash của từng checkpoint được ghi trước khi mở test; kết quả không dùng để chọn mô hình hay đổi thiết lập. Seed 3103 được train sau khi đã chấm hai seed đầu, bằng cấu hình của seed 3102 chỉ đổi seed, để có ba seed như Bảng~\ref{tab:main}. Dữ liệu train và tinh chỉnh của mô hình chỉ lấy bài train của cùng split nhóm: hai tệp test có cùng SHA-256 trong manifest train của nó, và các split validation, test bị loại khi dựng đoạn văn tinh chỉnh.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Mô hình & Seed & Val PPL & Test NLL & Test PPL\\
+\midrule
+Tinh chỉnh & 3101 & 16.04 & 2.7154 & 15.110\\
+Tinh chỉnh & 3102 & 15.98 & 2.7123 & 15.064\\
+Tinh chỉnh & 3103 & 16.06 & 2.7171 & 15.137\\
+Nền & 3101 & 16.02 & 2.7143 & 15.094\\
+Nền & 3102 & 15.95 & 2.7105 & 15.037\\
+Nền & 3103 & 16.03 & 2.7152 & 15.108\\
+\midrule
+Tinh chỉnh & ba seed & 16.03 & 2.7149 & 15.104\\
+Nền & ba seed & 16.00 & 2.7134 & 15.080\\
+GPT-L & ba seed & 17.96 & 2.8246 & 16.855\\
+\bottomrule
+\end{tabular}
+\caption{Validation và test gộp hai phần, tổng NLL chia tổng target (1.883.538 và 1.764.909 target). Bản tinh chỉnh seed 3101 là \texttt{gpt-wiki-v5}; nền là bước 1, trước tinh chỉnh. Dòng ``ba seed'' là trung bình; SD của test PPL là 0,037 (tinh chỉnh), 0,038 (nền) và 0,036 (GPT-L, Bảng~\ref{tab:main}).}
+\label{tab:v5}
+\end{table}
+
+Mô hình nền học 3.542.994.480 target (24 epoch, batch 128, 116.112 update), gấp bốn lần 885.938.088 target của benchmark, với learning rate $2\cdot10^{-3}$ thay vì $6\cdot10^{-4}$. Vì công thức và ngân sách cùng đổi, phần chênh khoảng 0,11 nat so với GPT-L không quy được cho riêng yếu tố nào. Tinh chỉnh 4.000 update làm test NLL tăng 0,001 ở seed 3101 và 0,002 ở seed 3102 và 3103 (Bảng~\ref{tab:v5}). Mô hình nền chạy một mình trên GPU trong 2,2 giờ ở seed 3101 và 3102, và 2,8 giờ ở seed 3103 khi chung GPU với tác vụ khác; peak VRAM 10,1 GB. Tinh chỉnh mất 0,1 giờ, 10,9 GB. Các số này không so được với thời gian ở Bảng~\ref{tab:main}, nơi mười run chia GPU.
+
+Khảo sát decoding (Bảng~\ref{tab:balanced-decoding}) được chạy thêm cho \texttt{gpt-wiki-v5} với cùng prompt, seed, profile và mã (hash từng tệp nguồn trùng khảo sát v4), không có đoạn nguồn; 12 mẫu bigram sinh lại trùng từng token với bản cũ. Mức lặp gần GPT-L: greedy 37,50\% so với 35,69\%; với $T$ bằng 0,7, 1 và 1,3 lần lượt là 11,05; 0,91 và 0,18\%, so với 10,69; 1,45 và 0,72\%. Không mẫu nào chứa ký tự thay thế. Bốn mẫu $T=1$ ở prompt 0/3/6/9 được đọc thêm, không qua phiếu che nhãn và không chấm điểm: lỗi cùng kiểu với GPT-L, như Hà Nội vẫn là ``một huyện thủy lợi phía bắc tỉnh Bắc Ninh''. Mô hình chưa được tinh chỉnh cho lục bát nên không có dòng trong Bảng~\ref{tab:lucbat}. Hồ sơ nằm trong \texttt{outputs/gpt-wiki-v5-heldout} và \texttt{outputs/course-decoding-v5}.
+
 \section{Quy ước khảo sát decoding lịch sử}
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}p{0.22\columnwidth}p{0.68\columnwidth}@{}}
+\toprule
+Mẫu cố định & Trích nguyên văn và nhận xét\\
+\midrule
+Q13, LSTM & ``Hà Nội là trò chơi trực tuyến đầu tiên được phát hành lần lượt ở Việt Nam khoảng 30 đến 10 triệu lượt''. Đổi loại chủ thể, số tự mâu thuẫn.\\
+Q14, bigram & ``Để chuẩn bị một bài thuyết trình, người thợ mới bắt làm kinh nghiệm, Hà Lan.'' Rời rạc, không phát triển prompt.\\
+\bottomrule
+\end{tabular}
+\caption{Hai mức lỗi trong tập đọc cố định; không sửa lời sinh. Toàn bộ văn bản, cấu hình và nhận xét được giữ để kiểm lại.}
+\label{tab:reading}
+\end{table}
+
 Khảo sát bổ sung gồm 52 mẫu, giữ bốn prompt cố định: ``Hà Nội là'', ``Việt Nam có'', ``Trí tuệ nhân tạo'' và ``Trong tương lai''. Seed sampling lần lượt 42--45, tối đa 48 token mới. LSTM, GPT-S và GPT-M mỗi mô hình có tám mẫu: sampling không lọc và demo, mỗi profile bốn prompt. GPT-L có bảy profile, tổng 28 mẫu. Đầu vào, token ID đầu ra, cấu hình và thời gian CPU được lưu cho từng mẫu.
 
 Greedy chọn argmax. Sampling không lọc dùng temperature 1; khảo sát temperature của GPT-L thêm 0,7 và 1,3. Hai profile top-k và top-p dùng temperature 0,8, lần lượt $k=40$ hoặc $p=0,9$. Demo kết hợp cả hai bộ lọc cùng các ràng buộc giảm lặp/UTF-8. Thiết lập này phục vụ minh họa cơ chế decoding, không được tối ưu bằng tập test hoặc tuyển chọn sau khi xem mẫu.
