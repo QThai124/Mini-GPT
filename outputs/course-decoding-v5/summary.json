@@ -1,0 +1,90 @@
+[
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "greedy",
+    "samples": 12,
+    "repetition_mean": 0.375,
+    "repetition_sd": 0.2477125112468442,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "temperature_0.7",
+    "samples": 12,
+    "repetition_mean": 0.11050724637681159,
+    "repetition_sd": 0.1121806281247315,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "temperature_1.0",
+    "samples": 12,
+    "repetition_mean": 0.009057971014492747,
+    "repetition_sd": 0.014533867900467849,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "temperature_1.3",
+    "samples": 12,
+    "repetition_mean": 0.0018115942028985494,
+    "repetition_sd": 0.0062755464042350585,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "top_k_40",
+    "samples": 12,
+    "repetition_mean": 0.04710144927536231,
+    "repetition_sd": 0.0539179308422672,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "top_p_0.9",
+    "samples": 12,
+    "repetition_mean": 0.03804347826086956,
+    "repetition_sd": 0.07926724480506486,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "gpt-wiki-v5",
+    "profile": "demo_combined",
+    "samples": 12,
+    "repetition_mean": 0.0,
+    "repetition_sd": 0.0,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  },
+  {
+    "model": "bigram",
+    "profile": "categorical",
+    "samples": 12,
+    "repetition_mean": 0.0018115942028985494,
+    "repetition_sd": 0.0062755464042350585,
+    "mean_new_tokens": 48,
+    "replacement_cases": 0,
+    "short_cases": 0,
+    "eos_cases": 0
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "models": [
+    "gpt-wiki-v5"
+  ],
+  "prompts": [
+    {
+      "id": 0,
+      "group": "encyclopedic",
+      "text": "Hà Nội là",
+      "seed": 4200
+    },
+    {
+      "id": 1,
+      "group": "encyclopedic",
+      "text": "Việt Nam có",
+      "seed": 4201
+    },
+    {
+      "id": 2,
+      "group": "encyclopedic",
+      "text": "Hệ Mặt Trời gồm",
+      "seed": 4202
+    },
+    {
+      "id": 3,
+      "group": "explanation",
+      "text": "Trí tuệ nhân tạo là",
+      "seed": 4203
+    },
+    {
+      "id": 4,
+      "group": "explanation",
+      "text": "Một chương trình máy tính",
+      "seed": 4204
+    },
+    {
+      "id": 5,
+      "group": "explanation",
+      "text": "Quá trình quang hợp",
+      "seed": 4205
+    },
+    {
+      "id": 6,
+      "group": "procedure",
+      "text": "Để chuẩn bị một bài thuyết trình,",
+      "seed": 4206
+    },
+    {
+      "id": 7,
+      "group": "procedure",
+      "text": "Khi làm việc theo nhóm,",
+      "seed": 4207
+    },
+    {
+      "id": 8,
+      "group": "procedure",
+      "text": "Muốn tiết kiệm điện trong gia đình,",
+      "seed": 4208
+    },
+    {
+      "id": 9,
+      "group": "narrative",
+      "text": "Buổi sáng hôm ấy,",
+      "seed": 4209
+    },
+    {
+      "id": 10,
+      "group": "narrative",
+      "text": "Trong khu vườn nhỏ,",
+      "seed": 4210
+    },
+    {
+      "id": 11,
+      "group": "narrative",
+      "text": "Một ngày nọ, người thợ mộc",
+      "seed": 4211
+    }
+  ],
+  "profiles": {
+    "greedy": {
+      "greedy": true
+    },
+    "temperature_0.7": {
+      "temperature": 0.7
+    },
+    "temperature_1.0": {
+      "temperature": 1.0
+    },
+    "temperature_1.3": {
+      "temperature": 1.3
+    },
+    "top_k_40": {
+      "temperature": 1.0,
+      "top_k": 40
+    },
+    "top_p_0.9": {
+      "temperature": 1.0,
+      "top_p": 0.9
+    },
+    "demo_combined": {
+      "temperature": 1.0,
+      "top_k": 40,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15,
+      "no_repeat_ngram_size": 3,
+      "valid_utf8": true
+    }
+  },
+  "tokens": 48,
+  "context_length": 256,
+  "device": "cpu",
+  "use_kv_cache": false,
+  "bundles": {
+    "gpt-wiki-v5": {
+      "format": "mini-gpt-inference-v1",
+      "name": "s10-p50-s3101",
+      "model_config": {
+        "model_type": "gpt",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "n_layer": 12,
+        "n_head": 6,
+        "n_embd": 384,
+        "dropout": 0.1,
+        "pad_token_id": 2,
+        "attention_backend": "sdpa"
+      },
+      "parameters": 27684096,
+      "checkpoint_sha256": "dea7c09a5865e80e3c120512c18304ff166890c74930c1a41d95b790e289f182",
+      "source": {
+        "data_version": "v4-wiki-r4-core-G-c256",
+        "manifest_path": "outputs/v4-wiki-r4-core/arm-G/manifest-256.json",
+        "manifest_sha256": "68dad59ee6c98c9dd0d290e5fb0d0919710db70482fcdebf92209e879ec34476",
+        "tokenizer_sha256": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "split_sha256": {
+          "train": "afdf211e9600a073e2e09bc7caa5c2a36fdb2a6510dc09db9cffc7a77eac385c",
+          "val": "ca43a11a40e8b53205b476b1d3b9909604b1410c8b0202c197fb457fe46bea59",
+          "val_new": "eae371deb08d09a0f134e2d590c064a8c2edd26a79cda4df0697ae50a0e9f43d",
+          "test": "890d131210891827f7dc996166470ca24a74deecbd828a0c2d578d9c3406a606",
+          "test_new": "62e03848bca53b1aa1d7015d8acb64703a32d5df4ed0800e7b8470599f653754"
+        },
+        "context_length": 256,
+        "commit": null,
+        "dirty": true,
+        "source_sha256": "eb57db39bccf03bfb19b9e66dbca4370d2f058af245ea719cabee2224a1104b2",
+        "purpose": "passage_following_round4_20261211",
+        "init_checkpoint_sha256": "62c70a5d6b34e8d631f33b88ec019446c0fca0a595e9c83f5af13343ec75c9e1",
+        "init_step": 116112,
+        "anchor": {
+          "teacher_sha256": "62c70a5d6b34e8d631f33b88ec019446c0fca0a595e9c83f5af13343ec75c9e1",
+          "weight": 0.1,
+          "temperature": 1.0,
+          "scope": "every scored token; at prompt-only items it is the whole loss"
+        },
+        "mix": {
+          "steps": 4000,
+          "grounded_share": 0.5,
+          "examples": 256000,
+          "plain_windows": 204800,
+          "prompt_only_share": 0.1,
+          "prompt_only_items": 51200,
+          "prompt_only_rows": 36915,
+          "prompt_only_base": "M1",
+          "prompt_only_target": "teacher",
+          "prompt_only_manifest_sha256": "7b4fc8b1956bf07903d75a264c205e563ac8c29c7a7a5beabc9b05209ea64ce2",
+          "prompt_only_rows_sha256": "d33db80dbbf9e26d9cb307902c9fae9443f0c9415d6d2d4a77b4eb82b2d6cf9e",
+          "passage_manifest_sha256": "201db47c66fcd39d4d23597fc26a074941158f420768289aafe5ebbde065c4ea",
+          "passage_train_sha256": "b476d8a654b68dac620afb81c323b80526cfef321762e6e8d00391479f459ff4",
+          "entry_sha256": "c8498a8bb5006854920aa7bcaa9546e383a41150a89e36a0430feb68db55b296",
+          "loss_module_sha256": "27780cc0ebc9871a1957ac8106aeddc1740aa9d55e73bacfcbe1f58e0108cf04",
+          "data_module_sha256": "19a76291815da776f20027467b653a1087e86595fcb21b5bd18eb560403189fd",
+          "prompt_only_module_sha256": "6e87d0b3fe96fba76b1d658ff4dd7081af54ee2af3314a65a23c2ed3b1494344"
+        }
+      },
+      "files": {
+        "model.pt": "843cc77cec858779c682c1cbbc04cc56f7b085ca1c30bfcfe6620c40c9e97721",
+        "tokenizer.json": "491bd90f00cab53cd7909ffee6f595c488faa5a5069190396913c56a763ef305",
+        "manifest.json": "68dad59ee6c98c9dd0d290e5fb0d0919710db70482fcdebf92209e879ec34476"
+      },
+      "intended_use": "Local educational Vietnamese text completion; not an instruction-following assistant.",
+      "limitations": [
+        "Wikipedia text only; may not generalize",
+        "May repeat or invent facts",
+        "Context limited to 256 tokens"
+      ]
+    }
+  },
+  "qualitative_subset": {
+    "prompt_ids": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "neural_profile": "temperature_1.0",
+    "include_bigram": true
+  },
+  "rubric": {
+    "grammar": "0 largely broken; 1 understandable fragments with errors; 2 mostly grammatical",
+    "prompt_connection": "0 unrelated/contradicts; 1 partial relation; 2 sustained connection",
+    "coherence": "0 broken/repetitive; 1 local coherence; 2 sustained coherent continuation",
+    "flags": [
+      "repetition",
+      "topic_drift",
+      "unsupported_assertion",
+      "broken_grammar",
+      "truncated"
+    ]
+  },
+  "purpose": "Diagnostic continuation study; not independent held-out acceptance, human grading, speed benchmark or hyperparameter selection.",
+  "limitations": "12 authored prompts, one sampling seed per prompt shared across models/profiles. Demo changes several constraints together; no single-component attribution. Bigram uses its native categorical sampler, a different RNG implementation.",
+  "sources": {
+    "scripts/course_decoding_study.py": "d7fd2d24395ac800e41c9c3608e7ba1accdd2ff585f68cc63abffa7252c7df27",
+    "evaluate/generation.py": "663df185d566eb9843b878a32f1d349487f976160fe659430954bbde6d550f8a",
+    "evaluate/utf8.py": "19a38aa390df8214fec7a18b67519f37b59c8a85800eaaf27675be70607cd646",
+    "inference/engine.py": "3e4adc422f0d277b7d7b2b26372fd04640c64b06f1c9d3524e3183ee94672f5c",
+    "data/ngram_baseline.py": "296907bdc4ee586da7203dafdd68f6c7ae88daef1f86a1b08aca9a20b0ed278a",
+    "outputs/ngram-v4-r3/bigram.json.gz": "42f04944e47940fa53a1c5ddb732119a31e21661e4956f49a0329b82bf20b34f"
+  }
+}

@@ -21,6 +21,8 @@ Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến tr
 
 Ở loại thứ nhất và thứ ba, loss có thêm cross-entropy với phân phối của mô hình trước tinh chỉnh, trọng số 0,1, để giữ khả năng viết văn bản thường.
 
+**Perplexity trên split của benchmark v4.** Chấm sau khi khóa benchmark, bằng `scripts.heldout_nll` với cùng manifest, target và runtime (CUDA, FP32, attention thủ công); hash checkpoint ghi trước khi mở test; không dùng để chọn gì. Gộp test + test_new (1.764.909 target): `gpt-wiki-v5` NLL 2,7154, PPL 15,11 (validation 16,04); mô hình bước 1 trước tinh chỉnh 15,09. Ba seed 3101–3103 của cùng công thức cho PPL test 15,104 ± 0,037 (NLL 2,7149 ± 0,0024, validation 16,03 ± 0,04); bước 1 của chúng 15,080 ± 0,038. Seed 3103 được train sau khi đã chấm hai seed đầu, cấu hình chỉ đổi seed. GPT-L của benchmark là 16,855 ± 0,036. Mô hình học 3.542.994.480 target, gấp bốn lần ngân sách benchmark, nên không so cùng ngân sách. Hồ sơ: `outputs/gpt-wiki-v5-heldout/summary.json`; khảo sát decoding cùng prompt và seed với benchmark: `outputs/course-decoding-v5`.
+
 **Ba bộ test kín.** Mỗi bộ dựng từ bài chưa dùng; luật và ngưỡng được niêm trước khi rút bài; mỗi bộ mở một lần.
 - Bộ thứ nhất, cho bản tinh chỉnh chưa có loại mục thứ hai: không qua, seed xác nhận trượt một điều kiện.
 - Bộ thứ hai, cho mô hình này: qua đủ 17 điều kiện ở cả hai seed. Bộ này chỉ gồm đoạn văn mở bằng câu định nghĩa.
