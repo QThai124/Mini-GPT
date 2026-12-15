@@ -7,24 +7,11 @@ between that mixture and its own prediction. The exported student is an
 ordinary model: nothing changes at inference.
 """
 
-import math
-
 import torch
 from torch.nn import functional as F
 
 from .checkpoint import load_checkpoint
 from .common import create_model, file_hash
-
-
-def validate(settings):
-    """Return (weight, temperature) of a ``distillation`` config block."""
-    weight, temperature = settings.get("weight"), settings.get("temperature", 1.0)
-    for name, value in (("weight", weight), ("temperature", temperature)):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
-            raise ValueError(f"distillation {name} must be a finite number")
-    if not 0 < weight <= 1 or temperature <= 0:
-        raise ValueError("distillation needs 0 < weight <= 1 and temperature > 0")
-    return float(weight), float(temperature)
 
 
 def load_teachers(paths, hashes, tokenizer_sha256, model_config):

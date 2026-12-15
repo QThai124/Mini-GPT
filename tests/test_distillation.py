@@ -14,7 +14,7 @@ from data.next_token_loader import build_dataloader
 from models import GPTConfig, GPTLanguageModel
 from train.checkpoint import save_checkpoint
 from train.common import file_hash, seed_everything
-from train.distillation import load_teachers, soft_target_loss, teacher_probabilities, validate
+from train.distillation import load_teachers, soft_target_loss, teacher_probabilities
 from train.trainer import TrainConfig, train_model
 
 MODEL = {
@@ -104,11 +104,7 @@ class DistillationTests(unittest.TestCase):
         expected = -(warm[keep] * F.log_softmax(logits[keep] / 2.0, dim=-1)).sum() * 4.0
         torch.testing.assert_close(soft_target_loss(logits, warm, self.y, 2.0), expected)
 
-    def test_settings_and_teacher_files_are_checked(self):
-        self.assertEqual(validate({"weight": 0.5}), (0.5, 1.0))
-        for bad in ({"weight": 0}, {"weight": 1.5}, {"weight": 0.5, "temperature": 0}, {"weight": True}, {}):
-            with self.assertRaises(ValueError):
-                validate(bad)
+    def test_teacher_files_are_checked(self):
         path = self.root / "teacher.pt"
         save_checkpoint(
             path,
