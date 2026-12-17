@@ -144,6 +144,26 @@ class BenchmarkV4Tests(unittest.TestCase):
         for name in ("validation-curves.png", "scaling-three-seeds.png"):
             self.assertGreater((self.root / "tables" / name).stat().st_size, 1000)
 
+    def test_tensorboard(self):
+        try:
+            from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+        except ImportError:
+            self.skipTest("tensorboard is optional")
+        self.collect()
+        receipt = bench.tensorboard(self.root / "out", self.root / "board")
+        self.assertEqual(receipt["runs"], 12)
+        directory = self.root / "board/gpt-l-s3103"
+        self.assertEqual([p.name for p in directory.iterdir()], ["events.out.tfevents.0000000000.gpt-l-s3103"])
+        reader = EventAccumulator(str(directory), size_guidance={"scalars": 0})
+        reader.Reload()
+        points = json.loads((self.root / "out/runs/gpt-l-s3103/curve.json").read_text(encoding="utf-8"))["points"]
+        self.assertEqual([s.step for s in reader.Scalars("validation/nll")], [p["step"] for p in points])
+        self.assertAlmostEqual(reader.Scalars("train/nll")[-1].value, points[-1]["train_nll"], places=5)
+        again = bench.tensorboard(self.root / "out", self.root / "board-again")
+        self.assertEqual(receipt["files"], again["files"])
+        with self.assertRaises(FileExistsError):
+            bench.tensorboard(self.root / "out", self.root / "board")
+
     def test_gap_in_the_log_is_rejected(self):
         log = self.root / "runs/gpt-m-s3102/metrics.jsonl"
         lines = log.read_text(encoding="utf-8").splitlines()

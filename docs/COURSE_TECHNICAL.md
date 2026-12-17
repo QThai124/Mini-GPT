@@ -15,13 +15,14 @@ Tái lập từ gốc gói hoặc repo; thư mục và tệp đích phải chưa
 
 ```powershell
 python -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
+python -m scripts.analysis.benchmark_v4 tensorboard --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tensorboard-new
 python -m scripts.analysis.verify_course_decoding outputs/course-decoding-v4
 $T = "outputs/luc-bat-v4-20261209/test"
 python -m scripts.analysis.luc_bat_gates --base "$T/gpt-wiki-v4-base-sampling.json" --gpt "$T/gpt-ft-lr0.0003-s1201-sampling.json" "$T/gpt-ft-lr0.0003-s1202-sampling.json" --lstm "$T/lstm-ft-lr0.003-s1201-sampling.json" "$T/lstm-ft-lr0.003-s1202-sampling.json" --output results/luc-bat-gates-new.json
 python -m scripts.analysis.luc_bat_gates --base "$T/gpt-wiki-v4-base-sampling.json" --gpt "$T/gpt-ft-lr0.0003-s1201-sampling.json" "$T/gpt-ft-lr0.0003-s1202-sampling.json" --lstm "$T/lstm-ft-lr0.003-s1201-sampling.json" "$T/lstm-ft-lr0.003-s1202-sampling.json" --exclude outputs/luc-bat-v4-20261209/flagged-stanzas.json --output results/luc-bat-gates-clean-new.json
 ```
 
-Lệnh đầu dựng lại bảng, hình và `verification.json` từ hồ sơ đã lưu, không huấn luyện hay chấm lại. Vẽ hình cần thư viện trong `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ hai kiểm từng mẫu theo thiết kế viết trước và hash tệp. Hai lệnh `luc_bat_gates` tính lại G1, G2 từ kết quả sinh đã lưu; bootstrap dùng seed cố định. Chạy từ gói giải nén, các tệp dựng lại trùng từng byte với `outputs/benchmark-v4-tables`, `gates.json` và `gates-clean.json`. Bảng lục bát dựng bằng `scripts.analysis.luc_bat_table` theo lệnh trong [report/README.md](../report/README.md).
+Lệnh đầu dựng lại bảng, hình và `verification.json` từ hồ sơ đã lưu, không huấn luyện hay chấm lại. Vẽ hình cần thư viện trong `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ hai ghi đường học của 12 run thành log TensorBoard và đọc lại từng tệp; bản đã xuất nằm trong `outputs/benchmark-v4-tensorboard` (xem mục dưới). Lệnh thứ ba kiểm từng mẫu theo thiết kế viết trước và hash tệp. Hai lệnh `luc_bat_gates` tính lại G1, G2 từ kết quả sinh đã lưu; bootstrap dùng seed cố định. Chạy từ gói giải nén, các tệp dựng lại trùng từng byte với `outputs/benchmark-v4-tables`, `gates.json` và `gates-clean.json`. Bảng lục bát dựng bằng `scripts.analysis.luc_bat_table` theo lệnh trong [report/README.md](../report/README.md).
 
 Chấm lại bundle cần validation của `v4-wiki-r3` tại `outputs/v4-wiki-r3`. Dữ liệu này không có trong gói; cách dựng ở [TRAINING_GUIDE.md](TRAINING_GUIDE.md). Mỗi bundle cần một `--reference`:
 
@@ -30,6 +31,17 @@ python -m scripts.analysis.verify_bundles --reference lstm-v4=outputs/benchmark-
 ```
 
 Lệnh chấm đủ hai tập validation trên CPU. Nó dừng khi bundle không được xuất từ checkpoint mà tệp tham chiếu đã chấm hoặc khi manifest dữ liệu khác, và từ chối tập test. Kiểm tra này chỉ xác nhận trọng số xuất ra cho lại điểm đã lưu, không đánh giá mô hình.
+
+### Log TensorBoard của benchmark v4
+
+`outputs/benchmark-v4-tensorboard` có một tệp event cho mỗi run trong 12 run của bảng chính, 122 điểm mỗi run (mỗi 1.000 update và cuối mỗi epoch): `train/nll` (NLL của batch train tại update đó), `validation/nll`, `train/learning_rate` và `train/targets_seen`. Event được ghi từ `curve.json` của từng run, tức đường đã kiểm từng update khi thu hồ sơ; `verification.json` ghi SHA-256 từng tệp. Hồ sơ không giữ đồng hồ, nên mọi event có thời gian 0; đọc theo trục Step.
+
+```powershell
+python -m pip install -r requirements-report.txt
+python -m tensorboard.main --logdir outputs/benchmark-v4-tensorboard --host 127.0.0.1 --port 6006
+```
+
+Mở `http://127.0.0.1:6006` trên cùng máy.
 
 ## Bằng chứng chính, đợt 29/11 (benchmark v2)
 
@@ -63,17 +75,11 @@ python -m scripts.analysis.course_training_analysis --log-snapshot-dir outputs/c
 
 Biểu đồ lấy mean và SD mẫu của ba seed. Trục đường học là optimizer update: số target tích lũy tại cùng update có thể khác theo thứ tự shuffle, dù ngân sách cuối bằng nhau. Các log gốc nằm dưới `historical-logs`, có cấu hình và hash trong `log-verification.json`.
 
-Xem TensorBoard đã xuất:
-
-```powershell
-python -m tensorboard.main --logdir outputs/course-training-analysis-20261129-r2/tensorboard --host 127.0.0.1 --port 6006
-```
-
-Mở `http://127.0.0.1:6006` trên cùng máy. Event được xuất lại từ JSONL và đọc ngược kiểm đủ 5.630 điểm train/run. Thời gian event là lúc xuất ngày 29/11, không phải thời gian chạy lịch sử hoặc bằng chứng đã chia sẻ. Có thể thêm `--tensorboard` vào lệnh tái tạo để xuất bản mới. Không cần TensorBoard cho demo suy luận.
+Thêm `--tensorboard` vào lệnh trên để xuất log TensorBoard của đợt này vào `results/training-analysis-new/tensorboard`; event được xuất lại từ JSONL và đọc ngược kiểm đủ 5.630 điểm train/run, thời gian event là lúc xuất. Không cần TensorBoard cho demo suy luận.
 
 ## Tệp bằng chứng đợt 29/11
 
-- `outputs/course-training-analysis-20261129-r2`: bảng, hình, log nén và TensorBoard.
+- `outputs/course-training-analysis-20261129-r2`: bảng, hình và log nén.
 - `outputs/course-decoding-balanced-20261129`: thiết kế, bảng tổng hợp 432 mẫu, metric, phiếu đọc và chẩn đoán dữ liệu/model. Các mẫu riêng nằm trong `samples.tar.gz`; lệnh kiểm đọc trực tiếp gói nén và đối chiếu checksum gốc.
 - `outputs/course-bundle-validation-20261129`: điểm validation chấm mới, tham chiếu và kiểm tra năm bundle.
 

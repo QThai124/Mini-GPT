@@ -5,11 +5,13 @@ at its last checkpoint. Test pools the ``test`` and ``test_new`` splits.
 
     python -m scripts.analysis.benchmark_v4 collect --runs RUNS --eval EVAL --bigram BIGRAM --output outputs/benchmark-v4-20261208
     python -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables
+    python -m scripts.analysis.benchmark_v4 tensorboard --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tensorboard
 
 ``collect`` copies each run's config, environment and summary, keeps the validation
 curve from ``metrics.jsonl`` after auditing every update, and adds the held-out
 scores written by ``scripts.analysis.heldout_nll``. ``tables`` rebuilds the report tables and
-figures from those files only; it trains and scores nothing.
+figures from those files only; it trains and scores nothing. ``tensorboard`` writes the
+saved curves of the twelve runs as TensorBoard event files.
 """
 
 import argparse
@@ -388,6 +390,59 @@ def tables(source, output, *, plots=True):
     return receipt
 
 
+def tensorboard(source, output):
+    """Write the saved curve of every run as one TensorBoard event file and read each back.
+
+    A curve keeps a point every 1,000 updates and at the end of each epoch (training NLL of
+    that update's batch, validation NLL, learning rate and targets seen). It keeps no clock,
+    so every event has wall time 0 and the file name carries the run name instead of a time
+    and host name.
+    """
+    from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+    from tensorboard.compat.proto.event_pb2 import Event
+    from tensorboard.compat.proto.summary_pb2 import Summary
+    from tensorboard.summary.writer.record_writer import RecordWriter
+
+    source, output = Path(source), Path(output)
+    if output.exists():
+        raise FileExistsError("Use a new output directory; existing evidence is preserved")
+    load(source)
+    output.mkdir(parents=True)
+    files = {}
+    for name in run_names():
+        points = read_json(source / f"runs/{name}/curve.json")["points"]
+        directory = output / name
+        directory.mkdir()
+        path = directory / f"events.out.tfevents.0000000000.{name}"
+        writer = RecordWriter(path.open("wb"))
+        writer.write(Event(wall_time=0.0, file_version="brain.Event:2").SerializeToString())
+        for point in points:
+            values = [
+                Summary.Value(tag="train/nll", simple_value=point["train_nll"]),
+                Summary.Value(tag="validation/nll", simple_value=point["val_nll"]),
+                Summary.Value(tag="train/learning_rate", simple_value=point["learning_rate"]),
+                Summary.Value(tag="train/targets_seen", simple_value=point["tokens_seen"]),
+            ]
+            event = Event(wall_time=0.0, step=point["step"], summary=Summary(value=values))
+            writer.write(event.SerializeToString())
+        writer.close()
+        reader = EventAccumulator(str(directory), size_guidance={"scalars": 0})
+        reader.Reload()
+        scalars = reader.Scalars("validation/nll")
+        require(len(scalars) == len(points), f"{name}: TensorBoard lost points")
+        require(scalars[-1].step == TOTAL_STEPS, f"{name}: TensorBoard misses the last update")
+        require(math.isclose(scalars[-1].value, points[-1]["val_nll"], rel_tol=1e-6), f"{name}: validation differs")
+        files[name] = {"points": len(points), "sha256": sha256(path)}
+    receipt = {
+        "status": "verified",
+        "runs": len(files),
+        "files": files,
+        "scope": "Event files written from the saved curves; no training or scoring.",
+    }
+    write_json(output / "verification.json", receipt)
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -400,9 +455,15 @@ def main():
     build.add_argument("--source", type=Path, default=Path("outputs/benchmark-v4-20261208"))
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--no-plots", action="store_true")
+    board = commands.add_parser("tensorboard")
+    board.add_argument("--source", type=Path, default=Path("outputs/benchmark-v4-20261208"))
+    board.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "collect":
         print(collect(args.runs, args.eval, args.bigram, args.output))
+    elif args.command == "tensorboard":
+        receipt = tensorboard(args.source, args.output)
+        print(json.dumps({"status": receipt["status"], "runs": receipt["runs"], "output": str(args.output)}))
     else:
         receipt = tables(args.source, args.output, plots=not args.no_plots)
         print(json.dumps({"status": receipt["status"], "runs": receipt["runs"], "output": str(args.output)}))
