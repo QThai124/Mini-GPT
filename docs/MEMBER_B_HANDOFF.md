@@ -1,6 +1,6 @@
 # Bàn giao model và kiểm tra tích hợp — 02/12/2026
 
-Phạm vi: phần B trên nhánh `thai`, từ bản tích hợp `0bb7ad3`. Bản sửa runner cần C review trước khi ghép vào phiên bản chạy thí nghiệm. Không đổi kiến trúc, tokenizer, dữ liệu hoặc tiêu chí chấm.
+Phạm vi: phần B trên nhánh `thai`, từ bản tích hợp ngày 02/12/2026. Bản sửa runner cần C review trước khi ghép vào phiên bản chạy thí nghiệm. Không đổi kiến trúc, tokenizer, dữ liệu hoặc tiêu chí chấm.
 
 Bổ sung theo danh sách thiếu ngày 02/12: [chẩn đoán 28 ca và kết luận phía model](MEMBER_B_ERROR_ANALYSIS.md), [patch riêng hai file và lệnh kiểm](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202/README.md). Kiểm CPU hoàn tất; exact replay CUDA và xác nhận review của C còn mở.
 

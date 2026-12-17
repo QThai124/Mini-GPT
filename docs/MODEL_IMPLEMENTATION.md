@@ -25,7 +25,7 @@
 
 ## Review bản tích hợp ngày 02/12/2026
 
-Bản kiểm tra: `9ebae2ef7ab416fd7eeb65b702969e2794c9a41e`. Phần model của B được kiểm cùng runner đối chứng và công cụ chấm do C bổ sung. Các kết quả dưới đây là kiểm thử phần mềm trên CPU, chưa phải kết quả cải thiện chất lượng văn bản.
+Phần model của B được kiểm cùng runner đối chứng và công cụ chấm do C bổ sung. Các kết quả dưới đây là kiểm thử phần mềm trên CPU, chưa phải kết quả cải thiện chất lượng văn bản.
 
 Môi trường: Python 3.13.7, PyTorch 2.13.0+cpu, NumPy 2.3.3, tokenizers 0.23.3.
 
@@ -51,7 +51,7 @@ Hai ca trên chỉ dùng fixture, không chạy optimizer hoặc nạp checkpoin
 
 ## Kiểm lô dữ liệu mới của A ngày 02/12/2026
 
-Đã tích hợp bản `419dfc8` của A vào nhánh `thai` tại `0bb7ad3`. Dataset/DataLoader, token cache, GPT và runner đối chứng giữ nguyên mã so với bản C đã kiểm.
+Đã tích hợp bản `419dfc8` của A vào nhánh `thai`. Dataset/DataLoader, token cache, GPT và runner đối chứng giữ nguyên mã so với bản C đã kiểm.
 
 - Đối chiếu 25 file nguồn và nội dung trích khớp hash bàn giao. Tokenizer của lô nhận khớp SHA256 tokenizer parent.
 - Nạp đủ 12 truyện trong `datasets/reviewed-narrative-20261202/accepted/manifest.json`: 31 cửa sổ context 256, 6.060 target, 12 EOS và 1.876 vị trí padding. Dtype, dịch target một token và padding đúng quy ước.
@@ -78,11 +78,11 @@ Tài liệu bàn giao: [model, checkpoint/cache, patch và lệnh kiểm](MEMBER
 
 Kết luận phía B: chưa phát hiện lỗi triển khai forward, attention hoặc cache trên các ca và runtime đã kiểm. Không đổi kiến trúc, tokenizer, decoder mặc định hoặc gate; trọng số parent không đổi. Bảng chi tiết và lệnh tái kiểm nằm trong [chẩn đoán 28 ca](MEMBER_B_ERROR_ANALYSIS.md), số liệu trong [outputs/member-b-error-analysis-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202).
 
-Đã tách diff riêng hai file runner/test của commit `6c04105`, kiểm patch khớp bản hiện tại và chạy lại **18/18 test đạt**. Patch cùng hướng dẫn review ở [outputs/member-b-runner-patch-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202). Chờ C review, khóa snapshot mới và kết quả đối chứng để cập nhật Method/Related Work; không dùng kiểm thử phần mềm thay cho đánh giá chất lượng.
+Đã tách diff riêng hai file runner/test của bản sửa runner, kiểm patch khớp bản hiện tại và chạy lại **18/18 test đạt**. Patch cùng hướng dẫn review ở [outputs/member-b-runner-patch-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202). Chờ C review, khóa snapshot mới và kết quả đối chứng để cập nhật Method/Related Work; không dùng kiểm thử phần mềm thay cho đánh giá chất lượng.
 
 ## Nhận hai pool VnExpress từ A
 
-Đã tích hợp commit `5d021ba` vào `thai` tại merge `9ba763f`. Giữ hướng dẫn môi trường mới của A và thông tin kết quả LSTM/GPT hiện có khi giải quyết xung đột README; model, generation, cache, runner và hai loader chính không đổi.
+Đã tích hợp commit `5d021ba` vào `thai`. Giữ hướng dẫn môi trường mới của A và thông tin kết quả LSTM/GPT hiện có khi giải quyết xung đột README; model, generation, cache, runner và hai loader chính không đổi.
 
 Hồ sơ A ghi 32 bài văn kể, 28 bài control, mỗi pool 128 block/32.768 target. Đã kiểm khớp 5 hash cho mỗi manifest: tokenizer, selection, sources, review và reference audit. Phép đếm target và forward trên hai pool chưa được thực hiện do thiếu ZIP nguồn và hai tệp `train.jsonl`. Hai manifest vẫn chưa cho phép chạy thí nghiệm.
 

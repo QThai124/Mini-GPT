@@ -29,7 +29,7 @@ Mỗi thư mục pool có `sources.jsonl`, `review.jsonl`, `train.jsonl`, `manif
 
 Mã dựng, kiểm và đối chiếu hai pool (`data.build_paired_news`, `data.prepare_paired_news`, `data.audit_paired_news`, `data.profile_paired_news`, `tools/check_paired_news_group.py` và các bộ trích nguồn) không còn trong repository hiện hành. Các lệnh trong mục này chạy trên checkout của [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6).
 
-Chạy tại gốc repo, trong môi trường nhóm đã có PyTorch. Gói nguồn cần được chia sẻ riêng trong nhóm; HTML và `train.jsonl` dẫn xuất không đưa vào Git/Release công khai. Repo lưu mã và metadata để dựng lại. Bộ trích tái sử dụng nguyên bản từ commit nhóm `9ebae2e` (`newspaper_narrative`, `vnexpress_prose`, `news_html` và các module phụ thuộc).
+Chạy tại gốc repo, trong môi trường nhóm đã có PyTorch. Gói nguồn cần được chia sẻ riêng trong nhóm; HTML và `train.jsonl` dẫn xuất không đưa vào Git/Release công khai. Repo lưu mã và metadata để dựng lại. Bộ trích tái sử dụng nguyên bản từ mã nhóm (`newspaper_narrative`, `vnexpress_prose`, `news_html` và các module phụ thuộc).
 
 ```powershell
 python -m pip install -r requirements-data.txt
@@ -46,7 +46,7 @@ Kiểm thêm bằng checkout code nhóm đang dùng (chạy từ gốc repo dữ
 python -X utf8 tools/check_paired_news_group.py --group-root "C:\duong-dan\Mini-GPT-code-nhom"
 ```
 
-Đã thử trên commit `6c04105`: hai source loader khớp số liệu, sampler trình bày mỗi block đúng hai lượt và replay plan bằng nhau. Phần replay ở phép kiểm này là fixture tổng hợp; không phải replay thật của parent. Một batch văn kể `[2,256]` chạy forward/backward qua GPT khởi tạo ngẫu nhiên 27.684.096 tham số, logits `[2,256,8192]`, loss/gradient hữu hạn. Không nạp checkpoint đã train và không chạy optimizer. `group-loader-check.json` giữ hash code, seed, cấu hình và phạm vi phép kiểm.
+Đã thử trên code nhóm ngày 02/12/2026: hai source loader khớp số liệu, sampler trình bày mỗi block đúng hai lượt và replay plan bằng nhau. Phần replay ở phép kiểm này là fixture tổng hợp; không phải replay thật của parent. Một batch văn kể `[2,256]` chạy forward/backward qua GPT khởi tạo ngẫu nhiên 27.684.096 tham số, logits `[2,256,8192]`, loss/gradient hữu hạn. Không nạp checkpoint đã train và không chạy optimizer. `group-loader-check.json` giữ hash code, seed, cấu hình và phạm vi phép kiểm.
 
 Lệnh dựng kiểm hash ZIP, từng capture, kết quả trích, hồ sơ đọc, quyết định và audit đã ghi; sau đó chạy hết hai loader để đếm lại. Nếu `train.jsonl` đã tồn tại, lệnh dừng trước khi ghi đè. Để kiểm dựng lại, dùng `--output artifacts/paired-news-rebuild`; nội dung train phải trùng hash bản chính. Manifest của bản dựng thử có đường dẫn khác nên hash manifest khác.
 
