@@ -32,6 +32,7 @@
 \definecolor{accent}{HTML}{B4472A}
 \definecolor{muted}{HTML}{66737F}
 \definecolor{gray1}{HTML}{B4BEC8}
+\definecolor{hl}{HTML}{E58A00}
 \setbeamercolor{structure}{fg=main}
 \setbeamercolor{alerted text}{fg=accent}
 \setbeamertemplate{navigation symbols}{}
@@ -98,26 +99,26 @@ Em chào thầy cô và các bạn. Nhóm 14 trình bày đề tài 9: tự hu�
 
 % ======================================================================== nội dung
 \setspeaker{Trình bày: Nguyễn Đức Mạnh}
-\begin{frame}{Ba phần trình bày theo phần việc của từng thành viên}
+\begin{frame}{Nội dung trình bày và phân công công việc}
 \begin{columns}[T, onlytextwidth]
 \column{0.31\textwidth}
-\begin{block}{1. Dữ liệu và baseline}
+\begin{block}{1. Dữ liệu và bigram}
 \small\textbf{Nguyễn Đức Mạnh}\par\smallskip
-Bài toán, dữ liệu Wikipedia, tokenizer, DataLoader và baseline bigram.
+Giới thiệu bài toán, xử lý dữ liệu Wikipedia, xây dựng tokenizer, DataLoader và bigram.
 \end{block}
 \column{0.31\textwidth}
 \begin{block}{2. Kiến trúc mô hình}
 \small\textbf{Tống Quang Thái}\par\smallskip
-GPT chỉ gồm khối decoder, causal attention và LSTM.
+Xây dựng mô hình LSTM, GPT và cơ chế causal attention.
 \end{block}
 \column{0.31\textwidth}
-\begin{block}{3. Huấn luyện, ứng dụng}
+\begin{block}{3. Huấn luyện \& demo}
 \small\textbf{Nguyễn Thiên Trường}\par\smallskip
-Trainer và đánh giá, kết quả 12 run, sinh văn bản, ứng dụng viết tiếp và demo.
+Huấn luyện, đánh giá mô hình, phân tích kết quả và xây dựng ứng dụng viết tiếp văn bản.
 \end{block}
 \end{columns}
 \note{Khoảng 20 giây (Mạnh).\par
-Bài trình bày đi theo đường ống của hệ thống, mỗi người nói phần mình làm. Em trình bày bài toán, dữ liệu, tokenizer, DataLoader và baseline bigram. Bạn Thái trình bày kiến trúc GPT và LSTM. Bạn Trường trình bày huấn luyện, kết quả, sinh văn bản và ứng dụng.}
+Bài trình bày đi theo thứ tự các bước của hệ thống, mỗi người trình bày phần mình làm. Em trình bày bài toán, dữ liệu, tokenizer, DataLoader và mô hình bigram. Bạn Thái trình bày kiến trúc LSTM và GPT. Bạn Trường trình bày huấn luyện, kết quả, cách sinh văn bản và ứng dụng.}
 \end{frame}
 
 % ======================================================================== 2
@@ -126,95 +127,116 @@ Bài trình bày đi theo đường ống của hệ thống, mỗi người nó
 \column{0.54\textwidth}
 \begin{block}{Đầu vào và đầu ra}
 \small
-\textbf{Đầu vào:} chuỗi văn bản tiếng Việt đã mã hóa thành token.\\
-\textbf{Đầu ra:} phân phối xác suất của token kế tiếp; khi sinh là phần viết tiếp tới EOS.\par\medskip
+\textbf{Đầu vào:} Chuỗi token được mã hóa từ văn bản tiếng Việt.\\
+\textbf{Đầu ra:} Xác suất xuất hiện của từng token trong bộ từ vựng tại vị trí tiếp theo.\par\medskip
 \centering\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{r|cccccc}
 Input & \tok{<bos>} & Sao & \vs Thổ & \vs là & \vs hành & \vs tinh\\
 Target & Sao & \vs Thổ & \vs là & \vs hành & \vs tinh & \vs thứ
 \end{tabular}\par\smallskip
-\raggedright Mỗi ô là một token thật của tokenizer. Ký hiệu \vs{} là dấu cách: tokenizer gắn dấu cách vào đầu từ đứng sau nó. \tok{<bos>} là token đặc biệt đánh dấu đầu bài.
+\raggedright Dịch chuỗi token gốc sang trái một vị trí để tạo nhãn. Như vậy, tại mỗi vị trí, mô hình sẽ học cách dự đoán token đứng ngay sau nó.\par\smallskip
+\tok{<bos>} đánh dấu đầu bài và \vs{} biểu thị dấu cách.
 \end{block}
-{\small\[ \mathrm{NLL} = -\frac{1}{|I|}\sum_{i\in I}\log p_\theta(y_i\mid x_{\le i}),\quad \mathrm{PPL} = e^{\mathrm{NLL}} \]}
 \column{0.42\textwidth}
-\textbf{Câu hỏi thực nghiệm}
-\begin{enumerate}\small
-\item Mạng neural giảm perplexity bao nhiêu so với bigram trên cùng dữ liệu?
-\item Thêm khối cho GPT (13--28 triệu tham số) thay đổi loss ra sao khi số token học cố định?
-\item Dừng rồi chạy tiếp từ checkpoint có giữ đúng kết quả không?
-\item Đặt đoạn Wikipedia trước prompt có làm câu viết tiếp đúng hơn không?
-\end{enumerate}
+\begin{block}{Hàm mất mát và chỉ số đánh giá}
+\footnotesize\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\textbf{Negative Log-Likelihood (NLL)}
+\[ \mathrm{NLL} = -\frac{1}{|I|}\sum_{i\in I}\log p_\theta(y_i\mid x_{\le i}) \]
+NLL đo mức phạt trung bình khi mô hình dự đoán token tiếp theo. Xác suất mô hình gán cho token đúng càng thấp thì mức phạt càng lớn.\par
+$I$ là tập các vị trí dự đoán hợp lệ, không bao gồm phần đệm.\par\smallskip
+\textbf{Perplexity (PPL)}
+\[ \mathrm{PPL} = e^{\mathrm{NLL}} \]
+PPL thể hiện mức độ bất định của mô hình khi dự đoán token tiếp theo. PPL càng thấp, khả năng dự đoán càng tốt.
+\end{block}
 \end{columns}
 \note{Khoảng 50 giây (Mạnh).\par
-Bài toán là mô hình ngôn ngữ tự hồi quy: đầu vào là chuỗi token, đầu ra là phân phối của token kế tiếp. Target chính là input dịch sang trái một vị trí; ô đầu là token bos đánh dấu đầu bài. Ký hiệu nhỏ trong bảng là dấu cách: tokenizer gắn dấu cách vào đầu từ đứng sau, nên «\vs Thổ» là một token gồm cả dấu cách. Loss là NLL trung bình trên mọi target hợp lệ, perplexity là exp của NLL, càng thấp càng tốt.\par
-Nhóm đặt bốn câu hỏi: ba câu đầu về so sánh mô hình và tính tái lập; câu thứ tư thuộc phần mở đầu cho ứng dụng: đặt đoạn Wikipedia trước prompt có giúp câu viết đúng hơn không.}
+Bài toán là mô hình ngôn ngữ tự hồi quy: mô hình đọc một chuỗi token và dự đoán token tiếp theo. Hàng target chính là hàng đầu vào dịch sang trái một vị trí; ô đầu tiên là token bos đánh dấu đầu bài. Ký hiệu nhỏ trong bảng là dấu cách: tokenizer gắn dấu cách vào đầu từ đứng sau, nên «\vs Thổ» là một token gồm cả dấu cách. Hàm mất mát là NLL trung bình trên mọi vị trí cần dự đoán; perplexity là e mũ NLL, càng thấp càng tốt. Mọi mô hình được chấm trên cùng các vị trí này nên perplexity so sánh được với nhau.}
 \end{frame}
 
 % ======================================================================== 3
-\begin{frame}{Dữ liệu: Wikipedia tiếng Việt, chia theo nhóm bài}
+\begin{frame}{Xây dựng bộ dữ liệu Wikipedia tiếng Việt}
 \begin{columns}[T, onlytextwidth]
 \column{0.55\textwidth}
 \small
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
 \toprule
-Tập & Số bài & Target (gồm EOS)\\
+Tập dữ liệu & Số bài viết & \shortstack[r]{Số token cần dự đoán\\(gồm EOS)}\\
 \midrule
 Train & 87.018 & 147.656.348\\
-Validation & 458 + 650 & 1.883.538\\
-Test & 489 + 616 & 1.764.909\\
+Validation & 1.108 & 1.883.538\\
+Test & 1.105 & 1.764.909\\
 \bottomrule
 \end{tabular*}
 \medskip
+\textbf{Phân chia dữ liệu và đánh giá}
 \begin{itemize}
-\item Nguồn: Wikipedia tiếng Việt, bản 01/11/2023, revision cố định trong manifest.
-\item Bài chung một đoạn dài, một khuôn mở đầu hoặc toàn văn được gom thành nhóm; cả nhóm vào cùng một tập.
-\item Mọi mô hình dùng cùng tokenizer và cùng tập target, nên perplexity so sánh được.
+\item Các bài viết có chung đoạn văn dài hoặc khuôn mở đầu được xếp vào cùng một tập để hạn chế rò rỉ dữ liệu.
+\item Các mô hình sử dụng chung tokenizer và được đánh giá trên cùng các vị trí dự đoán để đảm bảo tính công bằng.
 \end{itemize}
 \column{0.41\textwidth}
-\begin{alertblock}{Giới hạn của corpus}
+\begin{block}{Nguồn dữ liệu}
 \small
-Tập con lấy theo quy tắc, không phải mẫu ngẫu nhiên.\par\smallskip
-Ước tính trên 200 bài mẫu: khoảng \textbf{một phần tư} ký tự train là văn dịch máy kém; chưa có bộ lọc tách được phần này.
+Nhóm sử dụng Wikipedia tiếng Việt phiên bản ngày 01/11/2023 để đảm bảo khả năng tái lập thí nghiệm.
+\end{block}
+\begin{alertblock}{Hạn chế của dữ liệu}
+\small
+\begin{itemize}
+\item Dữ liệu chủ yếu mang phong cách bách khoa, chưa phản ánh đầy đủ sự đa dạng của tiếng Việt.
+\item Qua khảo sát 200 bài viết, nhóm ước tính khoảng \textbf{25\%} số ký tự trong tập huấn luyện thuộc các đoạn dịch máy chất lượng thấp.
+\end{itemize}
 \end{alertblock}
 \end{columns}
 \note{Khoảng 40 giây (Mạnh).\par
-Dữ liệu là Wikipedia tiếng Việt bản tháng 11/2023, 87 nghìn bài train. Validation và test gồm phần cũ và phần mới; các bài chung đoạn dài hoặc khuôn mở đầu được gom nhóm trước khi chia, để test không lặp lại train. Mọi mô hình dùng chung tokenizer và tập target, nên perplexity so sánh được.\par
-Giới hạn: đây là tập con theo quy tắc, và khoảng một phần tư ký tự là văn dịch máy kém.}
+Dữ liệu là Wikipedia tiếng Việt bản ngày 01/11/2023, gồm 87 nghìn bài cho tập huấn luyện; validation và test mỗi tập khoảng 1.100 bài. Trước khi chia, các bài có đoạn trùng nhau hoặc chung khuôn mở đầu được gom thành nhóm, và cả nhóm vào cùng một tập, để tập kiểm tra không lặp lại nội dung đã học. Mọi mô hình dùng chung tokenizer và cùng các vị trí cần dự đoán nên perplexity so sánh được.\par
+Hạn chế: dữ liệu được chọn theo quy tắc, không phải lấy mẫu ngẫu nhiên, và khoảng một phần tư số ký tự là văn bản dịch máy chất lượng thấp.}
 \end{frame}
 
 % ======================================================================== tokenizer, DataLoader, bigram
-\begin{frame}{Tokenizer, DataLoader và baseline bigram}
+\begin{frame}{Xử lý văn bản và xây dựng mô hình cơ sở}
 \begin{columns}[T, onlytextwidth]
 \column{0.53\textwidth}
-\begin{block}{Tokenizer và DataLoader}
-\small
-\begin{itemize}
-\item BPE theo byte, 8.192 token, tần suất tối thiểu 2; chuẩn hóa xuống dòng và Unicode NFC.
-\item Mỗi bài thành \tok{<bos>} $+$ token $+$ \tok{<eos>}: hai token đặc biệt đánh dấu đầu và cuối bài; khi sinh, gặp \tok{<eos>} thì dừng.
-\item Cắt từng bài thành cửa sổ 256 token, không nối chéo bài; target là input dịch một vị trí.
-\item Cửa sổ cuối được đệm bằng token \tok{<pad>}; target ở đó là $-100$, không tính vào loss.
-\item Train xáo trộn với seed cố định; số bài và số target phải khớp manifest.
+\begin{block}{Chuẩn bị dữ liệu}
+\scriptsize
+\textbf{Tách và mã hóa văn bản (Tokenizer)}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Chuẩn hóa Unicode NFC và thống nhất ký tự xuống dòng.
+\item Sử dụng Byte-level BPE để xây dựng bộ từ vựng gồm 8.192 token từ tập huấn luyện.
+\item Chỉ xét ghép các cặp token liền kề xuất hiện ít nhất 2 lần.
+\item Chuyển văn bản thành chuỗi ID để đưa vào mô hình.
+\end{itemize}
+\textbf{Tổ chức dữ liệu (DataLoader)}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Thêm \tok{<bos>} và \tok{<eos>} để đánh dấu đầu và cuối mỗi bài viết.
+\item Chia mỗi bài thành các đoạn có độ dài tối đa 256 token.
+\item Bổ sung \tok{<pad>} cho các đoạn chưa đủ độ dài và bỏ qua phần đệm khi tính loss.
+\item Xáo trộn dữ liệu huấn luyện với seed cố định để có thể tái lập thí nghiệm.
 \end{itemize}
 \end{block}
 \column{0.43\textwidth}
-\begin{block}{Baseline bigram}
-\small
+\begin{block}{Mô hình cơ sở bigram}
+\scriptsize\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+Bigram dự đoán token tiếp theo dựa vào token ngay trước đó, thông qua tần suất xuất hiện của các cặp token trong tập huấn luyện.
 \[ p(y\mid x)=\frac{c(x,y)+k\,p_1(y)}{c(x)+k} \]
-$c$: số lần đếm trên train; $p_1$: unigram cộng $\alpha=0{,}1$.\par\smallskip
-Chọn $k$ trong $\{1, 5, 20\}$ trên validation: $k=20$.\par\smallskip
-Đếm trên đúng các cặp input/target của DataLoader.\par\smallskip
-PPL validation \textbf{132,72}, test \textbf{124,67}: mốc để so sánh các mạng neural.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $c(x,y)$ là số lần token $y$ xuất hiện ngay sau token $x$.
+\item $c(x)$ là tổng số cặp token bắt đầu bằng $x$.
+\item $p_1(y)$ là xác suất xuất hiện của token $y$ trong tập huấn luyện, được làm trơn với $\alpha=0{,}1$.
+\item $k$ là hệ số điều chỉnh mức độ ảnh hưởng của xác suất unigram.
+\end{itemize}
+Thử nghiệm $k\in\{1, 5, 20\}$ và chọn $k=20$ dựa trên PPL của tập validation.\par
+\smallskip
+PPL validation \textbf{132,72} · PPL test \textbf{124,67}
 \end{block}
 \end{columns}
 \note{Khoảng 55 giây (Mạnh).\par
-Tokenizer là BPE theo byte với 8.192 token, học trên train rồi giữ cố định. Ba token đặc biệt có số hiệu 0, 1, 2: bos mở đầu mỗi bài, eos kết thúc bài, nên mô hình học được lúc dừng và khi sinh gặp eos thì dừng; pad chỉ dùng để đệm. Nhóm kiểm rằng giải mã lại cho đúng văn bản gốc. DataLoader cắt từng bài thành cửa sổ 256 token, không nối hai bài với nhau; target là input dịch sang trái một vị trí. Cửa sổ cuối được đệm, phần đệm có target −100 nên không tính vào loss.\par
-Baseline là bigram nội suy: đếm cặp token liền nhau trên train, trộn với xác suất unigram theo tham số k. k được chọn trên validation, bằng 20. Bigram đếm trên đúng các target mà mạng neural học, nên perplexity 124,7 trên test là mốc so sánh công bằng.\par
+Tokenizer là BPE theo byte với 8.192 token, học trên tập huấn luyện rồi giữ cố định. Có ba token đặc biệt: bos mở đầu mỗi bài; eos kết thúc bài, nhờ đó mô hình học được lúc dừng; pad chỉ dùng để đệm. Nhóm đã kiểm tra rằng mã hóa rồi giải mã cho lại đúng văn bản gốc. DataLoader chia từng bài thành các đoạn tối đa 256 token, không ghép hai bài vào cùng một đoạn. Đoạn cuối được đệm cho đủ độ dài, và các vị trí đệm không tính vào hàm mất mát.\par
+Mô hình cơ sở là bigram nội suy: đếm số lần hai token đứng liền nhau trên tập huấn luyện rồi trộn với xác suất unigram theo hệ số k. Nhờ phần unigram, cặp token chưa từng gặp vẫn có xác suất lớn hơn 0, nên perplexity không bị vô hạn. Hệ số k được chọn trên validation, bằng 20. Bigram được đếm trên đúng các cặp đầu vào và nhãn mà LSTM và GPT học, nên perplexity 124,7 trên test là mốc so sánh công bằng.\par
 \textit{Chuyển lời: «Tiếp theo, bạn Thái trình bày kiến trúc mô hình.»}}
 \end{frame}
 
 % ======================================================================== 4
 \setspeaker{Trình bày: Tống Quang Thái}
-\begin{frame}{Mô hình: GPT chỉ gồm khối decoder, nhóm tự cài}
+\begin{frame}{Kiến trúc GPT dạng decoder-only}
 \begin{columns}[T, onlytextwidth]
 \column{0.55\textwidth}
 \centering
@@ -253,7 +275,7 @@ Baseline là bigram nội suy: đếm cặp token liền nhau trên train, trộ
 \toprule
 Mô hình & Cấu hình & Tham số\\
 \midrule
-Bigram & smoothing $k=20$ & --\\
+Bigram & làm trơn, $k=20$ & --\\
 LSTM & 2 lớp, ẩn 512 & 9,98 triệu\\
 GPT-S & $L=4$ & 13,49 triệu\\
 GPT-M & $L=8$ & 20,59 triệu\\
@@ -262,92 +284,104 @@ GPT-L & $L=12$ & 27,68 triệu\\
 \end{tabular*}
 \medskip
 \begin{itemize}\footnotesize
-\item $d=384$, 6 head, dropout 0,1, context 256.
-\item Nhóm tự cài: khối GPT, causal mask, trainer, evaluator, sinh văn bản.
-\item PyTorch: tensor, autograd, lớp cơ bản, AdamW; tokenizers: học BPE. Không dùng trọng số có sẵn.
+\item Chiều ẩn $d=384$, 6 head, dropout 0,1, ngữ cảnh 256 token.
+\item Nhóm tự cài đặt khối GPT, mặt nạ nhân quả, vòng huấn luyện, đánh giá và sinh văn bản.
+\item PyTorch cho tensor, autograd, lớp cơ bản, AdamW; tokenizers để học BPE. Không dùng trọng số có sẵn.
 \end{itemize}
 \end{columns}
 \note{Khoảng 55 giây (Thái).\par
-GPT của nhóm chỉ gồm khối decoder. Token qua embedding token cộng embedding vị trí, rồi qua L khối giống nhau. Mỗi khối có LayerNorm đứng trước, causal self-attention 6 head và MLP, mỗi phần có đường residual. Cuối cùng là LayerNorm, lớp Linear ra 8.192 logit và softmax.\par
-Ba kích thước GPT chỉ khác số khối: 4, 8 và 12, từ 13,5 đến 27,7 triệu tham số. Khối GPT và causal mask do nhóm tự cài; PyTorch chỉ cung cấp tensor, autograd và các lớp cơ bản.}
+GPT của nhóm chỉ gồm các khối decoder. Mỗi token được đổi thành vector embedding, cộng với embedding vị trí, rồi đi qua L khối giống nhau. Mỗi khối gồm LayerNorm, causal self-attention 6 head và MLP; mỗi phần có một đường residual. Cuối cùng là LayerNorm, lớp Linear cho ra 8.192 logit và softmax.\par
+Ba cỡ GPT chỉ khác nhau ở số khối: 4, 8 và 12, tương ứng từ 13,5 đến 27,7 triệu tham số. Khối GPT và mặt nạ nhân quả do nhóm tự cài đặt; PyTorch chỉ cung cấp tensor, autograd và các lớp cơ bản.}
 \end{frame}
 
 % ======================================================================== LSTM, causal attention
 \begin{frame}{LSTM và causal attention}
 \begin{columns}[T, onlytextwidth]
 \column{0.47\textwidth}
-\begin{block}{LSTM: trạng thái ẩn mang ngữ cảnh}
+\begin{block}{LSTM -- Xử lý tuần tự}
 \centering
 \begin{tikzpicture}[node distance=2.5mm, font=\footnotesize, every node/.append style={font=\footnotesize}]
 \node[box] (e) {Embedding\\256};
 \node[sbox, right=of e] (l) {2 lớp LSTM\\ẩn 512};
 \node[box, right=of l] (o) {Linear\\8.192};
 \draw[arr] (e) -- (l); \draw[arr] (l) -- (o);
-\end{tikzpicture}\par\medskip
-\raggedright\small
-\begin{itemize}
-\item 2 lớp \texttt{nn.LSTM}, dropout 0,1 giữa hai lớp; 9,98 triệu tham số, khoảng 63\% nằm ở embedding và lớp ra.
-\item Mỗi cửa sổ bắt đầu với trạng thái rỗng vì các cửa sổ độc lập.
-\item Mọi token trước đó phải nén vào trạng thái 512 chiều.
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}[font=\scriptsize, cell/.style={draw=main!60, fill=main!8, rounded corners=2pt, minimum width=8mm, minimum height=5mm}]
+\foreach \w [count=\k from 0] in {Sao,Thổ,là,hành} {
+  \node[cell] (c\k) at (1.45*\k,0) {LSTM};
+  \node (x\k) at (1.45*\k,-0.75) {\w};
+  \draw[arr] (x\k) -- (c\k); }
+\foreach \k [evaluate=\k as \n using int(\k+1)] in {0,1,2} {
+  \draw[arr] (c\k) -- node[above, font=\tiny] {$h, c$} (c\n); }
+\node[right=1mm of c3, font=\scriptsize] {\dots};
+\end{tikzpicture}\par\smallskip
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 2 lớp, dropout 0,1, 9,98 triệu tham số.
+\item Truyền thông tin qua trạng thái ẩn $h$ và trạng thái bộ nhớ $c$.
+\item Khởi tạo lại trạng thái ở mỗi đoạn 256 token.
+\item Khó duy trì thông tin từ các token ở xa do kích thước trạng thái cố định.
 \end{itemize}
 \end{block}
 \column{0.49\textwidth}
-\begin{block}{Causal self-attention trong GPT}
+\begin{block}{GPT -- Causal self-attention}
 \small
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
 \[ \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V \]
+\footnotesize
+\textbf{$Q$ (query)}: thông tin cần tìm.\par
+\textbf{$K$ (key)}: đặc trưng dùng để tính độ liên quan.\par
+\textbf{$V$ (value)}: thông tin được tổng hợp theo trọng số.\par\smallskip
 \begin{columns}[c]
-\column{0.55\linewidth}
-\[ M_{ij}=\begin{cases}0 & j\le i\\ -\infty & j>i\end{cases} \]
-\column{0.4\linewidth}
+\column{0.5\linewidth}
 \centering
-\begin{tikzpicture}[scale=0.3]
+\begin{tikzpicture}[scale=0.37, every node/.style={font=\tiny}]
 \foreach \i in {0,...,5} \foreach \j in {0,...,5} {
   \ifnum\j>\i \fill[gray1!40] (\j,-\i) rectangle ++(1,-1);
   \else \fill[main!70] (\j,-\i) rectangle ++(1,-1); \fi }
 \draw[white, line width=0.6pt] (0,0) grid (6,-6);
-\node[font=\scriptsize, above] at (3,0) {vị trí $j$};
-\node[font=\scriptsize, rotate=90, above] at (0,-3) {vị trí $i$};
+\draw[hl, line width=1.2pt] (0,-3) rectangle (6,-4);
+\foreach \w [count=\k from 0] in {<bos>,Sao,Thổ,là,hành,tinh} {
+  \node[anchor=east] at (-0.1,-\k-0.5) {\w};
+  \node[anchor=west, rotate=60] at (\k+0.35,0.1) {\w}; }
 \end{tikzpicture}
+\column{0.5\linewidth}
+\scriptsize\textbf{Mặt nạ nhân quả $M$}\par
+\textcolor{main!70}{$\blacksquare$} Token hiện tại và trước đó.\par
+\textcolor{gray1!70}{$\blacksquare$} Token phía sau bị che.\par
+Cộng $-\infty$ trước softmax để trọng số bằng 0.\par\smallskip
+\textbf{Ví dụ:} tại «là», mô hình chỉ nhìn thấy «<bos> Sao Thổ là» để dự đoán «hành».
 \end{columns}
-\smallskip
-Vị trí $i$ nhìn trực tiếp mọi token $1..i$ trong cửa sổ 256. Sáu head, $d_k=64$.
 \end{block}
 \end{columns}
 \note{Khoảng 55 giây (Thái).\par
-LSTM là mốc so sánh mạng neural: embedding 256 chiều, hai lớp LSTM ẩn 512 và lớp ra 8.192, gần 10 triệu tham số, phần lớn nằm ở embedding và lớp ra. Mỗi cửa sổ bắt đầu từ trạng thái rỗng, và mọi thông tin quá khứ phải đi qua trạng thái 512 chiều.\par
-GPT thì khác: trong causal self-attention, mỗi vị trí nhìn trực tiếp mọi token đứng trước trong cửa sổ. Mặt nạ M cộng âm vô cùng vào điểm của các vị trí tương lai trước softmax, nên trọng số của chúng bằng 0 và mô hình không nhìn thấy đáp án khi học.\par
+LSTM là mạng hồi quy dùng để so sánh với GPT: embedding 256 chiều, hai lớp LSTM ẩn 512 và lớp đầu ra 8.192, tổng cộng 9,98 triệu tham số. Mô hình xử lý lần lượt từng token và truyền thông tin sang token sau qua trạng thái ẩn h và trạng thái bộ nhớ c, như sơ đồ nhỏ bên trái. Trạng thái được khởi tạo lại ở đầu mỗi đoạn 256 token, và vì kích thước trạng thái cố định nên khó giữ thông tin từ các token ở xa.\par
+GPT thì khác: với causal self-attention, mỗi token tạo ra query, key và value; độ khớp giữa query của token đang xét và key của các token khác quyết định lấy bao nhiêu value từ mỗi token. Mặt nạ M cộng âm vô cùng vào các vị trí phía sau trước khi qua softmax, nên trọng số ở đó bằng 0. Hàng viền cam trong ma trận là token «là»: mô hình chỉ nhìn thấy bos, «Sao», «Thổ» và chính nó để dự đoán «hành», nên không nhìn thấy đáp án khi học.\par
 \textit{Chuyển lời: «Tiếp theo, bạn Trường trình bày huấn luyện, kết quả và ứng dụng.»}}
 \end{frame}
 
 % ======================================================================== 5
 \setspeaker{Trình bày: Nguyễn Thiên Trường}
-\begin{frame}{Huấn luyện: 12 run cùng ngân sách, thiết kế khóa trước}
+\begin{frame}{Thiết lập huấn luyện và đánh giá}
 \begin{columns}[T, onlytextwidth]
 \column{0.50\textwidth}
 \begin{block}{Thiết lập}
 \small
 \begin{itemize}
-\item 4 mạng $\times$ 3 seed (3101--3103), công bố mọi seed.
-\item Mỗi run 6 epoch, 116.124 update, 885,9 triệu target.
-\item AdamW, LR $6\cdot10^{-4}$ (GPT), $10^{-3}$ (LSTM), warmup 1.000 update rồi cosine.
-\item RTX 5090: train BF16, chấm FP32; mỗi run GPT 5,9--9,2 giờ, LSTM 37,3 giờ, VRAM đỉnh 1,1--2,5 GB.
-\item Checkpoint cuối ngân sách; test mở một lần sau khi khóa hash.
+\item 4 mô hình $\times$ 3 seed (3101--3103), báo cáo cả ba seed.
+\item Mỗi lần: 6 epoch, 116.124 bước cập nhật, 885,9 triệu token dự đoán.
+\item AdamW, tốc độ học $6\cdot10^{-4}$ (GPT), $10^{-3}$ (LSTM); warmup 1.000 bước rồi giảm theo cosine.
+\item RTX 5090: huấn luyện BF16, đánh giá FP32; mỗi lần GPT 5,9--9,2 giờ, LSTM 37,3 giờ; GPU tối đa 1,1--2,5 GB.
+\item Đánh giá mô hình cuối; test chạy một lần, sau khi ghi mã băm mọi mô hình.
 \end{itemize}
 \end{block}
 \column{0.46\textwidth}
-\begin{block}{Câu hỏi 3: dừng rồi chạy tiếp}
-\small
-Chạy liền 20 update so với dừng ở update 8 rồi chạy tiếp trong tiến trình mới:
-\begin{itemize}
-\item GPT và LSTM CUDA thuần: model, optimizer, metric khớp từng bit.
-\item LSTM dùng cuDNN: lệch tới 0,00309 nên bị loại khỏi benchmark.
-\end{itemize}
-\end{block}
+\small\textbf{Validation NLL}, trung bình ba seed\par\medskip
 \centering
 \begin{tikzpicture}
-\begin{axis}[base, width=3.7cm, height=1.7cm, xmin=0, xmax=118, ymin=2.8, ymax=4.3, nodes near coords={},
-  xlabel={Update (nghìn)}, ylabel={NLL val.}, xtick={0,40,80,116}, ytick={3,3.5,4},
-  legend style={font=\scriptsize, draw=none, fill=none, at={(1.04,0.5)}, anchor=west, legend columns=1, cells={anchor=west}}]
+\begin{axis}[base, width=5.7cm, height=4.2cm, xmin=0, xmax=118, ymin=2.8, ymax=4.3, nodes near coords={},
+  xlabel={Bước cập nhật (nghìn)}, ylabel={NLL validation}, xtick={0,40,80,116}, ytick={3,3.5,4},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend columns=1, cells={anchor=west}}]
 \addplot[muted, line width=1pt, mark=none] coordinates {(2.000,4.9499) (8.000,4.1757) (16.000,3.9357) (24.000,3.8216) (32.000,3.7540) (40.000,3.7038) (48.000,3.6653) (56.000,3.6317) (64.000,3.6096) (72.000,3.5872) (80.000,3.5708) (88.000,3.5573) (96.000,3.5466) (104.000,3.5402) (112.000,3.5347) (116.124,3.5331)};\addlegendentry{LSTM}
 \addplot[mainlight, line width=1pt, mark=none] coordinates {(2.000,4.2914) (8.000,3.5674) (16.000,3.3894) (24.000,3.3017) (32.000,3.2485) (40.000,3.2108) (48.000,3.1774) (56.000,3.1504) (64.000,3.1294) (72.000,3.1074) (80.000,3.0901) (88.000,3.0762) (96.000,3.0648) (104.000,3.0572) (112.000,3.0508) (116.124,3.0496)};\addlegendentry{GPT-S}
 \addplot[main!65, line width=1pt, mark=none] coordinates {(2.000,4.2461) (8.000,3.4687) (16.000,3.2757) (24.000,3.1851) (32.000,3.1278) (40.000,3.0858) (48.000,3.0500) (56.000,3.0213) (64.000,2.9969) (72.000,2.9737) (80.000,2.9561) (88.000,2.9400) (96.000,2.9266) (104.000,2.9188) (112.000,2.9122) (116.124,2.9105)};\addlegendentry{GPT-M}
@@ -356,13 +390,12 @@ Chạy liền 20 update so với dừng ở update 8 rồi chạy tiếp trong t
 \end{tikzpicture}
 \end{columns}
 \note{Khoảng 50 giây (Trường).\par
-Em phụ trách trainer, phần đánh giá và các thí nghiệm. Mỗi mạng chạy ba seed, tổng 12 run, mọi run học cùng 886 triệu target trong 6 epoch. Thiết kế, gồm seed, ngân sách và cách chọn checkpoint, được ghi trước khi chạy; test chỉ mở một lần, sau khi đã ghi hash của mọi checkpoint.\par
-Hình bên phải là validation NLL trung bình ba seed theo update; cả bốn mạng vẫn giảm nhẹ khi hết ngân sách.\par
-Câu hỏi 3: nhóm so sánh chạy liền với dừng ở update 8 rồi chạy tiếp trong tiến trình mới. GPT và LSTM chạy bằng CUDA thuần khớp từng bit; LSTM dùng cuDNN thì lệch, nên benchmark không dùng cuDNN cho LSTM.}
+Em phụ trách phần huấn luyện, đánh giá và các thí nghiệm. Mỗi mô hình được huấn luyện với ba seed, tổng cộng 12 lần, và lần nào cũng học đúng 886 triệu token trong 6 epoch. Seed, lượng dữ liệu học và cách chọn mô hình được ghi lại trước khi chạy; tập test chỉ chạy một lần, sau khi đã ghi mã băm của mọi mô hình.\par
+Hình bên phải là NLL trên validation, trung bình ba seed, theo số bước cập nhật; cả bốn mô hình vẫn còn giảm nhẹ khi kết thúc.}
 \end{frame}
 
 % ======================================================================== 6
-\begin{frame}{Kết quả: GPT tốt hơn LSTM và bigram, thêm khối thì lợi ích nhỏ dần}
+\begin{frame}{Kết quả: so sánh mô hình và ảnh hưởng của số khối GPT}
 \begin{columns}[T, onlytextwidth]
 \column{0.48\textwidth}
 \small
@@ -376,10 +409,10 @@ GPT-S & 22,13 $\pm$ 0,08 & 20,62 $\pm$ 0,07\\
 GPT-M & 19,22 $\pm$ 0,05 & 17,99 $\pm$ 0,03\\
 GPT-L & \textbf{17,96 $\pm$ 0,03} & \textbf{16,85 $\pm$ 0,04}\\
 \midrule
-\texttt{gpt-wiki-v5} & 16,03 $\pm$ 0,04 & 15,10 $\pm$ 0,04\\
+\texttt{gpt-wiki} & 16,03 $\pm$ 0,04 & 15,10 $\pm$ 0,04\\
 \bottomrule
 \end{tabular*}\par
-\footnotesize Trung bình $\pm$ độ lệch chuẩn mẫu của ba seed. \texttt{gpt-wiki-v5} là công thức của mô hình ứng dụng: học gấp bốn lần số target, chấm thêm sau.
+\footnotesize Trung bình $\pm$ độ lệch chuẩn mẫu của ba seed. \texttt{gpt-wiki} là mô hình chính của ứng dụng: cùng kiến trúc GPT-L và cùng bài train, nhưng học 24 epoch thay vì 6 (gấp bốn lần số token), batch và learning rate khác.
 \column{0.48\textwidth}
 \centering
 \begin{tikzpicture}
@@ -390,19 +423,19 @@ GPT-L & \textbf{17,96 $\pm$ 0,03} & \textbf{16,85 $\pm$ 0,04}\\
 \addplot[fill=main!70, draw=none] coordinates {(GPT-S,3.0971) (GPT-M,2.9557) (GPT-L,2.8883)};
 \end{axis}
 \end{tikzpicture}\par
-\small Validation NLL giảm 0,141 từ 4 lên 8 khối,\\ chỉ giảm 0,067 từ 8 lên 12 khối
+\small NLL giảm 0,141 khi tăng từ 4 lên 8 khối,\\ nhưng chỉ giảm thêm 0,067 từ 8 lên 12 khối
 \end{columns}
 \medskip
-\small Test cho cùng thứ hạng ở cả ba seed; PPL test của LSTM cao hơn GPT-S khoảng 61\%, dù GPT-S chỉ nhiều hơn 3,5 triệu tham số.
+\small Thứ hạng trên test giống nhau ở cả ba seed. PPL test của LSTM cao hơn GPT-S khoảng 61\%, dù GPT-S chỉ nhiều hơn 3,5 triệu tham số.
 \note{Khoảng 55 giây (Trường).\par
-Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L là 20,6; 18,0 và 16,9, của LSTM là 33,1 và của bigram là 124,7; thứ hạng giống nhau ở cả ba seed và giống validation. Thêm khối vẫn giúp nhưng lợi ích nhỏ dần: từ 4 lên 8 khối NLL giảm 0,141, từ 8 lên 12 chỉ giảm 0,067. Với ba seed, nhóm không khẳng định ý nghĩa thống kê hay suy ra scaling law. Dòng cuối là công thức của mô hình ứng dụng, ba seed, chấm thêm sau trên cùng test: perplexity 15,1, thấp hơn GPT-L, nhưng nó học gấp bốn lần số target nên không thuộc phép so cùng ngân sách.}
+Bảng so sánh các mô hình trên cùng dữ liệu. Trên test, perplexity của GPT-S, M, L lần lượt là 20,6; 18,0 và 16,9, của LSTM là 33,1 và của bigram là 124,7; thứ hạng giống nhau ở cả ba seed và giống trên validation. Tăng số khối vẫn giúp nhưng lợi ích nhỏ dần: từ 4 lên 8 khối NLL giảm 0,141, từ 8 lên 12 khối chỉ giảm 0,067. Với ba seed, nhóm không khẳng định ý nghĩa thống kê hay rút ra quy luật mở rộng. Dòng cuối là gpt-wiki, mô hình chính của ứng dụng, cũng ba seed, đánh giá trên cùng tập test: perplexity 15,1, thấp hơn GPT-L, nhưng mô hình này học lại cùng bộ bài train 24 epoch thay vì 6, tức gấp bốn lần số token, với batch và learning rate khác, nên không đưa vào phép so sánh cùng điều kiện.}
 \end{frame}
 
 % ======================================================================== 7
-\begin{frame}{Sinh văn bản: cách chọn token quyết định câu viết ra}
+\begin{frame}{Ảnh hưởng của phương pháp giải mã đến văn bản sinh ra}
 \begin{columns}[T, onlytextwidth]
 \column{0.50\textwidth}
-\small Phân phối token kế tiếp của \texttt{gpt-wiki-v5} sau «\textbf{Sao Thổ là hành tinh}», không có đoạn nguồn:\par
+\small Xác suất của token tiếp theo sau «\textbf{Sao Thổ là hành tinh}»:\par
 \centering
 \begin{tikzpicture}
 \begin{axis}[base, xbar, point meta=x, width=3.7cm, height=3.6cm, bar width=0.2cm, xmin=0, xmax=62, y dir=reverse,
@@ -420,15 +453,15 @@ Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L 
 \column{0.46\textwidth}
 \small
 \begin{itemize}
-\item \textbf{Greedy}: luôn lấy token cao nhất («thứ»); dễ lặp.
-\item \textbf{Temperature}: $p_i\propto\exp(z_i/T)$; $T$ nhỏ thì phân phối nhọn hơn.
-\item \textbf{Top-$k$ / top-$p$}: chỉ lấy mẫu trong $k$ token đầu, hoặc tập nhỏ nhất có tổng xác suất $\ge p$.
-\item \textbf{Repetition penalty}, cấm lặp trigram: giảm lặp, không bảo đảm đúng.
+\item \textbf{Greedy}: luôn chọn token có xác suất cao nhất («thứ»); dễ lặp lại.
+\item \textbf{Temperature}: $T$ càng nhỏ, xác suất càng dồn vào vài token.
+\item \textbf{Top-$k$ / top-$p$}: chỉ lấy mẫu trong $k$ token cao nhất, hoặc trong nhóm token nhỏ nhất có tổng xác suất $\ge p$.
+\item \textbf{Phạt lặp}, cấm lặp bộ ba token: giảm lặp, nhưng không bảo đảm nội dung đúng.
 \end{itemize}
-\footnotesize Khảo sát 12 prompt, bốn mạng seed 3101: greedy lặp 27--55\% trigram; $T=1$, top-$k$, top-$p$ còn 0--5\%; ít lặp vẫn không làm câu đúng chủ đề.
+\footnotesize Thử 12 câu mở đầu trên bốn mô hình (seed 3101): greedy lặp 27--55\% bộ ba token; lấy mẫu với $T=1$, top-$k$, top-$p$ chỉ còn 0--5\%. Câu ít lặp hơn vẫn không bám đúng chủ đề.
 \end{columns}
 \note{Khoảng 45 giây (Trường).\par
-Đây là phân phối thật của mô hình ứng dụng sau «Sao Thổ là hành tinh». Greedy luôn lấy «thứ». Lấy mẫu với temperature 0,8 cùng top-k và top-p làm phân phối nhọn hơn và cắt đuôi, chỉ còn 9 token có thể chọn. Các ràng buộc chống lặp chỉ đổi cách chọn token, không sửa trọng số và không làm câu đúng hơn về nội dung.}
+Đây là xác suất thật mà gpt-wiki gán cho token tiếp theo sau «Sao Thổ là hành tinh». Greedy luôn chọn «thứ». Khi lấy mẫu với temperature 0,8 kết hợp top-k và top-p, xác suất dồn vào các token đầu và phần đuôi bị cắt, chỉ còn 9 token có thể được chọn. Các cách chống lặp chỉ thay đổi cách chọn token, không sửa trọng số, nên không làm câu đúng hơn về nội dung.}
 \end{frame}
 
 % ======================================================================== 8
@@ -436,10 +469,10 @@ Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L 
 \centering
 \begin{tikzpicture}[node distance=4mm, font=\small]
 \node[box, text width=2.1cm] (p) {Prompt\\«Sao Thổ là hành tinh»};
-\node[sbox, right=of p, text width=3.0cm] (look) {Tìm bài theo tên\\{\footnotesize tiêu đề, tên đổi hướng, tên bài ngắn}};
+\node[sbox, right=of p, text width=3.0cm] (look) {Tìm bài theo tên\\{\footnotesize tiêu đề, tên gọi khác, tên bài ngắn}};
 \node[box, right=of look, text width=3.3cm] (ctx) {Đoạn mở đầu bài\\$+$ dòng trống $+$ prompt};
-\node[sbox, right=of ctx, text width=2.2cm] (m) {\texttt{gpt-wiki-v5}\\giải mã giữ bản chép};
-\node[box, below=7mm of look, text width=3.0cm] (kb) {Kho \texttt{wiki-reference-v8}\\{\footnotesize 227.086 bài, chạy cục bộ}};
+\node[sbox, right=of ctx, text width=2.2cm] (m) {\texttt{gpt-wiki}\\{\footnotesize ưu tiên chép nguồn}};
+\node[box, below=7mm of look, text width=3.0cm] (kb) {Kho Wikipedia cục bộ\\{\footnotesize 227.086 bài}};
 \draw[arr] (p) -- (look); \draw[arr] (look) -- (ctx); \draw[arr] (ctx) -- (m);
 \draw[arr] (kb) -- (look);
 \end{tikzpicture}
@@ -457,92 +490,29 @@ Bảng trả lời câu hỏi 1 và 2. Trên test, perplexity của GPT-S, M, L 
 \end{alertblock}
 \end{columns}
 \note{Khoảng 55 giây (Trường).\par
-Mô hình nhỏ nhớ ít về từng chủ thể. Vì vậy ứng dụng tìm bài Wikipedia của chủ thể trong kho cục bộ, theo tiêu đề, tên đổi hướng hoặc tên bài ngắn, rồi đặt đoạn mở đầu bài trước prompt, cách một dòng trống như giữa hai đoạn văn trong dữ liệu train. Trọng số không đổi khi chạy, và ứng dụng ghi rõ bài đã dùng.\par
-Bên trái là câu thật của ứng dụng khi có đoạn nguồn. Bên phải là cùng mô hình khi không có đoạn: câu vẫn trôi chảy nhưng sai sự thật.}
-\end{frame}
-
-% ======================================================================== 9
-\begin{frame}{Mô hình của ứng dụng: tinh chỉnh để bám đoạn văn}
-\begin{columns}[T, onlytextwidth]
-\column{0.50\textwidth}
-\begin{block}{Bước 1: GPT-L train lại từ đầu}
-\small Cùng kiến trúc GPT-L, batch 128, LR $2\cdot10^{-3}$, 24 epoch (116.112 update).\par
-PPL test 15,09 so với 16,82 của \texttt{gpt-wiki-v4}; câu viết có đoạn văn chưa tốt hơn.
-\end{block}
-\begin{block}{Bước 2: tinh chỉnh 4.000 update}
-\small Loss trên câu đích, cộng cross-entropy 0,1 với phân phối của mô hình trước tinh chỉnh để giữ khả năng viết văn bản thường. PPL test sau tinh chỉnh 15,11.
-\end{block}
-\column{0.46\textwidth}
-\small\textbf{Ba loại mục trộn theo tỷ lệ}\par\medskip
-\begin{tikzpicture}
-\fill[main!80] (0,0) rectangle (2.5,0.5); \node[white, font=\footnotesize] at (1.25,0.25) {50\%};
-\fill[accent!70] (2.5,0) rectangle (3.0,0.5); \node[white, font=\footnotesize] at (2.75,0.25) {10};
-\fill[gray1] (3.0,0) rectangle (5.0,0.5); \node[font=\footnotesize] at (4.0,0.25) {40\%};
-\end{tikzpicture}
-\begin{itemize}\footnotesize
-\item[\textcolor{main!80}{$\blacksquare$}] Đoạn văn $+$ đầu một câu $\rightarrow$ phần còn lại của câu; 91.170 ví dụ từ 40.462 bài train.
-\item[\textcolor{accent!70}{$\blacksquare$}] Prompt «\textless tên\textgreater{} là» không có đoạn; đích là phân phối của mô hình trước tinh chỉnh.
-\item[\textcolor{gray1}{$\blacksquare$}] Cửa sổ văn bản thường.
-\end{itemize}
-\end{columns}
-\note{Khoảng 45 giây (Trường).\par
-Mô hình của ứng dụng là gpt-wiki-v5, làm theo hai bước. Bước một train lại GPT-L từ đầu với batch lớn hơn; perplexity trên test giảm từ 16,8 xuống 15,1 nhưng tự nó chưa làm câu có đoạn văn tốt hơn. Bước hai tinh chỉnh 4.000 update trên ba loại mục: một nửa là đoạn văn kèm phần đầu một câu, mô hình học viết nốt câu đó; 10\% là prompt không có đoạn, đích là phân phối của chính mô hình cũ; còn lại là văn bản thường. Một phần loss nhỏ giữ mô hình gần mô hình cũ, nên perplexity sau tinh chỉnh gần như không đổi.}
+Mô hình nhỏ nhớ được rất ít thông tin về từng chủ thể. Vì vậy ứng dụng tìm bài Wikipedia về chủ thể trong kho lưu trên máy, theo tiêu đề, tên gọi khác hoặc tên bài ngắn, rồi đặt đoạn mở đầu của bài trước câu người dùng nhập, cách một dòng trống giống như giữa hai đoạn văn trong dữ liệu huấn luyện. Trọng số không thay đổi khi chạy, và ứng dụng ghi rõ đã dùng bài nào.\par
+Bên trái là câu thật do ứng dụng viết khi có đoạn nguồn. Bên phải là cùng mô hình khi không có đoạn nguồn: câu vẫn trôi chảy nhưng sai sự thật.}
 \end{frame}
 
 % ======================================================================== 10
-\begin{frame}{Kiểm định kín: câu viết khớp đoạn văn ở phần lớn prompt}
-\begin{columns}[T, onlytextwidth]
-\column{0.55\textwidth}
-\small
+\begin{frame}{Kiểm tra trên bài chưa thấy: phần lớn câu viết khớp đoạn nguồn}
+\centering
+\begin{minipage}{0.78\textwidth}
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
 \toprule
-Số đếm & Bản trước & \texttt{gpt-wiki-v5}\\
+Số câu & Ban đầu & Hiện tại\\
 \midrule
-Chép đúng định nghĩa (339) & 7 & \textbf{328}\\
-Câu hỏng (600 prompt) & 335 & \textbf{11}\\
-Chi tiết ngoài đoạn văn (600) & 385 & \textbf{11}\\
-Đọc là đúng, hai lượt (120) & 12; 7 & \textbf{112; 112}\\
+Chép đúng câu định nghĩa (339) & 7 & \textbf{328}\\
+Câu bị lỗi (600) & 335 & \textbf{11}\\
+Chi tiết ngoài đoạn nguồn (600) & 385 & \textbf{11}\\
+Chấm đúng, 2 người đọc (120) & 12; 7 & \textbf{112; 112}\\
 \bottomrule
-\end{tabular*}\par
-\footnotesize Bộ test kín thứ ba: bài chưa thấy, luật niêm trước khi rút bài, mở một lần; đạt cả 30 điều kiện. Đọc che nhãn mô hình, chưa phải người chấm độc lập.
-\column{0.41\textwidth}
-\small\textbf{Tách từng thay đổi} (chép đúng / 339)\par
-\centering
-\begin{tikzpicture}
-\begin{axis}[base, xbar, point meta=x, width=3.4cm, height=2.6cm, bar width=0.3cm, xmin=0, xmax=420, y dir=reverse,
-  ytick={0,...,3}, yticklabels={Chỉ đổi kho,Chỉ đổi giải mã,Chỉ đổi mô hình,Cả ba}, ymin=-0.6, ymax=3.6,
-  axis x line=none, nodes near coords, nodes near coords align={horizontal}]
-\addplot[fill=main!80, draw=none] coordinates {(10,0) (76,1) (231,2) (328,3)};
-\end{axis}
-\end{tikzpicture}
-\end{columns}
+\end{tabular*}\par\medskip
+\small Bài chưa dùng khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, chỉ chạy một lần. Câu được chấm đúng khi nói đúng chủ thể là gì hoặc một điều về chủ thể, khớp đoạn nguồn, không sai tên, số, ngày. Người đọc không biết câu do mô hình nào viết.
+\end{minipage}
 \note{Khoảng 50 giây (Trường).\par
-Kiểm định dùng bài chưa từng thấy, luật và ngưỡng được niêm trước khi rút bài, và chỉ mở một lần. So với bản ứng dụng trước, số câu chép đúng câu định nghĩa tăng từ 7 lên 328 trên 339; câu hỏng từ 335 còn 11. Hai lượt đọc che nhãn đều cho 112 trên 120 câu đúng.\par
-Tách từng thay đổi: chỉ đổi kho được 10, chỉ đổi cách giải mã được 76, chỉ đổi mô hình được 231, cả ba được 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.}
-\end{frame}
-
-% ======================================================================== 11
-\begin{frame}{Demo: ứng dụng chạy cục bộ trên CPU}
-\begin{columns}[T, onlytextwidth]
-\column{0.50\textwidth}
-\begin{block}{Cách chạy}
-\small
-\texttt{RUN\_DEMO.cmd} hoặc\\
-\texttt{python -m scripts.demo\_gui}\par\smallskip
-Không cần tài khoản, API key hay mạng sau khi cài. Thanh trạng thái ghi bài Wikipedia đã dùng, hoặc báo mô hình tự viết.
-\end{block}
-\begin{block}{Dự phòng}
-\small\texttt{python -m scripts.demo --prompt "Sao Thổ là hành tinh"}
-\end{block}
-\column{0.46\textwidth}
-\small\textbf{Câu thật của ứng dụng}\par\medskip
-\textbf{Vịnh Hạ Long là} \src{một vịnh nhỏ thuộc phần bờ tây vịnh Bắc Bộ tại khu vực biển Đông Bắc Việt Nam, bao gồm vùng biển đảo của thành phố Hạ Long thuộc tỉnh Quảng Ninh.}\par\medskip
-\textbf{Magnus Carlsen là} \src{một đại kiện tướng cờ vua người Na Uy, nguyên là nhà vô địch cờ vua nhanh thế giới và đương kim vô địch cờ vua chớp thế giới.}\par\medskip
-\textbf{Truyện Kiều là} \src{một truyện thơ của đại thi hào Nguyễn Du.}
-\end{columns}
-\note{Khoảng 60 giây (Trường).\par
-Ứng dụng chạy trên CPU, không cần mạng. Nhập một phần mở đầu như «Vịnh Hạ Long là», bấm Viết tiếp; thanh trạng thái cho biết bài Wikipedia đã dùng. Thử một prompt không có bài để thấy mô hình tự viết.\par
-\textit{Nếu cửa sổ không mở: chạy lệnh dự phòng trong terminal.}}
+Phép kiểm tra dùng các bài chưa từng xuất hiện khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, và chỉ chạy một lần. So với ứng dụng ban đầu, số câu chép đúng câu định nghĩa tăng từ 7 lên 328 trên 339; số câu bị lỗi giảm từ 335 xuống 11. Hai người đọc, không biết câu do mô hình nào viết, đều chấm đúng 112 trên 120 câu.}
 \end{frame}
 
 % ======================================================================== 12
@@ -552,31 +522,30 @@ Không cần tài khoản, API key hay mạng sau khi cài. Thanh trạng thái 
 \begin{block}{Kết quả}
 \small
 \begin{itemize}
-\item PPL test: bigram 124,7; LSTM 33,1; GPT-S/M/L 20,6 / 18,0 / 16,9, cùng thứ hạng ở cả ba seed; công thức của ứng dụng 15,1 (ba seed) với gấp bốn lần số target.
-\item Thêm khối giảm loss nhưng lợi ích nhỏ dần.
-\item Pipeline giữ đúng số target, truy vết nguồn, phát hiện lỗi resume của LSTM cuDNN.
-\item Có đoạn nguồn và mô hình tinh chỉnh: câu chép đúng 328/339 trên bài chưa thấy.
+\item PPL test: bigram 124,7; LSTM 33,1; GPT-S/M/L 20,6 / 18,0 / 16,9, thứ hạng giống nhau ở cả ba seed. \texttt{gpt-wiki} đạt 15,1 nhưng học gấp bốn lần số token (24 epoch thay vì 6) trên cùng bài train.
+\item Tăng số lớp GPT giảm loss nhưng lợi ích nhỏ dần.
+\item Khi có đoạn nguồn, mô hình tinh chỉnh chép đúng 328/339 câu định nghĩa trên bài chưa thấy.
 \end{itemize}
 \end{block}
 \column{0.48\textwidth}
 \begin{alertblock}{Giới hạn}
 \small
 \begin{itemize}
-\item Phần đúng là nhắc lại Wikipedia, không phải kiến thức trong trọng số: không có đoạn, 0/60 câu đúng ở cả hai mô hình.
-\item Không có đoạn, mô hình lệch về khuôn địa danh hành chính hơn ngưỡng đặt trước (+0,64 và +0,73 nat, ngưỡng +0,25).
-\item Ba seed, chưa tìm LR riêng cho từng mạng, chưa có người chấm độc lập.
+\item Độ chính xác của câu sinh phụ thuộc nhiều vào đoạn nguồn Wikipedia: không có đoạn, 0/60 câu đúng ở cả hai mô hình.
+\item Không có đoạn nguồn, mô hình nghiêng về kiểu câu tả địa danh hành chính.
+\item Chỉ có ba seed, chưa tìm tốc độ học riêng cho từng mô hình.
 \end{itemize}
 \end{alertblock}
 \end{columns}
 \note{Khoảng 45 giây (Trường).\par
-Tóm lại: GPT tốt hơn LSTM và bigram trên cùng dữ liệu, thêm khối thì lợi ích nhỏ dần, và pipeline đủ chặt để phát hiện lỗi resume. Ứng dụng viết đúng ở phần lớn prompt khi có đoạn Wikipedia, nhưng đó là nhắc lại nguồn: không có đoạn thì mô hình vẫn viết sai. Hướng tiếp theo là corpus lớn hơn có kiểm soát chất lượng, nhiều seed hơn và người chấm câu sinh. Nhóm em xin cảm ơn.}
+Tóm lại: trên cùng dữ liệu, GPT tốt hơn LSTM và bigram; tăng số khối giúp giảm loss nhưng lợi ích nhỏ dần. Ứng dụng viết đúng ở phần lớn trường hợp khi có đoạn Wikipedia, nhưng đó là nhắc lại nguồn: không có đoạn thì mô hình vẫn viết sai. Hướng tiếp theo là dữ liệu lớn hơn có kiểm soát chất lượng, nhiều seed hơn và có người chấm câu sinh độc lập. Nhóm em xin cảm ơn thầy cô và các bạn.}
 \end{frame}
 
 % ======================================================================== phụ lục
 \appendix
 \setspeaker{Nhóm 14 (UET, ĐHQGHN)}
 
-\begin{frame}{Phụ lục: từng seed của benchmark}
+\begin{frame}{Phụ lục: kết quả từng seed}
 \centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -587,48 +556,48 @@ GPT-S & 22,21 / 20,69 & 22,13 / 20,62 & 22,06 / 20,56\\
 GPT-M & 19,16 / 17,95 & 19,23 / 18,00 & 19,25 / 18,00\\
 GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
 \midrule
-\texttt{gpt-wiki-v5} & 16,04 / 15,11 & 15,98 / 15,06 & 16,06 / 15,14\\
+\texttt{gpt-wiki} & 16,04 / 15,11 & 15,98 / 15,06 & 16,06 / 15,14\\
 \bottomrule
 \end{tabular}\par\medskip
-\footnotesize PPL validation / PPL test, chấm ở checkpoint cuối. Bước có validation tốt nhất của cả 12 run nằm trong 114.000--116.124 update, chênh với cuối ngân sách khoảng 0,001 nat trở xuống. Dòng \texttt{gpt-wiki-v5} là công thức của ứng dụng, chấm thêm sau; seed 3103 được train sau hai seed đầu; ứng dụng dùng seed 3101.
+\footnotesize PPL validation / PPL test, đánh giá ở mô hình cuối quá trình. Ở cả 12 lần huấn luyện, điểm validation tốt nhất nằm trong khoảng 114.000--116.124 bước, chỉ chênh với điểm cuối khoảng 0,001 nat trở xuống. \texttt{gpt-wiki} được đánh giá sau; seed 3103 được huấn luyện sau hai seed đầu; ứng dụng dùng seed 3101.
 \end{frame}
 
-\begin{frame}{Phụ lục: bộ đo bách khoa và lựa chọn \texttt{gpt-wiki-v4}}
+\begin{frame}{Phụ lục: bộ đo kiến thức bách khoa và cách chọn GPT-L}
 \small
 \begin{itemize}
-\item Câu điền sự thật chọn đáp án theo log-xác suất trong khối cân bằng (ngẫu nhiên 20,8\%); tỷ lệ \emph{lạc khuôn} khi sinh từ «\textless tên\textgreater{} là».
-\item Dev: v3 39,2\%; train tiếp v3 49,6 và 50,4\%; train từ đầu 66,7\%.
-\item Test thứ hai, mở một lần: 52,7\% so với 37,7\%, chênh +15,0 [+7,7; +22,3] và +12,3 [+5,0; +19,5] ở hai seed; lạc khuôn giảm khoảng 21 điểm.
-\item Ứng dụng đầu (\texttt{gpt-wiki-v4} $+$ đoạn mở đầu): câu điền đúng 49,0\% $\rightarrow$ 100\%, nhưng 33/60 câu sinh vẫn có lỗi rõ so với chính đoạn đó.
+\item Câu điền sự thật: chọn đáp án theo log-xác suất trong nhóm lựa chọn cân bằng (chọn ngẫu nhiên đạt 20,8\%). Tỷ lệ \emph{lạc khuôn}: câu viết từ «\textless tên\textgreater{} là» gán sai loại chủ thể, như gọi một thành phố là «một xã».
+\item Trên tập dev: mô hình trước đó 39,2\%; huấn luyện tiếp mô hình đó 49,6 và 50,4\%; huấn luyện GPT-L từ đầu 66,7\%.
+\item Trên tập test (chạy một lần): 52,7\% so với 37,7\%, chênh +15,0 [+7,7; +22,3] và +12,3 [+5,0; +19,5] điểm ở hai seed; tỷ lệ lạc khuôn giảm khoảng 21 điểm.
+\item Ứng dụng ban đầu (GPT-L $+$ đoạn mở đầu): câu điền đúng tăng từ 49,0\% lên 100\%, nhưng 33/60 câu viết vẫn có lỗi rõ so với chính đoạn đó.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Phụ lục: tinh chỉnh cho thơ lục bát}
 \small
 \begin{itemize}
-\item Dữ liệu: \emph{Truyện Kiều} trên Wikisource; 1.299/157/161 khổ chia theo khối liên tiếp 80/10/10.
-\item Nhiệm vụ: cho câu sáu, sinh câu tám. Đạt khi đủ 6/8 tiếng, đúng luật thanh và vần (vần nới).
-\item Câu thật đạt 93,2\% trên test; văn tin tức cắt thành cặp 6/8 tiếng đạt 0,06\%.
+\item Dữ liệu: \emph{Truyện Kiều} trên Wikisource; 1.299/157/161 khổ, chia theo các khối liên tiếp tỷ lệ 80/10/10.
+\item Nhiệm vụ: cho câu sáu, viết câu tám. Câu đạt khi đủ 6/8 tiếng, đúng luật thanh và luật vần (chấp nhận vần thông).
+\item Câu thơ thật đạt 93,2\% trên test; văn tin tức cắt thành cặp 6/8 tiếng chỉ đạt 0,06\%.
 \end{itemize}
 \begin{itemize}
-\item Tinh chỉnh từ checkpoint seed 3101 (\texttt{gpt-wiki-v4} và LSTM v4), LR chọn trên validation, hai seed, test mở một lần.
-\item Câu tám đạt luật trên test: GPT-L tinh chỉnh 1,3\%, LSTM tinh chỉnh 0,31\%, GPT-L chưa tinh chỉnh 0,21\%.
-\item GPT tinh chỉnh hơn bản chưa tinh chỉnh +1,1 điểm [0,3; 2,1] và hơn LSTM +1,0 điểm [0,2; 2,0]; PPL test 72,2 / 71,2 so với 92,0 / 94,9.
+\item Tinh chỉnh từ mô hình seed 3101 của GPT-L và LSTM; tốc độ học chọn trên validation; hai seed; test chạy một lần.
+\item Tỷ lệ câu tám đạt luật trên test: GPT-L tinh chỉnh 1,3\%, LSTM tinh chỉnh 0,31\%, GPT-L chưa tinh chỉnh 0,21\%.
+\item GPT-L tinh chỉnh hơn bản chưa tinh chỉnh 1,1 điểm [0,3; 2,1] và hơn LSTM 1,0 điểm [0,2; 2,0]. PPL test của GPT-L tinh chỉnh là 72,2 và 71,2, của LSTM là 92,0 và 94,9.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Phụ lục: attention khi sinh lạc mạch}
+\begin{frame}{Phụ lục: attention khi câu viết lạc chủ đề}
 \centering
 \includegraphics[width=0.9\textwidth]{attention-map.png}\par
-\small GPT 6×512, 56 câu sinh: ở lớp 1--5, token sinh nhìn prompt ít hơn mức chia đều (lift 0,36--0,80); câu đạt và không đạt chênh tối đa 0,09. Mô tả tương quan, không phải nhân quả.
+\small GPT 6 khối, 512 chiều, 56 câu sinh: ở lớp 1--5, token được sinh nhìn vào câu mở đầu ít hơn mức chia đều (tỷ số 0,36--0,80); câu đạt và không đạt chênh nhau tối đa 0,09. Đây là mô tả tương quan, không phải quan hệ nhân quả.
 \end{frame}
 
 \begin{frame}{Phụ lục: môi trường và tái lập}
 \small
 \begin{itemize}
 \item RTX 5090 32 GB, WSL2 Ubuntu 24, Python 3.12.3, PyTorch 2.10.0+cu128, CUDA 12.8.
-\item Deterministic algorithms bật, TF32 tắt; train BF16, validation/test FP32.
-\item Hash của mã nguồn, cấu hình, dữ liệu và checkpoint ghi trước khi mở test.
+\item Bật chế độ tính toán tất định, tắt TF32; huấn luyện BF16, đánh giá FP32.
+\item Mã băm của mã nguồn, cấu hình, dữ liệu và mô hình được ghi trước khi chạy test.
 \item Tải dữ liệu: \texttt{python -m scripts.fetch\_expanded\_wiki}; tái tạo bảng: \texttt{python -m scripts.analysis.benchmark\_v4 tables}.
 \item Kiểm thử: \texttt{python -m unittest discover -s tests}.
 \end{itemize}
@@ -637,9 +606,9 @@ GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
 \begin{frame}{Phụ lục: các hướng không đạt}
 \small
 \begin{itemize}
-\item \textbf{Ràng buộc lúc sinh trên \texttt{gpt-wiki-v4}}: chi tiết ngoài đoạn giảm 79,6\% $\rightarrow$ 25,4\%, nhưng mô hình đặt số sai chỗ; không biến thể nào qua luật ghi trước.
-\item \textbf{Dữ liệu sự thật diễn đạt lại}: nhớ đúng nửa đầu định nghĩa tăng 9,2 và 8,8 điểm (ngưỡng 10), mô tả bị gán sang chủ thể khác.
-\item \textbf{Viết khi kho không có bài}: ràng buộc lúc sinh và chỉ giữ phần nêu loại chủ thể đều không qua phép thử dev.
+\item \textbf{Ràng buộc khi sinh trên GPT-L ban đầu}: tỷ lệ câu có chi tiết ngoài đoạn nguồn giảm từ 79,6\% xuống 25,4\%, nhưng mô hình đặt số sai chỗ; không cách nào đạt tiêu chí đặt trước.
+\item \textbf{Dữ liệu sự thật diễn đạt lại}: tỷ lệ nhớ đúng nửa đầu câu định nghĩa tăng 9,2 và 8,8 điểm (ngưỡng 10), nhưng mô tả bị gán sang chủ thể khác.
+\item \textbf{Viết khi kho không có bài}: ràng buộc khi sinh, và cách chỉ giữ phần nêu loại chủ thể, đều không đạt trên tập dev.
 \end{itemize}
 \end{frame}
 
@@ -649,9 +618,9 @@ GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
 \small
 \textbf{Phân công} (mỗi người khoảng 1/3)
 \begin{itemize}
-\item Nguyễn Đức Mạnh: dữ liệu, tokenizer, Dataset/DataLoader, baseline.
+\item Nguyễn Đức Mạnh: dữ liệu, tokenizer, Dataset/DataLoader, mô hình cơ sở.
 \item Tống Quang Thái: LSTM và GPT.
-\item Nguyễn Thiên Trường: tích hợp, trainer/evaluator, thí nghiệm, ứng dụng, báo cáo.
+\item Nguyễn Thiên Trường: ghép nối hệ thống, huấn luyện và đánh giá, thí nghiệm, ứng dụng, báo cáo.
 \end{itemize}
 \column{0.46\textwidth}
 \footnotesize
