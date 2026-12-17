@@ -81,6 +81,18 @@ Từ các shard này, các module trong `data/` dựng lại tập train, val v�
 
 Trên Windows có thể mở `RUN_DEMO.cmd`. Lệnh thứ ba là bản dòng lệnh, ghi prompt, token, cấu hình và hash mô hình vào tệp kết quả. Các tùy chọn khác (lấy mẫu, không dùng kho, xem xác suất token kế tiếp) ở [DEMO.md](docs/DEMO.md). Công cụ `scripts.ask` trả đoạn Wikipedia nguyên văn để đối chiếu ([REFERENCE_SEARCH.md](docs/REFERENCE_SEARCH.md)).
 
+## Huấn luyện và đánh giá
+
+Huấn luyện cần GPU CUDA và bộ dữ liệu `v4-wiki-r3` dựng từ các shard ở trên (manifest `outputs/v4-wiki-r3/manifest-256.json`; các bước dựng ở [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)). Bảng chính gồm 12 run, cấu hình trong `configs/benchmark-v4/runs/`. Ví dụ huấn luyện GPT-M seed 3101, chấm validation, rồi dựng bigram:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.train --config configs/benchmark-v4/runs/gpt-m-s3101.json --run-dir runs/benchmark-v4/runs/gpt-m-s3101
+.\.venv\Scripts\python.exe -m scripts.analysis.heldout_nll --checkpoint runs/benchmark-v4/runs/gpt-m-s3101/last.pt --checkpoint-sha256 <SHA-256 của last.pt> --manifest outputs/v4-wiki-r3/manifest-256.json --manifest-sha256 f9d0d04e77963e007bb7b18b83e58b8a02b5fbc5fbd19b40b3d7f999e2c9fc31 --splits val val_new --device cuda --output runs/benchmark-v4/eval/gpt-m-s3101-val.json
+.\.venv\Scripts\python.exe -m scripts.training.bigram_v4 fit --out runs/benchmark-v4/bigram
+```
+
+Thêm `--resume runs/benchmark-v4/runs/gpt-m-s3101/last.pt` để chạy tiếp một run từ checkpoint. Test chỉ được chấm (`--splits test test_new`) sau khi `scripts.analysis.benchmark_v4_lock` ghi hash của mọi checkpoint; trình tự đầy đủ ở [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md). Mã và cấu hình hai bước tạo `gpt-wiki-v5` ở [experiments/README.md](experiments/README.md).
+
 ## Tái lập kết quả
 
 ```powershell
@@ -88,14 +100,22 @@ Trên Windows có thể mở `RUN_DEMO.cmd`. Lệnh thứ ba là bản dòng l�
 .\.venv\Scripts\python.exe -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables
 ```
 
-Lệnh thứ hai tính lại bảng chính của báo cáo từ kết quả đã lưu, không huấn luyện lại: bigram, cùng LSTM và GPT-S/M/L, mỗi mô hình ba seed và 116.124 bước cập nhật. Lệnh này vẽ cả hình nên cần `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Dòng `gpt-wiki-v5` của bảng lấy từ `outputs/gpt-wiki-v5-heldout/summary.json` ([report/README.md](report/README.md)). Lệnh huấn luyện và chấm lại từng run, khóa trước khi mở test, ở [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md).
+Lệnh thứ hai tính lại bảng chính của báo cáo từ kết quả đã lưu, không huấn luyện lại: bigram, cùng LSTM và GPT-S/M/L, mỗi mô hình ba seed và 116.124 bước cập nhật. Lệnh này vẽ cả hình nên cần `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Dòng `gpt-wiki-v5` của bảng lấy từ `outputs/gpt-wiki-v5-heldout/summary.json` ([report/README.md](report/README.md)).
+
+Log huấn luyện của 12 run (NLL train, NLL validation, learning rate và số target, 122 điểm mỗi run: sau mỗi 1.000 bước và ở cuối mỗi epoch) có sẵn dạng TensorBoard trong `outputs/benchmark-v4-tensorboard`, xuất từ hồ sơ đã lưu bằng `scripts.analysis.benchmark_v4 tensorboard`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-report.txt
+.\.venv\Scripts\python.exe -m tensorboard.main --logdir outputs/benchmark-v4-tensorboard --host 127.0.0.1 --port 6006
+```
 
 ## Tài liệu
 
 - [Thông tin mô hình và giới hạn](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng): cách train `gpt-wiki-v5` và kết quả các bộ test kín.
 - [Demo và cách sinh của ứng dụng](docs/DEMO.md), [tra cứu Wikipedia](docs/REFERENCE_SEARCH.md).
 - Dữ liệu: [chia tập theo nhóm](docs/GROUPED_SPLIT.md), [pipeline dữ liệu và bigram](docs/DATA_PIPELINE.md).
-- [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md), [môi trường](docs/ENVIRONMENT.md), [bản đồ mã nguồn](docs/CODE_STRUCTURE.md).
+- [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md), [kiểm chứng và log TensorBoard](docs/COURSE_TECHNICAL.md), [môi trường](docs/ENVIRONMENT.md), [bản đồ mã nguồn](docs/CODE_STRUCTURE.md).
+- Phần mở rộng instruction tuning cho hỏi đáp (`gpt-instruction-v5`, chỉ chạy qua dòng lệnh `scripts.answer`, không có trong ứng dụng): [kết quả](docs/RESULTS_INSTRUCTION_V5.md).
 - [Nguồn báo cáo và cách dựng](report/README.md).
 
 ## Giới hạn

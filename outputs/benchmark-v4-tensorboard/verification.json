@@ -1,0 +1,55 @@
+{
+  "status": "verified",
+  "runs": 12,
+  "files": {
+    "lstm-s3101": {
+      "points": 122,
+      "sha256": "830e3a59f27e491933a56aa5c756380de1c2b94e18d353ec6e9bcdab81340184"
+    },
+    "lstm-s3102": {
+      "points": 122,
+      "sha256": "3958eb7f646ee76ef429b51bc8bf02a87d9094f515173cd790c89ab4d83c0011"
+    },
+    "lstm-s3103": {
+      "points": 122,
+      "sha256": "78483a5f48bc30440dc6f5ec851ae771307e57a063811dfcfb24f6b8b346a7c9"
+    },
+    "gpt-s-s3101": {
+      "points": 122,
+      "sha256": "5b98774124c53fc5f2ba773dafa1cfac6bef44c6ff1341837e163106d1115921"
+    },
+    "gpt-s-s3102": {
+      "points": 122,
+      "sha256": "19c253c05e0b236763a04a35ae0a10cdc19c823f6a9654b27275d5698f275df4"
+    },
+    "gpt-s-s3103": {
+      "points": 122,
+      "sha256": "bd1d70d4f46ca031b858ec869370824e41509c99871aa80807acb63d3bb9a63a"
+    },
+    "gpt-m-s3101": {
+      "points": 122,
+      "sha256": "5f20ac3272c97668f80470e6406cadec2ca4a340951dc1b9765340095d03f466"
+    },
+    "gpt-m-s3102": {
+      "points": 122,
+      "sha256": "8433cda1998725c55ac260c3bdc19a7b3ee4257d156a1090f32ce84f7d46305c"
+    },
+    "gpt-m-s3103": {
+      "points": 122,
+      "sha256": "4d097cc7aee73118d51b7e7fd1cc041a78b67d20b5a60122e86ef2350716e006"
+    },
+    "gpt-l-s3101": {
+      "points": 122,
+      "sha256": "106e59d285a846afc3dca860f6f7d5b53eef088d303dbf7df8b399928770be52"
+    },
+    "gpt-l-s3102": {
+      "points": 122,
+      "sha256": "e1a1d3a8b0c36b92f8f3d8f97de56c75d9881cbd7fbdb1c81576709f3799f8db"
+    },
+    "gpt-l-s3103": {
+      "points": 122,
+      "sha256": "2c2a753bb1d584db06fefbeb3e0d0f0bf51c9bdb26ac6551757a4a808ea34427"
+    }
+  },
+  "scope": "Event files written from the saved curves; no training or scoring."
+}
