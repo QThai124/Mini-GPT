@@ -26,7 +26,7 @@ class PackageContentsTests(unittest.TestCase):
             'README.md',
             'docs/DEMO.md',
             'docs/RESULTS_WIKI_EVAL.md',
-            'docs/RESULTS_PAIRED_NEWS.md',
+            'docs/MODEL_CARD.md',
             'docs/RESULTS_INSTRUCTION_V5.md',
             'docs/CODE_STRUCTURE.md',
             'docs/DATA_PIPELINE.md',

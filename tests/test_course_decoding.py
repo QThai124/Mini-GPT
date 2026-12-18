@@ -1,12 +1,12 @@
 from pathlib import Path
 from dataclasses import asdict
 import shutil
-import io
-import tarfile
 import tempfile
 import unittest
 from scripts.analysis.verify_course_decoding import verify, generation_config_matches
 from evaluate.generation import GenerationConfig
+
+STUDY = Path(__file__).resolve().parents[1] / 'outputs/course-decoding-v4'
 
 
 class DecodingEvidenceTests(unittest.TestCase):
@@ -34,42 +34,21 @@ class DecodingEvidenceTests(unittest.TestCase):
         self.assertFalse(generation_config_matches(dict(legacy, repetition_scope=None), expected))
 
     def test_complete_fixed_study_verifies(self):
-        root = Path(__file__).resolve().parents[1] / 'outputs/course-decoding-balanced-20261129'
-        self.assertEqual(verify(root)['cases'], 432)
+        self.assertEqual(verify(STUDY)['cases'], 348)
 
     def test_edited_sample_is_rejected(self):
-        source = Path(__file__).resolve().parents[1] / 'outputs/course-decoding-balanced-20261129'
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / 'evidence'
-            shutil.copytree(source, root)
-            p = root / 'gpt-large-v2-greedy-00.json'
-            with tarfile.open(root / 'samples.tar.gz', 'r:gz') as archive:
-                p.write_bytes(archive.extractfile(p.name).read() + b' ')
+            shutil.copytree(STUDY, root)
+            p = root / 'gpt-wiki-v4-greedy-00.json'
+            p.write_bytes(p.read_bytes() + b' ')
             with self.assertRaisesRegex(ValueError, 'checksum'):
                 verify(root)
 
-    def test_archived_sample_corruption_is_rejected(self):
-        source = Path(__file__).resolve().parents[1] / 'outputs/course-decoding-balanced-20261129'
+    def test_missing_sample_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / 'evidence'
-            shutil.copytree(source, root)
-            archive_path = root / 'samples.tar.gz'
-            with tarfile.open(archive_path, 'r:gz') as archive:
-                records = [(m, archive.extractfile(m).read()) for m in archive]
-            with tarfile.open(archive_path, 'w:gz') as archive:
-                for member, raw in records:
-                    if member.name == 'gpt-large-v2-greedy-00.json':
-                        raw += b' '
-                        member.size = len(raw)
-                    archive.addfile(member, io.BytesIO(raw))
-            with self.assertRaisesRegex(ValueError, 'checksum'):
-                verify(root)
-
-    def test_missing_archive_is_rejected(self):
-        source = Path(__file__).resolve().parents[1] / 'outputs/course-decoding-balanced-20261129'
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp) / 'evidence'
-            shutil.copytree(source, root)
-            (root / 'samples.tar.gz').unlink()
+            shutil.copytree(STUDY, root)
+            (root / 'gpt-wiki-v4-greedy-00.json').unlink()
             with self.assertRaisesRegex(ValueError, 'Missing evidence'):
                 verify(root)

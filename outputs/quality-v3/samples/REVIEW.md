@@ -2,7 +2,7 @@
 
 Đã đọc đủ 72 mẫu trong all.md, gồm cả các bản greedy giống nhau giữa ba seed. Đây là nhận xét định tính nội bộ trên bộ prompt nhỏ, không phải đánh giá mù bởi người, không có điểm factual accuracy hoặc fluency tổng hợp.
 
-PPL test giảm75,54% trên cùng context128, nhưng chưa có bằng chứng từ các mẫu này rằng mô hình trả lời đúng kiến thức phổ thông. V3 vẫn thường gán sai loại đối tượng, trộn địa danh, bịa số liệu và chuyển chủ đề. Không đổi checkpoint hoặc hyperparameter sau khi xem test/mẫu.
+PPL test giảm 75,54% trên cùng context 128, nhưng chưa có bằng chứng từ các mẫu này rằng mô hình trả lời đúng kiến thức phổ thông. V3 vẫn thường gán sai loại đối tượng, trộn địa danh, bịa số liệu và chuyển chủ đề. Không đổi checkpoint hoặc hyperparameter sau khi xem test/mẫu.
 
 | Prompt | Quan sát qua các seed |
 |---|---|
@@ -13,7 +13,7 @@ PPL test giảm75,54% trên cùng context128, nhưng chưa có bằng chứng t�
 | Mặt Trời là | Cả hai gán sai hành tinh/địa danh. V3 có vùng ngập nước, thành phố hoặc vành đai Kuiper; không đạt kiểm tra kiến thức cơ bản. |
 | Máy tính là | Có nhiều cụm đúng miền máy tính hơn các chủ đề khác, nhưng lặp hoặc ghép khái niệm tùy tiện. Chưa phải câu trả lời giải thích đáng tin. |
 
-Tỷ lệ trigram token lặp của greedy tăng từ35,22% lên44,89%. Demo giảm về0% ở cảhai model do cấm lặp trigram, không phải bằng chứng weights học cách tránh lặp. Tất cả mẫu không có U+FFFD do ràng buộc UTF-8. Greedy chỉ có6đầu ra khác nhau/model; không xem18mẫu gồm các bản lặp là18quan sát độc lập.
+Tỷ lệ trigram token lặp của greedy tăng từ 35,22% lên 44,89%. Demo giảm về 0% ở cả hai model do cấm lặp trigram, không phải bằng chứng weights học cách tránh lặp. Tất cả mẫu không có U+FFFD do ràng buộc UTF-8. Greedy chỉ có 6 đầu ra khác nhau/model; không xem 18 mẫu gồm các bản lặp là 18 quan sát độc lập.
 
 Quyết định sản phẩm: mở sẵn tab **Tra cứu có nguồn** khi có kho, dùng nguyên văn tài liệu và URL. Tab **Thử mô hình viết tiếp** vẫn cho đối chiếu năm model và sampling, có nhãn nội dung sinh có thể sai. Không trình bày đoạn trích là câu trả lời do GPT tự biết, không dùng bộ query truy hồi thay phép chấm LM. Không tuyên bố mô hình đã đạt chất lượng chatbot/QA chỉ dựa trên PPL.
 

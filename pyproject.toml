@@ -21,9 +21,10 @@ mini-gpt-answer = "scripts.answer:main"
 include = ["data*", "models*", "train*", "evaluate*", "inference*", "scripts*"]
 
 # Code style, applied with black 25.11.0. experiments/ is left as is because the app bundle records the hashes
-# of its files; outputs/ and datasets/ hold saved records.
+# of its files; outputs/ and datasets/ hold saved records; scripts/training/train_luc_bat.py checks the SHA-256
+# of evaluate/luc_bat.py, so that file keeps its original bytes.
 [tool.black]
 line-length = 120
 skip-string-normalization = true
-extend-exclude = "^/(experiments|outputs|datasets)/"
+extend-exclude = "^/(experiments|outputs|datasets)/|^/evaluate/luc_bat\\.py$"
 

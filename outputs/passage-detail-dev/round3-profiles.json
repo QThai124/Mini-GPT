@@ -1,2 +1,0 @@
-{"base": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true},
- "K2": {"greedy": true, "temperature": 0.8, "repetition_penalty": 1.15, "no_repeat_ngram_size": 3, "valid_utf8": true, "passage_claims": true}}

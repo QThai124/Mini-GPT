@@ -9,7 +9,7 @@ Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu trên Wikipedia 
 
 - GPT decoder-only 12 khối, 6 head, `d_model` 384, ngữ cảnh 256 token, 27.684.096 tham số, tokenizer BPE 8.192 token. Học từ khởi tạo ngẫu nhiên.
 - Hai bước huấn luyện: train trên 87.018 bài train của bộ dữ liệu `v4-wiki-r3` (24 epoch), rồi tinh chỉnh 4.000 bước để viết tiếp theo đoạn Wikipedia đặt trước đoạn mở đầu.
-- PPL test trên split của benchmark: 15,10 ± 0,04 (ba seed). GPT-L cùng kiến trúc trong benchmark đạt 16,86 ± 0,04 nhưng chỉ học một phần tư số token, nên hai số không cùng ngân sách huấn luyện.
+- PPL test trên split của benchmark: 15,10 ± 0,04 (ba seed). GPT-L cùng kiến trúc trong benchmark đạt 16,85 ± 0,04 nhưng chỉ học một phần tư số token, nên hai số không cùng ngân sách huấn luyện.
 - Đi kèm kho tra cứu `wiki-reference-v8` (Wikipedia tiếng Việt ngày 01/11/2023, 227.086 bài, 599.707 đoạn). Ứng dụng tìm bài của chủ thể và đặt đoạn đầu bài trước đoạn mở đầu; không tìm thấy bài thì mô hình tự viết.
 - Trên bộ test kín gồm bài chưa dùng khi huấn luyện, mô hình cùng kho tra cứu và cách giải mã của ứng dụng chép đúng câu định nghĩa ở 328/339 đoạn mở đầu có câu chuẩn. Chi tiết ở [MODEL_CARD.md](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng).
 
@@ -35,7 +35,7 @@ Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu trên Wikipedia 
 | `experiments/` | Mã dựng `gpt-wiki-v5` và kho `wiki-reference-v8` | [README](experiments/README.md) |
 | `configs/` | Cấu hình mô hình và run; các bộ đánh giá đã khóa hash | |
 | `outputs/` | Manifest, tokenizer và kết quả đo đã lưu (không có trọng số) | [Danh mục kết quả](outputs/README.md) |
-| `datasets/` | Truyện Kiều cho thí nghiệm lục bát và hồ sơ hai pool tin tức | |
+| `datasets/` | Truyện Kiều cho thí nghiệm lục bát | |
 | `docs/` | Tài liệu kỹ thuật và kết quả | [Bản đồ mã nguồn](docs/CODE_STRUCTURE.md) |
 | `report/`, `slides/` | Nguồn LaTeX của báo cáo và slide Beamer | [Cách dựng báo cáo](report/README.md) |
 | `tests/` | Kiểm thử mô hình, dữ liệu, checkpoint và giao diện | [GPT](tests/test_gpt.py), [huấn luyện](tests/test_training.py), [suy luận](tests/test_inference.py) |
@@ -61,7 +61,15 @@ python -m venv .venv
 
 ## Mô hình, kho tra cứu và dữ liệu
 
-Trọng số và kho tra cứu không nằm trong Git vì vượt giới hạn kích thước tệp. [Release `assets-gpt-wiki-v5-20261214`](https://github.com/QThai124/Mini-GPT/releases/tag/assets-gpt-wiki-v5-20261214) chứa bundle `gpt-wiki-v5` và kho `wiki-reference-v8` (`Mini-GPT-gpt-wiki-v5-assets-20261214.zip`, SHA-256 `442c85e3a3fc8c6689e9e8ef5e690f23e8618dc9e5ef3fa3b7de86b0956fc5e8`). Giải nén ở thư mục gốc để có `artifacts/models/gpt-wiki-v5/` (gồm `bundle.json`, `manifest.json`, `model.pt`, `tokenizer.json`) và `artifacts/knowledge/wiki-reference-v8/`. Bundle được kiểm SHA-256 khi nạp.
+Trọng số và kho tra cứu không nằm trong Git vì vượt giới hạn kích thước tệp. [Release `assets-gpt-wiki-v5-20261214`](https://github.com/QThai124/Mini-GPT/releases/tag/assets-gpt-wiki-v5-20261214) chứa bundle `gpt-wiki-v5` và kho `wiki-reference-v8` trong tệp `Mini-GPT-gpt-wiki-v5-assets-20261214.zip` (527 MB). Tải tệp này từ trang release vào thư mục gốc repository, rồi kiểm SHA-256, giải nén và kiểm cài đặt:
+
+```powershell
+(Get-FileHash .\Mini-GPT-gpt-wiki-v5-assets-20261214.zip -Algorithm SHA256).Hash -eq "442c85e3a3fc8c6689e9e8ef5e690f23e8618dc9e5ef3fa3b7de86b0956fc5e8"
+Expand-Archive .\Mini-GPT-gpt-wiki-v5-assets-20261214.zip -DestinationPath .
+.\.venv\Scripts\python.exe -m scripts.doctor --require-models --require-knowledge
+```
+
+Lệnh đầu phải in `True`; nếu in `False`, tải lại tệp. Giải nén tạo `artifacts/models/gpt-wiki-v5/` (gồm `bundle.json`, `manifest.json`, `model.pt`, `tokenizer.json`) và `artifacts/knowledge/wiki-reference-v8/`. Lệnh cuối kiểm SHA-256 của bundle và kho tra cứu; bundle cũng được kiểm khi nạp.
 
 Dữ liệu train đầy đủ không phân phối kèm repo. Lệnh sau tải bốn shard Wikipedia tiếng Việt (`wikimedia/wikipedia`, cấu hình `20231101.vi`, revision cố định, khoảng 730 MB) vào `runs/wiki-shards-v3` và kiểm SHA-256 từng tệp:
 
@@ -115,7 +123,7 @@ Log huấn luyện của 12 run (NLL train, NLL validation, learning rate và s�
 - [Demo và cách sinh của ứng dụng](docs/DEMO.md), [tra cứu Wikipedia](docs/REFERENCE_SEARCH.md).
 - Dữ liệu: [chia tập theo nhóm](docs/GROUPED_SPLIT.md), [pipeline dữ liệu và bigram](docs/DATA_PIPELINE.md).
 - [Huấn luyện, checkpoint và đánh giá](docs/TRAINING_GUIDE.md), [kiểm chứng và log TensorBoard](docs/COURSE_TECHNICAL.md), [môi trường](docs/ENVIRONMENT.md), [bản đồ mã nguồn](docs/CODE_STRUCTURE.md).
-- Phần mở rộng instruction tuning cho hỏi đáp (`gpt-instruction-v5`, chỉ chạy qua dòng lệnh `scripts.answer`, không có trong ứng dụng): [kết quả](docs/RESULTS_INSTRUCTION_V5.md).
+- Phần mở rộng instruction tuning cho hỏi đáp (`gpt-instruction-v5`, chỉ chạy qua dòng lệnh `scripts.answer`, không có trong ứng dụng): [kết quả](docs/RESULTS_INSTRUCTION_V5.md). Bundle `gpt-instruction-v5` không có trong release, nên bản clone chỉ có mã và kết quả đã lưu của phần này.
 - [Nguồn báo cáo và cách dựng](report/README.md).
 
 ## Giới hạn

@@ -1,5 +1,6 @@
 """Download the four pinned public Wikipedia shards and verify LFS hashes."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -41,6 +42,7 @@ def fetch(item):
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description="Download the four pinned shards of wikimedia/wikipedia 20231101.vi (about 730 MB) into runs/wiki-shards-v3 and verify their size and SHA-256.").parse_args()
     with ThreadPoolExecutor(max_workers=2) as pool:
         records = list(pool.map(fetch, SHARDS))
     Path("runs/wiki-shards-v3/source.json").write_text(

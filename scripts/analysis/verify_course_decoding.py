@@ -5,7 +5,6 @@ from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
-import tarfile
 from evaluate.generation import GenerationConfig
 from scripts.analysis.course_decoding_study import metrics
 
@@ -48,14 +47,6 @@ def generation_config_matches(recorded, expected):
 
 def verify(folder):
     folder = Path(folder)
-    archived = {}
-    archive_path = folder / 'samples.tar.gz'
-    if archive_path.exists():
-        with tarfile.open(archive_path, 'r:gz') as archive:
-            for member in archive:
-                if not member.isfile() or member.name in archived or Path(member.name).name != member.name:
-                    raise ValueError('Invalid or duplicate archived sample: ' + member.name)
-                archived[member.name] = archive.extractfile(member).read()
 
     def raw(name):
         path = (folder / name).resolve()
@@ -63,8 +54,6 @@ def verify(folder):
             raise ValueError('External evidence path: ' + name)
         if path.is_file():
             return path.read_bytes()
-        if name in archived:
-            return archived[name]
         raise ValueError('Missing evidence file: ' + name)
 
     read = lambda p: json.loads(raw(p).decode('utf-8-sig'))

@@ -218,7 +218,7 @@ Mức tăng raw của S trên bộ này bằng khoảng một nửa mức tăng 
 
 ## Cách sinh của ứng dụng
 
-Ứng dụng chỉ dùng `gpt-wiki-v4`. Cách sinh được chọn trên 30 prompt dev, không dùng test. Mười một thiết lập cùng sinh tối đa 48 token và dừng ở cuối câu (`outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json`). Ngoài tỷ lệ lạc khuôn, báo cáo đếm câu nêu đúng loại: câu đầu chứa tên loại của chủ thể ghi trong dữ liệu nguồn, ví dụ "hành tinh" hay "nhà soạn nhạc". Chỉ số này tính trên 29 prompt có loại đã biết. Lặp vòng là câu có tỷ lệ 4-gram lặp từ 0,2 trở lên hoặc chưa hết câu sau 48 token.
+Mục này chọn cách sinh cho `gpt-wiki-v4`. Ứng dụng hiện tại (`gpt-wiki-v5`) giữ cách sinh này làm nền (`inference/defaults.py`): thêm các luật chép đoạn nguồn, và dùng beam search rộng 4 khi không có đoạn nguồn ([DEMO](DEMO.md)). Cách sinh được chọn trên 30 prompt dev, không dùng test. Mười một thiết lập cùng sinh tối đa 48 token và dừng ở cuối câu (`outputs/wiki-eval-v1-dev/gpt-wiki-v4-decoding-profiles.json`). Ngoài tỷ lệ lạc khuôn, báo cáo đếm câu nêu đúng loại: câu đầu chứa tên loại của chủ thể ghi trong dữ liệu nguồn, ví dụ "hành tinh" hay "nhà soạn nhạc". Chỉ số này tính trên 29 prompt có loại đã biết. Lặp vòng là câu có tỷ lệ 4-gram lặp từ 0,2 trở lên hoặc chưa hết câu sau 48 token.
 
 | Thiết lập | Lạc khuôn | Nêu đúng loại | Lặp 4-gram trung bình | Lặp vòng |
 |---|---:|---:|---:|---:|
@@ -409,7 +409,7 @@ Bản khóa ghi số câu âm tìm nhầm phải bằng 0, dựa trên số đo 
 - Tên gọi khác không có ở câu đầu bài ("Bác Hồ") và chủ thể không có bài trong kho ("Trung Quốc", vì kho không có bài Cộng hòa Nhân dân Trung Hoa) không có đoạn nguồn; khi đó mô hình viết như trước.
 - Kho tra cứu không chứa 947 bài holdout v3 và chỉ giữ phần giới thiệu, nên một số chủ thể có bài trên Wikipedia vẫn không có đoạn nguồn.
 - Phần đúng hơn đến từ văn bản Wikipedia, không phải kiến thức trong trọng số. Ứng dụng ghi tên bài đã dùng để người đọc đối chiếu.
-- Không có kho (khoảng 1 GB) thì ứng dụng viết như trước.
+- Không có kho (bản hiện hành `wiki-reference-v8` khoảng 1,4 GB) thì ứng dụng viết như trước.
 
 ### Ràng buộc chi tiết theo đoạn nguồn khi sinh
 
@@ -454,7 +454,7 @@ Dev gồm 240 prompt: dev của wiki-eval v1 và ba bộ test đã dùng hết (
 | 2 | K + W | 0 (0%) | 0 / 0 / 0 | 168/232 (72,4%) | 19 |
 | 3 | `passage_claims` hiện tại, chặn cả khung "một trong" (K2) | 61 (25,4%) | 61 / 0 / 0 | 150/232 (64,7%) | 3 |
 
-Không biến thể nào qua hết các bước, nên nửa A của bộ test thứ tư chưa mở.
+Không biến thể nào qua hết các bước, nên nửa A của bộ test thứ tư không được mở cho phần này.
 
 **Vòng 1.**
 - Giải mã đối chiếu giảm tỷ lệ nêu đúng loại 12–23 điểm, và có câu lặp như "trung tâm kinh tế, văn hóa, văn hoá, văn".
@@ -474,7 +474,7 @@ Không biến thể nào qua hết các bước, nên nửa A của bộ test th
   - "Andrea Palladio là một thành phố quan trọng của Ý".
 - Tránh "đầu tiên" sinh ra năm bịa: "danh hiệu Grand Slam đầu năm 2007".
 
-**Kết luận.** Chặn lúc sinh chỉ bỏ được dạng bề mặt của chi tiết bịa. Mô hình thiếu thông tin nên viết một chi tiết không có căn cứ khác vào chỗ đó: số của đoạn đặt sai chỗ, chỗ trống, xếp hạng khác, hoặc quan hệ sai cụ thể hơn. Các tùy chọn giữ trong `GenerationConfig`, mặc định tắt, không dùng trong ứng dụng. Nửa A và nửa B của bộ test thứ tư cùng 200 câu điền vẫn đóng.
+**Kết luận.** Chặn lúc sinh chỉ bỏ được dạng bề mặt của chi tiết bịa. Mô hình thiếu thông tin nên viết một chi tiết không có căn cứ khác vào chỗ đó: số của đoạn đặt sai chỗ, chỗ trống, xếp hạng khác, hoặc quan hệ sai cụ thể hơn. Các tùy chọn giữ trong `GenerationConfig`, mặc định tắt, không dùng trong ứng dụng. Tại thời điểm đó, nửa A và nửa B của bộ test thứ tư cùng 200 câu điền vẫn đóng.
 
 **Giới hạn.**
 - Chỉ số chỉ bắt số, so sánh nhất, "đầu tiên" và "một trong những". Câu sai viết bằng từ khác không bị tính.
@@ -484,7 +484,7 @@ Không biến thể nào qua hết các bước, nên nửa A của bộ test th
 
 ## Dữ liệu lõi diễn đạt lại khi train tiếp
 
-Phần này thử làm mô hình tự nhớ sự thật tốt hơn, không đọc đoạn nguồn lúc sinh. Cách làm là thêm vào dữ liệu train nhiều cách viết khác nhau của cùng một sự thật về các chủ thể phổ biến. Kết quả trong mục này không đổi mô hình mặc định: `gpt-wiki-v4` giữ nguyên.
+Phần này thử làm mô hình tự nhớ sự thật tốt hơn, không đọc đoạn nguồn lúc sinh. Cách làm là thêm vào dữ liệu train nhiều cách viết khác nhau của cùng một sự thật về các chủ thể phổ biến. Kết quả trong mục này không đổi mô hình mặc định lúc đó (`gpt-wiki-v4`).
 
 **Dữ liệu.** `data/core_knowledge.py` dựng ba nhánh từ `v4-wiki-r3`.
 
@@ -586,7 +586,7 @@ Kết quả:
 - Ở nhóm đối chứng, A không khác G rõ: +0,028 [−0,005; +0,062] và +0,021 [−0,013; +0,054]. A vẫn thấp hơn `gpt-wiki-v4` 0,05–0,06. R tăng NLL đối chứng 0,18 so với `gpt-wiki-v4`.
 - Tiêu chí khớp 3 từ đầu dễ dãi: "Thuận Yên là một xã thuộc huyện Yên Bình, tỉnh Yên Bái" vẫn được tính, dù xã thật thuộc Hà Tiên.
 
-**Kết luận.** Viết lại sự thật theo nhiều cách giúp mô hình gán xác suất cao hơn cho định nghĩa của chính các chủ thể đã thấy, rõ hơn so với lặp nguyên văn. Cách này cũng ít làm hỏng các chủ thể khác hơn. Nhưng sau 11 vòng dữ liệu lõi, mô hình 27,7 triệu tham số mới viết đúng nguyên định nghĩa cho 12–14 trong 400 chủ thể (khoảng 3%). Các sự thật của bộ dev, có câu nguồn đã bị bỏ khỏi train, không tăng rõ. Dữ liệu lõi tốn 0,11 NLL val trên văn bản chung. Vì A không đạt, không chạy train từ đầu với dữ liệu này, và bộ test thứ tư vẫn đóng.
+**Kết luận.** Viết lại sự thật theo nhiều cách giúp mô hình gán xác suất cao hơn cho định nghĩa của chính các chủ thể đã thấy, rõ hơn so với lặp nguyên văn. Cách này cũng ít làm hỏng các chủ thể khác hơn. Nhưng sau 11 vòng dữ liệu lõi, mô hình 27,7 triệu tham số mới viết đúng nguyên định nghĩa cho 12–14 trong 400 chủ thể (khoảng 3%). Các sự thật của bộ dev, có câu nguồn đã bị bỏ khỏi train, không tăng rõ. Dữ liệu lõi tốn 0,11 NLL val trên văn bản chung. Vì A không đạt, không chạy train từ đầu với dữ liệu này, và tại thời điểm đó bộ test thứ tư vẫn đóng.
 
 **Giới hạn.**
 - Dev dùng lại các bộ test đã mở, nên không phải phép đo độc lập.
@@ -674,7 +674,7 @@ A3k đạt năm điều kiện còn lại:
 - Tăng số lần thấy khoảng 5 lần chỉ làm tỷ lệ nhớ đúng nửa đầu định nghĩa tăng khoảng 3 lần, từ 3,6% lên 10,6%.
 - Tính tổng số chủ thể được nhớ đúng nửa đầu, lượt trên nhiều hơn: khoảng 5% của 27.000 chủ thể, so với khoảng 10% của 3.000.
 - Lặp nhiều làm mô hình học thuộc mô tả bề mặt rồi gán sang chủ thể khác.
-- Với 27,7 triệu tham số và cách train tiếp này, dữ liệu lõi không biến được thành kiến thức đúng và ổn định. `gpt-wiki-v4` giữ nguyên làm mặc định.
+- Với 27,7 triệu tham số và cách train tiếp này, dữ liệu lõi không biến được thành kiến thức đúng và ổn định. Mô hình mặc định lúc đó (`gpt-wiki-v4`) không đổi.
 
 **Giới hạn.**
 - "Nửa đầu" và "đủ" chỉ tính đúng cách diễn đạt của đáp án. Câu đúng nhưng diễn đạt khác bị tính là sai. Câu có nửa đầu đúng nhưng phần sau sai vẫn được tính là khớp.
@@ -691,11 +691,13 @@ Kết quả nằm trong `outputs/core-knowledge-pilot-3k/`: luật trong `select
 - Danh sách khuôn và quy tắc chọn mục được đặt sau khi đọc dữ liệu và câu sinh trên dev; test chưa dùng cho việc này.
 - Kết quả dev chưa phải kết quả cuối. Test mở một lần cho mô hình đã khóa.
 - Test v1, bộ test bổ sung và bộ test thứ ba đều đã dùng hết (bộ thứ ba: nửa A cho giải mã đối chiếu chủ thể, câu điền và nửa B cho đoạn nguồn). Các mô hình v4 chưa được chấm mù; kết luận về chúng chỉ dựa trên câu điền và tỷ lệ lạc khuôn.
-- Bộ test thứ tư `configs/wiki-eval-v4-test` chưa mở phần nào. Bộ tên xác nhận dựng từ chủ thể của nó chỉ dùng để đo việc tra tên, không chạy mô hình.
+- Bộ test thứ tư `configs/wiki-eval-v4-test` đã dùng hết khi phát triển `gpt-wiki-v5`: 200 câu điền và nửa B cho bước train lại, nửa A cho bộ test kín thứ nhất của bước tinh chỉnh ([MODEL_CARD](MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng)). Bộ tên xác nhận dựng từ chủ thể của nó chỉ dùng để đo việc tra tên, không chạy mô hình.
 
 ## Tái tạo
 
-Các mã commit nêu trong tài liệu này (`758937e`, `66f4782`, `c2c5548`, `a44bf24`, `2469a2f`) là commit phát triển trước khi lịch sử nhánh được gộp. Chúng không có trong lịch sử chung; commit gộp chỉ chứa phiên bản mã cuối cùng. Các báo cáo trong `outputs/` vẫn ghi hash của mã đã chạy.
+Các mã commit nêu trong tài liệu này (`758937e`, `66f4782`, `c2c5548`, `a44bf24`, `2469a2f`) là commit phát triển trước khi lịch sử nhánh được gộp. Chúng không có trong lịch sử chung và chỉ để truy vết; commit gộp chỉ chứa phiên bản mã cuối cùng. Các báo cáo trong `outputs/` vẫn ghi hash của mã đã chạy.
+
+Release `assets-gpt-wiki-v4-20261208` chứa `gpt-wiki-v4` và kho `wiki-reference-v3-alias`; release `assets-gpt-wiki-v5-20261214` chứa `gpt-wiki-v5` và `wiki-reference-v8`. Không release nào chứa `gpt-quality-v3`, `gpt-large-v2`, `gpt-continuation-6x512` hay split train của v3 và v4-wiki-r2; các lệnh dưới đây dùng đến chúng không chạy lại được từ release và chỉ được giữ để ghi lại cách đã chạy.
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.analysis.wiki_eval cloze --bundle artifacts/models/gpt-quality-v3 --items configs/wiki-eval-v1/cloze.jsonl --split dev --output results/v3-cloze.json
@@ -711,9 +713,9 @@ Thay `--bundle` bằng `artifacts/models/gpt-large-v2` hoặc `artifacts/models/
 .venv\Scripts\python.exe -m scripts.analysis.build_wiki_eval --exclude configs/wiki-eval-v1/review.json --out results/wiki-eval-rebuild
 ```
 
-Lệnh này cần cơ sở dữ liệu tra cứu và split train v3, hai thứ được phân phối riêng cùng mô hình. Hai tệp đầu ra phải trùng hash `outputs_sha256` trong `configs/wiki-eval-v1/summary.json`.
+Lệnh này cần kho `wiki-reference-v3-alias` (release `assets-gpt-wiki-v4-20261208`) và split train v3; split này không có trong release nào. Hai tệp đầu ra phải trùng hash `outputs_sha256` trong `configs/wiki-eval-v1/summary.json`.
 
-Bộ test bổ sung và mức xuất hiện trong train v4 (split train v4-wiki-r2 được phân phối riêng; hash ghi trong `exposure-v4.json`):
+Bộ test bổ sung và mức xuất hiện trong train v4 (cần split train v4-wiki-r2, không có trong release nào; hash ghi trong `exposure-v4.json`):
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.analysis.build_wiki_eval --exclude configs/wiki-eval-v2-test/review.json --out results/wiki-eval-v2-rebuild --all-test
@@ -752,7 +754,7 @@ Cách sinh của ứng dụng (bản lưu: `gpt-wiki-v4-decoding.json` và ba t�
 .venv\Scripts\python.exe -m scripts.analysis.wiki_eval generate --bundle artifacts/models/gpt-wiki-v4 --prompts configs/wiki-eval-v3-test/prompts.jsonl --split test --open-test --subset configs/wiki-eval-v3-test/prompt-halves.json B --profiles outputs/wiki-eval-v1-dev/gpt-wiki-v4-app-profile.json --reference artifacts/knowledge/wiki-reference-v3-alias --output results/wiki-v4-v3test-passage-generate.json
 ```
 
-Ràng buộc chi tiết theo đoạn nguồn (bản lưu trong `outputs/passage-detail-dev/`):
+Ràng buộc chi tiết theo đoạn nguồn (bản lưu trong `outputs/passage-detail-dev/` của [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f/outputs/passage-detail-dev); lấy thư mục này về trước khi chạy lại):
 - `roundN-profiles.json` là các biến thể của vòng N.
 - Bốn báo cáo `roundN-v1dev.json`, `roundN-v1test.json`, `roundN-v2test.json`, `roundN-v3test.json` là kết quả sinh của vòng đó.
 - `roundN-selection.json` là bảng tổng hợp và kết quả áp luật chọn; `roundN-substitutes.json` đếm cụm thay thế.
@@ -786,4 +788,4 @@ PPL theo nhóm và phép so ghép cặp (đổi `--bundle`, `--manifest` để c
 .venv\Scripts\python.exe -m scripts.analysis.build_wiki_core_val --used v2=outputs/v2-grouped/splits/train.jsonl --used v3=outputs/v3-expanded/splits/train.jsonl --used 6x512=outputs/continuation-news-augmentation-v2/augmented.jsonl --review configs/wiki-core-val-v1/review.json --out results/wiki-core-val-rebuild
 ```
 
-Tổng NLL của mỗi nhóm trùng với `scripts.analysis.heldout_nll` trên cùng manifest. Khi dựng lại, sáu tệp `core_*.jsonl` và `selection.jsonl` phải trùng hash trong `configs/wiki-core-val-v1/summary.json`; hai manifest khác hash vì ghi đường dẫn thư mục đầu ra. Lệnh dựng cần thêm ba tệp train được phân phối riêng.
+Tổng NLL của mỗi nhóm trùng với `scripts.analysis.heldout_nll` trên cùng manifest. Khi dựng lại, sáu tệp `core_*.jsonl` và `selection.jsonl` phải trùng hash trong `configs/wiki-core-val-v1/summary.json`; hai manifest khác hash vì ghi đường dẫn thư mục đầu ra. Lệnh dựng cần thêm ba tệp train không có trong release nào.

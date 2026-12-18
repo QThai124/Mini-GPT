@@ -38,8 +38,7 @@ Môi trường: Python 3.13.7, PyTorch 2.13.0+cpu, NumPy 2.3.3, tokenizers 0.23.
 Lệnh kiểm thử:
 
 ```powershell
-python -B -m unittest tests.test_gpt tests.test_lstm tests.test_model_handoff tests.test_attention_backend tests.test_gpt_cache tests.test_prompt_boundary tests.test_tied_embeddings tests.test_matched_replay -v
-python -B -m unittest tests.test_paired_continuation tests.test_paired_review -v
+python -B -m unittest tests.test_gpt tests.test_lstm tests.test_model_handoff tests.test_attention_backend tests.test_gpt_cache tests.test_prompt_boundary tests.test_tied_embeddings tests.test_paired_review -v
 ```
 
 ### Hai điểm phát hiện trước khi sửa
@@ -62,6 +61,8 @@ Corpus gần 100 triệu token được phân phối riêng. Phép kiểm chưa 
 
 ## Bản sửa và bàn giao kiểm tích hợp
 
+Runner đối chứng, các test `test_paired_*`, `test_matched_replay` và script `check_model_handoff` nhắc trong các mục dưới nằm trong [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f); thí nghiệm đối chứng không dùng cho mô hình trong báo cáo.
+
 Đã bổ sung kiểm tra trong `train/paired_continuation.py`: đối chiếu tokenizer giữa replay/control/candidate, kiểm checksum tokenizer và batch contract trước nạp dữ liệu; đối chiếu tham số chạy với nội dung thiết kế. Quality run từ chối thiết kế chưa cho phép chạy; pilot vẫn giới hạn 8 bước. Không đổi model, tiêu chí chấm hoặc dữ liệu.
 
 Thêm `tests/test_paired_inputs.py` với 9 test hồi quy. Chạy cùng hai module paired hiện có: **18/18 test đạt**. Các ca gồm tokenizer khác ánh xạ, file bị đổi, cấu hình lệch thiết kế, bản nháp chưa được duyệt, cả hai seed đúng và cùng tokenizer tại đường dẫn khác. Sai learning rate bị chặn trước khi nạp parent.
@@ -78,7 +79,7 @@ Tài liệu bàn giao: [model, checkpoint/cache, patch và lệnh kiểm](MEMBER
 
 Kết luận phía B: chưa phát hiện lỗi triển khai forward, attention hoặc cache trên các ca và runtime đã kiểm. Không đổi kiến trúc, tokenizer, decoder mặc định hoặc gate; trọng số parent không đổi. Bảng chi tiết và lệnh tái kiểm nằm trong [chẩn đoán 28 ca](MEMBER_B_ERROR_ANALYSIS.md), số liệu trong [outputs/member-b-error-analysis-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202).
 
-Đã tách diff riêng hai file runner/test của bản sửa runner, kiểm patch khớp bản hiện tại và chạy lại **18/18 test đạt**. Patch cùng hướng dẫn review ở [outputs/member-b-runner-patch-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202). Chờ C review, khóa snapshot mới và kết quả đối chứng để cập nhật Method/Related Work; không dùng kiểm thử phần mềm thay cho đánh giá chất lượng.
+Đã tách diff riêng hai file runner/test của bản sửa runner, kiểm patch khớp bản hiện tại và chạy lại **18/18 test đạt**. Patch cùng hướng dẫn review ở [outputs/member-b-runner-patch-20261202/](https://github.com/QThai124/Mini-GPT/tree/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202). (Đã đóng: thí nghiệm đã bỏ.) Chờ C review, khóa snapshot mới và kết quả đối chứng để cập nhật Method/Related Work; không dùng kiểm thử phần mềm thay cho đánh giá chất lượng.
 
 ## Nhận hai pool VnExpress từ A
 

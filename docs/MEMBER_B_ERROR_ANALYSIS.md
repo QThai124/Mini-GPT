@@ -1,5 +1,7 @@
 # Chẩn đoán 28 ca viết tiếp — phần B, 02/12/2026
 
+Hồ sơ của thành viên B. Thí nghiệm văn kể ghép cặp đã bỏ khỏi repository; mã và dữ liệu ở [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f).
+
 ## Phạm vi và cách kiểm
 
 Kiểm 24 ca development và 4 ca regression trong `development-regression-samples.json`, gắn với nhãn và trích đoạn của `error-analysis-v2.json` nhận từ C. Không mở acceptance, thay rubric hoặc chấm lại điểm lịch sử. Nhãn lỗi trong bảng là nhãn C đã gửi, không phải một lượt chấm độc lập mới của B.
@@ -18,7 +20,7 @@ Gói không có đoạn tiếp nối đúng do người viết cung cấp. Vì v
 
 ## Tái kiểm và bằng chứng
 
-Script: `scripts/analysis/diagnose_continuation.py`. Thay `<thu-muc-goi-ban-giao>` bằng thư mục đã giải nén và dùng thư mục kết quả mới:
+Script: `scripts/analysis/diagnose_continuation.py`, có trong [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f). Thay `<thu-muc-goi-ban-giao>` bằng thư mục đã giải nén và dùng thư mục kết quả mới:
 
 ```powershell
 python -B -m scripts.analysis.diagnose_continuation --package "<thu-muc-goi-ban-giao>" --output outputs/member-b-error-analysis-new
@@ -97,6 +99,8 @@ B phụ trách kiểm model nếu C tìm được sai lệch trên CUDA; không 
 | [r04](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-error-analysis-20261202/r04.json) | semantic_relation: “Chị không ăn nhiều mà chỉ áp dụng cho những người quen đã ăn hết” | 17 | 8.857 → 15.634 | 0.6680@17 | R — A/C; C |
 
 ## Việc tiếp theo
+
+(Đã đóng: thí nghiệm đã bỏ.)
 
 1. C đối chiếu hash hai JSON với gói r2, xác nhận bản dùng chung. Nếu cần nghiệm thu tái hiện đúng mẫu lịch sử, chạy lại trên runtime CUDA của C; kết quả CPU ở đây chưa đáp ứng mục exact CUDA replay.
 2. C review patch runner riêng, chạy 18 test và khóa snapshot/hash mới trước run mới. Patch đã được tách và kiểm bằng bộ test; kết quả review tích hợp chưa được ghi nhận.

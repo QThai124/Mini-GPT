@@ -12,10 +12,10 @@ Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến tr
 - Dữ liệu: 87.018 bài train của `v4-wiki-r3` (mục dưới), bỏ thêm 310 đoạn chứa câu nguồn của mọi bộ đo; 147,62 triệu target.
 - Batch 128 cửa sổ, LR 2e-3, dropout 0,1, 24 epoch, 116.112 bước, seed 3101.
 - NLL val 2,733 (phần val của v3) và 2,795 (phần val mới), so với 2,842 và 2,910 của `gpt-wiki-v4`.
-- Luật test khóa trước, đo một lần: khi không có đoạn văn, tỷ lệ lạc khuôn 17,4% so với 22,7% của `gpt-wiki-v4` (−5,3 điểm [−9,1; −1,5]; seed thứ hai −4,4 [−8,0; −0,9]); câu điền bốn lựa chọn 48,5% so với 47,0%, không khác; khi có đoạn văn, đọc che nhãn 30 cặp câu không phân biệt được hai mô hình (9 hơn, 7 kém, 14 ngang).
+- Luật test khóa trước, đo một lần: khi không có đoạn văn, tỷ lệ lạc khuôn 17,4% so với 22,7% của `gpt-wiki-v4` (−5,3 điểm [−9,1; −1,5]; seed thứ hai −4,4 [−8,0; −0,9]); câu điền năm lựa chọn 48,5% so với 47,0%, không khác; khi có đoạn văn, đọc che nhãn 30 cặp câu không phân biệt được hai mô hình (9 hơn, 7 kém, 14 ngang).
 
 **Bước 2 — tinh chỉnh bám đoạn văn.** 4.000 bước, batch 128, LR 2e-4 (warmup 200 bước, cosine xuống 2e-5), bf16. Mỗi batch trộn ba loại mục theo tỷ lệ 50/10/40:
-- đoạn văn, dòng trống, phần đầu một câu và phần còn lại của câu đó; loss chỉ tính trên phần còn lại. 91.170 ví dụ dựng tự động từ 40.462 bài train, năm kiểu câu; ở 88% ví dụ, câu đích nằm nguyên văn trong đoạn;
+- đoạn văn, dòng trống, phần đầu một câu và phần còn lại của câu đó; loss chỉ tính trên phần còn lại. 101.231 ví dụ (`passage-v3`) dựng tự động từ 44.376 bài train: 91.170 ví dụ thuộc năm kiểu câu, ở 88% số này câu đích nằm nguyên văn trong đoạn; 10.061 ví dụ có phần đầu câu không được đoạn văn tiếp nối, câu đích lấy từ phần sau của bài. Tính chung, 79% câu đích nằm nguyên văn trong đoạn;
 - đoạn mở đầu "<tên> là" không kèm đoạn văn, với đích là phân phối của chính mô hình trước tinh chỉnh;
 - cửa sổ văn bản thường.
 
@@ -45,7 +45,7 @@ Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm đ
 - Khi không có đoạn văn, mô hình lệch về khuôn địa danh hành chính nhiều hơn mức đặt trước: +0,64 và +0,73 nat ở hai seed trên 240 prompt dev, ngưỡng +0,25. Điều kiện này chưa đạt.
 - Đoạn văn không có câu định nghĩa, hoặc không có câu mở giống đoạn mở đầu, vẫn cho câu sai: "Lý Thái Tổ dời đô từ kinh đô Thăng Long đến thành phố Đà Nẵng ngày nay."
 - Ba bộ test chỉ dùng đoạn mở đầu "<tên bài> là" với tên không ngoặc, tối đa sáu từ. Bộ thứ ba đo tổ hợp trước khi kho có thêm 941 bài, các bảng tên và kho câu thân bài. Các luật tra bài và chọn câu thêm sau đó ([DEMO](DEMO.md)) chỉ được kiểm trên đoạn mở đầu dev chưa dùng; bản hiện hành chưa được đo lại trên test kín.
-- Một công thức train duy nhất với hai seed; chưa tách được phần đóng góp của batch, LR và số epoch ở bước 1.
+- Một công thức train duy nhất; các bộ test kín và việc chọn mô hình dùng hai seed (3101, 3102), seed 3103 chỉ thêm cho perplexity; chưa tách được phần đóng góp của batch, LR và số epoch ở bước 1.
 
 ## gpt-wiki-v4 — mô hình viết tiếp trước đó
 
@@ -111,7 +111,7 @@ Chi tiết, cả kết quả không đạt: [RESULTS_INSTRUCTION_V5](RESULTS_INS
 
 ## V4 — định nghĩa và đọc đoạn
 
-V4 tiếp tục GPT-L v3 của dự án, không dùng weights pretrained bên ngoài. Kiến trúc27.684.096 tham số/context256 và tokenizer8.192 được giữ nguyên. Answer-only loss mask toàn bộ prompt, học answer và EOS; optimizer/RNG/schedule mới ở mỗi pha. Không tra cứu hoặc sao chép đáp án bằng mã khi gọi model.
+V4 tiếp tục GPT-L v3 của dự án, không dùng weights pretrained bên ngoài. Kiến trúc 27.684.096 tham số/context 256 và tokenizer 8.192 được giữ nguyên. Answer-only loss mask toàn bộ prompt, học answer và EOS; optimizer/RNG/schedule mới ở mỗi pha. Không tra cứu hoặc sao chép đáp án bằng mã khi gọi model.
 
 Dữ liệu vòng robust gồm 11.908 bài/237.972 mẫu huấn luyện, 9.249.976 answer targets mỗi epoch; mỗi bài có 16 cách hỏi định nghĩa và bốn biến thể đọc đoạn. Vòng diverse trước đó có 59.493 mẫu và được giữ để đối chiếu. Câu định nghĩa lấy từ corpus Wikipedia 2023 đã có, câu hỏi tạo bằng quy tắc. Phần đọc đoạn cung cấp hai định nghĩa; không phải bộ đọc hiểu suy luận tổng quát. Chia ID/nhóm định nghĩa, loại holdout v2/v3 và kiểm prompt trùng; chưa loại mọi trùng nghĩa.
 
@@ -119,7 +119,7 @@ Chọn model bằng validation, khóa hash trước test. “Known” là các k
 
 Bundle `gpt-instruction-v4` vẫn dùng được qua `scripts.answer --bundle artifacts/models/gpt-instruction-v4`; có thể truyền đoạn văn trực tiếp bằng `--context`. Không có bộ tìm kiếm tự động trong đường gọi này. Mô hình chưa đủ bằng chứng làm trợ lý hội thoại tổng quát, vẫn có thể bịa tên riêng, ngày tháng và khái niệm chưa biết. Metadata trả `knowledge_verified=false`; câu văn tự tin không phải bằng chứng đúng.
 
-Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test mới, known exact match tăng63→78/128, reading40→55/128; F1 tương ứng66,13→74,23% và75,72→89,01%. Tám định nghĩa công khai khớp train, nhưng tám yêu cầu rộng hơn đều chưa đạt. Ví dụ đọc đoạn có Hà Nội và Sao Hỏa bị trộn thành một câu sai. Vì vậy không coi điểm trùng đáp án cao là đủ tin cậy để triển khai trả lời tự động cho người dùng cuối.
+Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test mới, known exact match tăng 63→78/128, reading 40→55/128; F1 tương ứng 66,13→74,23% và 75,72→89,01%. Tám định nghĩa công khai khớp train, nhưng tám yêu cầu rộng hơn đều chưa đạt. Ví dụ đọc đoạn có Hà Nội và Sao Hỏa bị trộn thành một câu sai. Vì vậy không coi điểm trùng đáp án cao là đủ tin cậy để triển khai trả lời tự động cho người dùng cuối.
 
 ## Gói v3 được giữ để đối chiếu
 
@@ -127,7 +127,7 @@ Robust chọn phase-3-last sau khi phase4 không cải thiện. Trên cùng test
 
 V3 dùng 22.043/458/489 bài train/val/test, tương ứng 34.640.415/644.994/749.144 target có EOS. Quét bốn shard, lọc prose và loại ID v2/đoạn dài chung với v2. Nhóm đoạn trùng và khuôn mở đầu trước chia; chưa loại được mọi trùng lặp ngữ nghĩa. Chỉ một nhánh tiếp tục huấn luyện v3, chưa có độ dao động nhiều seed cho toàn bộ quy trình.
 
-Kho của ứng dụng hiện hành, `wiki-reference-v8`, có 227.086 bài/599.707 đoạn, kèm bảng 318.902 tên đổi hướng, tên của 934.061 bài ngắn và một kho câu thân bài; nó giữ cả các đoạn đầu ngắn hơn 120 ký tự mà kho trước bỏ, và có 941 bài val/test v3 mà kho trước loại ra. Kho trước, `wiki-reference-v3-alias`, có 226.145 bài/596.919 đoạn mở đầu. Loại tất cả947 ID val/test v3. Trong thí nghiệm v3, kho không được đưa vào training hoặc phép chấm mô hình. V4 tạo bộ định nghĩa được lọc riêng từ corpus này và ghi provenance mới; không dùng chỉ mục tra cứu trong inference. Kết quả tra cứu là đoạn nguyên văn và URL, không phải câu trả lời do model tổng hợp. Tài liệu chốt năm 2023; bộ lọc thời sự theo từ/năm chưa nhận diện được mọi cách hỏi. Xem [REFERENCE_SEARCH](REFERENCE_SEARCH.md).
+Kho của ứng dụng hiện hành, `wiki-reference-v8`, có 227.086 bài/599.707 đoạn, kèm bảng 318.902 tên đổi hướng, tên của 934.061 bài ngắn và một kho câu thân bài; nó giữ cả các đoạn đầu ngắn hơn 120 ký tự mà kho trước bỏ, và có 941 bài val/test v3 mà kho trước loại ra. Kho trước, `wiki-reference-v3-alias`, có 226.145 bài/596.919 đoạn mở đầu. Loại tất cả 947 ID val/test v3. Trong thí nghiệm v3, kho không được đưa vào training hoặc phép chấm mô hình. V4 tạo bộ định nghĩa được lọc riêng từ corpus này và ghi provenance mới; không dùng chỉ mục tra cứu trong inference. Kết quả tra cứu là đoạn nguyên văn và URL, không phải câu trả lời do model tổng hợp. Tài liệu chốt năm 2023; bộ lọc thời sự theo từ/năm chưa nhận diện được mọi cách hỏi. Xem [REFERENCE_SEARCH](REFERENCE_SEARCH.md).
 
 ## Bốn gói suy luận v2 được giữ để đối chiếu
 
