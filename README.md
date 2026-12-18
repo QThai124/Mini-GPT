@@ -108,7 +108,7 @@ Thêm `--resume runs/benchmark-v4/runs/gpt-m-s3101/last.pt` để chạy tiếp 
 .\.venv\Scripts\python.exe -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables
 ```
 
-Lệnh thứ hai tính lại bảng chính của báo cáo từ kết quả đã lưu, không huấn luyện lại: bigram, cùng LSTM và GPT-S/M/L, mỗi mô hình ba seed và 116.124 bước cập nhật. Lệnh này vẽ cả hình nên cần `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Dòng `gpt-wiki-v5` của bảng lấy từ `outputs/gpt-wiki-v5-heldout/summary.json` ([report/README.md](report/README.md)).
+Lệnh thứ hai tính lại bảng chính của báo cáo từ kết quả đã lưu, không huấn luyện lại: bigram, cùng LSTM và GPT-S/M/L, mỗi mô hình ba seed và 116.124 bước cập nhật. Lệnh này vẽ cả hình nên cần `requirements-report.txt`; thêm `--no-plots` nếu chỉ cần bảng. Số PPL của `gpt-wiki-v5` trong báo cáo lấy từ `outputs/gpt-wiki-v5-heldout/summary.json` ([report/README.md](report/README.md)).
 
 Log huấn luyện của 12 run (NLL train, NLL validation, learning rate và số target, 122 điểm mỗi run: sau mỗi 1.000 bước và ở cuối mỗi epoch) có sẵn dạng TensorBoard trong `outputs/benchmark-v4-tensorboard`, xuất từ hồ sơ đã lưu bằng `scripts.analysis.benchmark_v4 tensorboard`:
 

@@ -183,13 +183,13 @@ Nhóm sử dụng Wikipedia tiếng Việt phiên bản ngày 01/11/2023 để �
 \small
 \begin{itemize}
 \item Dữ liệu chủ yếu mang phong cách bách khoa, chưa phản ánh đầy đủ sự đa dạng của tiếng Việt.
-\item Qua khảo sát 200 bài viết, nhóm ước tính khoảng \textbf{25\%} số ký tự trong tập huấn luyện thuộc các đoạn dịch máy chất lượng thấp.
+\item Qua mẫu phân tầng 200 bài, nhóm ước tính các bài dịch máy lỗi chiếm \textbf{28,1\%} số ký tự văn xuôi của tập bài ứng viên.
 \end{itemize}
 \end{alertblock}
 \end{columns}
 \note{Khoảng 40 giây (Mạnh).\par
 Dữ liệu là Wikipedia tiếng Việt bản ngày 01/11/2023, gồm 87 nghìn bài cho tập huấn luyện; validation và test mỗi tập khoảng 1.100 bài. Trước khi chia, các bài có đoạn trùng nhau hoặc chung khuôn mở đầu được gom thành nhóm, và cả nhóm vào cùng một tập, để tập kiểm tra không lặp lại nội dung đã học. Mọi mô hình dùng chung tokenizer và cùng các vị trí cần dự đoán nên perplexity so sánh được.\par
-Hạn chế: dữ liệu được chọn theo quy tắc, không phải lấy mẫu ngẫu nhiên, và khoảng một phần tư số ký tự là văn bản dịch máy chất lượng thấp.}
+Hạn chế: dữ liệu được chọn theo quy tắc, không phải lấy mẫu ngẫu nhiên. Theo mẫu 200 bài, trong tập bài ứng viên trước khi chọn, các bài dịch máy lỗi chiếm khoảng 28\% số ký tự văn xuôi.}
 \end{frame}
 
 % ======================================================================== tokenizer, DataLoader, bigram
@@ -576,7 +576,7 @@ GPT-L & 17,93 / 16,82 & 17,98 / 16,88 & 17,98 / 16,87\\
 \begin{frame}{Phụ lục: tinh chỉnh cho thơ lục bát}
 \small
 \begin{itemize}
-\item Dữ liệu: \emph{Truyện Kiều} trên Wikisource; 1.299/157/161 khổ, chia theo các khối liên tiếp tỷ lệ 80/10/10.
+\item Dữ liệu: \emph{Truyện Kiều} trên Wikisource; 1.299/157/161 cặp câu, chia theo các khối liên tiếp tỷ lệ 80/10/10.
 \item Nhiệm vụ: cho câu sáu, viết câu tám. Câu đạt khi đủ 6/8 tiếng, đúng luật thanh và luật vần (chấp nhận vần thông).
 \item Câu thơ thật đạt 93,2\% trên test; văn tin tức cắt thành cặp 6/8 tiếng chỉ đạt 0,06\%.
 \end{itemize}

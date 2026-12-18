@@ -9,7 +9,7 @@
 \setotherlanguage{english}
 \gappto\captionsvietnamese{\renewcommand{\abstractname}{Tóm tắt}\renewcommand{\figurename}{Hình}%
   \renewcommand{\tablename}{Bảng}\renewcommand{\refname}{Tài liệu tham khảo}\renewcommand{\appendixname}{Phụ lục}}
-\usepackage{graphicx,booktabs,amsmath}
+\usepackage{graphicx,booktabs,amsmath,array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \title{Mini-GPT tiếng Việt: So sánh Bigram, LSTM và Transformer\\
@@ -23,11 +23,11 @@ trên dữ liệu Wikipedia}
 \begin{document}
 \maketitle
 \begin{abstract}
-Nhóm huấn luyện từ đầu bigram, LSTM và ba mô hình GPT (Transformer \mbox{decoder-only}, 13,5--27,7 triệu tham số) để viết tiếp văn bản tiếng Việt. Tập train gồm 87.018 bài Wikipedia. Các bài có chung đoạn dài hoặc mẫu mở đầu được xếp vào cùng một tập để hạn chế rò rỉ dữ liệu. Các mô hình dùng chung tokenizer byte-level BPE với 8.192 token. Nhóm huấn luyện LSTM và từng mô hình GPT với ba seed, mỗi lần 6 epoch trên RTX 5090. Trên tập test, perplexity trung bình của LSTM, \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} lần lượt là 33,12, 20,62, 17,99 và 16,85, so với 124,67 của bigram. Với ứng dụng viết tiếp, nhóm huấn luyện lại \mbox{GPT-L} trong 24 epoch, đạt test perplexity trung bình 15,08. Sau khi fine-tune để mô hình viết theo đoạn trích Wikipedia, perplexity tăng nhẹ lên 15,10. Với seed 3101, ứng dụng chép đúng 328/339 câu định nghĩa (96,8\%), so với 7/339 câu (2,1\%) ở bản cũ. Dù perplexity thấp hơn baseline, mô hình vẫn viết sai thông tin khi thiếu đoạn trích và chưa được đánh giá trên hội thoại. Mã nguồn tại: \url{https://github.com/QThai124/Mini-GPT}
+Nhóm huấn luyện từ đầu bigram, LSTM và ba mô hình GPT (Transformer \mbox{decoder-only}, 13,5--27,7 triệu tham số) để viết tiếp văn bản tiếng Việt. Tập train gồm 87.018 bài Wikipedia. Các bài có chung đoạn dài hoặc mẫu mở đầu được xếp vào cùng một tập để hạn chế rò rỉ dữ liệu. Các mô hình dùng chung tokenizer byte-level BPE với 8.192 token. Nhóm huấn luyện LSTM và từng mô hình GPT với ba seed, mỗi lần 6 epoch trên RTX 5090. Trên tập test, perplexity trung bình của LSTM, \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} lần lượt là 33,12, 20,62, 17,99 và 16,85, so với 124,67 của bigram. Với ứng dụng viết tiếp, nhóm huấn luyện lại \mbox{GPT-L} trong 24 epoch, đạt test perplexity trung bình 15,08. Sau khi fine-tune để mô hình viết theo đoạn trích Wikipedia, perplexity tăng nhẹ lên 15,10. Trong 600 prompt đánh giá, 339 prompt có câu định nghĩa tham chiếu; trên các prompt này, ứng dụng mới (seed 3101) khớp 328 câu (96,8\%), còn bản cũ khớp 7 câu (2,1\%). Dù perplexity thấp hơn baseline, mô hình vẫn viết sai thông tin khi thiếu đoạn trích và chưa được đánh giá trên hội thoại. Mã nguồn tại: \url{https://github.com/QThai124/Mini-GPT}
 \end{abstract}
 
 \section{Giới thiệu}
-“Sao Thổ là” và “Hà Nội là” đều kết thúc bằng từ “là”. Nếu chỉ dựa vào từ cuối, mô hình khó phân biệt câu nào đang nói về một hành tinh, câu nào đang nói về một thành phố. Nhóm chọn xây dựng \mbox{Mini-GPT} từ đầu để tìm hiểu cách các mô hình ngôn ngữ sử dụng ngữ cảnh khi viết tiếp văn bản tiếng Việt.
+Hai prompt “Sao Thổ là” và “Hà Nội là” đều kết thúc bằng từ “là”. Nếu token cuối trùng nhau, bigram dự đoán cùng một phân phối xác suất cho token tiếp theo dù hai prompt nói về hai chủ thể khác nhau. Nhóm chọn xây dựng \mbox{Mini-GPT} từ đầu để tìm hiểu cách các mô hình ngôn ngữ sử dụng ngữ cảnh khi viết tiếp văn bản tiếng Việt.
 
 Đầu vào của Mini-GPT là một đoạn văn bản tiếng Việt (prompt) được mã hóa thành chuỗi token. Ở mỗi bước, mô hình trả về phân phối xác suất của token tiếp theo. Chương trình chọn một token, nối vào chuỗi rồi lặp lại cho đến khi gặp EOS hoặc đạt giới hạn độ dài. Nếu có dùng nguồn Wikipedia, ứng dụng hiển thị cả phần viết tiếp và tên bài đã tra cứu.
 
@@ -136,7 +136,7 @@ Mỗi khối Transformer dùng multi-head self-attention với 6 head. Ở mỗi
 \]
 Nhóm đặt $M_{ij}=0$ khi $j\le i$ và $M_{ij}=-\infty$ khi $j>i$ để vị trí $i$ không sử dụng thông tin từ các token tương lai. Mô hình ghép đầu ra của 6 head rồi chiếu về 384 chiều. Feed-forward network dùng GELU giữa hai lớp Linear. Mỗi nhánh có LayerNorm ở đầu vào và một residual connection. Token embedding và output head có trọng số riêng.
 
-\textbf{Phần tự cài đặt và thư viện.} Nhóm tự viết bigram, các khối GPT (gồm self-attention và causal mask), phần xử lý dữ liệu, huấn luyện, đánh giá và sinh văn bản. Nhóm dùng các lớp Embedding, LSTM, Linear, LayerNorm, GELU, Dropout cùng autograd và AdamW của PyTorch \citep{paszke2019}. Riêng \texttt{gpt-wiki-v5} được huấn luyện với hàm SDPA (scaled dot-product attention) của PyTorch thay cho phần attention tự viết; khi tính test perplexity, nhóm nạp cùng trọng số vào phần attention tự viết. Nhóm dùng thư viện \texttt{tokenizers} \citep{hftokenizers} để huấn luyện BPE. Các mạng đều được huấn luyện từ đầu.
+\textbf{Phần tự cài đặt và thư viện.} Nhóm tự viết bigram, các khối GPT (gồm self-attention và causal mask), phần xử lý dữ liệu, huấn luyện, đánh giá và sinh văn bản. Nhóm dùng các lớp Embedding, LSTM, Linear, LayerNorm, GELU, Dropout cùng autograd và AdamW của PyTorch \citep{paszke2019}. Riêng \texttt{gpt-wiki-v5} được huấn luyện với hàm SDPA (scaled dot-product attention) của PyTorch thay cho phần attention tự viết; khi tính test perplexity, nhóm nạp cùng trọng số vào phần attention tự viết. Nhóm dùng thư viện \texttt{tokenizers} \citep{hftokenizers} để huấn luyện BPE. Nhóm huấn luyện từ đầu các mạng trong thí nghiệm so sánh chính. Các thí nghiệm tinh chỉnh sử dụng checkpoint do nhóm huấn luyện.
 
 \subsection{Cross-entropy loss và perplexity}\label{sec:loss}
 Khi huấn luyện LSTM và GPT, nhóm tính cross-entropy loss trực tiếp từ logits. Gọi $I$ là tập vị trí có nhãn hợp lệ và $p_\theta(y_i\mid x_{\leq i})$ là xác suất dự đoán token mục tiêu $y_i$ dựa trên chuỗi đến vị trí $i$. Nhóm tính negative log-likelihood (NLL) trung bình và perplexity (PPL) theo hai công thức
@@ -146,13 +146,13 @@ Khi huấn luyện LSTM và GPT, nhóm tính cross-entropy loss trực tiếp t�
 \end{align}
 Phân phối xác suất vẫn bao gồm BOS và PAD. Khi dùng gradient accumulation, nhóm chia tổng loss của các microbatch cho tổng số token hợp lệ trong cùng lần cập nhật. Để đánh giá mô hình, nhóm tính NLL trên toàn tập rồi mới lấy hàm mũ.
 
-\subsection{Phương pháp sinh văn bản}
-Cấu hình \texttt{demo} trong thí nghiệm dùng sampling với top-$k$ bằng 40, top-$p$ bằng $0{,}9$ và temperature $T=1$. Khi chạy trên dòng lệnh với tùy chọn \texttt{--sample}, temperature mặc định là $0{,}8$. Cả hai cấu hình dùng repetition penalty $1{,}15$, chặn trigram lặp, loại BOS và PAD, đồng thời lọc các chuỗi byte UTF-8 không hợp lệ.
+\subsection{Phương pháp sinh văn bản}\label{sec:decoding}
+Cấu hình \texttt{demo} trong thí nghiệm dùng sampling với top-$k$ bằng 40, top-$p$ bằng $0{,}9$ và temperature \mbox{$T=1$}. Khi chạy trên dòng lệnh với tùy chọn \texttt{--sample}, temperature mặc định là $0{,}8$. Cả hai cấu hình dùng repetition penalty $1{,}15$, chặn trigram lặp, loại BOS và PAD, đồng thời lọc các chuỗi byte UTF-8 không hợp lệ.
 
 Chương trình nhận tối đa 8.000 ký tự và sinh tối đa 256 token mới. Với đầu vào dài, mô hình chỉ xét 256 token cuối. Ứng dụng dùng cấu hình decoding ở mục~\ref{sec:app}.
 
 \subsection{Viết tiếp văn bản với nguồn Wikipedia}\label{sec:app}
-Mô hình \texttt{gpt-wiki-v4} (\mbox{GPT-L}, seed 3101) từng mô tả sai Magnus Carlsen là nhà soạn nhạc người Đức. Để hạn chế lỗi này, ứng dụng tìm bài Wikipedia trong kho cục bộ và đặt đoạn trích trước phần mở đầu của người dùng, cách một dòng trống. Nếu tìm được nguồn, ứng dụng ghi lại tên bài và đường dẫn.
+Khi dùng greedy decoding và không có đoạn nguồn, \texttt{gpt-wiki-v4} (\mbox{GPT-L}, seed 3101) đã viết “Magnus Carlsen là một nhà soạn nhạc, nghệ sĩ dương cầm người Đức.” Để hạn chế lỗi này, ứng dụng tìm bài Wikipedia trong kho cục bộ và đặt đoạn trích trước phần mở đầu của người dùng, cách một dòng trống. Nếu tìm được nguồn, ứng dụng ghi lại tên bài và đường dẫn.
 
 \textbf{Fine-tuning.} Để xây dựng \texttt{gpt-wiki-v5}, nhóm huấn luyện lại \mbox{GPT-L} từ đầu với batch size lớn hơn và hàm SDPA của PyTorch. Sau đó, nhóm fine-tune mô hình trong 4.000 bước với batch size 128, learning rate tối đa $2\cdot10^{-4}$ và ba loại dữ liệu sau.
 
@@ -164,15 +164,15 @@ Mô hình \texttt{gpt-wiki-v4} (\mbox{GPT-L}, seed 3101) từng mô tả sai Mag
 
 Với loại thứ nhất và thứ ba, nhóm kết hợp cross-entropy theo nhãn thật (trọng số $0{,}9$) và theo phân phối của mô hình trước khi fine-tune (trọng số $0{,}1$).
 
-\textbf{Retrieval và decoding.} Kho Wikipedia hiện có 227.086 bài. Trước đây, 12.640 bài bị mất câu định nghĩa do bộ lọc bỏ đoạn mở đầu ngắn hơn 120 ký tự. Kho mới giữ lại các đoạn này, bổ sung 318.902 tên đổi hướng và tiêu đề của 934.061 bài ngắn. Ứng dụng cũng có thể lấy câu trong thân bài.
+\textbf{Retrieval và decoding hiện tại.} Kho có 227.086 bài Wikipedia. Ở kho cũ, bộ lọc bỏ đoạn ngắn hơn 120 ký tự đã loại đoạn mở đầu chứa câu định nghĩa của 13.385 bài. Kho mới giữ lại các đoạn này, bổ sung 318.902 tên đổi hướng và tiêu đề của 934.061 bài ngắn. Ứng dụng cũng có thể lấy câu trong thân bài.
 
-Khi có nguồn, ứng dụng dùng greedy decoding và cộng điểm cho token nối tiếp đúng đoạn trích. Với mỗi trigram có trong đoạn trích, ứng dụng cho phép lặp tối đa bằng số lần trigram đó xuất hiện trong đoạn. Nếu ba token vừa sinh đứng trước một số trong đoạn trích, token chứa chữ số tiếp theo phải khớp với số đó. Khi thiếu nguồn, ứng dụng dùng beam search với beam width bằng 4. Mặc định, ứng dụng sinh tối đa 64 token mới.
+Khi có nguồn, ứng dụng dùng greedy decoding và cộng điểm cho token nối tiếp đúng đoạn trích. Với mỗi trigram có trong đoạn trích, ứng dụng cho phép lặp tối đa bằng số lần trigram đó xuất hiện trong đoạn. Nếu ba token cuối của prompt và phần đã sinh đứng ngay trước một token chứa chữ số trong đoạn trích, các token chứa chữ số khác bị cấm ở bước tiếp theo. Khi thiếu nguồn, ứng dụng dùng beam search với beam width bằng 4. Theo mặc định, ứng dụng dừng khi kết thúc câu đầu tiên, gặp EOS hoặc sinh đủ 64 token mới. Người dùng có thể tắt chế độ dừng ở cuối câu và đặt giới hạn tối đa 256 token mới.
 
 \section{Thực nghiệm}\label{sec:exp}
 \subsection{Dữ liệu và cách chia tập}\label{sec:data}
-Dữ liệu lấy từ Wikipedia tiếng Việt, phiên bản \texttt{20231101.vi} \citep{viwikidump}. Trong 22.043 bài train của v3, có 12 bài còn quá ít nội dung sau khi làm sạch. Nhóm giữ 22.031 bài còn lại và bổ sung 64.987 bài mới. Các bài không thuộc loại sơ khai và có phần mở đầu nhắc đến Việt Nam được ưu tiên trước, sau đó mới xét số bài khác nhắc đến tiêu đề. Bài sơ khai chiếm tối đa 5\% số ký tự trong tập train.
+Dữ liệu lấy từ Wikipedia tiếng Việt, phiên bản \texttt{20231101.vi} \citep{viwikidump}. Trong 22.043 bài train của v3, có 12 bài còn quá ít nội dung sau khi làm sạch. Nhóm giữ 22.031 bài còn lại và bổ sung 64.987 bài mới. Các bài không thuộc loại sơ khai và có phần mở đầu nhắc đến Việt Nam được xếp trước. Trong mỗi nhóm, bài có tiêu đề được nhiều bài khác nhắc đến hơn đứng trước. Bài sơ khai chiếm tối đa 5\% số ký tự trong tập train.
 
-Nhiều bài về các xã có cùng mẫu câu mở đầu, chỉ khác tên địa phương. Để hạn chế rò rỉ dữ liệu, nhóm gom các bài có chung mẫu mở đầu, chung đoạn dài hoặc trùng toàn văn trước khi chia tập. Nếu một nhóm có bài thuộc tập train cũ, toàn bộ nhóm đó được đưa vào tập train. Với mỗi nhóm mới, giá trị hash của ID bài nhỏ nhất quyết định nhóm được đưa vào test (khoảng 1\%), validation (khoảng 1\%) hay train.
+Nhiều bài về các xã có cùng mẫu câu mở đầu, chỉ khác tên địa phương. Để hạn chế rò rỉ dữ liệu, nhóm gom các bài có chung mẫu mở đầu, chung đoạn dài hoặc trùng toàn văn trước khi chia tập. Nếu một nhóm có bài thuộc tập train cũ, toàn bộ nhóm đó được đưa vào tập train. Với mỗi nhóm mới, chương trình chọn ID đứng đầu theo thứ tự từ điển của các chuỗi ID, rồi dùng giá trị băm của ID đó để chọn tập test (khoảng 1\%), validation (khoảng 1\%) hay train.
 
 \begin{table}[t]
 \centering
@@ -193,17 +193,17 @@ Tổng & 89.231 & 151.304.795\\
 
 Từ 458 bài validation và 489 bài test của v3, nhóm bổ sung lần lượt 650 và 616 bài (Bảng~\ref{tab:data}). Phần test cũ đã được dùng để đánh giá v3. Khi chuẩn bị dữ liệu v4, nhóm bỏ các đoạn từ 160 ký tự trùng với các tập validation và test đã có, các đoạn dài lặp lại ở hơn 20 bài và các đoạn chứa câu nguồn của hai bộ đánh giá kiến thức đầu tiên, giữ phần còn lại của bài. Bộ thứ ba được xây dựng sau khi chia dữ liệu, trong đó 105/200 câu nguồn xuất hiện nguyên văn trong tập train v4.
 
-\subsection{Thiết lập huấn luyện}
+\subsection{Thiết lập huấn luyện}\label{sec:setup}
 Nhóm dùng AdamW \citep{loshchilov2019} với weight decay $0{,}01$, dropout $0{,}1$ và gradient clipping với ngưỡng 1. Trong 1.000 bước warmup đầu tiên, learning rate tăng dần tới $10^{-3}$ với LSTM và $6\cdot10^{-4}$ với cả ba mô hình GPT. Sau đó, nhóm dùng cosine decay để giảm learning rate xuống còn 10\% giá trị cực đại. Nhóm chưa tối ưu learning rate riêng cho từng mạng.
 
 Mỗi microbatch gồm 16 cửa sổ, mỗi cửa sổ dài tối đa 256 token. Nhóm dùng gradient accumulation qua hai microbatch nên mỗi lần cập nhật thường tương ứng với 32 cửa sổ. Một epoch có 19.354 lần cập nhật. Sau 6 epoch, mỗi mạng đã cập nhật 116.124 lần và học trên 885.938.088 token mục tiêu.
 
-Nhóm huấn luyện trên GPU NVIDIA RTX 5090 32~GB, dùng BF16 khi huấn luyện và FP32 khi đánh giá. Peak VRAM của \mbox{GPT-S}, \mbox{GPT-M}, \mbox{GPT-L} và LSTM lần lượt là 1,06, 1,58, 2,10 và 2,46~GiB. Thời gian ở Bảng~\ref{tab:main} chỉ mang tính tham khảo vì có đến 10 tiến trình cùng dùng GPU. Riêng \mbox{GPT-L} với seed 3101 và 3102 dùng lại kết quả từ lần huấn luyện trước, khi có sáu tiến trình chạy đồng thời.
+Nhóm huấn luyện trên GPU NVIDIA RTX 5090 32~GB, dùng BF16 khi huấn luyện và FP32 khi đánh giá. Peak VRAM của \mbox{GPT-S}, \mbox{GPT-M}, \mbox{GPT-L} và LSTM lần lượt là 1,06, 1,58, 2,10 và 2,46~GiB. Thời gian ở Bảng~\ref{tab:main} chỉ mang tính tham khảo vì trong 12 lần chạy, 10 lần được khởi động đồng thời trên một GPU (Phụ lục~\ref{app:exp}).
 
 \subsection{Quy trình và khả năng tái lập}
-Với mỗi mạng, nhóm chạy ba seed 3101, 3102 và 3103. Để các mạng học cùng số token trước khi chấm, nhóm chọn checkpoint cuối epoch thứ sáu. Trước khi mở tập test, nhóm lưu hash của các checkpoint và cố định tham số bigram. Tất cả mô hình được chấm trong cùng một đợt, giữ kết quả của cả ba seed.
+Với mỗi mạng, nhóm chạy ba seed 3101, 3102 và 3103. Để các mạng học cùng số token trước khi chấm, nhóm chọn checkpoint cuối epoch thứ sáu. Trước khi chấm tập test v4, nhóm lưu hash của các checkpoint và cố định tham số bigram. Tất cả mô hình được chấm trong cùng một đợt, giữ kết quả của cả ba seed.
 
-Trên dữ liệu v2 với context 128 token, nhóm thử chạy liên tục 20 bước rồi so với một lần chạy có dừng ở bước 8 và nạp lại checkpoint trong tiến trình mới. Với LSTM dùng cuDNN, chênh lệch tuyệt đối lớn nhất giữa các tham số là $0{,}00309$. Khi tắt cuDNN cho LSTM, trọng số, trạng thái optimizer và các chỉ số huấn luyện của hai lần chạy khớp từng bit. Cả ba mô hình GPT đều cho kết quả khớp khi bật cuDNN. Phụ lục~\ref{app:exp} mô tả môi trường chạy và cách xử lý khi huấn luyện bị gián đoạn.
+Trong phép thử 20 bước trên dữ liệu v2 (context 128 token), nhóm dừng ở bước 8 rồi nạp lại checkpoint. Cả ba mô hình GPT và LSTM (tắt cuDNN) đều cho kết quả khớp từng bit với lần chạy liên tục (Phụ lục~\ref{app:exp}).
 
 \begin{table*}[t]
 \centering
@@ -280,27 +280,28 @@ LSTM & 9,98 & 35,69 $\pm$ 0,24 & 3,5000 $\pm$ 0,0077 & 33,115 $\pm$ 0,256 & 37,2
 \subsection{Chỉ số đánh giá}\label{sec:metrics}
 NLL và perplexity được tính theo mục~\ref{sec:loss}. Với từng seed, nhóm cộng negative log-likelihood trên cả phần dữ liệu cũ và mới rồi chia cho tổng số token mục tiêu. PPL trong Bảng~\ref{tab:main} là trung bình của các giá trị PPL tính riêng cho từng seed.
 
-Để xem mô hình viết tiếp như thế nào, nhóm dùng 12 prompt, thống kê số lần lặp trigram và đọc 20 mẫu theo danh sách đã chọn trước. Mỗi mẫu được chấm từ 0 đến 2 điểm cho từng tiêu chí gồm ngữ pháp, mức độ bám sát prompt và tính mạch lạc. Phiếu chấm ẩn tên mô hình. Với các so sánh theo cặp ở mục~\ref{sec:ext}--\ref{sec:qa}, nhóm ước lượng khoảng tin cậy 95\% bằng paired bootstrap \citep{efron1993} với 10.000 lần lấy mẫu lại.
+Để xem mô hình viết tiếp như thế nào, nhóm dùng 12 prompt, thống kê số lần lặp trigram và đọc 20 mẫu theo danh sách đã chọn trước (Phụ lục~\ref{app:reading}). Mỗi mẫu được chấm từ 0 đến 2 điểm cho từng tiêu chí gồm ngữ pháp, mức độ bám sát prompt và tính mạch lạc. Phiếu chấm ẩn tên mô hình. Với các so sánh theo cặp ở mục~\ref{sec:ext}--\ref{sec:qa}, nhóm ước lượng khoảng tin cậy 95\% bằng paired bootstrap \citep{efron1993} với 10.000 lần lấy mẫu lại.
 
 \subsection{Kết quả so với baseline}
-Ở cả ba seed, \mbox{GPT-L} có PPL thấp nhất trên cả validation và test, tiếp theo là \mbox{GPT-M}, \mbox{GPT-S}, LSTM và bigram (Bảng~\ref{tab:main}). LSTM có ít hơn \mbox{GPT-S} khoảng 3,5 triệu tham số nhưng test PPL cao hơn khoảng 61\%. Test PPL của GPT giảm 2,64 khi tăng từ 4 lên 8 lớp và giảm thêm 1,13 khi tăng lên 12 lớp.
+Ở cả ba seed, \mbox{GPT-L} có PPL thấp nhất trên cả validation và test, tiếp theo là \mbox{GPT-M}, \mbox{GPT-S}, LSTM và bigram (Bảng~\ref{tab:main}). LSTM có ít hơn \mbox{GPT-S} khoảng 3,5 triệu tham số nhưng test PPL cao hơn khoảng 61\%. Test PPL của GPT giảm 2,64 khi tăng từ 4 lên 8 lớp và giảm thêm 1,13 khi lên 12 lớp.
 
-Trên Hình~\ref{fig:curves}, NLL giảm nhanh nhất trong khoảng 20.000 bước đầu. Sau đó, cả bốn đường đều thoải dần. Hình chỉ dùng phần validation cũ, còn Bảng~\ref{tab:main} tính thêm 650 bài mới.
+Trên Hình~\ref{fig:curves}, NLL giảm nhanh nhất trong khoảng 20.000 bước đầu. Sau đó, cả bốn đường đều thoải dần.
 
-Trong 20 mẫu được đọc, chỉ một mẫu đạt điểm tối đa về cả ngữ pháp và tính mạch lạc. Ngay trong mẫu đó, \mbox{GPT-L} lại gọi Hà Nội là một huyện của tỉnh Bắc Ninh.
+Trong 20 mẫu được đọc, chỉ một mẫu đạt điểm tối đa về cả ngữ pháp và tính mạch lạc, nhưng mẫu đó của \mbox{GPT-L} lại gọi Hà Nội là một huyện của tỉnh Bắc Ninh.
 
 \subsection{Đánh giá kiến thức và khả năng viết tiếp theo nguồn Wikipedia}\label{sec:ext}
-\textbf{Khi chỉ có prompt.} Với bài điền khuyết (cloze), mô hình chọn đáp án có tổng log-likelihood cao nhất. Mỗi câu có 4 hoặc 5 lựa chọn. Nếu chọn ngẫu nhiên, accuracy kỳ vọng là 20,83\% trên bộ kiến thức v1, 20,45\% trên v2 và 20,00\% trên v3. Với prompt “\textless tên\textgreater{} là”, nhóm còn đếm số lần mô hình dùng sai mẫu định nghĩa, chẳng hạn gọi một thành phố là “một xã”.
+\textbf{Khi chỉ có prompt.} Với bài điền khuyết (cloze), mô hình chọn đáp án có tổng log-likelihood cao nhất. Mỗi câu có 4 hoặc 5 lựa chọn, nên chọn ngẫu nhiên đạt khoảng 20\% (Phụ lục~\ref{app:wiki}). Với prompt “\textless tên\textgreater{} là”, nhóm còn đếm số lần mô hình dùng sai mẫu định nghĩa, chẳng hạn gọi một thành phố là “một xã”.
 
 Trên tập dev của bộ kiến thức v1, cloze accuracy tăng từ 39,2\% ở mô hình v3 (\mbox{GPT-L} học trên dữ liệu v3) lên 66,7\% khi huấn luyện \mbox{GPT-L} từ đầu trên dữ liệu v4. Với cách huấn luyện tiếp từ v3, khoảng tin cậy của mức tăng trên tập test v1 chứa 0 ở cả hai seed (Phụ lục~\ref{app:wiki}).
 
-Trên bộ kiến thức v2, mô hình v3 đạt 37,7\%. Khi huấn luyện từ đầu trên dữ liệu v4, \mbox{GPT-L} đạt 52,7\% với seed 3101 (\texttt{gpt-wiki-v4}) và 50,0\% với seed 3102. Tỷ lệ dùng sai mẫu định nghĩa giảm từ 57,8\% xuống 37,2\% và 35,0\%. Riêng với câu hỏi về năm sinh, cả hai seed đều cho ít câu đúng hơn v3.
+Trên bộ kiến thức v2, mô hình v3 đạt 37,7\%. Khi huấn luyện từ đầu trên dữ liệu v4, \mbox{GPT-L} đạt 52,7\% với seed 3101 (\texttt{gpt-wiki-v4}) và 50,0\% với seed 3102. Tỷ lệ dùng sai mẫu định nghĩa giảm từ 57,8\% xuống 37,2\% và 35,0\%. Riêng với câu hỏi về năm sinh, cả hai seed đều kém hơn v3.
 
 \begin{table*}[t]
 \centering
+\setlength{\tabcolsep}{5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
-Bản & Seed & Chép đúng & Câu lỗi & Ngoài nguồn & Lượt đọc 1 & Lượt đọc 2 & Chủ thể phổ biến\\
+Bản & Seed & Khớp định nghĩa & Câu lỗi & Ngoài nguồn & Lượt đọc 1 & Lượt đọc 2 & Chủ thể phổ biến\\
  & & (339) & (600) & (600) & (120) & (120) & (60)\\
 \midrule
 v4 & 3101 & 7 & 335 & 385 & 12 & 7 & 5\\
@@ -308,7 +309,7 @@ v5 & 3101 & 328 & 11 & 11 & 112 & 112 & 56\\
 v5 & 3102 & 324 & 18 & 9 & -- & -- & --\\
 \bottomrule
 \end{tabular*}
-\caption{Kết quả lần đánh giá ứng dụng thứ ba với prompt “\textless tên bài\textgreater{} là”. Số trong ngoặc là số prompt. “Ngoài nguồn” đếm câu có thêm chi tiết ngoài đoạn trích. “Chép đúng”: chép nguyên văn hoặc rút gọn câu tham chiếu. “Câu lỗi”: chưa chép đúng câu tham chiếu hoặc bị cắt ở giới hạn token. Ba cột cuối ghi số câu được chấm đúng khi ẩn tên mô hình; “Chủ thể phổ biến” là 60 prompt lấy ngẫu nhiên từ 150 bài được nhắc tên nhiều nhất. Dấu gạch ngang chỉ trường hợp chưa chấm.}
+\caption{Lần đánh giá ứng dụng thứ ba, prompt “\textless tên bài\textgreater{} là”. Số trong ngoặc là số prompt. “Khớp định nghĩa”: so khớp theo từ, chép nguyên văn hoặc rút gọn câu tham chiếu (v5, seed 3101: 315 và 13 câu). “Câu lỗi”: prompt chưa khớp dù có tham chiếu, hoặc bị cắt ở giới hạn token. “Ngoài nguồn”: câu có số, từ so sánh nhất hay cụm “một trong những” không có trong đoạn trích; số có trong prompt không tính. Ba cột cuối: số câu được chấm đúng; “Chủ thể phổ biến” là 60 prompt lấy ngẫu nhiên từ 150 bài được nhắc tên nhiều nhất. Dấu gạch ngang: chưa chấm.}
 \label{tab:follow}
 \end{table*}
 
@@ -317,7 +318,7 @@ v5 & 3102 & 324 & 18 & 9 & -- & -- & --\\
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-Nguồn & Decoding & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần thông & Chép & \textbf{Đạt}\\
+Nguồn & Decoding & Mẫu & 6/8 tiếng & Thanh & Vần nghiêm & Vần nới lỏng & Chép & \textbf{Đạt}\\
 \midrule
 Thơ gốc & – & 161 & 100,0 & 96,9 & 61,5 & 96,3 & – & \textbf{93,2}\\
 Tin tức & – & 5.170 & 100,0 & 0,68 & 2,6 & 6,9 & – & \textbf{0,06}\\
@@ -330,38 +331,34 @@ LSTM (FT) & sampling & 483 & 29,5 & 2,0 & 0,72 & 3,7 & 0,0 & \textbf{0,31}\\
 LSTM (FT) & greedy & 161 & 20,2 & 5,3 & 1,6 & 3,4 & 0,0 & \textbf{1,2}\\
 \bottomrule
 \end{tabular}
-\caption{Tỷ lệ đạt từng tiêu chí trên tập test lục bát (\%). FT là fine-tuning. Cột cuối yêu cầu đủ số tiếng, đúng thanh, đúng vần theo cách chấm có chấp nhận vần thông và không chép nguyên dòng từ tập train. Số mẫu tính cho mỗi seed. Các dòng FT ghi trung bình của hai seed 1201 và 1202.}
+\caption{Tỷ lệ (\%) trên tập test lục bát. Nguồn: thơ gốc, cặp đối chứng từ tin tức hoặc mô hình sinh câu bát; FT là fine-tuning. Vần nghiêm: phần vần (bỏ phụ âm đầu và thanh) của hai tiếng thứ 6 giống hệt nhau; vần nới lỏng chấp nhận thêm vần thông. Chép: câu bát trùng nguyên văn một dòng train (càng thấp càng tốt). Đạt: đủ tiếng, đúng thanh, đúng vần nới lỏng và không chép. Số mẫu tính cho mỗi seed; dòng FT là trung bình hai seed 1201 và 1202.}
 \label{tab:lucbat}
 \end{table*}
 
-\textbf{Khi có đoạn trích.} Trên bộ kiến thức v3, cloze accuracy của \texttt{gpt-wiki-v4} tăng từ 49\% lên 100\% khi đặt đoạn mở đầu bài Wikipedia trước prompt. Cả 200 đáp án đều có sẵn trong đoạn trích. Tuy vậy, khi tự sinh câu thay vì chọn đáp án, mô hình vẫn mắc lỗi rõ ràng ở 33/60 câu dù tỷ lệ dùng sai mẫu định nghĩa giảm từ 21,7\% xuống 0\%. Ví dụ, mô hình viết “Sao Thủy là hành tinh lớn nhất trong hệ Mặt Trời”.
-
-Trong phép thử tra cứu riêng, nhóm lấy từ cuối trong tên của 188 người thuộc bộ kiến thức v4. Cả trước và sau khi sửa quy tắc tra cứu ở lần thử này, chương trình đều không tìm đúng bài nào.
+\textbf{Khi có đoạn trích.} Trên 200 câu của bộ kiến thức v3, cloze accuracy của \texttt{gpt-wiki-v4} tăng từ 49\% lên 100\% khi đặt đoạn mở đầu bài Wikipedia trước prompt. Cả 200 đáp án đều có sẵn trong đoạn trích. Trên 95 câu có câu nguồn không nằm trong tập train, mức tăng vẫn là 51,6 điểm phần trăm. Với greedy decoding, phần viết tiếp bắt đầu bằng đúng đáp án ở 144/200 câu (72,0\%), so với 37/200 câu (18,5\%) khi không có đoạn trích. Trong phép thử sinh riêng trên 60 prompt, mô hình vẫn mắc lỗi rõ ràng ở 33 câu dù tỷ lệ dùng sai mẫu định nghĩa giảm từ 21,7\% xuống 0\%. Ví dụ, mô hình viết “Sao Thủy là hành tinh lớn nhất trong hệ Mặt Trời”.
 
 \textbf{Kết quả của ứng dụng.}\label{sec:follow}
 Để huấn luyện \texttt{gpt-wiki-v5}, nhóm loại thêm 310 đoạn chứa câu nguồn của các bộ đánh giá kiến thức. \mbox{GPT-L} được huấn luyện lại trong 24 epoch với batch size 128 và learning rate tối đa $2\cdot10^{-3}$. Sau 116.112 bước, mô hình đã học trên 3.542.994.480 token mục tiêu, gần gấp bốn lần mỗi mạng ở Bảng~\ref{tab:main}.
 
-Với seed 3101, trước bước fine-tuning, NLL trên phần validation cũ giảm từ 2,842 ở v4 xuống 2,733 ở mô hình nền của v5. Khi đọc 30 cặp câu có kèm nguồn và ẩn tên mô hình, nhóm chấm bản mới tốt hơn ở 9 cặp, kém hơn ở 7 cặp và tương đương ở 14 cặp. Sau khi fine-tune theo mục~\ref{sec:app}, test PPL trung bình của ba seed tăng nhẹ từ $15{,}080\pm0{,}038$ lên $15{,}104\pm0{,}037$. Kết quả này được báo cáo riêng vì v5 học nhiều token hơn.
+Với seed 3101, trước bước fine-tuning, NLL trên phần validation cũ giảm từ 2,842 ở v4 xuống 2,733 ở mô hình nền của v5. Sau khi fine-tune theo mục~\ref{sec:app}, test PPL trung bình của ba seed tăng nhẹ từ $15{,}080\pm0{,}038$ lên $15{,}104\pm0{,}037$. Kết quả này được báo cáo riêng vì v5 học nhiều token hơn.
 
-Nhóm đánh giá ứng dụng trên ba bộ test kín. Mỗi bộ dùng bài mới và chỉ mở một lần, bộ thứ nhất lấy một nửa bộ kiến thức v4. Trong lần đánh giá đầu tiên, phiên bản chưa dùng knowledge distillation cho mẫu chỉ có prompt còn một tiêu chí chưa đạt. Sau khi bổ sung bước này, v5 đạt đủ 17 tiêu chí ở cả hai seed trên bộ test thứ hai. Tuy nhiên, đoạn trích trong bộ này đều bắt đầu bằng câu định nghĩa.
+Nhóm đánh giá ứng dụng trên ba bộ test kín. Mỗi bộ chỉ được mở một lần. Bộ thứ nhất dùng 113 prompt ở nửa A phần sinh văn bản của bộ kiến thức v4 và 3.000 bài ngoài tập train. Trong lần đánh giá đầu tiên, phiên bản chưa dùng knowledge distillation cho mẫu chỉ có prompt còn một tiêu chí chưa đạt. Sau khi bổ sung bước này, v5 đạt đủ 17 tiêu chí ở cả hai seed trên bộ test thứ hai. Tuy nhiên, đoạn trích trong bộ này đều bắt đầu bằng câu định nghĩa.
 
-Với bộ test thứ ba, nhóm chọn 600 bài Wikipedia mà không giới hạn cách viết câu mở đầu. Ứng dụng v5 đạt đủ 30 tiêu chí đã đặt ra trước khi đánh giá. Trong 600 prompt tạo từ các bài này, 339 prompt có câu tham chiếu. Với seed 3101, số câu chép đúng tăng từ 7 lên 328, tương ứng từ 2,1\% lên 96,8\% (Bảng~\ref{tab:follow}). Cả hai lượt đọc ẩn tên mô hình đều ghi nhận 112/120 câu đúng ở v5. Hai lượt này chưa có người chấm độc lập.
+Với bộ test thứ ba, nhóm chọn 600 bài Wikipedia mà cả kho cũ và kho mới đều tìm đúng theo tiêu đề, không giới hạn cách viết câu mở đầu. Ứng dụng v5 đạt đủ 30 tiêu chí đặt ra trước khi đánh giá (Phụ lục~\ref{app:criteria}). Trong 600 prompt tạo từ các bài này, 339 prompt có câu định nghĩa tham chiếu. Với seed 3101, số câu khớp định nghĩa tăng từ 7 lên 328, tương ứng từ 2,1\% lên 96,8\% (Bảng~\ref{tab:follow}). Tỷ lệ này đo mức khớp với câu định nghĩa, không phải độ chính xác kiến thức trên cả 600 prompt. Hai lượt đọc ẩn tên mô hình trên cùng 120 prompt đều ghi nhận 112 câu đúng ở v5. Hai lượt này chưa có người chấm độc lập. Bảng~\ref{tab:follow} đo bản ứng dụng trước các bổ sung nêu ở mục Limitations.
 
 \subsection{Fine-tuning để viết tiếp thơ lục bát}\label{sec:lucbat}
-\textbf{Dữ liệu.} Nhóm dùng câu lục làm prompt và yêu cầu mô hình viết câu bát tiếp theo. Dữ liệu lấy từ bản chép \emph{Truyện Kiều} của Nguyễn Du \citep{kieusource}, phiên bản 206607, theo giấy phép CC BY-SA 4.0. Sau khi chuẩn hóa Unicode về NFC, nhóm ghép mỗi câu lục với câu bát ngay sau đó và chia các cặp theo thứ tự tác phẩm với tỷ lệ 80/10/10. Nhóm bỏ hai cặp ở mỗi phía của ranh giới giữa các tập và hai cặp có dòng trùng ở tập validation. Ba tập train, validation và test còn lần lượt 1.299, 157 và 161 cặp.
+\textbf{Dữ liệu.} Nhóm dùng câu lục làm prompt và yêu cầu mô hình viết câu bát tiếp theo. Dữ liệu lấy từ bản chép \emph{Truyện Kiều} của Nguyễn Du \citep{kieusource}, phiên bản 206607, theo giấy phép CC BY-SA 4.0. Sau khi chuẩn hóa Unicode về NFC, nhóm ghép mỗi câu lục với câu bát ngay sau đó và chia các cặp theo thứ tự tác phẩm với tỷ lệ 80/10/10. Ba tập train, validation và test còn lần lượt 1.299, 157 và 161 cặp.
 
-\textbf{Cách chấm.} Một cặp đạt yêu cầu nếu có đủ 6 và 8 tiếng, đúng luật bằng trắc, đúng vần và câu sinh ra không chép nguyên một dòng trong tập train. Tiếng thứ 2, 4, 6 của cả hai câu phải theo thứ tự bằng--trắc--bằng. Tiếng thứ 8 của câu bát mang thanh bằng. Hai tiếng thứ 6 phải vần với nhau, có chấp nhận vần thông. Cách chấm này chỉ xét hình thức. Khi áp dụng cho câu gốc, 93,2\% cặp trong tập test đạt luật. Trong 5.170 cặp đối chứng từ 1.151 đoạn trích của 270 bài báo, chỉ 3 cặp (0,06\%) đạt luật.\footnote{\href{https://github.com/QThai124/Mini-GPT/blob/e4bc10fd783fabbeb267d73be8d41c37f428466f/outputs/luc-bat-metric-20261202/news-floor.json}{Kết quả chấm 5.170 cặp câu đối chứng của nhóm.}}
+\textbf{Cách chấm.} Một cặp đạt yêu cầu nếu có đủ 6 và 8 tiếng, đúng luật bằng trắc, đúng vần và câu sinh ra không chép nguyên một dòng trong tập train. Tiếng thứ 2, 4, 6 của cả hai câu phải theo thứ tự bằng--trắc--bằng. Tiếng thứ 8 của câu bát mang thanh bằng. Hai tiếng thứ 6 phải vần với nhau, có chấp nhận vần thông. Cách chấm này chỉ xét hình thức. Khi áp dụng cho câu gốc, 93,2\% cặp trong tập test đạt luật. Nhóm cắt 1.151 đoạn trích của 270 bài báo thành các đoạn 14 tiếng liên tiếp, không chồng lấn, rồi tách mỗi đoạn thành hai dòng 6 và 8 tiếng. Trong 5.170 cặp đối chứng này, chỉ 3 cặp (0,06\%) đạt luật.\footnote{\href{https://github.com/QThai124/Mini-GPT/blob/e4bc10fd783fabbeb267d73be8d41c37f428466f/outputs/luc-bat-metric-20261202/news-floor.json}{Kết quả chấm 5.170 cặp câu đối chứng của nhóm.}}
 
-\textbf{Fine-tuning.} Nhóm dùng checkpoint \mbox{GPT-L} và LSTM của seed 3101 ở Bảng~\ref{tab:main}, giữ nguyên tokenizer và khởi tạo lại optimizer. Mỗi lần fine-tune kéo dài 20 epoch với batch size 16, tương ứng 1.640 bước và 558.600 token mục tiêu. Cứ sau 41 bước, nhóm tính validation NLL để chọn checkpoint. Learning rate tốt nhất trong các giá trị đã thử là $3\cdot10^{-4}$ với \mbox{GPT-L} và $3\cdot10^{-3}$ với LSTM. Cả hai mô hình đều có validation NLL thấp nhất ở bước 164. Trong 18 epoch còn lại, validation NLL có lúc giảm nhẹ nhưng nhìn chung tăng, cho thấy dấu hiệu overfitting.
+\textbf{Fine-tuning.} Nhóm dùng checkpoint \mbox{GPT-L} và LSTM của seed 3101 ở Bảng~\ref{tab:main}, giữ nguyên tokenizer và khởi tạo lại optimizer. Mỗi lần fine-tune kéo dài 20 epoch với batch size 16, tương ứng 1.640 bước và 558.600 token mục tiêu. Cứ sau 41 bước, nhóm tính validation NLL để chọn checkpoint. Learning rate tốt nhất trong các giá trị đã thử là $3\cdot10^{-4}$ với \mbox{GPT-L} và $3\cdot10^{-3}$ với LSTM. Với cả hai seed, mỗi mô hình đều có validation NLL thấp nhất ở bước 164, tức cuối epoch thứ hai. Nhóm dùng các checkpoint này để đánh giá trên test. Trong 18 epoch còn lại, validation NLL có lúc giảm nhẹ nhưng nhìn chung tăng, cho thấy dấu hiệu overfitting.
 
-\textbf{Kết quả.} Với mỗi câu lục, nhóm sinh ba câu bát bằng sampling với temperature $0{,}8$ và top-$k$ bằng 40. Sau fine-tuning, \mbox{GPT-L} sinh đủ 8 tiếng ở 41,5\% số mẫu, nhưng chỉ 1,3\% đạt tất cả tiêu chí (Bảng~\ref{tab:lucbat}). So với \mbox{GPT-L} ban đầu và LSTM sau fine-tuning, mức tăng lần lượt là 1,1 và 1,0 điểm phần trăm (Phụ lục~\ref{app:exp}). Với greedy decoding, thứ tự lại đảo ngược. LSTM đạt 1,2\%, còn \mbox{GPT-L} đạt 0,62\%.
-
-Với hai seed fine-tuning, test PPL của \mbox{GPT-L} lần lượt là 72,2 và 71,2, thấp hơn LSTM (92,0 và 94,9), bigram (176,8) và \mbox{GPT-L} ban đầu (1.278).
+\textbf{Kết quả.} Với mỗi câu lục, \mbox{GPT-L} và LSTM sinh ba câu bát bằng sampling với temperature $0{,}8$ và top-$k$ bằng 40. Bigram học trên tập train \emph{Truyện Kiều} và lấy mẫu với $T=1$, không lọc top-$k$. Sau fine-tuning, \mbox{GPT-L} sinh đủ 8 tiếng ở 41,5\% số mẫu, nhưng chỉ 1,3\% đạt tất cả tiêu chí (Bảng~\ref{tab:lucbat}). So với \mbox{GPT-L} ban đầu và LSTM sau fine-tuning, mức tăng lần lượt là 1,1 và 1,0 điểm phần trăm (Phụ lục~\ref{app:lucbat}). Với greedy decoding, thứ tự lại đảo ngược. LSTM đạt 1,2\%, còn \mbox{GPT-L} đạt 0,62\%.
 
 \subsection{Instruction-tuning cho hỏi đáp}\label{sec:qa}
-Từ \mbox{GPT-L} v3 và \texttt{gpt-wiki-v4}, nhóm fine-tune hai mô hình hỏi đáp, lần lượt gọi tắt là Instruction-v4 và Instruction-v5. Cả hai học trên cùng 237.972 mẫu từ 11.908 bài Wikipedia. Lần thử trước với Instruction-v4 dùng 59.493 mẫu, mỗi bài có bốn câu hỏi định nghĩa và tối đa một mẫu đọc đoạn. Trên tập test, Token F1 với cách hỏi chưa gặp khi huấn luyện chỉ đạt 0,441. Vì vậy, nhóm tăng lên 16 câu hỏi định nghĩa mỗi bài và bốn mẫu đọc đoạn cho hầu hết các bài. Loss chỉ tính trên câu trả lời và EOS. Hai mô hình chạy riêng trên dòng lệnh.
+Nhóm fine-tune \mbox{GPT-L} v3 và \texttt{gpt-wiki-v4} lần lượt thành Instruction-v4 và Instruction-v5. Để đa dạng hóa cách hỏi, nhóm tạo 237.972 mẫu từ 11.908 bài Wikipedia cho cả hai mô hình (Phụ lục~\ref{app:qa}). Loss chỉ tính trên câu trả lời và EOS. Hai mô hình chạy riêng trên dòng lệnh.
 
-Instruction-v5 chưa đáp ứng đầy đủ các tiêu chí đánh giá trên bộ test w4. Trên bộ test w5 gồm các bài viết và mẫu câu hỏi mới, cả hai seed đều đạt yêu cầu. Khi có đoạn văn, Token F1 của Instruction-v5 phải cao hơn của Instruction-v4. Khi không có đoạn văn, nhóm đặt ngưỡng giảm tối đa là 0,03 điểm Token F1 so với Instruction-v4. Với checkpoint chọn theo validation, Token F1 khi đọc đoạn là 0,863, so với 0,749 của Instruction-v4. Chỉ số này đo mức trùng từ với câu tham chiếu. Khi hỏi về chủ thể chỉ gặp lúc pretraining, Token F1 của Instruction-v5 chỉ đạt 0,296 (Phụ lục~\ref{app:qa}).
+Hai bộ test hỏi đáp xét cận dưới khoảng tin cậy 95\% của chênh lệch Token F1 so với Instruction-v4 ở từng seed. Bộ w4 yêu cầu cận dưới lớn hơn 0 với chủ thể chỉ gặp khi pretraining và lớn hơn $-0{,}03$ với chủ thể đã fine-tune và câu đọc đoạn. Trên bộ w4, chỉ seed 3101 đạt điều kiện thứ nhất và không seed nào đạt điều kiện thứ hai. Bộ w5 dùng bài và mẫu câu hỏi mới. Trên bộ w5, cả hai seed đều đạt toàn bộ điều kiện đánh giá nêu ở Phụ lục~\ref{app:qa}. Với checkpoint chọn theo validation (seed 3102), Token F1 khi đọc đoạn là 0,863, so với 0,749 của Instruction-v4; seed 3101 đạt 0,849. Chỉ số này đo mức trùng từ với câu tham chiếu. Khi hỏi về chủ thể chỉ gặp lúc pretraining, Token F1 của Instruction-v5 chỉ đạt 0,296 (Phụ lục~\ref{app:qa}).
 
 \section{Phân tích}\label{sec:analysis}
 \subsection{Ảnh hưởng của kích thước mô hình}
@@ -384,15 +381,13 @@ Instruction-v5 chưa đáp ứng đầy đủ các tiêu chí đánh giá trên 
 }
 \node[anchor=north] at (115,-27) {Số tham số (triệu)};
 \end{tikzpicture}
-\caption{Validation NLL trung bình của ba seed sau 6 epoch, tính trên toàn bộ 1.883.538 token mục tiêu của tập validation ở Bảng~\ref{tab:data}.}
+\caption{Validation NLL trung bình của ba seed sau 6 epoch, tính trên 1.883.538 token mục tiêu ở Bảng~\ref{tab:data}.}
 \label{fig:scaling}
 \end{figure}
 
 Ba mô hình GPT đều có 6 attention head và $d_{\mathrm{model}}=384$. Mỗi lần thêm 4 lớp, số tham số tăng khoảng 7,1 triệu. Từ \mbox{GPT-S} lên \mbox{GPT-M}, validation NLL giảm 0,141 nat/token. Từ \mbox{GPT-M} lên \mbox{GPT-L}, mức giảm chỉ còn 0,067 nat/token (Hình~\ref{fig:scaling}). Với cùng số token huấn luyện, mức giảm khi thêm bốn lớp cuối chưa bằng một nửa mức giảm trước đó.
 
-Đổi lại, peak VRAM tăng khoảng 0,52 GiB sau mỗi lần thêm 4 lớp. Thời gian huấn luyện trung bình của \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} lần lượt là 5,88, 8,81 và 9,19 giờ (Bảng~\ref{tab:main}). Chênh lệch 0,38 giờ giữa \mbox{GPT-M} và \mbox{GPT-L} còn phụ thuộc vào số tiến trình chạy cùng lúc trên GPU.
-
-Trên phần validation cũ (Hình~\ref{fig:curves}), cả 12 lần chạy đều đạt NLL thấp nhất từ bước 114.000 đến 116.124. Sáu lần đạt mức thấp nhất ngay ở bước cuối. Trong sáu lần còn lại, NLL ở bước cuối cao hơn mức thấp nhất tối đa 0,00104 nat/token.
+Đổi lại, peak VRAM tăng khoảng 0,52 GiB sau mỗi lần thêm 4 lớp. Chênh lệch 0,37 giờ (tính trước khi làm tròn) giữa \mbox{GPT-M} và \mbox{GPT-L} chỉ mang tính tham khảo (mục~\ref{sec:setup}).
 
 \subsection{Ảnh hưởng của phương pháp decoding}
 Với checkpoint của seed 3101, nhóm thử 7 cấu hình decoding trên 12 prompt về kiến thức bách khoa, giải thích, hướng dẫn và kể chuyện. Mỗi prompt có một seed sinh cố định và giới hạn 48 token mới. Benchmark v4 có 336 mẫu từ bốn mạng và 12 mẫu bigram. Nhóm sinh riêng 84 mẫu từ \texttt{gpt-wiki-v5} với cùng cách thiết lập.
@@ -413,45 +408,41 @@ $T=1{,}3$ & 0,00 & 0,00 & 0,00 & 0,72 & 0,18\\
 Demo & 0,00 & 0,00 & 0,00 & 0,00 & 0,00\\
 \bottomrule
 \end{tabular*}
-\caption{Tỷ lệ trigram lặp trung bình trên 12 prompt (\%). S, M và L lần lượt là \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L}. Ba dòng $T$ dùng sampling không lọc. \mbox{Top-$k$} ($k=40$) và top-$p$ ($p=0{,}9$) đều dùng $T=1$.}
+\caption{Tỷ lệ trigram lặp trung bình trên 12 prompt (\%). S, M và L lần lượt là \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} của benchmark v4; v5 là \texttt{gpt-wiki-v5}. Ba dòng $T$ dùng sampling không lọc. \mbox{Top-$k$} ($k=40$) và top-$p$ ($p=0{,}9$) đều dùng $T=1$.}
 \label{tab:balanced-decoding}
 \end{table}
 
-Tỷ lệ lặp là số trigram lặp lại sau lần xuất hiện đầu tiên chia cho tổng số trigram trong phần sinh.
-
-Greedy decoding có tỷ lệ lặp cao nhất ở cả năm mạng trong Bảng~\ref{tab:balanced-decoding}. Chẳng hạn, \mbox{GPT-L} viết “Khi làm việc theo nhóm, một người có thể là một người có thể là một người có thể là\ldots”.
+Tỷ lệ lặp là số trigram lặp lại sau lần xuất hiện đầu tiên chia cho tổng số trigram trong phần sinh. Greedy decoding có tỷ lệ lặp cao nhất ở cả năm mạng trong Bảng~\ref{tab:balanced-decoding}. Chẳng hạn, \mbox{GPT-L} viết “Khi làm việc theo nhóm, một người có thể là một người có thể là một người có thể là\ldots”.
 
 Khi tăng temperature từ 0,7 lên 1,3, tỷ lệ lặp của \mbox{GPT-L} giảm từ 10,69\% xuống 0,72\%. Ở $T=1$, cả top-$k$ và top-$p$ đều khiến \mbox{GPT-L} lặp nhiều hơn so với sampling không lọc. Riêng cấu hình demo chặn trigram đã xuất hiện nên cả 12 prompt đều cho tỷ lệ lặp 0\%.
 
 \subsection{Phân tích lỗi sinh văn bản}
-Với cùng prompt “Hà Nội là” và $T=1$, LSTM viết tiếp “trò chơi trực tuyến đầu tiên\ldots”, còn \mbox{GPT-M} viết “tiểu thuyết nói về cuộc đời Bắc Sinh”. \mbox{GPT-L} viết “một huyện thủy ở phía bắc tỉnh Bắc Ninh, Việt Nam” rồi chuyển sang mục “Địa lý”. Đoạn văn có bố cục giống một bài Wikipedia, nhưng ngay câu đầu \mbox{GPT-L} đã nhầm Hà Nội là một huyện.
+Với cùng prompt “Hà Nội là” và $T=1$, LSTM viết tiếp “trò chơi trực tuyến đầu tiên\ldots”, còn \mbox{GPT-M} viết “tiểu thuyết nói về cuộc đời Bắc Sinh”. \mbox{GPT-L} viết “một huyện thủy ở phía bắc tỉnh Bắc Ninh, Việt Nam” rồi chuyển sang mục “Địa lý”. Đoạn văn có bố cục giống một bài Wikipedia nhưng sai ngay từ câu đầu.
 
-Trong 20 mẫu chấm theo mục~\ref{sec:metrics}, không mẫu nào đạt 2 điểm về mức độ bám sát prompt. Bigram chỉ lặp 0,18\% số trigram trên 12 prompt nhưng cả bốn mẫu được đọc đều nhận 0 điểm ở cả ba tiêu chí (Bảng~\ref{tab:reading}). Tỷ lệ lặp thấp chưa phản ánh được tính mạch lạc và độ chính xác của nội dung sinh ra.
+Trong 20 mẫu chấm theo mục~\ref{sec:metrics}, không mẫu nào đạt 2 điểm về mức độ bám sát prompt. Bigram chỉ lặp 0,18\% số trigram trên 12 prompt nhưng cả bốn mẫu được đọc đều nhận 0 điểm ở cả ba tiêu chí (Phụ lục~\ref{app:reading}). Tỷ lệ lặp thấp chưa phản ánh được tính mạch lạc và độ chính xác của nội dung sinh ra.
 
-Ở bài toán hỏi đáp, cùng đọc đoạn văn về động cơ điện một chiều và sân vận động Friends Arena, Instruction-v4 trả lời câu hỏi về động cơ bằng thông tin về sân vận động. Instruction-v5 chọn đúng câu mô tả động cơ (Phụ lục~\ref{app:qa}).
+Ở bài toán hỏi đáp, khi đoạn văn nói về hai chủ thể, Instruction-v4 trả lời câu hỏi về động cơ điện một chiều bằng câu về một sân vận động, còn Instruction-v5 chọn đúng câu (Phụ lục~\ref{app:qa}).
 
-\subsection{Ablation study trên ứng dụng}
+\subsection{Ablation study trên ứng dụng}\label{sec:ablation}
 \begin{table}[t]
 \centering
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Thành phần thay đổi & Số câu đúng & Tỷ lệ\\
+Kho và decoding & Mô hình v4 & Mô hình v5\\
 \midrule
-Giữ nguyên v4 & 7 & 2,1\%\\
-Kho Wikipedia & 10 & 2,9\%\\
-Decoding & 76 & 22,4\%\\
-Kho và decoding & 99 & 29,2\%\\
-Mô hình & 231 & 68,1\%\\
-Cả ba thành phần & 328 & 96,8\%\\
+Giữ bản cũ & 7 (2,1\%) & 231 (68,1\%)\\
+Chỉ thay kho & 10 (2,9\%) & 275 (81,1\%)\\
+Chỉ thay decoding & 76 (22,4\%) & 280 (82,6\%)\\
+Thay cả hai & 99 (29,2\%) & 328 (96,8\%)\\
 \bottomrule
 \end{tabular*}
-\caption{Số câu chép đúng định nghĩa trên cùng 339 prompt có câu tham chiếu ở Bảng~\ref{tab:follow}. Nhóm thay các thành phần của v4 bằng bản của v5 (seed 3101).}
+\caption{Số câu khớp định nghĩa (seed 3101) trên 339 prompt ở Bảng~\ref{tab:follow}. Bản cũ là kho và decoding của v4.}
 \label{tab:ablation}
 \end{table}
 
-Khi chỉ thay mô hình, số câu chép đúng tăng từ 7 lên 231, cao hơn khi chỉ thay kho tra cứu (10 câu) hoặc chỉ thay cách decoding (76 câu). Nếu giữ mô hình cũ và thay cả kho lẫn cách decoding, ứng dụng chép đúng 99 câu. Khi kết hợp mô hình mới với kho tra cứu và cách decoding mới, ứng dụng chép đúng thêm 97 câu, từ 231 lên 328 (Bảng~\ref{tab:ablation}).
+Khi chỉ thay mô hình, gồm cả pretraining lẫn fine-tuning, số câu khớp định nghĩa tăng từ 7 lên 231, cao hơn khi chỉ thay kho tra cứu (10 câu) hoặc chỉ thay cách decoding (76 câu). Mức tăng của mỗi thành phần phụ thuộc mô hình đi kèm: khi giữ decoding cũ, thay kho thêm 3 câu ở v4 nhưng 44 câu ở v5. Thay cả ba phần cho 328 câu (Bảng~\ref{tab:ablation}).
 
-Cũng trong lần đánh giá thứ ba, nhóm dùng thêm 328 prompt có nội dung khác với đoạn trích. V5 vẫn nhắc lại nội dung đoạn trích ở 97 trường hợp, còn v4 gặp lỗi này ở 6 trường hợp. Khi bỏ hẳn đoạn trích, cả hai đều viết sai 60/60 câu được chấm.
+Cũng trong lần đánh giá thứ ba, nhóm dùng thêm 328 prompt có nội dung khác với đoạn trích. V5 (seed 3101) chép ít nhất 8 tiếng liên tiếp của đoạn trích ở 97 trường hợp (29,6\%), so với 6 trường hợp (1,8\%) ở v4. Khi bỏ hẳn đoạn trích, không câu nào trong 60 câu được chấm của mỗi bản đúng hoàn toàn; v4 có 24 câu và v5 có 29 câu sai một phần.
 
 \subsection{Phân tích lỗi sinh thơ lục bát}
 Sau fine-tuning, mỗi mô hình sinh 966 mẫu bằng sampling (161 prompt, mỗi prompt 3 mẫu cho mỗi seed fine-tuning). \mbox{GPT-L} viết đủ 8 tiếng ở 401 mẫu, còn LSTM có 285 mẫu. Trong các câu đủ 8 tiếng, tỷ lệ đúng luật thanh qua hai seed là 23,5--27,9\% với \mbox{GPT-L} và 6,8--7,3\% với LSTM. Ở câu bát gốc, tỷ lệ này là 98,8\%.
@@ -461,20 +452,20 @@ Bộ chấm tính các câu thiếu hoặc thừa tiếng là sai vần. Vì v�
 Với câu lục “Một lời đã trót thâm giao”, \mbox{GPT-L} viết “Mộng thơ đã bể bể sâu bể sâu”. Câu này đạt cả ba luật và không chép nguyên dòng nào trong tập train, nhưng cụm “bể sâu” lặp lại khiến câu thơ khó hiểu. Phụ lục~\ref{app:analysis} có thêm ví dụ và attention map.
 
 \section{Kết luận}
-Trên tập test tiếng Việt, perplexity của bigram là 124,67 và của LSTM là 33,12. Ba mô hình \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} đạt perplexity trung bình lần lượt là 20,62, 17,99 và 16,85. Với cùng số token huấn luyện, validation NLL giảm 0,141 nat/token khi tăng từ 4 lên 8 lớp, nhưng chỉ giảm thêm 0,067 khi tăng lên 12 lớp.
+Trên tập test, perplexity của bigram là 124,67 và của LSTM là 33,12. \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} đạt perplexity trung bình lần lượt là 20,62, 17,99 và 16,85. Với cùng số token huấn luyện, validation NLL giảm 0,141 nat/token khi tăng từ 4 lên 8 lớp, nhưng chỉ giảm thêm 0,067 khi lên 12 lớp.
 
-Với ứng dụng viết tiếp, nhóm tăng số epoch huấn luyện \mbox{GPT-L} từ 6 lên 24. Sau fine-tuning, test PPL trung bình tăng nhẹ từ 15,08 lên $15{,}10\pm0{,}04$. Khi có đoạn trích Wikipedia, v5 chép đúng 328/339 câu định nghĩa (96,8\%), so với 7/339 câu (2,1\%) của v4. Ở phép so sánh này, nhóm giữ nguyên seed 3101 và thay cả mô hình, kho tra cứu lẫn cách decoding. Khi bỏ đoạn trích, cả hai bản đều sai 60/60 câu được chấm thủ công.
+Với ứng dụng viết tiếp, nhóm huấn luyện lại \mbox{GPT-L} trong 24 epoch với batch size và learning rate khác, đạt test PPL trung bình 15,08. Sau fine-tuning, PPL tăng nhẹ lên $15{,}10\pm0{,}04$. Khi thay cả mô hình, kho tra cứu lẫn cách decoding (seed 3101), v5 khớp 328/339 câu định nghĩa tham chiếu (96,8\%), so với 7 câu (2,1\%) của v4. Khi bỏ đoạn trích, không câu nào trong 60 câu được chấm thủ công của mỗi bản đúng hoàn toàn.
 
-Nhóm dự định lọc thêm các bài trùng nội dung, bổ sung hội thoại tiếng Việt vào tập train và cải thiện bước retrieval cho tên gọi ngắn. Với các mẫu sinh, nhóm sẽ nhờ nhiều người chấm độc lập về độ chính xác của thông tin và mức độ bám sát prompt.
+Nhóm sẽ lọc thêm bài trùng nội dung, bổ sung hội thoại tiếng Việt, cải thiện retrieval cho tên gọi ngắn và nhờ nhiều người chấm độc lập mẫu sinh.
 
 \section*{Limitations}
-\textbf{Dữ liệu.} Nhóm huấn luyện mô hình viết tiếp văn bản trên một phần Wikipedia tiếng Việt. Các bài viết chủ yếu cung cấp thông tin về một chủ đề, ít có đoạn hội thoại giữa nhiều người. Từ 200 bài mẫu, nhóm ước tính khoảng một phần tư số ký tự trong tập train thuộc các đoạn dịch máy có chất lượng thấp. Ước tính này chưa được kiểm tra độc lập. Dù nhóm đã gom các bài có chung đoạn dài hoặc mẫu mở đầu trước khi chia tập, những bài có nội dung tương tự nhưng diễn đạt khác nhau vẫn có thể xuất hiện ở cả tập train và tập test.
+\textbf{Dữ liệu.} Nhóm huấn luyện mô hình viết tiếp văn bản trên một phần Wikipedia tiếng Việt. Các bài viết chủ yếu cung cấp thông tin về một chủ đề, ít có đoạn hội thoại giữa nhiều người. Từ mẫu phân tầng gồm 200 bài, nhóm ước tính các bài được gán nhãn “dịch máy lỗi” chiếm 28,1\% số ký tự văn xuôi trong tập bài ứng viên v4 (Phụ lục~\ref{app:wiki}). Ước tính này chưa được kiểm tra độc lập. Dù nhóm đã gom các bài có chung đoạn dài hoặc mẫu mở đầu trước khi chia tập, những bài có nội dung tương tự nhưng diễn đạt khác nhau vẫn có thể xuất hiện ở cả tập train và tập test.
 
 \textbf{Mô hình và quá trình huấn luyện.} Benchmark chỉ có ba seed cho mỗi mạng. Nhóm chưa tối ưu learning rate riêng cho từng mạng và chưa đo FLOPs. Với bigram, $k=20$ là giá trị lớn nhất đã thử và validation perplexity vẫn đang giảm. Cùng xử lý một lượng token, mỗi mạng vẫn cần số phép tính khác nhau. Thời gian chạy còn phụ thuộc vào số tiến trình dùng chung GPU. Với \texttt{gpt-wiki-v5}, batch size, learning rate và số token huấn luyện đều thay đổi nên khó tách ảnh hưởng của từng yếu tố đến perplexity.
 
 \textbf{Phương pháp đánh giá.} Thí nghiệm decoding dùng 12 prompt, mỗi prompt chỉ có một seed sinh. Trong 348 mẫu của benchmark v4, chỉ 20 mẫu được đọc và chấm một lần. Các prompt riêng lẻ chưa cho biết mô hình có duy trì được hội thoại qua nhiều lượt hay không. Với mô hình viết tiếp v4, nhóm dùng tập dev nhiều lần để chọn cấu hình và đánh giá trên ba bộ kiến thức đầu tiên. Danh sách tên từ bộ kiến thức v4 được dùng riêng để thử tra cứu. Thí nghiệm lục bát chỉ có hai seed fine-tuning và dùng lại tập test cũ. Trong 161 cặp thơ, 17 cặp có chuỗi năm tiếng liên tiếp trùng với dữ liệu pretraining.
 
-\textbf{Khả năng ứng dụng.} Ba lần đánh giá ứng dụng đều dùng prompt dạng “\textless tên bài\textgreater{} là”, tên bài dài tối đa sáu từ và không có dấu ngoặc. Ở lần 3, chỉ 339/600 prompt có câu tham chiếu. Cả hai lượt đọc đều ẩn tên mô hình nhưng chưa có hai người chấm độc lập. Sau khi có kết quả ở Bảng~\ref{tab:follow}, nhóm bổ sung 941 bài vào kho, thêm bảng tên đổi hướng và tiêu đề bài ngắn, cho phép lấy câu trong thân bài, dùng beam search khi thiếu nguồn và thêm một số quy tắc tra cứu, trong đó có quy tắc theo các từ đầu của prompt (Phụ lục~\ref{app:nosource}). Các thay đổi này mới được thử trên tập dev.
+\textbf{Khả năng ứng dụng.} Các prompt trong ba lần đánh giá ứng dụng đều bắt đầu bằng tên bài, ở dạng “\textless tên bài\textgreater{} là” hoặc tên bài kèm một đến ba từ lấy từ bài, như các prompt lệch nguồn. Tên bài dài tối đa sáu từ và không có dấu ngoặc. Ở lần 3, chỉ 339/600 prompt có câu tham chiếu. Cả hai lượt đọc đều ẩn tên mô hình nhưng chưa có hai người chấm độc lập. Sau khi có kết quả ở Bảng~\ref{tab:follow}, nhóm bổ sung 941 bài vào kho, thêm bảng tên đổi hướng và tiêu đề bài ngắn, cho phép lấy câu trong thân bài, dùng beam search khi thiếu nguồn và thêm một số quy tắc tra cứu, trong đó có quy tắc theo các từ đầu của prompt (Phụ lục~\ref{app:nosource}). Các thay đổi này mới được thử trên tập dev.
 
 \section*{Đóng góp của thành viên}
 \textbf{Nguyễn Đức Mạnh (24022394)} thu thập và xử lý dữ liệu Wikipedia tiếng Việt, xây dựng tokenizer và chuẩn bị dữ liệu huấn luyện bằng Dataset và DataLoader. Mạnh cũng cài đặt mô hình bigram làm baseline.
@@ -508,11 +499,15 @@ Nhóm dùng \emph{Truyện Kiều} của Nguyễn Du \citep{kieusource} để fi
 
 \textbf{Khởi tạo trọng số.} LSTM dùng mặc định của PyTorch. Với GPT, nhóm khởi tạo trọng số Embedding và Linear theo phân phối chuẩn có trung bình 0 và độ lệch chuẩn $0{,}02$. Riêng các phép chiếu đầu ra của self-attention và feed-forward network dùng độ lệch chuẩn $0{,}02/\sqrt{2L}$ với $L$ là số block. Embedding của PAD bằng 0.
 
-\textbf{Chạy tiếp từ checkpoint.} Máy khởi động lại làm gián đoạn bảy lần huấn luyện. Sau đó, nhóm tạm dừng ba lần chạy LSTM ở bước 37.000 để nhường GPU. Mỗi lần chạy tiếp, nhóm nạp checkpoint gần nhất và lưu log riêng. Để LSTM chạy đủ 6 epoch, nhóm bỏ giới hạn dự kiến 36 giờ trước khi có kết quả cuối. Ba lần chạy mất từ 36,91 đến 37,55 giờ.
+\textbf{Chạy tiếp từ checkpoint.} Trên dữ liệu v2 với context 128 token, nhóm so lần chạy liên tục 20 bước với lần chạy dừng ở bước 8 rồi nạp lại checkpoint trong tiến trình mới. Với LSTM dùng cuDNN, chênh lệch tuyệt đối lớn nhất giữa các tham số là $0{,}00309$; khi tắt cuDNN, hai lần chạy khớp từng bit. Cả ba mô hình GPT đều khớp khi bật cuDNN. Máy khởi động lại làm gián đoạn bảy lần huấn luyện. Sau đó, nhóm tạm dừng ba lần chạy LSTM ở bước 37.000 để nhường GPU. Mỗi lần chạy tiếp, nhóm nạp checkpoint gần nhất và lưu log riêng. Để LSTM chạy đủ 6 epoch, nhóm bỏ giới hạn dự kiến 36 giờ trước khi có kết quả cuối. Ba lần chạy mất từ 36,91 đến 37,55 giờ.
 
-\textbf{Theo dõi validation.} Log xuất sang TensorBoard \citep{tensorboard2025} có 122 điểm đo mỗi lần chạy, sau mỗi 1.000 bước và cuối mỗi epoch. Hình~\ref{fig:curves} dùng 644.994 token mục tiêu của validation cũ. Khi chấm checkpoint cuối, nhóm tính thêm 1.238.544 token của phần mới. Thời gian ở Bảng~\ref{tab:main} lấy từ log huấn luyện.
+\textbf{Theo dõi validation.} Log xuất sang TensorBoard \citep{tensorboard2025} có 122 điểm đo mỗi lần chạy, sau mỗi 1.000 bước và cuối mỗi epoch. Hình~\ref{fig:curves} dùng 644.994 token mục tiêu của validation cũ. Khi chấm checkpoint cuối, nhóm tính thêm 1.238.544 token của phần mới. Thời gian ở Bảng~\ref{tab:main} lấy từ log huấn luyện. Hai kết quả \mbox{GPT-L} với seed 3101 và 3102 được lấy từ một thí nghiệm trước đó có sáu tiến trình chạy đồng thời.
 
 \subsection{Thí nghiệm trên Wikipedia}\label{app:wiki}
+\textbf{Mức ngẫu nhiên của cloze.} Nếu chọn ngẫu nhiên, accuracy kỳ vọng là 20,83\% trên bộ kiến thức v1, 20,45\% trên v2 và 20,00\% trên v3.
+
+\textbf{Văn bản dịch máy.} Nhóm lấy 200 bài ứng viên của dữ liệu v4 theo 16 tầng, gồm bốn mức độ phổ biến, có hoặc không liên quan đến Việt Nam và có hoặc không theo khuôn bài sơ khai. Mỗi bài nhận một trong ba nhãn: sạch, dịch máy lỗi hoặc khác. Nhãn dịch máy lỗi dùng khi bài có ít nhất hai câu sai rõ hoặc một câu không hiểu được. Sau khi quy về toàn bộ ứng viên theo trọng số của từng tầng, các bài dịch máy lỗi chiếm 28,1\% số ký tự văn xuôi. Trên 60 bài train v3 không liên quan đến Việt Nam, bài dịch máy lỗi chiếm 36,7\% số bài và 26,7\% tổng số ký tự của mẫu. Mẫu này chỉ gồm bài không liên quan đến Việt Nam và tính trên mọi ký tự, nên không so sánh trực tiếp với 28,1\%. Lượt đọc lại 50 bài cho cùng nhãn ở 47 bài, nhưng chưa có lượt gán nhãn độc lập.
+
 \textbf{Bốn cấu hình ở Bảng~\ref{tab:appdev}.} Từ r2 sang r3, nhóm bỏ 136 đoạn chứa câu nguồn của bộ kiến thức v2. Với P, phần văn bản từ các bài phổ biến nhất (20\% tổng lượng văn bản) được lặp ba lần. So với S, cấu hình W vừa dùng chung trọng số giữa token embedding và lớp đầu ra, vừa tăng $d_{\mathrm{model}}$ từ 384 lên 408. Vì vậy, kết quả chưa tách được ảnh hưởng của weight tying.
 
 \begin{table}[!ht]
@@ -533,23 +528,27 @@ W. Weight tying & 60,8 & 57,5 & 59,2\\
 
 Trên tập test của bộ kiến thức v1, nhóm chỉ so sánh L với mô hình v3. Với seed 3101 và 3102, cloze accuracy tăng lần lượt 4,8 và 6,0 điểm phần trăm. Khoảng tin cậy 95\% tương ứng là $[-1{,}8\,;\,11{,}3]$ và $[-0{,}6\,;\,13{,}1]$ điểm phần trăm.
 
-\textbf{Đánh giá v5.} Nhóm chấm v5 sau khi hoàn thành Bảng~\ref{tab:main} và chạy thêm seed 3103 sau khi đã có kết quả của hai seed đầu. Trên cùng cách chia tập, validation PPL của ba seed là $16{,}03\pm0{,}04$ và test NLL là $2{,}7149\pm0{,}0024$ nat/token.
+\textbf{Đánh giá v5.} Nhóm chấm v5 sau khi hoàn thành Bảng~\ref{tab:main} và chạy thêm seed 3103 sau khi đã có kết quả của hai seed đầu. Trên cùng cách chia tập, validation PPL của ba seed là $16{,}03\pm0{,}04$ và test NLL là $2{,}7149\pm0{,}0024$ nat/token. Với seed 3101, khi đọc 30 cặp câu có kèm nguồn và ẩn tên mô hình, nhóm chấm mô hình nền của v5 tốt hơn v4 ở 9 cặp, kém hơn ở 7 cặp và tương đương ở 14 cặp.
 
 
 
-\subsection{Fine-tuning và chấm thơ lục bát}
+\subsection{Fine-tuning và chấm thơ lục bát}\label{app:lucbat}
+\textbf{Dữ liệu.} Khi chia tập, nhóm bỏ hai cặp ở mỗi phía của ranh giới giữa các tập và hai cặp có dòng trùng ở tập validation.
+
 \textbf{Chọn learning rate.} Mỗi epoch có 27.930 token mục tiêu, gồm cả EOS. Nhóm dùng AdamW, warmup 41 bước rồi áp dụng cosine decay. Với seed 1201, ba giá trị thử cho \mbox{GPT-L} là $3\cdot10^{-5}$, $10^{-4}$ và $3\cdot10^{-4}$. Các giá trị cho LSTM lớn gấp 10 lần. Trong các cấu hình cách validation NLL thấp nhất dưới $0{,}001$ nat/token, nhóm chọn learning rate nhỏ nhất và chạy lại với seed 1202.
 
 \textbf{Sampling.} Mỗi prompt có ba lượt sinh (seed 2026, 2027, 2028), tối đa 24 token mới mỗi lượt. Nhóm chấm dòng đầu tiên có nội dung. Bigram lấy mẫu trực tiếp từ phân phối của nó. Với các mạng đã fine-tune, điểm của từng prompt được lấy trung bình qua ba lượt sinh và hai seed fine-tuning.
+
+\textbf{Perplexity.} Tính trên cả câu lục, câu bát và EOS của 161 cặp test, PPL của \mbox{GPT-L} với hai seed fine-tuning lần lượt là 72,2 và 71,2, thấp hơn LSTM (92,0 và 94,9), bigram (176,8) và \mbox{GPT-L} ban đầu (1.278).
 
 \textbf{So sánh theo prompt.} Nhóm dùng paired bootstrap với 10.000 lần lấy mẫu lại trên 161 prompt. Khi dùng sampling, \mbox{GPT-L} sau fine-tuning tăng 1,14 điểm phần trăm so với trước fine-tuning và cao hơn LSTM đã fine-tune 1,04 điểm phần trăm. Khoảng tin cậy 95\% tương ứng là $[0{,}31\,;\,2{,}07]$ và $[0{,}21\,;\,1{,}97]$ điểm phần trăm.
 
 Trong 322 dòng thơ gốc, 27 dòng thuộc 17 cặp có ít nhất năm tiếng liên tiếp trùng với bài train Wikipedia v4. Khi bỏ 17 cặp này, hai mức chênh lệch trên 144 prompt còn lại là 1,27 và 1,16 điểm phần trăm.
 
 \subsection{Kết quả hỏi đáp}\label{app:qa}
-Hai mô hình \texttt{gpt-instruction-v4} và \texttt{gpt-instruction-v5} cùng học trên 190.528 mẫu hỏi định nghĩa không kèm đoạn văn và 47.444 mẫu có đoạn văn. Nhóm dùng tập validation để chọn checkpoint trước khi chấm test.
+Hai mô hình \texttt{gpt-instruction-v4} và \texttt{gpt-instruction-v5} cùng học trên 190.528 mẫu hỏi định nghĩa không kèm đoạn văn và 47.444 mẫu có đoạn văn. Lần thử trước với Instruction-v4 dùng 59.493 mẫu, mỗi bài có bốn câu hỏi định nghĩa và tối đa một mẫu đọc đoạn. Trên tập test, Token F1 với cách hỏi chưa gặp khi huấn luyện chỉ đạt 0,441. Vì vậy, nhóm tăng lên 16 câu hỏi định nghĩa mỗi bài và bốn mẫu đọc đoạn cho hầu hết các bài. Instruction-v4 được fine-tune tiếp từ checkpoint của lần thử trước, còn Instruction-v5 học thẳng từ \texttt{gpt-wiki-v4}. Nhóm dùng tập validation để chọn checkpoint trước khi chấm test.
 
-Với từng câu trả lời, nhóm chuẩn hóa Unicode về NFC, chuyển về chữ thường và tách từ theo ký tự phân cách. Gọi $m$ và $n$ là số từ trong câu dự đoán và câu tham chiếu. Với mỗi từ, nhóm lấy số lần xuất hiện nhỏ hơn trong hai câu rồi cộng lại thành $c$. Token F1 của câu là $2c/(m+n)$. Bảng~\ref{tab:qa} ghi điểm trung bình của các câu trong từng nhóm.
+Với từng câu trả lời, nhóm chuẩn hóa chuỗi về NFC, dùng \texttt{casefold()} để thống nhất chữ hoa và chữ thường, rồi lấy các chuỗi khớp biểu thức chính quy \texttt{\textbackslash w+} làm đơn vị tính F1. Gọi $m$ và $n$ là số đơn vị trong câu dự đoán và câu tham chiếu. Với mỗi đơn vị, nhóm lấy số lần xuất hiện nhỏ hơn trong hai câu rồi cộng lại thành $c$. Token F1 của câu là $2c/(m+n)$. Bảng~\ref{tab:qa} ghi điểm trung bình của các câu trong từng nhóm. Có 24 câu hỏi không có đáp án trong đoạn chỉ dùng để đọc và phân tích, không tính vào Bảng~\ref{tab:qa}.
 
 \begin{table}[!ht]
 \centering
@@ -566,7 +565,7 @@ Chỉ gặp khi pretrain & 256 & 0,266 & 0,296\\
 \label{tab:qa}
 \end{table}
 
-Ở w4, với các chủ thể chỉ gặp khi pretraining, chênh lệch Token F1 giữa hai checkpoint là $-0{,}001$. Khoảng tin cậy 95\% từ $-0{,}023$ đến $0{,}021$ chứa 0 nên chưa thể kết luận mô hình mới tốt hơn. Bộ w5 dùng bài và mẫu câu hỏi mới. Trong 300 câu đọc đoạn, 150 câu dùng đoạn ghép từ hai bài và 150 câu dùng phần mở đầu của một bài. Trên 300 câu này, Token F1 tăng 0,115 (tính trước khi làm tròn), với khoảng tin cậy 95\% từ 0,081 đến 0,150.
+Ở w4, cả hai seed phải đạt hai điều kiện. Với chủ thể chỉ gặp khi pretraining, cận dưới khoảng tin cậy 95\% của chênh lệch Token F1 so với Instruction-v4 phải lớn hơn 0. Seed 3101 đạt, với chênh lệch $0{,}023$ (từ $0{,}0004$ đến $0{,}046$). Seed 3102 không đạt, với chênh lệch $-0{,}001$ (từ $-0{,}023$ đến $0{,}021$). Với chủ thể đã fine-tune và câu đọc đoạn, cận dưới phải lớn hơn $-0{,}03$. Trên chủ thể đã fine-tune, chênh lệch của cả hai seed đều dương nhưng cận dưới chỉ là $-0{,}032$ và $-0{,}046$. Bộ w5 dùng bài và mẫu câu hỏi mới. Trong 300 câu đọc đoạn, 150 câu dùng đoạn ghép từ hai bài và 150 câu dùng phần mở đầu của một bài. Trên 300 câu này, Token F1 tăng 0,115 (tính trước khi làm tròn), với khoảng tin cậy 95\% từ 0,081 đến 0,150. Với từng seed, w5 yêu cầu cận dưới khoảng tin cậy 95\% của chênh lệch Token F1 so với Instruction-v4 lớn hơn 0 trên 300 câu đọc đoạn, và lớn hơn $-0{,}03$ trên riêng 150 câu dùng phần mở đầu bài cũng như trên từng nhóm câu hỏi không kèm đoạn văn. Mọi nhóm còn phải không có ký tự lỗi, kết thúc bằng EOS ở ít nhất 95\% câu và có tỷ lệ lặp trigram không vượt Instruction-v4 quá 0,02. Vì vậy, hai bộ test w4 và w5 trả lời hai câu hỏi khác nhau.
 
 \textbf{Ví dụ trên bộ w5.} Đoạn văn cho trước gồm một câu về động cơ điện một chiều và một câu về sân vận động Friends Arena ở Thụy Điển. Cả hai mô hình nhận cùng câu hỏi “Thông tin cơ bản về Động cơ điện một chiều là gì?”.
 
@@ -576,10 +575,47 @@ Chỉ gặp khi pretrain & 256 & 0,266 & 0,296\\
 
 Instruction-v5 chép đúng câu đầu của đoạn văn. Token F1 đo mức trùng từ, nên điểm cao chưa đủ để kết luận mô hình trả lời đúng về mặt kiến thức.
 
+\subsection{Tiêu chí của bộ test ứng dụng thứ hai và thứ ba}\label{app:criteria}
+Luật của mỗi bộ test kín được khóa trước khi rút bài. Bộ thứ hai so từng mô hình fine-tune (seed 3101 và 3102) với mô hình nền của nó qua 17 điều kiện chia thành bốn nhóm. Khi không có đoạn trích, cận trên khoảng tin cậy 95\% của mức tăng tỷ lệ câu dùng sai mẫu định nghĩa không vượt 4 điểm phần trăm trên 800 prompt tiêu đề và trên 439 prompt chọn sẵn; trên các prompt chọn sẵn, tỷ lệ câu nêu đúng loại chủ thể không giảm quá 6 điểm; số câu chuyển sang mẫu câu địa danh trừ số câu chuyển ra không quá 6 trên mỗi 1.167 prompt. Khi có đoạn trích như trong ứng dụng, câu có chi tiết ngoài nguồn không quá 10\%, ít nhất 90\% câu nêu đúng loại chủ thể, câu bị cắt ở giới hạn độ dài không quá 5\% và không quá 1/113 câu chứa ký hiệu lạ. Trên 3.517 ví dụ giữ lại, NLL của câu tham chiếu không quá 0,5, ít nhất 60\% câu sinh khớp câu tham chiếu và mỗi loại ví dụ khớp ít nhất 30\%, câu có chi tiết ngoài nguồn không quá 10\%, câu bị cắt không quá 5\%. Trên prompt lệch nguồn, điểm nối trung bình không thấp hơn mô hình nền quá 0,75, câu nối kém không quá 5\%, tỷ lệ câu có chi tiết ngoài nguồn không vượt mô hình nền quá 5 điểm và loss trên phần viết tiếp thật không vượt mô hình nền quá 0,1. Cả hai seed đều đạt 17 điều kiện.
+
+Bộ thứ ba so ứng dụng v5 với ứng dụng v4 qua 30 điều kiện ở Bảng~\ref{tab:criteria}. Điểm nối là log-xác suất trung bình mà \texttt{gpt-wiki-v4} gán cho ba token đầu của phần viết tiếp khi đọc đoạn trích; điểm dưới $-4$ được tính là nối kém.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}l@{}}
+\toprule
+Mã & Điều kiện & Ngưỡng & Seed 3101 / 3102\\
+\midrule
+A1 & Câu khớp định nghĩa trên 339 prompt có câu tham chiếu & $\geq 90\%$ & 328 / 324\\
+A2 & Câu lỗi trên 600 prompt & $\leq 5\%$ & 11 / 18\\
+A3 & Câu có cụm bốn từ lặp nhiều hơn trong đoạn trích, trên 600 prompt & $\leq 1\%$ & 0 / 0\\
+A4 & Prompt v5 khớp mà v4 không khớp, trừ trường hợp ngược lại, trên 339 prompt & $\geq 70\%$ & 321 / 317\\
+A5 & Câu có chi tiết ngoài nguồn trên 600 prompt & $\leq 5\%$ & 11 / 9\\
+C1 & Câu khớp định nghĩa trên 89 prompt có câu tham chiếu của chủ thể phổ biến & $\geq 85\%$ & 83 / 86\\
+D1 & Câu có chi tiết ngoài nguồn trên 328 prompt lệch nguồn & $\leq$ v4 $+\,5\%$ số prompt (v4: 134) & 64 / 53\\
+D2 & Câu có cụm bốn từ lặp nhiều hơn trong đoạn trích, trên 328 prompt lệch nguồn & $\leq$ v4 $+\,1\%$ số prompt (v4: 0) & 0 / 0\\
+D3 & Câu bị cắt ở giới hạn token trên 328 prompt lệch nguồn & $\leq 5\%$ & 2 / 2\\
+D4 & Câu nối kém; điểm nối trung bình, trên 328 prompt lệch nguồn & $\leq 5\%$; $\geq$ v4 $-\,0{,}75$ (v4: $-0{,}96$) & 3; $-1{,}24$ / 5; $-1{,}26$\\
+\midrule
+ & & & Lượt 1 / Lượt 2\\
+\midrule
+B1 & Câu của v5 được chấm đúng trên 120 prompt & $\geq 80\%$ & 112 / 112\\
+B2 & Tỷ lệ câu đúng của v5 so với v4 & v5 cao hơn ít nhất 50 điểm phần trăm & 112 và 12 / 112 và 7\\
+B3 & Prompt v5 bị chấm thấp hơn v4 (số prompt v5 được chấm cao hơn) & $\leq 5\%$ và không quá 1/5 số prompt cao hơn & 2 (103) / 2 (109)\\
+B4 & Câu của v5 bị chấm sai (của v4) & $\leq 10\%$ và không nhiều hơn v4 & 2 (17) / 1 (20)\\
+\midrule
+C2 & Trên 60 prompt chủ thể phổ biến: câu của v5 được chấm đúng; prompt v5 bị chấm thấp hơn v4 & $\geq 80\%$; $\leq 5\%$ & 56; 0 (lượt 1)\\
+\bottomrule
+\end{tabular}
+\caption{Ba mươi điều kiện của bộ test ứng dụng thứ ba: A1--A5, C1 và D1--D4 xét riêng từng seed (20 điều kiện), B1--B4 xét riêng từng lượt đọc (8 điều kiện), C2 gồm hai điều kiện của lượt đọc thứ nhất. Tỷ lệ tính trên số prompt ghi ở cột Điều kiện; B1--B4 dùng cùng 120 prompt ở mỗi lượt đọc. Cột cuối ghi số câu hoặc số prompt, trừ điểm nối trung bình ở D4. v4 là ứng dụng cũ với \texttt{gpt-wiki-v4}, kho tra cứu và decoding cũ. Mọi điều kiện đều đạt.}
+\label{tab:criteria}
+\end{table*}
+
 \section{Chi tiết phân tích}\label{app:analysis}
 
 \subsection{Kiểm tra kết quả trên tập validation}
-Với từng seed, nhóm tính NLL trên 1.883.538 token mục tiêu của cả hai phần validation. Bảng~\ref{tab:appnll} tổng hợp ba seed 3101, 3102 và 3103. Chỉ với ba kích thước GPT, nhóm chưa đủ dữ liệu để suy ra scaling law.
+Với từng seed, nhóm tính NLL trên 1.883.538 token mục tiêu của cả hai phần validation. Bảng~\ref{tab:appnll} tổng hợp ba seed 3101, 3102 và 3103. Trên riêng 616 bài test mới, thứ tự các mô hình giữ nguyên: PPL của bigram, LSTM, \mbox{GPT-S}, \mbox{GPT-M} và \mbox{GPT-L} lần lượt là 124,24, 33,30, 20,71, 18,07 và 16,93. Trên 489 bài test cũ đã dùng để đánh giá v3, các giá trị là 125,25, 32,87, 20,50, 17,88 và 16,75. Chỉ với ba kích thước GPT, nhóm chưa đủ dữ liệu để suy ra scaling law.
 
 \begin{table}[!ht]
 \centering
@@ -597,7 +633,9 @@ LSTM  & 3,5748 & 0,0067\\
 \label{tab:appnll}
 \end{table}
 
-Bốn bộ trọng số dùng để sinh mẫu ở seed 3101 có mã SHA-256 khác nhau. Nhóm chấm lại từng bản đã xuất trên CPU ở FP32 rồi so với checkpoint trên GPU. Qua tám phép so sánh (bốn mạng, hai phần validation), chênh lệch NLL lớn nhất là $2{,}87\cdot10^{-6}$ nat/token.
+Trên phần validation cũ (Hình~\ref{fig:curves}), cả 12 lần chạy đều đạt NLL thấp nhất từ bước 114.000 đến 116.124, và NLL ở bước cuối cao hơn mức thấp nhất tối đa 0,00104 nat/token.
+
+Bốn bộ trọng số dùng để sinh mẫu ở seed 3101 có mã SHA-256 khác nhau. Nhóm chấm lại từng bản đã xuất trên CPU ở FP32 rồi so với checkpoint trên GPU. Qua tám phép so sánh (bốn mạng, hai phần validation), chênh lệch NLL lớn nhất là \mbox{$2{,}87\cdot10^{-6}$} nat/token.
 
 \subsection{Cách chọn và đọc mẫu sinh}\label{app:reading}
 Trước khi sinh mẫu, nhóm chọn các prompt 0, 3, 6 và 9, tương ứng với kiến thức bách khoa, giải thích, hướng dẫn và kể chuyện. Mỗi prompt có một mẫu bigram và một mẫu của từng mạng ở $T=1$. Nhóm chấm một lượt cả 20 mẫu trước khi đối chiếu mã trên phiếu với tên mô hình. Mỗi mô hình có bốn mẫu, nên tổng điểm tối đa của mỗi tiêu chí là 8. Theo thứ tự ngữ pháp, bám sát prompt và mạch lạc, bigram đạt 0, 0 và 0 điểm, LSTM đạt 4, 1 và 1, \mbox{GPT-S} đạt 4, 2 và 1, \mbox{GPT-M} đạt 4, 0 và 4, còn \mbox{GPT-L} đạt 5, 1 và 4. Số mẫu này quá ít để xếp hạng các mô hình.
@@ -625,20 +663,24 @@ Với prompt “Trí tuệ nhân tạo là”, \mbox{GPT-M} viết về phim kin
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{../outputs/member-c-attention-20261202/attention-map.png}
-\caption{Attention của GPT 6 lớp. Hai hình trái: trọng số trung bình qua mọi lớp và head ở mẫu có tổng điểm hai lượt đọc cao nhất (r01, 12/12) và thấp nhất (f08, 0/12); mỗi hàng là một token được sinh, vạch trắng nằm sau BOS, vạch xanh đánh dấu cuối prompt. Hình phải: tỷ số giữa tỷ trọng attention vào prompt và mức chia đều $m/i$ ở từng lớp, trung bình trên 56 mẫu; đường chấm ứng với tỷ số 1.}
+\caption{Attention của một GPT 6 lớp với $d_{\mathrm{model}}=512$, không thuộc ba cấu hình benchmark. Hai hình trái: trọng số trung bình qua mọi lớp và head ở mẫu có tổng điểm hai lượt đọc cao nhất (r01, 12/12) và thấp nhất (f08, 0/12); mỗi hàng là một token được sinh, vạch trắng nằm sau BOS, vạch xanh đánh dấu cuối prompt. Hình phải: tỷ số giữa tỷ trọng attention vào prompt và mức chia đều $m/i$ ở từng lớp, trung bình trên 56 mẫu; đường chấm ứng với tỷ số 1.}
 \label{fig:attention}
 \end{figure*}
 
-Nhóm đọc 56 mẫu của một GPT 6 lớp với $d_{\mathrm{model}}=512$. Có 9 mẫu được chấm đạt ít nhất một lần qua hai lượt đọc, 47 mẫu còn lại đều chưa đạt.
+Nhóm đọc 56 mẫu của một GPT 6 lớp với \mbox{$d_{\mathrm{model}}=512$}. Có 9 mẫu được chấm đạt ít nhất một lần qua hai lượt đọc, 47 mẫu còn lại đều chưa đạt.
 
 Để so sánh các prompt dài ngắn khác nhau, nhóm loại BOS khi tính tỷ trọng attention. Nếu prompt chiếm $m$ trong $i$ token đã thấy, khi chia đều attention, prompt sẽ nhận phần $m/i$. Nhóm chia tỷ trọng thực tế cho $m/i$ ở mỗi head và bước dự đoán. Ở lớp cuối, tỷ số trung bình là 1,11 với nhóm đạt và 1,02 với nhóm chưa đạt (Hình~\ref{fig:attention}). Ở các lớp trước, tỷ số này đều nhỏ hơn 1. Kết quả này chỉ mô tả GPT 6 lớp.
 
 \subsection{Khi có và khi thiếu nguồn tham khảo}\label{app:nosource}
-Với prompt “Hà Nội là”, ứng dụng chép đúng câu mở đầu bài Wikipedia: “Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.” Với “Magnus Carlsen là”, ứng dụng viết tiếp “một đại kiện tướng cờ vua người Na Uy, nguyên là nhà vô địch cờ vua nhanh thế giới và đương kim vô địch cờ vua chớp thế giới.” Theo đoạn trích, Carlsen từng là nhà vô địch cờ vua thế giới và đang giữ danh hiệu vô địch cờ nhanh và cờ chớp. Khi viết tiếp, mô hình bỏ sót một phần thông tin và ghép sai hai danh hiệu. Khi tắt tra cứu, cùng mô hình viết “Magnus Carlsen là một nhà toán học người Thụy Điển.”
+Với prompt “Hà Nội là”, ứng dụng chép đúng câu mở đầu bài Wikipedia: “Hà Nội là thủ đô, thành phố trực thuộc trung ương và là một trong hai đô thị loại đặc biệt của nước Cộng hòa xã hội chủ nghĩa Việt Nam.” Với “Magnus Carlsen là”, ứng dụng viết tiếp “một đại kiện tướng cờ vua người Na Uy, nguyên là nhà vô địch cờ vua nhanh thế giới và đương kim vô địch cờ vua chớp thế giới.” Theo đoạn trích (Wikipedia bản 11/2023), Carlsen từng là nhà vô địch cờ vua thế giới và đang giữ danh hiệu vô địch cờ nhanh và cờ chớp. Khi viết tiếp, mô hình bỏ sót một phần thông tin và ghép sai hai danh hiệu. Khi tắt tra cứu, cùng mô hình viết “Magnus Carlsen là một nhà toán học người Thụy Điển.”
 
 Khi thiếu đoạn trích, mô hình dễ viết theo khuôn “là một xã thuộc\ldots”. Trên 240 prompt dev, so với mô hình nền trước khi fine-tune, mức thiên lệch về mẫu câu địa danh hành chính tăng 0,64 và 0,73 nat ở hai seed, vượt ngưỡng 0,25 nat. Chỉ số này dùng thang log tự nhiên, không phải tỷ lệ câu sai.
 
-Sau lần đánh giá ứng dụng thứ ba, nhóm thử tra cứu khi prompt bắt đầu bằng tên bài nhưng thiếu từ “là”. Tính theo mã bài, ứng dụng tìm đúng 10/11 bài trên tập dev (90,9\%), thấp hơn ngưỡng 95\%. Ở câu còn lại, tên đổi hướng “Cây chè” dẫn tới bài “Trà (thực vật)”, cùng chủ thể khi kiểm tra thủ công. Quy tắc này vẫn được bật trong ứng dụng.
+Ở mục~\ref{sec:ablation}, tỷ lệ chép ít nhất 8 tiếng liên tiếp tính trên 328 prompt lệch nguồn; các tiếng được tách theo khoảng trắng và bỏ dấu câu ở hai đầu. Tỷ lệ này và ngưỡng 0,25 nat nêu trên không thuộc các điều kiện quyết định của lần đánh giá thứ ba. Phép thử không có đoạn trích dùng decoding của ứng dụng cũ cho cả hai bản, trên 60 prompt rút ngẫu nhiên từ 600 tiêu đề, khác nhóm chủ thể phổ biến ở Bảng~\ref{tab:follow}. Trong 60 câu, v4 có 24 câu sai một phần và 36 câu sai; v5 có 29 và 31 câu.
+
+Trong phép thử tra cứu riêng, nhóm lấy từ cuối trong tên của 188 người thuộc bộ kiến thức v4. Cả trước và sau khi sửa quy tắc tra cứu ở lần thử này, chương trình đều không tìm đúng bài nào.
+
+Sau lần đánh giá ứng dụng thứ ba, nhóm thử tra cứu khi prompt bắt đầu bằng tên bài nhưng thiếu từ “là”. Tính theo mã bài, ứng dụng tìm đúng 10/11 bài trên tập dev (90,9\%), thấp hơn ngưỡng 95\%. Ở câu còn lại, tên đổi hướng “Cây chè” dẫn tới bài “Trà (thực vật)”. Kiểm tra bằng tay cho thấy hai tên cùng chỉ một chủ thể. Quy tắc này vẫn được bật trong ứng dụng.
 
 \subsection{Mức độ lặp lại khi sinh thơ}
 Với mỗi seed sampling, nhóm chuẩn hóa các dòng sinh về NFC, chuyển về chữ thường và bỏ dấu câu. Tỷ lệ dòng khác nhau bằng số dòng phân biệt chia cho 161, tính cả dòng thiếu hoặc thừa tiếng.
@@ -666,5 +708,7 @@ Với seed fine-tuning 1201 và seed sampling 2026, LSTM sinh được 23 dòng 
 Sau khi chuẩn hóa, không dòng nào trong 1.932 dòng sinh bằng sampling sau fine-tuning trùng hoàn toàn với một dòng train. Tuy vậy, \mbox{GPT-L} ở seed 1201 có 23/483 dòng (4,8\%) trùng ít nhất bốn tiếng liên tiếp với dữ liệu train.
 
 Để ước lượng tỷ lệ đúng vần khi ghép ngẫu nhiên, nhóm giữ nguyên 161 câu bát gốc và xáo trộn thứ tự các câu lục 20 lần. Trung bình có 13,14\% số cặp đúng vần khi chấp nhận cả vần thông.
+
+Với sampling sau fine-tuning, 13/966 mẫu của \mbox{GPT-L} đạt mọi tiêu chí, thuộc 11/161 prompt, nhưng chỉ có 10 câu bát khác nhau sau chuẩn hóa. Bốn mẫu cùng là “Thưa rằng: Thể tính thì là bèo ta!”. LSTM có 3/966 mẫu đạt với 2 câu khác nhau. Với greedy decoding, LSTM đạt 4/322 mẫu và \mbox{GPT-L} đạt 2/322 mẫu, nên thứ tự đảo ngược ở Bảng~\ref{tab:lucbat} chỉ do hai mẫu chênh lệch. Đạt luật thơ chưa bảo đảm câu thơ đa dạng hay hợp với câu lục.
 
 \end{document}
