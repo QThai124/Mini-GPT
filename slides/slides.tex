@@ -504,16 +504,16 @@ Bên trái là câu thật do ứng dụng viết khi có đoạn nguồn. Bên 
 \toprule
 Số câu & Ban đầu & Hiện tại\\
 \midrule
-Chép đúng câu định nghĩa (339) & 7 & \textbf{328}\\
+Khớp câu định nghĩa (339) & 7 & \textbf{328}\\
 Câu bị lỗi (600) & 335 & \textbf{11}\\
 Chi tiết ngoài đoạn nguồn (600) & 385 & \textbf{11}\\
-Chấm đúng, 2 người đọc (120) & 12; 7 & \textbf{112; 112}\\
+Chấm đúng, 2 lượt đọc (120) & 12; 7 & \textbf{112; 112}\\
 \bottomrule
 \end{tabular*}\par\medskip
-\small Bài chưa dùng khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, chỉ chạy một lần. Câu được chấm đúng khi nói đúng chủ thể là gì hoặc một điều về chủ thể, khớp đoạn nguồn, không sai tên, số, ngày. Người đọc không biết câu do mô hình nào viết.
+\small Bài chưa dùng khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, chỉ chạy một lần. Câu được chấm đúng khi nói đúng chủ thể là gì hoặc một điều về chủ thể, khớp đoạn nguồn, không sai tên, số, ngày. Hai lượt đọc ẩn tên mô hình, chưa có người chấm độc lập.
 \end{minipage}
 \note{Khoảng 50 giây (Trường).\par
-Phép kiểm tra dùng các bài chưa từng xuất hiện khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, và chỉ chạy một lần. So với ứng dụng ban đầu, số câu chép đúng câu định nghĩa tăng từ 7 lên 328 trên 339; số câu bị lỗi giảm từ 335 xuống 11. Hai người đọc, không biết câu do mô hình nào viết, đều chấm đúng 112 trên 120 câu.}
+Phép kiểm tra dùng các bài chưa từng xuất hiện khi huấn luyện; tiêu chí và ngưỡng được chốt trước khi chọn bài, và chỉ chạy một lần. So với ứng dụng ban đầu, số câu khớp câu định nghĩa, tức chép nguyên văn hoặc rút gọn câu tham chiếu, tăng từ 7 lên 328 trên 339; số câu bị lỗi giảm từ 335 xuống 11. Hai lượt đọc ẩn tên mô hình đều ghi nhận 112 câu đúng trên 120 câu; hai lượt này chưa có người chấm độc lập.}
 \end{frame}
 
 % ======================================================================== 12
@@ -525,7 +525,7 @@ Phép kiểm tra dùng các bài chưa từng xuất hiện khi huấn luyện; 
 \begin{itemize}
 \item PPL test: bigram 124,7; LSTM 33,1; GPT-S/M/L 20,6 / 18,0 / 16,9, thứ hạng giống nhau ở cả ba seed. \texttt{gpt-wiki} đạt 15,1 nhưng học gấp bốn lần số token (24 epoch thay vì 6) trên cùng bài train, rồi tinh chỉnh thêm.
 \item Tăng số lớp GPT giảm loss nhưng lợi ích nhỏ dần.
-\item Khi có đoạn nguồn, mô hình tinh chỉnh chép đúng 328/339 câu định nghĩa trên bài chưa thấy.
+\item Khi có đoạn nguồn, mô hình tinh chỉnh viết khớp 328/339 câu định nghĩa trên bài chưa thấy.
 \end{itemize}
 \end{block}
 \column{0.48\textwidth}

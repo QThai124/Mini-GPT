@@ -11,7 +11,7 @@ Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu trên Wikipedia 
 - Hai bước huấn luyện: train trên 87.018 bài train của bộ dữ liệu `v4-wiki-r3` (24 epoch), rồi tinh chỉnh 4.000 bước để viết tiếp theo đoạn Wikipedia đặt trước đoạn mở đầu.
 - PPL test trên split của benchmark: 15,10 ± 0,04 (ba seed). GPT-L cùng kiến trúc trong benchmark đạt 16,85 ± 0,04 nhưng chỉ học một phần tư số token, nên hai số không cùng ngân sách huấn luyện.
 - Đi kèm kho tra cứu `wiki-reference-v8` (Wikipedia tiếng Việt ngày 01/11/2023, 227.086 bài, 599.707 đoạn). Ứng dụng tìm bài của chủ thể và đặt đoạn đầu bài trước đoạn mở đầu; không tìm thấy bài thì mô hình tự viết.
-- Trên bộ test kín gồm bài chưa dùng khi huấn luyện, mô hình cùng kho tra cứu và cách giải mã của ứng dụng chép đúng câu định nghĩa ở 328/339 đoạn mở đầu có câu chuẩn. Chi tiết ở [MODEL_CARD.md](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng).
+- Trên bộ test kín gồm bài chưa dùng khi huấn luyện, mô hình cùng kho tra cứu và cách giải mã của ứng dụng viết khớp câu định nghĩa ở 328/339 đoạn mở đầu có câu chuẩn (315 câu chép nguyên văn, 13 câu rút gọn câu chuẩn). Chi tiết ở [MODEL_CARD.md](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng).
 
 ## Kiến trúc hệ thống
 
@@ -128,4 +128,4 @@ Log huấn luyện của 12 run (NLL train, NLL validation, learning rate và s�
 
 ## Giới hạn
 
-Perplexity chỉ so được khi tokenizer, dữ liệu và quy tắc chấm giống nhau. Văn bản sinh vẫn có thể lặp, lạc chủ đề hoặc sai kiến thức; giảm perplexity chưa chứng minh khả năng viết mạch lạc. Phần viết đúng của ứng dụng chủ yếu là chép lại đoạn Wikipedia, không phải kiến thức trong trọng số: khi không có đoạn nguồn, trong 60 câu đọc tay `gpt-wiki-v5` không viết đúng câu nào, và mô hình lệch về khuôn bài địa danh hành chính nhiều hơn ngưỡng đặt trước. Ước tính khoảng một phần tư ký tự train là văn dịch máy kém. Chi tiết ở [MODEL_CARD.md](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng) và mục Limitations của báo cáo.
+Perplexity chỉ so được khi tokenizer, dữ liệu và quy tắc chấm giống nhau. Văn bản sinh vẫn có thể lặp, lạc chủ đề hoặc sai kiến thức; giảm perplexity chưa chứng minh khả năng viết mạch lạc. Phần viết đúng của ứng dụng chủ yếu là chép lại đoạn Wikipedia, không phải kiến thức trong trọng số: khi không có đoạn nguồn, trong 60 câu đọc tay `gpt-wiki-v5` không viết đúng câu nào, và mô hình lệch về khuôn bài địa danh hành chính nhiều hơn ngưỡng đặt trước. Theo mẫu phân tầng 200 bài, các bài dịch máy lỗi ước tính chiếm 28,1% số ký tự văn xuôi của tập bài ứng viên v4; tỷ lệ của tập train cuối chưa được đo riêng. Chi tiết ở [MODEL_CARD.md](docs/MODEL_CARD.md#gpt-wiki-v5--mô-hình-viết-tiếp-của-ứng-dụng) và mục Limitations của báo cáo.

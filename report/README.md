@@ -2,11 +2,11 @@
 
 Nguồn `mini-gpt.tex`, XeLaTeX, Times New Roman/Arial/Consolas. Style ACL và BibTeX lấy từ https://github.com/acl-org/acl-style-files (16/11/2026); giữ nguyên chú thích và nguồn gốc. Dùng chế độ `final` không ẩn danh theo đề môn học; không tuyên bố đây là bài được ACL chấp nhận.
 
-Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng. Báo cáo dài 15 trang; nội dung chính kết thúc trang 8, phần sau gồm Limitations, đóng góp, khai báo công cụ và nguồn dữ liệu. Tài liệu tham khảo (trang 10) và hai phụ lục (từ trang 11) mỗi phần bắt đầu ở trang mới. Giới hạn 8 trang chỉ tính nội dung chính.
+Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. Bản PDF nộp có tên `Nhom14_DeTai09.pdf` và không lưu trong repo. Báo cáo dài 15 trang; nội dung chính kết thúc trang 8, phần sau gồm Limitations, đóng góp, khai báo công cụ và nguồn dữ liệu. Tài liệu tham khảo (trang 10) và hai phụ lục (từ trang 11) mỗi phần bắt đầu ở trang mới. Giới hạn 8 trang chỉ tính nội dung chính.
 
 Mọi bảng nằm ngay trong `mini-gpt.tex`. Hình kiến trúc, đường validation (Hình 2) và hình theo số lớp (Hình 3) vẽ bằng TikZ; Hình 4 (attention, Phụ lục B) đọc `outputs/member-c-attention-20261202/attention-map.png`. Số liệu lấy từ hồ sơ đã lưu, không huấn luyện lại:
 
-- Bảng 3, Bảng 10 và Hình 3: `mean` và `sd` (độ lệch chuẩn mẫu của ba seed) trong `outputs/benchmark-v4-tables/aggregate.json`. Hình 2: trung bình và độ lệch chuẩn mẫu của `val_nll` trong `curve.json` ba seed của từng mạng, thư mục `outputs/benchmark-v4-20261208/runs/`. Lệnh dưới dựng lại `aggregate.json`, hai bảng `results-table.tex`, `per-seed.tex` và hai hình PNG để đối chiếu:
+- Bảng 3, Bảng 11 và Hình 3: `mean` và `sd` (độ lệch chuẩn mẫu của ba seed) trong `outputs/benchmark-v4-tables/aggregate.json`. Hình 2: trung bình và độ lệch chuẩn mẫu của `val_nll` trong `curve.json` ba seed của từng mạng, thư mục `outputs/benchmark-v4-20261208/runs/`. Lệnh dưới dựng lại `aggregate.json`, hai bảng `results-table.tex`, `per-seed.tex` và hai hình PNG để đối chiếu:
 
 ```powershell
 python -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
@@ -34,7 +34,7 @@ python -m scripts.training.run_w2_gpt --config configs/experiments/w2_gpt_kieu_v
 python -m scripts.training.run_w2_gpt --config configs/experiments/w2_lstm_kieu_v4.json --init runs/benchmark-v4/runs/lstm-s3101/last.pt --root runs/luc-bat-v4/lstm --grid 0.0003 0.001 0.003
 ```
 
-Dòng bigram của Bảng 5 (`$W/ngram-bigram-sampling.json`) là đầu ra của `scripts.analysis.luc_bat_ngram` với mô hình mặc định `outputs/luc-bat-baseline-20261202/bigram.json.gz`; trường `model` trong tệp đã lưu ghi đường dẫn trên máy chạy, SHA-256 trùng với tệp này. Bảng 12 lấy `prompt_dependence.distinct_share` (cột tỷ lệ) và `shares_4_syllable_run_with_train` nhân số mẫu (cột cuối) của từng run sampling trong `outputs/luc-bat-v4-20261209/test/diagnostics.json`. Hai lệnh dưới cho lại các tệp này:
+Dòng bigram của Bảng 5 (`$W/ngram-bigram-sampling.json`) là đầu ra của `scripts.analysis.luc_bat_ngram` với mô hình mặc định `outputs/luc-bat-baseline-20261202/bigram.json.gz`; trường `model` trong tệp đã lưu ghi đường dẫn trên máy chạy, SHA-256 trùng với tệp này. Bảng 13 lấy `prompt_dependence.distinct_share` (cột tỷ lệ) và `shares_4_syllable_run_with_train` nhân số mẫu (cột cuối) của từng run sampling trong `outputs/luc-bat-v4-20261209/test/diagnostics.json`. Hai lệnh dưới cho lại các tệp này:
 
 ```powershell
 $T = "outputs/luc-bat-v4-20261209/test"
@@ -46,6 +46,6 @@ Số attention ở Phụ lục B nằm trong `outputs/member-c-attention-2026120
 
 Không thay số thủ công để làm đẹp kết quả. Khi cập nhật run phải chạy lại kiểm tra và dựng lại bảng/hình. Nguồn tham khảo chính được ghi trong `references.bib`.
 
-Slide Beamer nằm trong `slides/slides.tex` (XeLaTeX hai lần; bản kèm ghi chú người nói dựng theo lệnh ở đầu tệp). PDF là `output/presentation/Nhom14_DeTai09-slides-beamer.pdf`.
+Slide Beamer nằm trong `slides/slides.tex` (XeLaTeX hai lần; bản kèm ghi chú người nói dựng theo lệnh ở đầu tệp). Bản PDF `Nhom14_DeTai09-slides-beamer.pdf` không lưu trong repo.
 
 Số liệu benchmark v2 (2.031 bài) và v3 (22.043 bài) không còn trong báo cáo; chúng được giữ trong `docs/RESULTS_MULTISEED.md` (v2), `docs/RESULTS_V3.md` (v3) và các thư mục kết quả tương ứng.
