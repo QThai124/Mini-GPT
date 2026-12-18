@@ -37,7 +37,7 @@ Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến tr
 | Được đọc là đúng, hai lượt đọc, trên 120 | 12 và 7 | 112 và 112 | |
 | Chủ thể hay được nhắc, được đọc là đúng, trên 60 | 5 | 56 | |
 
-Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm độc lập. Tách từng thay đổi trên 339 đoạn mở đầu có câu chuẩn, số câu khớp là: chỉ đổi kho 10, chỉ đổi giải mã 76, kho và giải mã nhưng giữ `gpt-wiki-v4` 99, chỉ đổi mô hình 231, cả ba 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.
+Các số đếm tự động của bảng trên nằm trong [`outputs/app-test3-20261212/automatic.json`](../outputs/app-test3-20261212/automatic.json). Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm độc lập. Tách từng thay đổi trên 339 đoạn mở đầu có câu chuẩn, số câu khớp là: chỉ đổi kho 10, chỉ đổi giải mã 76, kho và giải mã nhưng giữ `gpt-wiki-v4` 99, chỉ đổi mô hình 231, cả ba 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.
 
 **Giới hạn.**
 - Không có đoạn văn thì không cải thiện: trong 60 câu được đọc, mô hình này và `gpt-wiki-v4` đều không viết đúng câu nào.
