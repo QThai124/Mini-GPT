@@ -2,7 +2,7 @@
 
 Nguồn `mini-gpt.tex`, XeLaTeX, Times New Roman/Arial/Consolas. Style ACL và BibTeX lấy từ https://github.com/acl-org/acl-style-files (16/11/2026); giữ nguyên chú thích và nguồn gốc. Dùng chế độ `final` không ẩn danh theo đề môn học; không tuyên bố đây là bài được ACL chấp nhận.
 
-Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng. Báo cáo dài 13 trang; nội dung chính kết thúc trang 8, phần sau gồm Limitations, đóng góp, khai báo công cụ và nguồn dữ liệu. Tài liệu tham khảo (trang 10) và hai phụ lục (từ trang 11) mỗi phần bắt đầu ở trang mới. Giới hạn 8 trang chỉ tính nội dung chính.
+Từ thư mục report chạy XeLaTeX, BibTeX, XeLaTeX hai lần. PDF nhóm 14 là `output/pdf/Nhom14_DeTai09.pdf`; PDF cũ được giữ riêng. Báo cáo dài 15 trang; nội dung chính kết thúc trang 8, phần sau gồm Limitations, đóng góp, khai báo công cụ và nguồn dữ liệu. Tài liệu tham khảo (trang 10) và hai phụ lục (từ trang 11) mỗi phần bắt đầu ở trang mới. Giới hạn 8 trang chỉ tính nội dung chính.
 
 Mọi bảng nằm ngay trong `mini-gpt.tex`. Hình kiến trúc, đường validation (Hình 2) và hình theo số lớp (Hình 3) vẽ bằng TikZ; Hình 4 (attention, Phụ lục B) đọc `outputs/member-c-attention-20261202/attention-map.png`. Số liệu lấy từ hồ sơ đã lưu, không huấn luyện lại:
 

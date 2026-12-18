@@ -44,7 +44,7 @@ Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm đ
 - Phần đúng là câu chép từ Wikipedia, không phải kiến thức trong trọng số. Khi đoạn mở đầu rời nội dung đoạn văn, mô hình vẫn nghiêng về nhắc lại đoạn văn: 97/328 đoạn mở đầu thử, so với 6 ở bản trước.
 - Khi không có đoạn văn, mô hình lệch về khuôn địa danh hành chính nhiều hơn mức đặt trước: +0,64 và +0,73 nat ở hai seed trên 240 prompt dev, ngưỡng +0,25. Điều kiện này chưa đạt.
 - Đoạn văn không có câu định nghĩa, hoặc không có câu mở giống đoạn mở đầu, vẫn cho câu sai: "Lý Thái Tổ dời đô từ kinh đô Thăng Long đến thành phố Đà Nẵng ngày nay."
-- Ba bộ test chỉ dùng đoạn mở đầu "<tên bài> là" với tên không ngoặc, tối đa sáu từ. Bộ thứ ba đo tổ hợp trước khi kho có thêm 941 bài, các bảng tên và kho câu thân bài. Các luật tra bài và chọn câu thêm sau đó ([DEMO](DEMO.md)) chỉ được kiểm trên đoạn mở đầu dev chưa dùng; bản hiện hành chưa được đo lại trên test kín.
+- Đoạn mở đầu của cả ba bộ test đều bắt đầu bằng tên bài, ở dạng "<tên bài> là" hoặc tên bài kèm một đến ba từ lấy từ bài; tên không ngoặc, tối đa sáu từ. Bộ thứ ba đo tổ hợp trước khi kho có thêm 941 bài, các bảng tên và kho câu thân bài. Các luật tra bài và chọn câu thêm sau đó ([DEMO](DEMO.md)) chỉ được kiểm trên đoạn mở đầu dev chưa dùng; bản hiện hành chưa được đo lại trên test kín.
 - Một công thức train duy nhất; các bộ test kín và việc chọn mô hình dùng hai seed (3101, 3102), seed 3103 chỉ thêm cho perplexity; chưa tách được phần đóng góp của batch, LR và số epoch ở bước 1.
 
 ## gpt-wiki-v4 — mô hình viết tiếp trước đó
@@ -58,7 +58,7 @@ Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm đ
 - Val và test của v3 giữ nguyên byte. 300 bài val theo nhóm chủ đề không có trong train.
 - Bỏ các đoạn chứa câu nguồn của wiki-eval v1 và của bộ test bổ sung, giữ phần còn lại của bài.
 - Dữ liệu train không phân phối kèm gói. `data/prepare_wiki_v4.py` và `data/derive_wiki_version.py` dựng lại từ shard và các tệp held-out; manifest ghi hash từng phần.
-- Theo ước tính, khoảng một phần tư ký tự train là văn dịch máy kém. Ước tính dựa trên nhãn của 200 bài mẫu, chưa được chấm độc lập. Không bộ lọc tự động nào tách phần này đủ tốt, nên nó được giữ lại.
+- Theo mẫu phân tầng 200 bài, các bài dịch máy lỗi chiếm 28,1% số ký tự văn xuôi trong tập bài ứng viên v4; tỷ lệ của tập train cuối chưa được đo riêng. Ước tính chưa được chấm độc lập. Không bộ lọc tự động nào tách phần này đủ tốt, nên nó được giữ lại.
 
 **Huấn luyện.**
 - 6 epoch, 116.124 bước, batch 16 × tích lũy 2, khoảng 886 triệu target đã học.
