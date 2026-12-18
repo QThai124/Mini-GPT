@@ -21,7 +21,7 @@ Cả bốn model hoàn tất 10 epoch, 5.630 update và 21.470.230 target/model;
 ## Nhận xét từ lần chạy này
 
 - Cả bốn neural LM có test PPL thấp hơn bigram trên đúng benchmark v2. GPT-L đạt PPL 85,0703, thấp hơn bigram khoảng 57.57%; đây là mức giảm PPL, không phải tỷ lệ tăng độ chính xác.
-- Tăng GPT-S lên GPT-M giảm PPL rõ hơn bước GPT-M lên GPT-L. GPT-L giảm thêm khoảng 1.33% PPL so với GPT-M, trong khi thời gian trainer tăng khoảng 42.1% ở lần đo này. Chưa có nhiều seed nên chưa kết luận chênh lệch nhỏ này ổn định.
+- Tăng GPT-S lên GPT-M giảm PPL rõ hơn bước GPT-M lên GPT-L. GPT-L giảm thêm khoảng 1.33% PPL so với GPT-M, trong khi thời gian trainer tăng khoảng 42.1% ở lần đo này. Lần chạy đầu này chỉ có một seed nên chưa kết luận chênh lệch nhỏ này ổn định.
 - GPT-L có validation tốt nhất ở bước 5.000; validation cuối 10 epoch hơi cao hơn. Cả bốn vẫn chạy đủ cùng ngân sách, sau đó chọn checkpoint bằng validation. Không đổi lựa chọn dựa trên test.
 - Đã đọc đủ 32 mẫu (4 model × 4 prompt × greedy/sampling). Cả greedy và sampling vẫn lặp, chuyển chủ đề và ghép các mẩu câu thiếu mạch lạc. GPT-S có mẫu tiếp prompt “Hà Nội là” bằng nội dung về bọ cánh cứng; GPT-L vẫn lặp “tỉnh thuộc tỉnh” và “tiếng Việt”. Greedy thường lặp dài hơn trong các ví dụ này. Một mẫu LSTM có ký tự thay thế Unicode. Đây là quan sát định tính trên bộ prompt nhỏ, không phải thang điểm chất lượng hay sự thật.
 - Giữ nguyên toàn bộ mẫu trong JSON; không chọn riêng mẫu đẹp. PPL thấp hơn chưa đủ để coi mô hình là trợ lý hội thoại hoặc nguồn tri thức đáng tin cậy.
@@ -31,7 +31,7 @@ Cả bốn model hoàn tất 10 epoch, 5.630 update và 21.470.230 target/model;
 - CUDA/BF16 để train, FP32 để validation/test; LSTM native CUDA (cuDNN tắt), GPT theo launcher khóa. Chi tiết trong GPU_TRAINING.md.
 - Thời gian là bộ đếm trainer, gồm train/validation nội bộ và phần lớn checkpoint I/O, không gồm khởi động, tải dữ liệu, thời gian nghỉ giữa pilot/resume và evaluation/generation độc lập. VRAM là peak allocated của PyTorch, không phải tổng bộ nhớ GPU.
 - Kiểm tra log đủ 5.630 bước liên tiếp, mỗi epoch đủ 2.147.023 target, loss/gradient hữu hạn và tất cả lần validation đủ target. Reload best checkpoint khớp NLL đã chọn trong trainer.
-- Chỉ một seed; chưa đo độ dao động, chưa tìm kiếm hyperparameter. Corpus nhỏ, lấy từ các shard Wikipedia theo quy trình đã ghi; split theo nhóm không bảo đảm loại mọi gần trùng ngữ nghĩa.
+- Đây là lần chạy đầu trên 5090, chỉ seed 42; lần này chưa đo độ dao động, chưa tìm kiếm hyperparameter. Ba seed của benchmark v2 có sau ở [RESULTS_MULTISEED.md](RESULTS_MULTISEED.md); benchmark v4 của báo cáo có ba seed, kết quả ở [`outputs/benchmark-v4-tables`](../outputs/benchmark-v4-tables). Corpus nhỏ, lấy từ các shard Wikipedia theo quy trình đã ghi; split theo nhóm không bảo đảm loại mọi gần trùng ngữ nghĩa.
 - Mẫu sinh giữ đủ bốn prompt bằng greedy và sampling temperature 0,8 / top-k 40 / top-p 0,9; đây là minh họa định tính, không phải điểm đo độ đúng sự thật.
 - Không dùng smoke/pilot thay cho benchmark. LSTM cuDNN không khớp resume ở pilot nên bị loại khỏi full training; các backend cuối đã đạt so sánh resume ở 20 bước, không phải kiểm chứng bitwise mọi điểm dừng trong toàn run.
 - Mã nguồn, cấu hình và dữ liệu của benchmark được xác định bằng hash trong hồ sơ thí nghiệm.

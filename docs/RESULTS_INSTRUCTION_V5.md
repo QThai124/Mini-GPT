@@ -63,7 +63,7 @@ Vì không đạt, w4 không được dùng để đổi mô hình mặc định
 
 ## Kiểm định w5: đạt
 
-Câu hỏi của w5: ứng dụng dùng một bundle cho cả câu hỏi có đoạn văn người dùng dán và câu hỏi không kèm đoạn. Vậy A có đọc đoạn tốt hơn D mà không kém D quá 0,03 F1 khi không kèm đoạn không?
+Câu hỏi của w5: lúc đó ứng dụng dùng một bundle cho cả câu hỏi có đoạn văn người dùng dán và câu hỏi không kèm đoạn; nay mô hình hỏi đáp chỉ chạy qua `scripts.answer`. Vậy A có đọc đoạn tốt hơn D mà không kém D quá 0,03 F1 khi không kèm đoạn không?
 
 **Bộ test** `configs/instruction-eval-w5`, tám khuôn hỏi khác mọi khuôn cũ. Mọi bài, đoạn văn và tên chủ thể đều mới so với các vòng trước, kể cả w4:
 
@@ -145,7 +145,7 @@ Mô hình hỏi đáp chỉ chạy bằng dòng lệnh; ứng dụng giao diện
 .venv\Scripts\python.exe -m scripts.answer "Hà Nội là gì?" --bundle artifacts/models/gpt-instruction-v4
 ```
 
-Không có bộ tìm kiếm tự động trong đường gọi này. Kết quả trả `knowledge_verified=false`.
+Hai bundle `gpt-instruction-v5` (mặc định của `scripts.answer`) và `gpt-instruction-v4` (lệnh cuối) không có trong release nào, nên các lệnh trên chỉ chạy được khi đã có bundle; mẫu đầu ra v5 đã lưu nằm trong `outputs/instruction-v5-results/cli-samples/`. Không có bộ tìm kiếm tự động trong đường gọi này. Kết quả trả `knowledge_verified=false`.
 
 ## Giới hạn
 

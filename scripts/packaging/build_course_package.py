@@ -32,7 +32,6 @@ TRACKED_EVIDENCE = (
     'outputs/wiki-eval-v3-test-B',
     'outputs/wiki-core-val-v1',
     'outputs/name-lookup',
-    'outputs/passage-detail-dev',
     'outputs/core-knowledge-pilot',
     'outputs/core-knowledge-pilot-3k',
     'outputs/retrieval-study/acceptance-v2',
@@ -50,9 +49,6 @@ def collect_files():
     )
     selected = {Path(name) for name in tracked + new if name and is_product_source(name) and (root / name).is_file()}
     for folder in (
-        'outputs/course-training-analysis-20261129-r2',
-        'outputs/course-decoding-balanced-20261129',
-        'outputs/course-bundle-validation-20261129',
         'outputs/member-c-attention-20261202',
         'outputs/wiki-v4-results',
         'outputs/instruction-v5-results',
@@ -76,7 +72,6 @@ def collect_files():
     for folder in (
         'outputs/multiseed-5090',
         'outputs/member-c-5090',
-        'outputs/sampling-study',
         'outputs/ngram-v2-grouped',
         'outputs/v2-grouped',
     ):

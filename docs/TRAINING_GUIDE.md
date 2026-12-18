@@ -68,4 +68,4 @@ Tổng NLL và tổng số target hợp lệ phải được cộng trên toàn 
 
 Điểm trùng từ không thay thế kiểm tra tính đúng của đáp án. Giữ cả đầu ra lỗi, kiểm câu hỏi đảo vai trò, thiếu thông tin và dữ liệu ngoài phạm vi. Báo riêng số bước, token, thời gian, nguồn và giới hạn của từng phép đo.
 
-`scripts.export_model` tạo bundle suy luận gồm weights/tokenizer/manifest; bundle không có optimizer và không dùng để resume. Git không chứa các bundle này. Kết quả benchmark và điều kiện so sánh nằm trong [RESULTS_MULTISEED.md](RESULTS_MULTISEED.md).
+`scripts.export_model` tạo bundle suy luận gồm weights/tokenizer/manifest; bundle không có optimizer và không dùng để resume. Git không chứa các bundle này. Kết quả benchmark v4 (ba seed, bảng chính của báo cáo) nằm trong `outputs/benchmark-v4-tables/`, cách đọc bảng ở [report/README.md](../report/README.md); benchmark v2 trước đó ở [RESULTS_MULTISEED.md](RESULTS_MULTISEED.md).

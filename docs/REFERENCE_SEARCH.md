@@ -36,4 +36,4 @@ Sau sửa alias, chạy lại cùng bộ câu để kiểm hồi quy (`acceptanc
 .\.venv\Scripts\python.exe -m scripts.doctor --require-models --require-knowledge
 ```
 
-Gói đầy đủ chứa `artifacts/knowledge/wiki-reference-v8`, nguồn trích dẫn nén và metadata. Dùng `scripts.build_reference_index` dựng lại vào thư mục mới, không ghi đè kho hiện có. Tìm kiếm theo từ không thay thế kiểm chứng độc lập nội dung Wikipedia và không bảo đảm tài liệu còn đúng ở hiện tại.
+Release `assets-gpt-wiki-v5-20261214` cài `artifacts/knowledge/wiki-reference-v8` gồm bốn tệp, tổng khoảng 1,4 GB: `knowledge.sqlite` (đoạn văn, tên bài, URL và chỉ mục FTS5), `names.sqlite` (bảng tên), `deep.sqlite` (kho câu thân bài) và `index.json` (SHA-256 từng tệp, số bài, nguồn, attribution và license tags). Tệp nguồn `articles.jsonl` không đi kèm. Dùng `scripts.build_reference_index` dựng lại vào thư mục mới, không ghi đè kho hiện có. Tìm kiếm theo từ không thay thế kiểm chứng độc lập nội dung Wikipedia và không bảo đảm tài liệu còn đúng ở hiện tại.

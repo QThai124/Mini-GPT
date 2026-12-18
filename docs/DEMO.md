@@ -61,12 +61,12 @@ Khi không có đoạn nguồn, câu sinh hay mô tả chủ thể bằng khuôn
 
 ## Chạy dòng lệnh
 
-CLI dùng cùng mô hình và cùng cách sinh với ứng dụng. `--sample` chuyển sang lấy mẫu với `--temperature`, `--top-k`, `--top-p` và `--seed`; `--full-length` không dừng ở cuối câu; `--raw` tắt phạt lặp, cấm lặp và lọc UTF-8; `--next-token 10` in 10 token đứng đầu ngay sau đoạn mở đầu, theo xác suất thô (T=1) và sau xử lý. `--bundle` chọn bundle khác để đối chiếu. Như ứng dụng, CLI đặt đoạn nguồn trước đoạn mở đầu khi có kho và in tên bài, phần đã dùng và URL ra stderr; `--no-reference` tắt bước này, `--reference` chọn kho khác. Khi chủ thể không phải tên bài đúng, mỗi lần chạy CLI nạp lại bảng tên, mất khoảng 6–10 giây. Bảng của `--next-token` tính trên đoạn mở đầu, chưa có đoạn nguồn.
+CLI dùng cùng mô hình và cùng cách sinh với ứng dụng. `--sample` chuyển sang lấy mẫu với `--temperature`, `--top-k`, `--top-p` và `--seed`; `--full-length` không dừng ở cuối câu; `--raw` tắt phạt lặp, cấm lặp và lọc UTF-8; `--next-token 10` in 10 token đứng đầu ngay sau đoạn mở đầu, theo xác suất thô (T=1) và sau xử lý. `--bundle` chọn bundle khác để đối chiếu; `gpt-wiki-v4` ở lệnh cuối lấy từ release `assets-gpt-wiki-v4-20261208`. Như ứng dụng, CLI đặt đoạn nguồn trước đoạn mở đầu khi có kho và in tên bài, phần đã dùng và URL ra stderr; `--no-reference` tắt bước này, `--reference` chọn kho khác. Khi chủ thể không phải tên bài đúng, mỗi lần chạy CLI nạp lại bảng tên, mất khoảng 6–10 giây. Bảng của `--next-token` tính trên đoạn mở đầu, chưa có đoạn nguồn.
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.demo --prompt "Sao Thổ là hành tinh" --output results/wiki-v5.json
 .venv\Scripts\python.exe -m scripts.demo --prompt "Sao Thổ là hành tinh" --sample --temperature 0.8 --top-k 40 --top-p 0.9 --seed 42 --output results/wiki-v5-sample.json
-.venv\Scripts\python.exe -m scripts.demo --bundle artifacts/models/gpt-large-v2 --prompt "Trong tương lai" --full-length --raw --output results/course-v2-greedy.json
+.venv\Scripts\python.exe -m scripts.demo --prompt "Trong tương lai" --full-length --raw --output results/wiki-v5-raw.json
 .venv\Scripts\python.exe -m scripts.demo --prompt "Sao Thổ là hành tinh" --next-token 10 --output results/wiki-v5-next-token.json
 .venv\Scripts\python.exe -m scripts.demo --prompt "Magnus Carlsen là" --no-reference --output results/wiki-v5-no-passage.json
 .venv\Scripts\python.exe -m scripts.demo --bundle artifacts/models/gpt-wiki-v4 --prompt "Magnus Carlsen là" --output results/wiki-v4.json
@@ -82,9 +82,8 @@ Kết quả JSON giữ prompt, tham số, token sinh và hash mô hình. Dùng c
 .venv\Scripts\python.exe -m scripts.doctor --require-models --require-gui
 .venv\Scripts\python.exe -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new
 .venv\Scripts\python.exe -m scripts.analysis.verify_course_decoding outputs/course-decoding-v4
-.venv\Scripts\python.exe -m scripts.analysis.reproduce_course_tables --output results/course-tables-new
 ```
 
-Lệnh thứ hai dựng lại bảng và hình chính của báo cáo (benchmark v4: bigram, LSTM, GPT-S/M/L, mỗi mạng ba seed) từ 12 hồ sơ đã lưu; vẽ hình cần `requirements-report.txt`, thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ ba kiểm 348 mẫu của khảo sát decoding v4 theo thiết kế viết trước và hash tệp. Lệnh cuối tính lại bảng benchmark v2, kiểm dữ liệu, số target, ngân sách, lựa chọn checkpoint và NLL/PPL. Các lệnh này không chạy lại huấn luyện. [COURSE_TECHNICAL.md](COURSE_TECHNICAL.md) có lệnh tính lại gate lục bát, chấm lại bundle v4 trên CPU, kiểm validation năm bundle v2 và tái tạo biểu đồ.
+Lệnh thứ hai dựng lại bảng và hình chính của báo cáo (benchmark v4: bigram, LSTM, GPT-S/M/L, mỗi mạng ba seed) từ 12 hồ sơ đã lưu; vẽ hình cần `requirements-report.txt`, thêm `--no-plots` nếu chỉ cần bảng. Lệnh thứ ba kiểm 348 mẫu của khảo sát decoding v4 theo thiết kế viết trước và hash tệp. Các lệnh này không chạy lại huấn luyện. [COURSE_TECHNICAL.md](COURSE_TECHNICAL.md) có lệnh tính lại gate lục bát, chấm lại bundle v4 trên CPU và xuất log TensorBoard.
 
-[Báo cáo](../report/README.md), [benchmark nhiều seed](RESULTS_MULTISEED.md), [dữ liệu](GROUPED_SPLIT.md) và [sampling](SAMPLING_STUDY.md) trình bày kết quả, điều kiện so sánh và giới hạn. Weights/corpus lớn được phân phối riêng; một bản clone mã nguồn không có sẵn đầy đủ mô hình.
+[Báo cáo](../report/README.md), [benchmark v4 ba seed](../outputs/benchmark-v4-tables) và [dữ liệu](GROUPED_SPLIT.md) trình bày kết quả, điều kiện so sánh và giới hạn. Weights và kho tra cứu nằm trong release, không nằm trong Git; một bản clone mã nguồn chưa có mô hình cho tới khi cài tài sản của release.

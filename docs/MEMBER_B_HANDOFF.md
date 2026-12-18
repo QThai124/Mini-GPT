@@ -1,5 +1,7 @@
 # Bàn giao model và kiểm tra tích hợp — 02/12/2026
 
+Hồ sơ của thành viên B. Thí nghiệm văn kể ghép cặp đã bỏ khỏi repository; mã và dữ liệu ở [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f).
+
 Phạm vi: phần B trên nhánh `thai`, từ bản tích hợp ngày 02/12/2026. Bản sửa runner cần C review trước khi ghép vào phiên bản chạy thí nghiệm. Không đổi kiến trúc, tokenizer, dữ liệu hoặc tiêu chí chấm.
 
 Bổ sung theo danh sách thiếu ngày 02/12: [chẩn đoán 28 ca và kết luận phía model](MEMBER_B_ERROR_ANALYSIS.md), [patch riêng hai file và lệnh kiểm](https://github.com/QThai124/Mini-GPT/blob/157910fb77d59c784e569f2393d99563928df296/outputs/member-b-runner-patch-20261202/README.md). Kiểm CPU hoàn tất; exact replay CUDA và xác nhận review của C còn mở.
@@ -50,7 +52,7 @@ Cache chỉ dùng khi suy luận, trong `eval()` và không tính gradient. Nó 
 
 Pilot CPU được dùng FP32 để kiểm cơ chế; pilot GPU giữ precision của design. Đây không phải bằng chứng nghiệm thu runtime GPU. Quality run giữ ngân sách 128 update, batch32, context256, nguồn mới 1/16; không tự sửa giá trị thiết kế để vượt kiểm tra.
 
-File thay đổi: `train/paired_continuation.py`; test mới: `tests/test_paired_inputs.py`. Lệnh kiểm:
+File thay đổi: `train/paired_continuation.py`; test mới: `tests/test_paired_inputs.py`. Runner, các test này và `scripts/analysis/check_model_handoff.py` nằm trong [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f). Lệnh kiểm (chạy trên snapshot đó):
 
 ```powershell
 python -B -m unittest tests.test_paired_inputs tests.test_paired_continuation tests.test_paired_review -v
@@ -64,7 +66,7 @@ Source runner đã thay đổi nên contract dùng source hash cũ sẽ bị t�
 
 Checkpoint xuất nhận từ C có SHA256 `c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13`. Bản xuất không chứa optimizer/RNG, dùng để suy luận hoặc warm-start với optimizer mới; không exact-resume lần train parent. Khi nạp phải kiểm hash, config, tokenizer và `load_state_dict(strict=True)`; không dùng `strict=False` để bỏ qua khác biệt kiến trúc.
 
-Script `scripts/analysis/check_model_handoff.py` kiểm CPU với checkpoint thật và manifest nhận từ A. Lô dữ liệu này không còn trong repository hiện hành; lấy thư mục `datasets/reviewed-narrative-20261202` từ [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6) trước khi chạy. Thay `<checkpoint.pt>` bằng đường dẫn checkpoint đã tải và chọn thư mục kết quả mới:
+Script `scripts/analysis/check_model_handoff.py` ([snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f)) kiểm CPU với checkpoint thật và manifest nhận từ A. Lô dữ liệu này không còn trong repository hiện hành; lấy thư mục `datasets/reviewed-narrative-20261202` từ [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6) trước khi chạy. Thay `<checkpoint.pt>` bằng đường dẫn checkpoint đã tải và chọn thư mục kết quả mới:
 
 ```powershell
 python -B -m scripts.analysis.check_model_handoff --checkpoint "<checkpoint.pt>" --checkpoint-sha256 c288c39040ca054184b351fb1908d42811d81b6b4ca661d6ff418fb9e6a74c13 --manifest datasets/reviewed-narrative-20261202/accepted/manifest.json --output outputs/member-b-integration-new
@@ -82,7 +84,7 @@ Config thực tế sau nạp nằm trong [outputs/member-b-integration-20261202/
 
 ## Đầu vào còn thiếu cho thí nghiệm và nghiệm thu
 
-Lô A mới là Global African Storybook, không phải cặp VnExpress văn kể/thuyết minh của thiết kế C hiện hành. Packing1 có 23 block/5.888 target, chưa đạt 128 block/32.768 target mỗi pool theo giới hạn hai lượt/block của quality run. Corpus100M được phát hành riêng và không tự trở thành control phù hợp. Manifest lô A còn chờ đối chiếu tham chiếu riêng và xác nhận nhận dữ liệu của nhóm.
+(Đã đóng: thí nghiệm đã bỏ.) Lô A mới là Global African Storybook, không phải cặp VnExpress văn kể/thuyết minh của thiết kế C hiện hành. Packing1 có 23 block/5.888 target, chưa đạt 128 block/32.768 target mỗi pool theo giới hạn hai lượt/block của quality run. Corpus100M được phát hành riêng và không tự trở thành control phù hợp. Manifest lô A còn chờ đối chiếu tham chiếu riêng và xác nhận nhận dữ liệu của nhóm.
 
 Cập nhật sau khi nhận `5d021ba` của A: repo đã có mã dựng và hồ sơ hai pool VnExpress, 32 bài văn kể và 28 bài control. A ghi mỗi pool 128 block/32.768 target. Đã đối chiếu hash tokenizer, selection, sources, review và reference audit của cả hai manifest. Phép đếm target và kiểm batch thật chưa được thực hiện do thiếu ZIP nguồn và hai tệp `train.jsonl`. Hai manifest vẫn đặt `experiment_ready=false`; C còn phải kiểm tham chiếu riêng và nhóm xác nhận nhận dữ liệu. Lô 12 truyện phía trên giữ vai trò nguồn phụ.
 

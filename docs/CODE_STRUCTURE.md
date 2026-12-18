@@ -41,7 +41,7 @@ Cấu hình benchmark v4 của báo cáo (LSTM, GPT-S/M/L, mỗi mạng ba seed)
 | `scripts/analysis/` | Bộ đo, khảo sát decoding, chẩn đoán và tái tạo bảng |
 | `scripts/packaging/` | Đóng gói sản phẩm, báo cáo và xác minh gói |
 
-Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.reproduce_course_tables --output results/tables-new`. Các lệnh demo, train và evaluate chính vẫn nằm trực tiếp trong `scripts/`.
+Chạy module từ gốc dự án, ví dụ `python -m scripts.analysis.benchmark_v4 tables --source outputs/benchmark-v4-20261208 --output results/benchmark-v4-tables-new`. Các lệnh demo, train và evaluate chính vẫn nằm trực tiếp trong `scripts/`.
 
 Mã Python được định dạng bằng black 25.11.0 theo cấu hình trong `pyproject.toml`; chạy `python -m black .` từ gốc dự án. Thư mục `experiments/` được giữ nguyên vì bundle của ứng dụng ghi hash từng tệp mã trong đó; `outputs/` và `datasets/` chứa hồ sơ đã lưu nên cũng không được định dạng lại.
 
@@ -49,15 +49,18 @@ Mã Python được định dạng bằng black 25.11.0 theo cấu hình trong `
 |---|---|---|
 | Dữ liệu và bigram | `data.prepare_grouped_dataset`, `data.run_ngram_baseline` | [Pipeline dữ liệu](DATA_PIPELINE.md), [chia tập v2](GROUPED_SPLIT.md) |
 | Benchmark v4 của báo cáo | `scripts.training.bigram_v4`, `scripts.analysis.benchmark_v4_lock`, `scripts.analysis.benchmark_v4`, `scripts.analysis.verify_bundles` | [Hướng dẫn huấn luyện](TRAINING_GUIDE.md), [kiểm chứng kết quả](COURSE_TECHNICAL.md) |
-| Benchmark và decoding | `scripts.analysis.reproduce_course_tables`, `scripts.analysis.course_decoding_study` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
+| Khảo sát decoding | `scripts.analysis.course_decoding_study`, `scripts.analysis.verify_course_decoding` | [Kiểm chứng kết quả](COURSE_TECHNICAL.md) |
 | Mô hình ứng dụng `gpt-wiki-v5` và kho `wiki-reference-v8` | `experiments/`, `scripts.build_name_store`, `scripts.prepare_redirects`, `scripts.prepare_short_articles` | [Mã dựng](../experiments/README.md), [model card](MODEL_CARD.md) |
 | Viết tiếp bách khoa | `scripts.analysis.wiki_eval`, `scripts.build_reference_index` | [Bộ đo bách khoa](RESULTS_WIKI_EVAL.md) |
 | Instruction tuning | `scripts.training.train_instruction`, `scripts.answer` | [Kết quả instruction v5](RESULTS_INSTRUCTION_V5.md) |
 | Dữ liệu mở rộng | `scripts.training.train_quality`, `data.prepare_expanded_dataset` | [Kết quả v3](RESULTS_V3.md) |
-| Đối chứng văn kể | `scripts.analysis.paired_continuation`, `scripts.analysis.paired_review` | [Kết quả đối chứng](RESULTS_PAIRED_NEWS.md) |
-| Thơ lục bát | `scripts.training.train_luc_bat`, `scripts.analysis.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+| Thơ lục bát | `scripts.training.run_w2_gpt` (Bảng 5 của báo cáo), `scripts.training.train_luc_bat` (lần chạy W2 đầu), `scripts.analysis.luc_bat_generate` | [Thiết kế W2](w2/W2_DESIGN.md) |
+
+`docs/w2/W2_DESIGN.md` và `evaluate/luc_bat.py` giữ nguyên byte vì `scripts.training.train_luc_bat` kiểm SHA-256 của hai tệp này trước khi chạy. Commit `5b55295` ghi trong thiết kế không có trong lịch sử chung; nội dung `evaluate/luc_bat.py` đã khóa (SHA-256 `23f058d766b5b60ece732ca8303cb2e89b9385aa0dc54c4442612d67435211d1`) có ở commit `4a95aec`.
 
 Mã và hồ sơ các thử nghiệm dữ liệu tổng hợp `quality-v5*`, cùng các công cụ chạy thử lịch sử, có trong [snapshot 34c2c94](https://github.com/QThai124/Mini-GPT/tree/34c2c94ea8fe52b55d11345db13fee5780738500). Các thử nghiệm này khác với bundle hỏi đáp `gpt-instruction-v5`; mã huấn luyện, suy luận và kết quả kiểm định của bundle hỏi đáp vẫn nằm trong repository hiện hành. Khi tái lập một thí nghiệm lịch sử, dùng snapshot tương ứng với khóa nguồn của thí nghiệm.
+
+Công cụ và hồ sơ đợt 29/11 của benchmark v2 (dựng lại bảng, chấm lại năm bundle, phân tích đường học, khảo sát decoding 432 mẫu và khảo sát sampling), hồ sơ ràng buộc chi tiết theo đoạn nguồn (`outputs/passage-detail-dev`), thí nghiệm đối chứng văn kể trên hai pool tin tức (runner `train/paired_continuation.py`, hai loader, hai script phân tích, `datasets/paired-news-20261202`, `docs/RESULTS_PAIRED_NEWS.md`) và hai công cụ kiểm bàn giao `scripts/analysis/check_model_handoff.py`, `scripts/analysis/diagnose_continuation.py` có trong [snapshot e4bc10f](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f).
 
 Mã không thuộc đường dựng mô hình hay số liệu của báo cáo đã được bỏ khỏi repository và vẫn có trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6). Phần này gồm chuỗi dữ liệu và huấn luyện viết tiếp tin tức của mô hình 6×512, mã dựng và kiểm hai pool VnExpress, kho nền gần 100 triệu token, lô văn kể Global African Storybook, công cụ của đợt quality-v5, tokenizer thử ngày đầu, sweep LSTM của lượt lục bát W2, script sinh từ checkpoint huấn luyện cùng các chẩn đoán decoding và attention không dùng tới.
 

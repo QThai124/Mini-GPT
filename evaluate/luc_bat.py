@@ -32,35 +32,8 @@ import unicodedata
 
 TONE_MARKS = {'̀': 'huyền', '́': 'sắc', '̃': 'ngã', '̉': 'hỏi', '̣': 'nặng'}
 LEVEL = {None, 'huyền'}
-ONSETS = (
-    'ngh',
-    'ng',
-    'gh',
-    'gi',
-    'kh',
-    'nh',
-    'ph',
-    'th',
-    'tr',
-    'ch',
-    'qu',
-    'b',
-    'c',
-    'd',
-    'đ',
-    'g',
-    'h',
-    'k',
-    'l',
-    'm',
-    'n',
-    'p',
-    'r',
-    's',
-    't',
-    'v',
-    'x',
-)
+ONSETS = ('ngh', 'ng', 'gh', 'gi', 'kh', 'nh', 'ph', 'th', 'tr', 'ch', 'qu',
+          'b', 'c', 'd', 'đ', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'x')
 VOWELS = set('aăâeêioôơuưy')
 SIX_RULE = {2: 'B', 4: 'T', 6: 'B'}
 EIGHT_RULE = {2: 'B', 4: 'T', 6: 'B', 8: 'B'}
@@ -97,7 +70,7 @@ def rime(syllable):
     text = toneless(syllable)
     for onset in ONSETS:
         if text.startswith(onset):
-            rest = text[len(onset) :]
+            rest = text[len(onset):]
             if onset == 'gi' and (not rest or rest[0] not in VOWELS):
                 return 'i' + rest  # gì, gìn: the i is the vowel
             if rest and rest[0] in VOWELS:
@@ -112,7 +85,7 @@ def split_rime(syllable):
         value = value[1:]
     for coda in ('ng', 'nh', 'ch', 'm', 'n', 'p', 't', 'c'):
         if value.endswith(coda) and len(value) > len(coda):
-            return value[: -len(coda)], coda
+            return value[:-len(coda)], coda
     if len(value) > 1 and value[-1] in 'iyou' and value[-2] in VOWELS:
         # A final i/y or o/u after another vowel is a semivowel coda (ai, ôi,
         # ao, êu), except inside the nuclei uô/iê/ươ, which always take a coda.
@@ -120,22 +93,10 @@ def split_rime(syllable):
     return value, ''
 
 
-CODA_CLASS = {
-    '': '',
-    'i': 'i',
-    'y': 'i',
-    'o': 'u',
-    'u': 'u',
-    'm': 'm',
-    'n': 'n',
-    'ng': 'ng',
-    'nh': 'ng',
-    'p': 'p',
-    't': 't',
-    'c': 'c',
-    'ch': 'c',
-}
-NUCLEUS_GROUP = {**dict.fromkeys('aăâơư', 'central'), **dict.fromkeys('eêiy', 'front'), **dict.fromkeys('oôu', 'back')}
+CODA_CLASS = {'': '', 'i': 'i', 'y': 'i', 'o': 'u', 'u': 'u', 'm': 'm', 'n': 'n',
+              'ng': 'ng', 'nh': 'ng', 'p': 'p', 't': 't', 'c': 'c', 'ch': 'c'}
+NUCLEUS_GROUP = {**dict.fromkeys('aăâơư', 'central'), **dict.fromkeys('eêiy', 'front'),
+                 **dict.fromkeys('oôu', 'back')}
 
 
 def close_rime(syllable):
@@ -152,15 +113,9 @@ def pattern_ok(words, rule):
 def check_couplet(six, eight):
     first, second = syllables(six), syllables(eight)
     length = len(first) == 6 and len(second) == 8
-    result = {
-        'six_syllables': len(first),
-        'eight_syllables': len(second),
-        'length_ok': length,
-        'tones_ok': False,
-        'rhyme_strict': False,
-        'rhyme_lenient': False,
-        'malformed': [w for w in first + second if tone(w) == 'invalid'],
-    }
+    result = {'six_syllables': len(first), 'eight_syllables': len(second), 'length_ok': length,
+              'tones_ok': False, 'rhyme_strict': False, 'rhyme_lenient': False,
+              'malformed': [w for w in first + second if tone(w) == 'invalid']}
     if length:
         result['tones_ok'] = pattern_ok(first, SIX_RULE) and pattern_ok(second, EIGHT_RULE)
         result['rhyme_strict'] = rime(first[5]) == rime(second[5])
@@ -193,11 +148,8 @@ def summarise(pairs, training_lines=(), ids=None):
         rows.append(row)
     total = len(rows)
     rate = lambda key: (sum(r[key] for r in rows) / total) if total else None
-    return {
-        'pairs': total,
-        **{key: rate(key) for key in ('length_ok', 'tones_ok', 'rhyme_strict', 'rhyme_lenient', 'passed', 'copied')},
-        'rows': rows,
-    }
+    return {'pairs': total, **{key: rate(key) for key in
+            ('length_ok', 'tones_ok', 'rhyme_strict', 'rhyme_lenient', 'passed', 'copied')}, 'rows': rows}
 
 
 def read_records(path):
@@ -226,9 +178,8 @@ def read_records(path):
             records.append({'id': row.get('id', number), 'six': six, 'eight': eight})
         return records
     for number, row in enumerate(json.loads(text)):
-        records.append(
-            {'id': row.get('id', number), 'six': row['prompt'], 'eight': eight_from_continuation(row['continuation'])}
-        )
+        records.append({'id': row.get('id', number), 'six': row['prompt'],
+                        'eight': eight_from_continuation(row['continuation'])})
     return records
 
 
@@ -238,9 +189,7 @@ def read_pairs(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument(
-        'pairs', type=Path, help='JSONL of {six, eight} or {id, text}, or JSON list of generation results'
-    )
+    parser.add_argument('pairs', type=Path, help='JSONL of {six, eight} or {id, text}, or JSON list of generation results')
     parser.add_argument('--training-lines', type=Path, help='Text file, one training line per row, for copy checks')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()

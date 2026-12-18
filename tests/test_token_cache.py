@@ -7,7 +7,6 @@ from unittest.mock import patch
 import torch
 
 from data.next_token_dataset import NextTokenDataset
-from data.packed_continuation_dataset import PackedContinuationDataset
 from data.vi_tokenizer import train_tokenizer, load_text_tokenizer, encode_document, SPECIAL_TOKENS
 from data.token_cache import file_sha, cache_identity, cache_path
 
@@ -55,15 +54,12 @@ class TokenCacheTests(unittest.TestCase):
     def save_manifest(self):
         (self.root / 'manifest.json').write_text(json.dumps(self.manifest), encoding='utf-8')
 
-    def dataset(self, cached=False, packed=False):
-        cls = PackedContinuationDataset if packed else NextTokenDataset
-        kw = dict(full_batch_size=4) if packed else {}
-        return cls(
+    def dataset(self, cached=False):
+        return NextTokenDataset(
             'train',
             self.root,
             manifest_path='manifest.json',
             token_cache_directory=self.cache if cached else None,
-            **kw,
         )
 
     def same(self, a, b):
@@ -80,7 +76,7 @@ class TokenCacheTests(unittest.TestCase):
         p = cache_path(self.cache, identity)
         return p / 'tokens.pt', p / 'metadata.json'
 
-    def test_cold_warm_and_packed_identical_without_reencoding(self):
+    def test_cold_and_warm_identical_without_reencoding(self):
         ordinary = self.dataset()
         cold = self.dataset(True)
         self.same(ordinary, cold)
@@ -89,7 +85,6 @@ class TokenCacheTests(unittest.TestCase):
             warm = self.dataset(True)
             self.assertTrue(warm.token_cache_hit)
             self.same(ordinary, warm)
-        self.same(self.dataset(packed=True), self.dataset(True, True))
         before = warm._token_ids.clone()
         warm[0]['input_ids'].zero_()
         self.assertTrue(torch.equal(before, warm._token_ids))

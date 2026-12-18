@@ -1,6 +1,6 @@
 # Mini-GPT tiếng Việt · Dữ liệu, tokenizer và baseline của manhnguyen
 
-Hai pool VnExpress mới gồm **32 bài văn kể** và **28 bài thuyết minh/nghị luận**, mỗi pool đúng **32.768 target sau packing** (128 block × 256). Có hồ sơ nguồn, quyết định toàn bộ 100 bài, đối chiếu 49 nhóm train được gửi kèm, manifest, thống kê và lệnh dựng lại từ ZIP nguồn riêng. [Cách dùng và giới hạn đối chứng](../datasets/paired-news-20261202/README.md).
+Hai pool VnExpress mới gồm **32 bài văn kể** và **28 bài thuyết minh/nghị luận**, mỗi pool đúng **32.768 target sau packing** (128 block × 256). Có hồ sơ nguồn, quyết định toàn bộ 100 bài, đối chiếu 49 nhóm train được gửi kèm, manifest, thống kê và lệnh dựng lại từ ZIP nguồn riêng. Hai pool này chỉ dùng cho thí nghiệm đối chứng, không dùng cho mô hình trong báo cáo; hồ sơ và [cách dùng](https://github.com/QThai124/Mini-GPT/tree/e4bc10fd783fabbeb267d73be8d41c37f428466f/datasets/paired-news-20261202/README.md) nằm trong snapshot e4bc10f.
 
 Kho nền gần 100 triệu token (99.999.991 token train) và lô 12 truyện Global African Storybook không được dùng cho mô hình hay thí nghiệm nào trong báo cáo. Mã dựng, hồ sơ và hướng dẫn khôi phục của hai phần này nằm trong [snapshot 90daa1b](https://github.com/QThai124/Mini-GPT/tree/90daa1be56f429d1fe7be9f5e39b5f03c620d9d6); ZIP kho nền vẫn ở [release data-manhnguyen-20261202](https://github.com/QThai124/Mini-GPT/releases/tag/data-manhnguyen-20261202).
 
@@ -15,7 +15,7 @@ python -m pip install -r requirements-data.txt
 python -m unittest discover -s tests
 ```
 
-Pipeline dữ liệu gồm Wikipedia tiếng Việt, tokenizer v1, Dataset/DataLoader và baseline unigram/bigram. Kết quả so sánh LSTM/GPT được trình bày trong `docs/RESULTS_MULTISEED.md`.
+Pipeline dữ liệu gồm Wikipedia tiếng Việt, tokenizer v1, Dataset/DataLoader và baseline unigram/bigram. Kết quả so sánh LSTM/GPT của báo cáo (benchmark v4, ba seed) nằm trong `outputs/benchmark-v4-tables/`; `docs/RESULTS_MULTISEED.md` là benchmark v2 trước đó.
 
 ## Dữ liệu và tokenizer v1
 
@@ -107,7 +107,7 @@ Bản `trial-day-1` dùng để kiểm tra đầu vào của model và trainer. 
 
 ### Chạy thử trên Windows
 
-Môi trường đã kiểm tra là Python 3.12.14 x64, PyTorch 2.15.0 bản CPU và `tokenizers` 0.23.3. Từ thư mục gốc repository, nếu cần tạo môi trường mới, dùng Python 3.12 và chạy các lệnh sau trong PowerShell. Nếu đã có `.venv` của dự án, dùng Python trong môi trường đó.
+Môi trường đã kiểm tra là Python 3.12.14 x64, PyTorch 2.15.0 bản CPU và `tokenizers` 0.23.3 (môi trường riêng khi dựng dữ liệu; môi trường demo dùng PyTorch 2.10.0+cpu theo `requirements-cpu.txt`). Từ thư mục gốc repository, nếu cần tạo môi trường mới, dùng Python 3.12 và chạy các lệnh sau trong PowerShell. Nếu đã có `.venv` của dự án, dùng Python trong môi trường đó.
 
 ```powershell
 python -m venv .venv
