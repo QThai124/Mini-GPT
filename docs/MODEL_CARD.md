@@ -30,14 +30,14 @@ Mô hình ngôn ngữ tự hồi quy nhỏ để học tập, so sánh kiến tr
 
 | Số đếm trên bộ thứ ba | Bản trước | Hiện hành, seed 3101 | Seed 3102 |
 |---|---:|---:|---:|
-| Chép đúng câu định nghĩa, trên 339 đoạn mở đầu có câu chuẩn | 7 | 328 (96,8%) | 324 (95,6%) |
+| Khớp câu định nghĩa (chép nguyên văn hoặc rút gọn câu chuẩn), trên 339 đoạn mở đầu có câu chuẩn | 7 | 328 (96,8%) | 324 (95,6%) |
 | Câu hỏng, trên 600 | 335 | 11 | 18 |
 | Có chi tiết ngoài đoạn văn, trên 600 | 385 | 11 | 9 |
-| Chủ thể hay được nhắc, chép đúng, trên 89 | 0 | 83 | 86 |
+| Chủ thể hay được nhắc, khớp câu định nghĩa, trên 89 | 0 | 83 | 86 |
 | Được đọc là đúng, hai lượt đọc, trên 120 | 12 và 7 | 112 và 112 | |
 | Chủ thể hay được nhắc, được đọc là đúng, trên 60 | 5 | 56 | |
 
-Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm độc lập. Tách từng thay đổi trên 339 đoạn mở đầu có câu chuẩn, số câu chép đúng là: chỉ đổi kho 10, chỉ đổi giải mã 76, kho và giải mã nhưng giữ `gpt-wiki-v4` 99, chỉ đổi mô hình 231, cả ba 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.
+Các số đếm tự động của bảng trên nằm trong [`outputs/app-test3-20261212/automatic.json`](../outputs/app-test3-20261212/automatic.json). Việc đọc dùng phiếu che nhãn mô hình; chưa phải người chấm độc lập. Tách từng thay đổi trên 339 đoạn mở đầu có câu chuẩn, số câu khớp là: chỉ đổi kho 10, chỉ đổi giải mã 76, kho và giải mã nhưng giữ `gpt-wiki-v4` 99, chỉ đổi mô hình 231, cả ba 328. Phần lớn mức tăng cần mô hình đã tinh chỉnh.
 
 **Giới hạn.**
 - Không có đoạn văn thì không cải thiện: trong 60 câu được đọc, mô hình này và `gpt-wiki-v4` đều không viết đúng câu nào.

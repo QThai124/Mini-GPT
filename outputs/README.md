@@ -8,6 +8,7 @@
 | Benchmark v2 LSTM/GPT, ba seed | [multiseed-5090/aggregate.json](multiseed-5090/aggregate.json), [kết quả và cách đọc](../docs/RESULTS_MULTISEED.md) |
 | So sánh cách sinh | v4: [course-decoding-v4/summary.json](course-decoding-v4/summary.json); `gpt-wiki-v5`: [course-decoding-v5/summary.json](course-decoding-v5/summary.json) |
 | Mô hình viết tiếp đang dùng | [kết quả Wikipedia](../docs/RESULTS_WIKI_EVAL.md), [model card](../docs/MODEL_CARD.md) |
+| Bộ test ứng dụng thứ ba, số đếm tự động (Bảng 4, 7 và 10 của báo cáo) | [app-test3-20261212/automatic.json](app-test3-20261212/automatic.json), [cách đọc](app-test3-20261212/README.md) |
 | Dữ liệu mở rộng và hỏi đáp | [v3](../docs/RESULTS_V3.md), [instruction v5](../docs/RESULTS_INSTRUCTION_V5.md) |
 | Thơ lục bát | [thiết kế và tiêu chí đánh giá](../docs/w2/W2_DESIGN.md), kết quả test v4 trong [luc-bat-v4-20261209/test](luc-bat-v4-20261209/test/) |
 
